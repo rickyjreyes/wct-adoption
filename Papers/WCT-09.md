@@ -40,3 +40,5 @@ Added constrained first-tongue discriminant, completing-square identity and stri
 - `External.Photonics.NonlinearTimeCrystals.gain_gap`
 - `External.Photonics.NonlinearTimeCrystals.gain_center_max`
 - `External.Photonics.NonlinearTimeCrystals.gain_center_unique`
+
+Assumption audit: the completing-square equality holds whenever 4−δ² is nonzero. Strict δ²<4 remains essential to establish the maximum and uniqueness.

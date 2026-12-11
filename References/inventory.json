@@ -193,9 +193,10 @@
       "External.Mass.CompactCycleKoide.coherent_samples_equal_norms",
       "External.Mass.CompactCycleKoide.coherent_koide_ratio",
       "External.Mass.CompactCycleKoide.coherent_sector_nonempty",
-      "External.Mass.CompactCycleKoide.positive_coherent_sector_nonempty"
+      "External.Mass.CompactCycleKoide.positive_coherent_sector_nonempty",
+      "External.Mass.CompactCycleKoide.coherent_positive_physical_ratio"
     ],
-    "remaining_obligations": "C3 sample sums and squared sums in Cartesian coordinates; branch-real determinant zero implies signed-root quotient. Positive physical branch remains an additional condition. R14 algebraic equivalence; both mechanisms and orientation matching unresolved. Added a strictly positive nonzero coherent-sector witness; does not use observed lepton masses."
+    "remaining_obligations": "C3 sample sums and squared sums in Cartesian coordinates; branch-real determinant zero implies signed-root quotient. Positive physical branch remains an additional condition. R14 algebraic equivalence; both mechanisms and orientation matching unresolved. Added a strictly positive nonzero coherent-sector witness; does not use observed lepton masses. Positive-branch corollary explicitly uses principal square roots; angle selection and microscopic origin unresolved."
   },
   {
     "key": "WCT-08",

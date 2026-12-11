@@ -83,4 +83,17 @@ theorem positive_coherent_sector_nonempty :
     simp
     linarith
 
+/-- The physical mass quotient uses principal square roots, not signed roots.
+This transfers the algebraic identity on the explicitly positive branch. -/
+noncomputable def physicalMassRatio (x y z : ℝ) : ℝ :=
+    (x^2+y^2+z^2)/(Real.sqrt (x^2)+Real.sqrt (y^2)+Real.sqrt (z^2))^2
+
+theorem coherent_positive_physical_ratio (s u v : ℝ) (hs : s ≠ 0)
+    (hdet : coherentDet s u v = 0)
+    (hx : 0 < sample0 s u) (hy : 0 < sample1 s u v) (hz : 0 < sample2 s u v) :
+    physicalMassRatio (sample0 s u) (sample1 s u v) (sample2 s u v) = 2/3 := by
+  unfold physicalMassRatio
+  rw [Real.sqrt_sq hx.le, Real.sqrt_sq hy.le, Real.sqrt_sq hz.le]
+  exact coherent_koide_ratio s u v hs hdet
+
 end External.Mass.CompactCycleKoide

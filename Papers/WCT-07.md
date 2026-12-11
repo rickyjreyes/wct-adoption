@@ -41,3 +41,5 @@ The source/principal-result fidelity gate remains open. No adoption is establish
 Added a strictly positive nonzero coherent-sector witness; does not use observed lepton masses.
 
 - `External.Mass.CompactCycleKoide.positive_coherent_sector_nonempty`
+
+Principal-root transfer: `External.Mass.CompactCycleKoide.coherent_positive_physical_ratio` proves the physical mass quotient under the explicitly positive branch; no observed masses enter the proof.

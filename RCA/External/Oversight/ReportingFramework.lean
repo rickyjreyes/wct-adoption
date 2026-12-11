@@ -18,6 +18,8 @@ theorem delay_bound (observed reported : ℕ) : disclosureDelay observed reporte
 theorem delay_additive (a b c : ℕ) (hab : a ≤ b) (hbc : b ≤ c) :
     disclosureDelay a c = disclosureDelay a b + disclosureDelay b c := by
   unfold disclosureDelay
+  have hleft : b-a+a = b := Nat.sub_add_cancel hab
+  have hright : c-b+b = c := Nat.sub_add_cancel hbc
   omega
 
 /-- Six reports were introduced by the framework; no statistical generalization. -/

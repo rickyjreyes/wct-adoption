@@ -37,17 +37,17 @@ noncomputable def gainDiscriminant (δ a : ℝ) : ℝ :=
 noncomputable def gainCenter (δ : ℝ) : ℝ := 4/(4-δ^2)
 
 /-- Completing the square recovers the reported exact reduced-model center. -/
-theorem gain_gap (δ a : ℝ) (h : δ^2 < 4) :
+theorem gain_gap (δ a : ℝ) (hd : 4-δ^2 ≠ 0) :
     gainDiscriminant δ (gainCenter δ) - gainDiscriminant δ a =
       (1-δ^2/4)*(a-gainCenter δ)^2 := by
-  have hd : 4-δ^2 ≠ 0 := by linarith
   unfold gainDiscriminant gainCenter
   field_simp [hd]
   <;> ring
 
 theorem gain_center_max (δ a : ℝ) (h : δ^2 < 4) :
     gainDiscriminant δ a ≤ gainDiscriminant δ (gainCenter δ) := by
-  have hg := gain_gap δ a h
+  have hd : 4-δ^2 ≠ 0 := by linarith only [h]
+  have hg := gain_gap δ a hd
   have hp : 0 ≤ (1-δ^2/4)*(a-gainCenter δ)^2 :=
     mul_nonneg (by linarith) (sq_nonneg _)
   linarith
@@ -55,7 +55,8 @@ theorem gain_center_max (δ a : ℝ) (h : δ^2 < 4) :
 theorem gain_center_unique (δ a : ℝ) (h : δ^2 < 4)
     (ha : a ≠ gainCenter δ) :
     gainDiscriminant δ a < gainDiscriminant δ (gainCenter δ) := by
-  have hg := gain_gap δ a h
+  have hd : 4-δ^2 ≠ 0 := by linarith only [h]
+  have hg := gain_gap δ a hd
   have hp : 0 < (1-δ^2/4)*(a-gainCenter δ)^2 :=
     mul_pos (by linarith) (sq_pos_of_ne_zero (sub_ne_zero.mpr ha))
   linarith
