@@ -15,6 +15,11 @@ jobs:
           set -o pipefail
           lake env lean SemanticAudit/Contracts.lean | tee "$RUNNER_TEMP/axioms.txt"
           python3 SemanticAudit/check_axioms.py "$RUNNER_TEMP/axioms.txt"
+      - name: Exhaustive project declaration axiom audit
+        run: |
+          set -o pipefail
+          lake env lean SemanticAudit/AllDeclarations.lean | tee "$RUNNER_TEMP/all-axioms.txt"
+          python3 SemanticAudit/check_all_axioms.py "$RUNNER_TEMP/all-axioms.txt"
       - uses: actions/checkout@v4
         with:
           repository: rickyjreyes/lean4-trojan-horse
@@ -31,4 +36,5 @@ jobs:
           name: proof-audit
           path: |
             ${{ runner.temp }}/axioms.txt
+            ${{ runner.temp }}/all-axioms.txt
             ${{ runner.temp }}/trojan

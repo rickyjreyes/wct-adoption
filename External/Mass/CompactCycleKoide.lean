@@ -221,4 +221,32 @@ theorem equal_norms_trig_complete (x y z : ℝ) (hs : x+y+z ≠ 0)
   rw [hv] at h1 h2'
   exact ⟨s, Complex.arg ⟨u/r, v/r⟩, hs0, h0.symm.trans hx, h1.symm.trans hy, h2'.symm.trans hz⟩
 
+
+/-- Explicit statement: for nonzero sum, the Koide relation
+`2(x+y+z)² = 3(x²+y²+z²)` holds iff the triple has the trigonometric form
+`s(1+√2 cos(θ + 2πk/3))`, `k = 0,1,2`. -/
+theorem koide_iff_trig (x y z : ℝ) (hs : x+y+z ≠ 0) :
+    2*(x+y+z)^2 = 3*(x^2+y^2+z^2) ↔
+      ∃ s θ : ℝ, s ≠ 0 ∧ x = s*(1+Real.sqrt 2*Real.cos θ) ∧
+        y = s*(1+Real.sqrt 2*Real.cos (θ+2*Real.pi/3)) ∧
+        z = s*(1+Real.sqrt 2*Real.cos (θ+4*Real.pi/3)) := by
+  have e0 : ∀ θ : ℝ, trigRoot 1 θ 0 = 1 + Real.sqrt 2*Real.cos θ := by
+    intro θ; simp [trigRoot]
+  have e1 : ∀ s θ : ℝ, trigRoot s θ 1 = s*(1+Real.sqrt 2*Real.cos (θ+2*Real.pi/3)) := by
+    intro s θ; unfold trigRoot; congr 3; push_cast; ring
+  have e2 : ∀ s θ : ℝ, trigRoot s θ 2 = s*(1+Real.sqrt 2*Real.cos (θ+4*Real.pi/3)) := by
+    intro s θ; unfold trigRoot; congr 3; push_cast; ring
+  have e0' : ∀ s θ : ℝ, trigRoot s θ 0 = s*(1+Real.sqrt 2*Real.cos θ) := by
+    intro s θ; simp [trigRoot]
+  constructor
+  · intro h
+    have hn : equalNorms x y z := by unfold equalNorms; linarith
+    obtain ⟨s, θ, hs0, hx, hy, hz⟩ := equal_norms_trig_complete x y z hs hn
+    exact ⟨s, θ, hs0, by rw [← hx, e0'], by rw [← hy, e1], by rw [← hz, e2]⟩
+  · rintro ⟨s, θ, _, hx, hy, hz⟩
+    obtain ⟨hd, h0, h1, h2⟩ := trig_is_coherent s θ
+    have hn := coherent_samples_equal_norms _ _ _ hd
+    rw [h0, h1, h2, e0', e1, e2, ← hx, ← hy, ← hz] at hn
+    exact koide_from_equal_norms x y z hn
+
 end External.Mass.CompactCycleKoide

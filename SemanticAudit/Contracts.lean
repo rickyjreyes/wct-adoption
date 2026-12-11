@@ -99,3 +99,35 @@ example (m : ℝ) (hm : 0 < m) : (33/505 : ℝ) < (33+m)/(505+m) :=
 #print axioms WaveLockProofs.RCA.manipulated_reports_hide_any_deviation
 #print axioms External.Mass.CompactCycleKoide.coherent_positive_physical_ratio
 #print axioms Counterexamples.AssumptionNecessity.zero_threshold_cannot_hide
+
+/-! Independent restatements, in standard notation, of the principal results
+added in the 2026-12-11 second pass. -/
+
+-- RCA-10: sharp Curie–Weiss threshold for the mean-field map of eq. (2).
+example (β : ℝ) (hβ : 0 ≤ β) :
+    (∀ m : ℝ, Real.tanh (β*m) = m → m = 0) ↔ β ≤ 1 := by
+  simpa [RCA.External.Dynamics.CollectiveConformity.oddLogistic_eq_tanh] using
+    RCA.External.Dynamics.CollectiveConformity.unique_fixed_point_iff hβ
+
+example (β h m : ℝ) :
+    2*(Real.exp (2*β*(m+h))/(1+Real.exp (2*β*(m+h)))) - 1 = Real.tanh (β*(m+h)) :=
+  RCA.External.Dynamics.CollectiveConformity.meanField_eq_tanh β h m
+
+-- WCT-07: Koide relation ⇔ trigonometric C3 form.
+example (x y z : ℝ) (hs : x+y+z ≠ 0) :
+    2*(x+y+z)^2 = 3*(x^2+y^2+z^2) ↔
+      ∃ s θ : ℝ, s ≠ 0 ∧ x = s*(1+Real.sqrt 2*Real.cos θ) ∧
+        y = s*(1+Real.sqrt 2*Real.cos (θ+2*Real.pi/3)) ∧
+        z = s*(1+Real.sqrt 2*Real.cos (θ+4*Real.pi/3)) :=
+  External.Mass.CompactCycleKoide.koide_iff_trig x y z hs
+
+-- RCA-02: the monitor language is exactly Rⁿ Wᵏ.
+example (es : List RCA.External.Propagation.AutonomousWorms.CarrierEvent) :
+    RCA.External.Propagation.AutonomousWorms.rtwAccept false es ↔
+      ∃ n k, es = List.replicate n .exposedRead ++ List.replicate k .write :=
+  RCA.External.Propagation.AutonomousWorms.rtwAccept_false_iff es
+
+-- WCT-02: ground-state winding is the nearest integer to b/(2a).
+example (a b : ℝ) (ha : 0 < a) (w : ℤ) :
+    (∀ m : ℤ, a*(w:ℝ)^2 - b*w ≤ a*(m:ℝ)^2 - b*m) ↔ |(w:ℝ) - b/(2*a)| ≤ 1/2 :=
+  External.Topology.GiantVortices.ground_winding_iff a b ha w
