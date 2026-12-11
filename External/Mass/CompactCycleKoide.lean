@@ -160,14 +160,13 @@ noncomputable def trigRoot (s θ : ℝ) (k : ℕ) : ℝ :=
   s * (1 + Real.sqrt 2 * Real.cos (θ + 2*Real.pi*k/3))
 
 theorem trig_is_coherent (s θ : ℝ) :
-    let u := s/Real.sqrt 2 * Real.cos θ
-    let v := s/Real.sqrt 2 * Real.sin θ
-    coherentDet s u v = 0 ∧ sample0 s u = trigRoot s θ 0 ∧
-      sample1 s u v = trigRoot s θ 1 ∧ sample2 s u v = trigRoot s θ 2 := by
-  intro u v
+    coherentDet s (s*Real.sqrt 2/2 * Real.cos θ) (s*Real.sqrt 2/2 * Real.sin θ) = 0 ∧
+      sample0 s (s*Real.sqrt 2/2 * Real.cos θ) = trigRoot s θ 0 ∧
+      sample1 s (s*Real.sqrt 2/2 * Real.cos θ) (s*Real.sqrt 2/2 * Real.sin θ) = trigRoot s θ 1 ∧
+      sample2 s (s*Real.sqrt 2/2 * Real.cos θ) (s*Real.sqrt 2/2 * Real.sin θ) = trigRoot s θ 2 := by
   have h2 : Real.sqrt 2 ^ 2 = 2 := Real.sq_sqrt (by norm_num)
-  have h2p : Real.sqrt 2 ≠ 0 := by positivity
-  have h3 : Real.sqrt 3 ^ 2 = 3 := Real.sq_sqrt (by norm_num)
+  have hpy := Real.sin_sq_add_cos_sq θ
+  have hc0 : Real.cos (θ + 2*Real.pi*((0:ℕ):ℝ)/3) = Real.cos θ := by simp
   have hc1 : Real.cos (θ + 2*Real.pi*((1:ℕ):ℝ)/3) =
       -(1/2)*Real.cos θ - Real.sqrt 3/2*Real.sin θ := by
     have : θ + 2*Real.pi*((1:ℕ):ℝ)/3 = θ + (Real.pi - Real.pi/3) := by push_cast; ring
@@ -175,34 +174,18 @@ theorem trig_is_coherent (s θ : ℝ) :
       Real.sin_pi_div_three]; ring
   have hc2 : Real.cos (θ + 2*Real.pi*((2:ℕ):ℝ)/3) =
       -(1/2)*Real.cos θ + Real.sqrt 3/2*Real.sin θ := by
-    have : θ + 2*Real.pi*((2:ℕ):ℝ)/3 = θ + (Real.pi + Real.pi/3) := by push_cast; ring
-    rw [this, Real.cos_add, Real.cos_add_pi, Real.sin_add_pi, Real.cos_pi_div_three,
+    have : θ + 2*Real.pi*((2:ℕ):ℝ)/3 = (θ + Real.pi/3) + Real.pi := by push_cast; ring
+    rw [this, Real.cos_add_pi, Real.cos_add, Real.cos_pi_div_three,
       Real.sin_pi_div_three]; ring
   refine ⟨?_, ?_, ?_, ?_⟩
-  · simp only [coherentDet, u, v]
-    field_simp
-    rw [h2]
-    have := Real.sin_sq_add_cos_sq θ
-    nlinarith [this]
-  · simp only [sample0, trigRoot, u]
-    norm_num
-    field_simp
-    rw [h2]; ring
-  · simp only [sample1, trigRoot, u, v]
-    rw [hc1]
-    field_simp
-    rw [h2]
-    ring_nf
-    rw [h3]; ring
-  · simp only [sample2, trigRoot, u, v]
-    rw [hc2]
-    field_simp
-    rw [h2]
-    ring_nf
-    rw [h3]; ring
+  · unfold coherentDet
+    linear_combination (s^2/4*(Real.cos θ^2+Real.sin θ^2)) * h2 + (s^2/2) * hpy
+  · unfold sample0 trigRoot; rw [hc0]; ring
+  · unfold sample1 trigRoot; rw [hc1]; ring
+  · unfold sample2 trigRoot; rw [hc2]; ring
 
 /-- Completeness of the trigonometric form: every Koide triple with nonzero
-sum is a trigonometric root triple for a unique-up-to-2π phase θ. -/
+sum is a trigonometric root triple for some phase θ. -/
 theorem equal_norms_trig_complete (x y z : ℝ) (hs : x+y+z ≠ 0)
     (h : equalNorms x y z) :
     ∃ s θ : ℝ, s ≠ 0 ∧ trigRoot s θ 0 = x ∧ trigRoot s θ 1 = y ∧ trigRoot s θ 2 = z := by
@@ -210,32 +193,32 @@ theorem equal_norms_trig_complete (x y z : ℝ) (hs : x+y+z ≠ 0)
   have hs0 : s ≠ 0 := by
     intro h0; apply hs
     rw [← hx, ← hy, ← hz, sample_sum, h0]; ring
+  have h2 : Real.sqrt 2 ^ 2 = 2 := Real.sq_sqrt (by norm_num)
   have h2p : 0 < Real.sqrt 2 := by positivity
-  set r := s/Real.sqrt 2 with hr
-  have hr0 : r ≠ 0 := div_ne_zero hs0 h2p.ne'
-  set w : ℂ := ⟨u/r, v/r⟩ with hw
+  obtain ⟨r, hr⟩ : ∃ r : ℝ, r = s*Real.sqrt 2/2 := ⟨_, rfl⟩
+  have hr0 : r ≠ 0 := by rw [hr]; positivity
+  have hr2 : r^2 = s^2/2 := by rw [hr]; linear_combination (s^2/4) * h2
   have hnorm : (u/r)^2 + (v/r)^2 = 1 := by
-    have h2 : Real.sqrt 2 ^ 2 = 2 := Real.sq_sqrt (by norm_num)
     unfold coherentDet at hdet
-    have hr2 : r^2 = s^2/2 := by rw [hr, div_pow, h2]
     rw [div_pow, div_pow, ← add_div, div_eq_one_iff_eq (pow_ne_zero 2 hr0), hr2]
     linarith
-  have habs : Complex.abs w = 1 := by
-    rw [Complex.abs_apply, Complex.normSq_mk]
-    rw [show u/r*(u/r) + v/r*(v/r) = (u/r)^2+(v/r)^2 by ring, hnorm, Real.sqrt_one]
-  have hw0 : w ≠ 0 := by
-    intro h0; rw [h0, map_zero] at habs; exact zero_ne_one habs
-  have hcos : Real.cos (Complex.arg w) = u/r := by
+  have habs : ‖(⟨u/r, v/r⟩ : ℂ)‖ = 1 := by
+    rw [Complex.norm_eq_sqrt_sq_add_sq]
+    simp only
+    rw [hnorm, Real.sqrt_one]
+  have hw0 : (⟨u/r, v/r⟩ : ℂ) ≠ 0 := by
+    intro h0; rw [h0, norm_zero] at habs; exact zero_ne_one habs
+  have hcos : Real.cos (Complex.arg ⟨u/r, v/r⟩) = u/r := by
     rw [Complex.cos_arg hw0, habs, div_one]
-  have hsin : Real.sin (Complex.arg w) = v/r := by
+  have hsin : Real.sin (Complex.arg ⟨u/r, v/r⟩) = v/r := by
     rw [Complex.sin_arg, habs, div_one]
-  obtain ⟨hd, h0, h1, h2⟩ := trig_is_coherent s (Complex.arg w)
-  have hu : s/Real.sqrt 2 * Real.cos (Complex.arg w) = u := by
-    rw [hcos, ← hr]; field_simp
-  have hv : s/Real.sqrt 2 * Real.sin (Complex.arg w) = v := by
-    rw [hsin, ← hr]; field_simp
-  rw [hu] at h0 h1 h2
-  rw [hv] at h1 h2
-  exact ⟨s, Complex.arg w, hs0, h0.symm.trans hx, h1.symm.trans hy, h2.symm.trans hz⟩
+  obtain ⟨_, h0, h1, h2'⟩ := trig_is_coherent s (Complex.arg ⟨u/r, v/r⟩)
+  have hu : s*Real.sqrt 2/2 * Real.cos (Complex.arg ⟨u/r, v/r⟩) = u := by
+    rw [← hr, hcos]; field_simp
+  have hv : s*Real.sqrt 2/2 * Real.sin (Complex.arg ⟨u/r, v/r⟩) = v := by
+    rw [← hr, hsin]; field_simp
+  rw [hu] at h0 h1 h2'
+  rw [hv] at h1 h2'
+  exact ⟨s, Complex.arg ⟨u/r, v/r⟩, hs0, h0.symm.trans hx, h1.symm.trans hy, h2'.symm.trans hz⟩
 
 end External.Mass.CompactCycleKoide

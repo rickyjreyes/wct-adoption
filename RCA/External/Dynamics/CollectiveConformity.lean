@@ -76,7 +76,6 @@ theorem oddLogistic_eq_tanh (x : ℝ) : oddLogistic x = Real.tanh x := by
   have hp : 0 < Real.exp x := Real.exp_pos x
   rw [h2, hn]
   field_simp
-  ring
 
 /-- The mean-field map is exactly the Curie–Weiss map `tanh (β (m + h))`. -/
 theorem meanField_eq_tanh (β h m : ℝ) :
@@ -96,7 +95,7 @@ theorem oddLogistic_lt_one (x : ℝ) : oddLogistic x < 1 := by
 
 theorem oddLogistic_pos {x : ℝ} (hx : 0 < x) : 0 < oddLogistic x := by
   unfold oddLogistic
-  have h1 : 1 < Real.exp (2*x) := Real.one_lt_exp.mpr (by linarith)
+  have h1 : 1 < Real.exp (2*x) := Real.one_lt_exp_iff.mpr (by linarith)
   exact div_pos (by linarith) (by linarith)
 
 theorem continuous_oddLogistic : Continuous oddLogistic := by
