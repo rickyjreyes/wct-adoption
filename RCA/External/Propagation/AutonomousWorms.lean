@@ -66,4 +66,107 @@ theorem rtw_rejects_write_read :
     ¬ rtwAccept false [.write, .exposedRead] := by
   simp [rtwAccept]
 
+
+/-! ## Exact language of the re-entry monitor
+
+`rtwAccept false` accepts precisely the traces `Rⁿ Wᵏ`, and `rtwAccept true`
+precisely `Wᵏ`. Equivalently, it rejects a trace iff some write is followed
+(not necessarily immediately) by an exposed read. -/
+
+theorem rtwAccept_true_iff (es : List CarrierEvent) :
+    rtwAccept true es ↔ ∃ k, es = List.replicate k .write := by
+  induction es with
+  | nil => exact ⟨fun _ => ⟨0, rfl⟩, fun _ => trivial⟩
+  | cons e es ih =>
+    cases e with
+    | exposedRead =>
+      simp only [rtwAccept]
+      constructor
+      · rintro ⟨h, _⟩; exact absurd h (by decide)
+      · rintro ⟨k, hk⟩
+        cases k <;> simp [List.replicate_succ] at hk
+    | write =>
+      simp only [rtwAccept]
+      rw [ih]
+      constructor
+      · rintro ⟨k, rfl⟩; exact ⟨k+1, by simp [List.replicate_succ]⟩
+      · rintro ⟨k, hk⟩
+        cases k with
+        | zero => simp at hk
+        | succ k => exact ⟨k, by simpa [List.replicate_succ] using hk⟩
+
+theorem rtwAccept_false_iff (es : List CarrierEvent) :
+    rtwAccept false es ↔
+      ∃ n k, es = List.replicate n .exposedRead ++ List.replicate k .write := by
+  induction es with
+  | nil => exact ⟨fun _ => ⟨0, 0, rfl⟩, fun _ => trivial⟩
+  | cons e es ih =>
+    cases e with
+    | exposedRead =>
+      simp only [rtwAccept, true_and]
+      rw [ih]
+      constructor
+      · rintro ⟨n, k, rfl⟩; exact ⟨n+1, k, by simp [List.replicate_succ]⟩
+      · rintro ⟨n, k, hk⟩
+        cases n with
+        | zero =>
+          cases k <;> simp [List.replicate_succ] at hk
+        | succ n => exact ⟨n, k, by simpa [List.replicate_succ] using hk⟩
+    | write =>
+      simp only [rtwAccept]
+      rw [rtwAccept_true_iff]
+      constructor
+      · rintro ⟨k, rfl⟩; exact ⟨0, k+1, by simp [List.replicate_succ]⟩
+      · rintro ⟨n, k, hk⟩
+        cases n with
+        | succ n => simp [List.replicate_succ] at hk
+        | zero =>
+          cases k with
+          | zero => simp at hk
+          | succ k => exact ⟨k, by simpa [List.replicate_succ] using hk⟩
+
+/-- Rejection characterisation: the monitor rejects exactly the traces that
+contain a write strictly before an exposed read. -/
+theorem rtw_rejects_iff_write_before_read (es : List CarrierEvent) :
+    ¬ rtwAccept false es ↔ ∃ p q, es = p ++ [.write] ++ q ∧ .exposedRead ∈ q := by
+  induction es with
+  | nil => simp [rtwAccept]
+  | cons e es ih =>
+    cases e with
+    | exposedRead =>
+      simp only [rtwAccept, true_and]
+      rw [ih]
+      constructor
+      · rintro ⟨p, q, rfl, hq⟩; exact ⟨.exposedRead :: p, q, by simp, hq⟩
+      · rintro ⟨p, q, hpq, hq⟩
+        cases p with
+        | nil => simp at hpq
+        | cons a p =>
+          simp only [List.cons_append, List.cons.injEq] at hpq
+          exact ⟨p, q, hpq.2, hq⟩
+    | write =>
+      simp only [rtwAccept]
+      constructor
+      · intro h
+        have hmem : CarrierEvent.exposedRead ∈ es := by
+          by_contra hn
+          apply h
+          rw [rtwAccept_true_iff]
+          refine ⟨es.length, List.eq_replicate_iff.2 ⟨rfl, ?_⟩⟩
+          intro b hb
+          cases b
+          · exact absurd hb hn
+          · rfl
+        exact ⟨[], es, by simp, hmem⟩
+      · rintro ⟨p, q, hpq, hq⟩ hacc
+        have hno := no_exposed_read_after_write es hacc
+        apply hno
+        cases p with
+        | nil =>
+          simp only [List.nil_append, List.singleton_append, List.cons.injEq] at hpq
+          rw [hpq.2]; exact hq
+        | cons a p =>
+          simp only [List.cons_append, List.cons.injEq] at hpq
+          rw [hpq.2]; simp [hq]
+
 end RCA.External.Propagation.AutonomousWorms
