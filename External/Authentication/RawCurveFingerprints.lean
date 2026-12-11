@@ -30,4 +30,18 @@ theorem scalar_translation_invariant (x μ p c : ℝ) :
   unfold scalarScore
   ring
 
+/-- Squared-distance ratio with affine noise variance, as in the
+paper's trace-of-inverse-covariance sensitivity analysis. This is the
+algebra of the approximation, not an identity for expected square roots. -/
+noncomputable def varianceRatio (a b c d t : ℝ) : ℝ := (a+b*t)/(c+d*t)
+
+theorem variance_ratio_increases (a b c d t u : ℝ)
+    (ht : 0 < c+d*t) (hu : 0 < c+d*u)
+    (hdet : 0 < b*c-a*d) (htu : t < u) :
+    varianceRatio a b c d t < varianceRatio a b c d u := by
+  unfold varianceRatio
+  apply (div_lt_div_iff₀ ht hu).2
+  have hp := mul_pos hdet (sub_pos.mpr htu)
+  nlinarith only [hp]
+
 end External.Authentication.RawCurveFingerprints

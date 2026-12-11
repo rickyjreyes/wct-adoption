@@ -63,4 +63,24 @@ theorem coherent_sector_nonempty : ∃ s u v : ℝ, s ≠ 0 ∧ coherentDet s u 
   refine ⟨2, 1, 1, by norm_num, ?_⟩
   norm_num [coherentDet]
 
+/-- Physical positive-root branch witness, independent of any measured
+charged-lepton masses. -/
+theorem positive_coherent_sector_nonempty :
+    ∃ s u v : ℝ, s ≠ 0 ∧ coherentDet s u v = 0 ∧
+      0 < sample0 s u ∧ 0 < sample1 s u v ∧ 0 < sample2 s u v := by
+  have hs2 : (Real.sqrt 2)^2 = 2 := Real.sq_sqrt (by norm_num)
+  have hs : 1 < Real.sqrt 2 := by
+    nlinarith [Real.sqrt_nonneg 2]
+  refine ⟨Real.sqrt 2, 1, 0, by linarith, ?_, ?_, ?_, ?_⟩
+  · unfold coherentDet
+    nlinarith
+  · unfold sample0
+    linarith
+  · unfold sample1
+    simp
+    linarith
+  · unfold sample2
+    simp
+    linarith
+
 end External.Mass.CompactCycleKoide

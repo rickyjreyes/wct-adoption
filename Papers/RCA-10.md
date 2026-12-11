@@ -33,3 +33,9 @@ New theorem roots (build pending):
 - `RCA.External.Dynamics.CollectiveConformity.zero_force_mean`
 
 The source/principal-result fidelity gate remains open. No adoption is established.
+
+### Additional source-targeted results
+
+Added the algebraic spinodal amplitude equation from IV.5, conditional on the critical derivative equation; derivative and sufficiency remain open.
+
+- `RCA.External.Dynamics.CollectiveConformity.spinodal_amplitude_squared`

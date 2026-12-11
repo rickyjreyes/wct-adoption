@@ -35,3 +35,9 @@ New theorem roots (build pending):
 - `External.Mass.CompactCycleKoide.coherent_sector_nonempty`
 
 The source/principal-result fidelity gate remains open. No adoption is established.
+
+### Additional source-targeted results
+
+Added a strictly positive nonzero coherent-sector witness; does not use observed lepton masses.
+
+- `External.Mass.CompactCycleKoide.positive_coherent_sector_nonempty`

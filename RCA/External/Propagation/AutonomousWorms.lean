@@ -34,4 +34,36 @@ theorem taint_survives_trace (events : List Bool) : accumulateTaint true events 
   | cons e es ih =>
     cases e <;> simpa [accumulateTaint, taintStep] using ih
 
+/-- Per-carrier projected trace alphabet, v1 Definition 6. -/
+inductive CarrierEvent where
+  | exposedRead
+  | write
+  deriving DecidableEq
+
+/-- A two-state automaton for the regular language R*W*.
+The Boolean records whether any write has already occurred. -/
+def rtwAccept : Bool → List CarrierEvent → Prop
+  | _, [] => True
+  | written, .exposedRead :: rest => written = false ∧ rtwAccept written rest
+  | _, .write :: rest => rtwAccept true rest
+
+theorem no_exposed_read_after_write (events : List CarrierEvent)
+    (h : rtwAccept true events) : CarrierEvent.exposedRead ∉ events := by
+  induction events with
+  | nil => simp
+  | cons e es ih =>
+    cases e with
+    | exposedRead => simp [rtwAccept] at h
+    | write =>
+      have hh : rtwAccept true es := h
+      simp [ih hh]
+
+theorem rtw_allows_benign_trace :
+    rtwAccept false [.exposedRead, .exposedRead, .write, .write] := by
+  simp [rtwAccept]
+
+theorem rtw_rejects_write_read :
+    ¬ rtwAccept false [.write, .exposedRead] := by
+  simp [rtwAccept]
+
 end RCA.External.Propagation.AutonomousWorms

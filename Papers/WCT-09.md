@@ -32,3 +32,11 @@ New theorem roots (build pending):
 - `External.Photonics.NonlinearTimeCrystals.mathieu_odd`
 
 The source/principal-result fidelity gate remains open. No adoption is established.
+
+### Additional source-targeted results
+
+Added constrained first-tongue discriminant, completing-square identity and strict global maximum at 4/(4-δ²) for δ²<4. The relation to the exact paper normalization remains to be verified.
+
+- `External.Photonics.NonlinearTimeCrystals.gain_gap`
+- `External.Photonics.NonlinearTimeCrystals.gain_center_max`
+- `External.Photonics.NonlinearTimeCrystals.gain_center_unique`

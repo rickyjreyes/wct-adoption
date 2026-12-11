@@ -33,3 +33,11 @@ New theorem roots (build pending):
 - `RCA.External.Propagation.AutonomousWorms.taint_survives_trace`
 
 The source/principal-result fidelity gate remains open. No adoption is established.
+
+### Additional source-targeted results
+
+Added the projected regular-language automaton from Definition 6 and a no-exposed-read-after-write theorem, with accepted benign and rejected forbidden trace witnesses. This is a restricted formalization of the defensive trace rule, not cross-agent Theorem 1 in full.
+
+- `RCA.External.Propagation.AutonomousWorms.no_exposed_read_after_write`
+- `RCA.External.Propagation.AutonomousWorms.rtw_allows_benign_trace`
+- `RCA.External.Propagation.AutonomousWorms.rtw_rejects_write_read`

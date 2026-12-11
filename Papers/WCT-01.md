@@ -32,3 +32,9 @@ New theorem roots (build pending):
 - `External.Authentication.RawCurveFingerprints.scalar_translation_invariant`
 
 The source/principal-result fidelity gate remains open. No adoption is established.
+
+### Additional source-targeted results
+
+Additional source-indexed algebra: affine-noise squared-distance ratio increases when bc-ad>0 and denominators are positive. The Gaussian expectation and confidence approximation remain separate.
+
+- `External.Authentication.RawCurveFingerprints.variance_ratio_increases`

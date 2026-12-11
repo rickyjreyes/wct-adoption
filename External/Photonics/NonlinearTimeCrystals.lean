@@ -28,4 +28,36 @@ theorem mathieu_odd (a q b t x : ℝ) :
   unfold mathieuRestoring
   ring
 
+/-- First-tongue discriminant of the conventional Mathieu rotating-wave
+reduction with the reported constraint q=a*δ/2. The source normalization
+and its relation to the full Maxwell system still require review. -/
+noncomputable def gainDiscriminant (δ a : ℝ) : ℝ :=
+    (a*δ/2)^2-(a-1)^2
+
+noncomputable def gainCenter (δ : ℝ) : ℝ := 4/(4-δ^2)
+
+/-- Completing the square recovers the reported exact reduced-model center. -/
+theorem gain_gap (δ a : ℝ) (h : δ^2 < 4) :
+    gainDiscriminant δ (gainCenter δ) - gainDiscriminant δ a =
+      (1-δ^2/4)*(a-gainCenter δ)^2 := by
+  have hd : 4-δ^2 ≠ 0 := by linarith
+  unfold gainDiscriminant gainCenter
+  field_simp [hd]
+  <;> ring
+
+theorem gain_center_max (δ a : ℝ) (h : δ^2 < 4) :
+    gainDiscriminant δ a ≤ gainDiscriminant δ (gainCenter δ) := by
+  have hg := gain_gap δ a h
+  have hp : 0 ≤ (1-δ^2/4)*(a-gainCenter δ)^2 :=
+    mul_nonneg (by linarith) (sq_nonneg _)
+  linarith
+
+theorem gain_center_unique (δ a : ℝ) (h : δ^2 < 4)
+    (ha : a ≠ gainCenter δ) :
+    gainDiscriminant δ a < gainDiscriminant δ (gainCenter δ) := by
+  have hg := gain_gap δ a h
+  have hp : 0 < (1-δ^2/4)*(a-gainCenter δ)^2 :=
+    mul_pos (by linarith) (sq_pos_of_ne_zero (sub_ne_zero.mpr ha))
+  linarith
+
 end External.Photonics.NonlinearTimeCrystals

@@ -36,4 +36,12 @@ theorem zero_force_mean (h m : ℝ) : meanFieldUpdate 0 h m = 0 := by
   rw [meanFieldUpdate, zero_majority_force]
   norm_num
 
+/-- Algebraic part of section IV.5: at a fixed point, the spinodal
+derivative condition becomes beta*(1-m^2)=1. Differentiation and
+bifurcation sufficiency are separate obligations. -/
+theorem spinodal_amplitude_squared (β m : ℝ) (hβ : β ≠ 0)
+    (hcrit : β*(1-m^2)=1) : m^2 = 1-1/β := by
+  field_simp [hβ]
+  nlinarith only [hcrit]
+
 end RCA.External.Dynamics.CollectiveConformity

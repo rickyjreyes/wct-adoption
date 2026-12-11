@@ -57,3 +57,12 @@ example (m : ℝ) (hm : 0 < m) : (33/505 : ℝ) < (33+m)/(505+m) :=
 #print axioms Bridges.KoideR14.coherent_samples_r14
 #print axioms Bridges.KoideR14.cone_cosine_squared
 #print axioms Bridges.WindingR25.slip_transport
+#print axioms External.Authentication.RawCurveFingerprints.variance_ratio_increases
+#print axioms External.Photonics.NonlinearTimeCrystals.gain_gap
+#print axioms External.Photonics.NonlinearTimeCrystals.gain_center_max
+#print axioms External.Photonics.NonlinearTimeCrystals.gain_center_unique
+#print axioms RCA.External.Dynamics.CollectiveConformity.spinodal_amplitude_squared
+#print axioms RCA.External.Propagation.AutonomousWorms.no_exposed_read_after_write
+#print axioms RCA.External.Propagation.AutonomousWorms.rtw_allows_benign_trace
+#print axioms RCA.External.Propagation.AutonomousWorms.rtw_rejects_write_read
+#print axioms External.Mass.CompactCycleKoide.positive_coherent_sector_nonempty

@@ -28,9 +28,10 @@
     "incident_group": null,
     "formalized_results": [
       "External.Authentication.RawCurveFingerprints.diagonal_nonnegative",
-      "External.Authentication.RawCurveFingerprints.scalar_translation_invariant"
+      "External.Authentication.RawCurveFingerprints.scalar_translation_invariant",
+      "External.Authentication.RawCurveFingerprints.variance_ratio_increases"
     ],
-    "remaining_obligations": "Diagonal squared Mahalanobis score: nonnegativity and translation invariance; full covariance, confidence and trace expectation unresolved."
+    "remaining_obligations": "Diagonal squared Mahalanobis score: nonnegativity and translation invariance; full covariance, confidence and trace expectation unresolved. Additional source-indexed algebra: affine-noise squared-distance ratio increases when bc-ad>0 and denominators are positive. The Gaussian expectation and confidence approximation remain separate."
   },
   {
     "key": "WCT-02",
@@ -191,9 +192,10 @@
       "External.Mass.CompactCycleKoide.sample_squared_sum",
       "External.Mass.CompactCycleKoide.coherent_samples_equal_norms",
       "External.Mass.CompactCycleKoide.coherent_koide_ratio",
-      "External.Mass.CompactCycleKoide.coherent_sector_nonempty"
+      "External.Mass.CompactCycleKoide.coherent_sector_nonempty",
+      "External.Mass.CompactCycleKoide.positive_coherent_sector_nonempty"
     ],
-    "remaining_obligations": "C3 sample sums and squared sums in Cartesian coordinates; branch-real determinant zero implies signed-root quotient. Positive physical branch remains an additional condition. R14 algebraic equivalence; both mechanisms and orientation matching unresolved."
+    "remaining_obligations": "C3 sample sums and squared sums in Cartesian coordinates; branch-real determinant zero implies signed-root quotient. Positive physical branch remains an additional condition. R14 algebraic equivalence; both mechanisms and orientation matching unresolved. Added a strictly positive nonzero coherent-sector witness; does not use observed lepton masses."
   },
   {
     "key": "WCT-08",
@@ -243,9 +245,12 @@
     "incident_group": null,
     "formalized_results": [
       "External.Photonics.NonlinearTimeCrystals.unmodulated_restoring",
-      "External.Photonics.NonlinearTimeCrystals.mathieu_odd"
+      "External.Photonics.NonlinearTimeCrystals.mathieu_odd",
+      "External.Photonics.NonlinearTimeCrystals.gain_gap",
+      "External.Photonics.NonlinearTimeCrystals.gain_center_max",
+      "External.Photonics.NonlinearTimeCrystals.gain_center_unique"
     ],
-    "remaining_obligations": "Conventional nonlinear Mathieu restoring term and unmodulated limit; normalization, homoclinic solutions, Floquet stability unresolved."
+    "remaining_obligations": "Conventional nonlinear Mathieu restoring term and unmodulated limit; normalization, homoclinic solutions, Floquet stability unresolved. Added constrained first-tongue discriminant, completing-square identity and strict global maximum at 4/(4-δ²) for δ²<4. The relation to the exact paper normalization remains to be verified."
   },
   {
     "key": "WCT-10",
@@ -323,9 +328,12 @@
     "formalized_results": [
       "RCA.External.Propagation.AutonomousWorms.taint_persists",
       "RCA.External.Propagation.AutonomousWorms.high_risk_denied_after_untrusted_read",
-      "RCA.External.Propagation.AutonomousWorms.taint_survives_trace"
+      "RCA.External.Propagation.AutonomousWorms.taint_survives_trace",
+      "RCA.External.Propagation.AutonomousWorms.no_exposed_read_after_write",
+      "RCA.External.Propagation.AutonomousWorms.rtw_allows_benign_trace",
+      "RCA.External.Propagation.AutonomousWorms.rtw_rejects_write_read"
     ],
-    "remaining_obligations": "Defensive taint persistence over traces and high-risk denial under an explicit simplified latch model. Full RTW-A theorem and threat model not yet transported."
+    "remaining_obligations": "Defensive taint persistence over traces and high-risk denial under an explicit simplified latch model. Full RTW-A theorem and threat model not yet transported. Added the projected regular-language automaton from Definition 6 and a no-exposed-read-after-write theorem, with accepted benign and rejected forbidden trace witnesses. This is a restricted formalization of the defensive trace rule, not cross-agent Theorem 1 in full."
   },
   {
     "key": "RCA-03",
@@ -556,8 +564,9 @@
     "formalized_results": [
       "RCA.External.Dynamics.CollectiveConformity.probability_strictly_between",
       "RCA.External.Dynamics.CollectiveConformity.zero_majority_force",
-      "RCA.External.Dynamics.CollectiveConformity.zero_force_mean"
+      "RCA.External.Dynamics.CollectiveConformity.zero_force_mean",
+      "RCA.External.Dynamics.CollectiveConformity.spinodal_amplitude_squared"
     ],
-    "remaining_obligations": "Logistic form of Curie–Weiss transition function, probability bounds and zero-majority-force unbiased mean. Bistability, spinodal and experimental fits unresolved."
+    "remaining_obligations": "Logistic form of Curie–Weiss transition function, probability bounds and zero-majority-force unbiased mean. Bistability, spinodal and experimental fits unresolved. Added the algebraic spinodal amplitude equation from IV.5, conditional on the critical derivative equation; derivative and sufficiency remain open."
   }
 ]
