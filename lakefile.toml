@@ -1,0 +1,6 @@
+name = "wct-adoption"
+version = "0.1.0"
+defaultTargets = ["WCTAdoption"]
+
+[[lean_lib]]
+name = "WCTAdoption"
