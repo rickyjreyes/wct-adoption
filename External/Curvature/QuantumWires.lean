@@ -123,6 +123,7 @@ theorem weak_coupling_bound_state (V : ℤ → ℝ) (R : ℕ)
   have hR0 : (0:ℝ) ≤ R := by positivity
   have h3 : 0 ≤ ((k:ℝ)-1)*(2*R+2) := mul_nonneg (by linarith) (by linarith)
   have h4 : (k:ℝ)*(k*(-S)) = -((k:ℝ)^2*S) := by ring
+  push_cast
   nlinarith [h2, hkin, hpot, h3, h4]
 
 end External.Curvature.QuantumWires

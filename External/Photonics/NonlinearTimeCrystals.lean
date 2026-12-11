@@ -61,4 +61,61 @@ theorem gain_center_unique (δ a : ℝ) (h : δ^2 < 4)
     mul_pos (by linarith) (sq_pos_of_ne_zero (sub_ne_zero.mpr ha))
   linarith
 
+
+/-! ## First-tongue averaged dynamics
+
+Averaging the Mathieu equation `x'' + (a - 2q cos 2t) x = 0` at the first
+resonance with `x ≈ A cos t + B sin t`, `σ = a - 1`, gives the linear system
+`A' = -p B`, `B' = r A` with `p = (σ+q)/2`, `r = (σ-q)/2`. (The averaging step
+itself is a standard approximation and is not formalised.) For this system:
+
+* `-p r = ((q² - σ²))/4`; with `σ = a-1`, `q = aδ/2` this is
+  `gainDiscriminant δ a / 4` (`averaged_rate_eq_gain`).
+* Inside the tongue (`-p r = κ² > 0`) there is an exact solution growing like
+  `e^{κ t}` (`tongue_exponential_solution`).
+* Outside (`p r > 0`) every solution conserves the definite form
+  `r A² + p B²` and is therefore bounded (`outside_conserved`, `outside_bounded`).
+-/
+
+theorem averaged_rate_eq_gain (δ a : ℝ) :
+    -(((a-1)+a*δ/2)/2 * (((a-1)-a*δ/2)/2)) = gainDiscriminant δ a / 4 := by
+  unfold gainDiscriminant; ring
+
+theorem tongue_exponential_solution (p r κ : ℝ) (hp : p ≠ 0) (hκ : κ^2 = -(p*r)) :
+    let A : ℝ → ℝ := fun t => Real.exp (κ*t)
+    let B : ℝ → ℝ := fun t => -(κ/p) * Real.exp (κ*t)
+    ∀ t, HasDerivAt A (-p * B t) t ∧ HasDerivAt B (r * A t) t := by
+  intro A B t
+  have hexp : HasDerivAt (fun t => Real.exp (κ*t)) (Real.exp (κ*t) * κ) t := by
+    have := ((hasDerivAt_id t).const_mul κ).exp
+    simpa using this
+  constructor
+  · convert hexp using 1
+    simp only [B]; field_simp
+  · convert hexp.const_mul (-(κ/p)) using 1
+    simp only [A]
+    have : r = -(κ^2)/p := by field_simp; linarith
+    rw [this]; field_simp; ring
+
+theorem outside_conserved (p r : ℝ) (A B : ℝ → ℝ)
+    (hA : ∀ t, HasDerivAt A (-p * B t) t) (hB : ∀ t, HasDerivAt B (r * A t) t) (t : ℝ) :
+    r * A t ^ 2 + p * B t ^ 2 = r * A 0 ^ 2 + p * B 0 ^ 2 := by
+  let E : ℝ → ℝ := fun s => r * A s ^ 2 + p * B s ^ 2
+  have hE : ∀ s, HasDerivAt E 0 s := by
+    intro s
+    have h1 := ((hA s).pow 2).const_mul r
+    have h2 := ((hB s).pow 2).const_mul p
+    convert h1.add h2 using 1
+    push_cast; ring
+  have hc := is_const_of_deriv_eq_zero
+    (fun s => (hE s).differentiableAt) (fun s => (hE s).deriv) t 0
+  exact hc
+
+theorem outside_bounded (p r : ℝ) (hp : 0 < p) (hr : 0 < r) (A B : ℝ → ℝ)
+    (hA : ∀ t, HasDerivAt A (-p * B t) t) (hB : ∀ t, HasDerivAt B (r * A t) t) (t : ℝ) :
+    A t ^ 2 ≤ (r * A 0 ^ 2 + p * B 0 ^ 2) / r := by
+  rw [le_div_iff₀ hr]
+  have := outside_conserved p r A B hA hB t
+  nlinarith [sq_nonneg (B t)]
+
 end External.Photonics.NonlinearTimeCrystals

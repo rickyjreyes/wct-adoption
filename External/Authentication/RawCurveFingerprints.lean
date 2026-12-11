@@ -70,7 +70,7 @@ theorem mahalanobis_affine_invariant (A C : Matrix (Fin n) (Fin n) ℝ)
   have hd : A *ᵥ x + c - (A *ᵥ μ + c) = A *ᵥ (x - μ) := by
     rw [mulVec_sub]; abel
   have hAt : IsUnit Aᵀ.det := by rw [det_transpose]; exact hA
-  rw [hd, mul_inv_rev, mul_inv_rev, dotProduct_mulVec, ← mulVec_transpose,
+  rw [hd, Matrix.mul_inv_rev, Matrix.mul_inv_rev, dotProduct_mulVec, ← mulVec_transpose,
     mulVec_mulVec, mulVec_mulVec, ← Matrix.mul_assoc, ← Matrix.mul_assoc,
     mul_nonsing_inv _ hAt, Matrix.one_mul, Matrix.mul_assoc, nonsing_inv_mul _ hA,
     Matrix.mul_one, mulVec_transpose, ← dotProduct_mulVec]
@@ -98,19 +98,19 @@ theorem mahalanobis_eq_zero_iff (C : Matrix (Fin n) (Fin n) ℝ) (hC : C.PosDef)
   · intro h
     by_contra hx
     exact (mahalanobis_pos C hC μ x hx).ne' h
-  · rintro rfl; exact mahalanobis_self C μ
+  · intro h; rw [h]; exact mahalanobis_self C μ
 
 /-- The diagonal score is the special case `C = diag (1/p)`. -/
 theorem mahalanobis_diagonal (p μ x : Fin n → ℝ) (hp : ∀ i, p i ≠ 0) :
     mahalanobisSq (diagonal (fun i => 1 / p i)) μ x = diagonalDistance x μ p := by
+  have hinv : (diagonal (fun i => 1 / p i))⁻¹ = diagonal p := by
+    apply Matrix.inv_eq_left_inv
+    rw [diagonal_mul_diagonal, ← diagonal_one]
+    congr 1; funext i; field_simp [hp i]
   unfold mahalanobisSq diagonalDistance
-  rw [inv_diagonal]
-  have hu : IsUnit (fun i => 1 / p i) := by
-    rw [Pi.isUnit_iff]; intro i; exact (one_div_ne_zero (hp i)).isUnit
-  rw [Ring.inverse_of_isUnit hu]
+  rw [hinv]
   simp only [dotProduct, mulVec_diagonal, Pi.sub_apply]
   refine Finset.sum_congr rfl (fun i _ => ?_)
-  simp only [Pi.inv_apply, one_div, inv_inv]
   ring
 
 end External.Authentication.RawCurveFingerprints
