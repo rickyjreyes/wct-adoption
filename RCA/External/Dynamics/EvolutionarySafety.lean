@@ -26,4 +26,43 @@ theorem loss_refutes_global_preservation {S : Type} (T : S → S) (s : S)
   intro hstep
   exact hloss (invariant T s P h0 hstep n)
 
+
+/-! ## Compounding of per-generation risk (reduced quantitative model)
+
+Reduced model, not transcribed from the source (full text not accessible in
+this pass): `p n` is the probability that the safety property still holds
+after `n` self-modification generations, and each generation independently
+preserves it with probability at most `1 - ε`. Then survival decays at least
+geometrically and tends to `0`; with summable per-generation risks a
+positive survival floor is possible, so the uniform-risk hypothesis is
+essential (`no_decay_without_uniform_risk`). -/
+
+theorem survival_geometric_bound (p : ℕ → ℝ) (ε : ℝ) (hε1 : ε ≤ 1)
+    (hp : ∀ n, 0 ≤ p n) (hstep : ∀ n, p (n+1) ≤ (1-ε) * p n) (n : ℕ) :
+    p n ≤ (1-ε)^n * p 0 := by
+  induction n with
+  | zero => simp
+  | succ n ih =>
+    calc p (n+1) ≤ (1-ε) * p n := hstep n
+      _ ≤ (1-ε) * ((1-ε)^n * p 0) := mul_le_mul_of_nonneg_left ih (by linarith)
+      _ = (1-ε)^(n+1) * p 0 := by ring
+
+theorem survival_tends_to_zero (p : ℕ → ℝ) (ε : ℝ) (hε0 : 0 < ε) (hε1 : ε ≤ 1)
+    (hp : ∀ n, 0 ≤ p n) (hstep : ∀ n, p (n+1) ≤ (1-ε) * p n) :
+    Filter.Tendsto p Filter.atTop (nhds 0) := by
+  have hg : Filter.Tendsto (fun n => (1-ε)^n * p 0) Filter.atTop (nhds 0) := by
+    have := tendsto_pow_atTop_nhds_zero_of_lt_one (r := 1-ε) (by linarith) (by linarith)
+    simpa using this.mul_const (p 0)
+  exact squeeze_zero hp (survival_geometric_bound p ε hε1 hp hstep) hg
+
+/-- Without a uniform per-generation risk, survival need not decay: the
+constant sequence `1` satisfies every step bound with `ε = 0`. -/
+theorem no_decay_without_uniform_risk :
+    ∃ p : ℕ → ℝ, (∀ n, 0 ≤ p n) ∧ (∀ n, p (n+1) ≤ (1-0) * p n) ∧
+      ¬ Filter.Tendsto p Filter.atTop (nhds 0) := by
+  refine ⟨fun _ => 1, fun _ => by norm_num, fun _ => by norm_num, ?_⟩
+  intro h
+  have := tendsto_nhds_unique h tendsto_const_nhds
+  norm_num at this
+
 end RCA.External.Dynamics.EvolutionarySafety

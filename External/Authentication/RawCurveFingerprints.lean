@@ -44,4 +44,73 @@ theorem variance_ratio_increases (a b c d t u : ℝ)
   have hp := mul_pos hdet (sub_pos.mpr htu)
   nlinarith only [hp]
 
+
+/-! ## Full-covariance squared Mahalanobis distance
+
+`d²(x; μ, C) = (x-μ)ᵀ C⁻¹ (x-μ)`. Proved: affine equivariance under any
+invertible change of measurement coordinates (`y = A x + c`, `C ↦ A C Aᵀ`),
+positivity and identifiability for positive-definite `C`, and reduction to the
+diagonal score. These are the exact algebraic facts underlying a Mahalanobis
+authentication score; the chi-square law of `d²` under a Gaussian model and
+the paper's thresholds/datasets are not formalised. -/
+
+open Matrix
+
+variable {n : ℕ}
+
+noncomputable def mahalanobisSq (C : Matrix (Fin n) (Fin n) ℝ) (μ x : Fin n → ℝ) : ℝ :=
+  (x - μ) ⬝ᵥ (C⁻¹ *ᵥ (x - μ))
+
+/-- Affine equivariance: the score is unchanged by any invertible affine
+recalibration of the raw curve features. -/
+theorem mahalanobis_affine_invariant (A C : Matrix (Fin n) (Fin n) ℝ)
+    (hA : IsUnit A.det) (c μ x : Fin n → ℝ) :
+    mahalanobisSq (A * C * Aᵀ) (A *ᵥ μ + c) (A *ᵥ x + c) = mahalanobisSq C μ x := by
+  unfold mahalanobisSq
+  have hd : A *ᵥ x + c - (A *ᵥ μ + c) = A *ᵥ (x - μ) := by
+    rw [mulVec_sub]; abel
+  have hAt : IsUnit Aᵀ.det := by rw [det_transpose]; exact hA
+  rw [hd, mul_inv_rev, mul_inv_rev, dotProduct_mulVec, ← mulVec_transpose,
+    mulVec_mulVec, mulVec_mulVec, ← Matrix.mul_assoc, ← Matrix.mul_assoc,
+    mul_nonsing_inv _ hAt, Matrix.one_mul, Matrix.mul_assoc, nonsing_inv_mul _ hA,
+    Matrix.mul_one, mulVec_transpose, ← dotProduct_mulVec]
+
+theorem mahalanobis_translation_invariant (C : Matrix (Fin n) (Fin n) ℝ) (c μ x : Fin n → ℝ) :
+    mahalanobisSq C (μ + c) (x + c) = mahalanobisSq C μ x := by
+  unfold mahalanobisSq
+  rw [show x + c - (μ + c) = x - μ by abel]
+
+/-- Positivity and identifiability for a positive-definite covariance. -/
+theorem mahalanobis_pos (C : Matrix (Fin n) (Fin n) ℝ) (hC : C.PosDef) (μ x : Fin n → ℝ)
+    (hx : x ≠ μ) : 0 < mahalanobisSq C μ x := by
+  have hinv := hC.inv
+  have hne : x - μ ≠ 0 := sub_ne_zero.mpr hx
+  have := hinv.2 (x - μ) hne
+  simpa [mahalanobisSq, star_trivial] using this
+
+theorem mahalanobis_self (C : Matrix (Fin n) (Fin n) ℝ) (μ : Fin n → ℝ) :
+    mahalanobisSq C μ μ = 0 := by
+  simp [mahalanobisSq]
+
+theorem mahalanobis_eq_zero_iff (C : Matrix (Fin n) (Fin n) ℝ) (hC : C.PosDef)
+    (μ x : Fin n → ℝ) : mahalanobisSq C μ x = 0 ↔ x = μ := by
+  constructor
+  · intro h
+    by_contra hx
+    exact (mahalanobis_pos C hC μ x hx).ne' h
+  · rintro rfl; exact mahalanobis_self C μ
+
+/-- The diagonal score is the special case `C = diag (1/p)`. -/
+theorem mahalanobis_diagonal (p μ x : Fin n → ℝ) (hp : ∀ i, p i ≠ 0) :
+    mahalanobisSq (diagonal (fun i => 1 / p i)) μ x = diagonalDistance x μ p := by
+  unfold mahalanobisSq diagonalDistance
+  rw [inv_diagonal]
+  have hu : IsUnit (fun i => 1 / p i) := by
+    rw [Pi.isUnit_iff]; intro i; exact (one_div_ne_zero (hp i)).isUnit
+  rw [Ring.inverse_of_isUnit hu]
+  simp only [dotProduct, mulVec_diagonal, Pi.sub_apply]
+  refine Finset.sum_congr rfl (fun i _ => ?_)
+  simp only [Pi.inv_apply, one_div, inv_inv]
+  ring
+
 end External.Authentication.RawCurveFingerprints

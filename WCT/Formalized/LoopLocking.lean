@@ -134,7 +134,7 @@ theorem e8_true_identity (w σ : Fin N → ℝ) (hw : ∀ i, 0 < w i) (n : ℤ) 
     ∑ i, w i * lockedGradient w σ n i = ∑ i, w i * σ i + alpha w σ n * N := by
   unfold lockedGradient
   have : ∀ i, w i * (σ i + alpha w σ n / w i) = w i * σ i + alpha w σ n := by
-    intro i; have := (hw i).ne'; field_simp
+    intro i; have := (hw i).ne'; field_simp; ring
   rw [Finset.sum_congr rfl (fun i _ => this i), Finset.sum_add_distrib]
   simp [mul_comm]
 
@@ -142,14 +142,21 @@ theorem e8_true_identity (w σ : Fin N → ℝ) (hw : ∀ i, 0 < w i) (n : ℤ) 
 noncomputable def e8Stated (w σ : Fin N → ℝ) (n : ℤ) : ℝ :=
   ∑ i, w i * σ i + 2*Real.pi*alpha w σ n * N / invWeight w
 
-/-- The printed E8 fails for the E4 minimiser (one cell, `w = 1`, `σ = 0`, `n = 1`). -/
+/-- The printed E8 fails for the E4 minimiser (one cell, `w = 1`, `σ = 0`, `n = 1`):
+the true value is `2π`, the printed formula gives `4π²`. -/
 theorem e8_counterexample :
-    ∑ i : Fin 1, (fun _ => (1:ℝ)) i * lockedGradient (fun _ => 1) (fun _ => 0) 1 i ≠
-      e8Stated (fun _ => (1:ℝ)) (fun _ => 0) 1 := by
-  simp only [lockedGradient, e8Stated, alpha, invWeight]
-  simp
+    ∑ i : Fin 1, (1:ℝ) * lockedGradient (N := 1) (fun _ => 1) (fun _ => 0) 1 i ≠
+      e8Stated (N := 1) (fun _ => 1) (fun _ => 0) 1 := by
+  have hα : alpha (N := 1) (fun _ => 1) (fun _ => 0) 1 = 2*Real.pi := by
+    simp [alpha, invWeight]
+  have hW : invWeight (N := 1) (fun _ => 1) = 1 := by simp [invWeight]
+  have hL : ∑ i : Fin 1, (1:ℝ) * lockedGradient (N := 1) (fun _ => 1) (fun _ => 0) 1 i =
+      2*Real.pi := by
+    simp [lockedGradient, hα]
+  have hR : e8Stated (N := 1) (fun _ => 1) (fun _ => 0) 1 = 2*Real.pi*(2*Real.pi) := by
+    simp only [e8Stated, hα, hW]; simp
+  rw [hL, hR]
   intro h
-  have hp := Real.pi_pos
   nlinarith [Real.pi_gt_three]
 
 end WCT.Formalized.LoopLocking
