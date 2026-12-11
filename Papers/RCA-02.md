@@ -41,3 +41,7 @@ Added the projected regular-language automaton from Definition 6 and a no-expose
 - `RCA.External.Propagation.AutonomousWorms.no_exposed_read_after_write`
 - `RCA.External.Propagation.AutonomousWorms.rtw_allows_benign_trace`
 - `RCA.External.Propagation.AutonomousWorms.rtw_rejects_write_read`
+
+## Verification receipt
+
+[CI #8, e729684](https://github.com/rickyjreyes/wct-adoption/actions/runs/48867363260) verified the partial implementation and audited its theorem roots. Latest refinements and the independent reduced-model contract are under review. The principal external publication's mathematical fidelity is not certified.

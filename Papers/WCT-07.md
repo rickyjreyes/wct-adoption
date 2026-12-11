@@ -43,3 +43,7 @@ Added a strictly positive nonzero coherent-sector witness; does not use observed
 - `External.Mass.CompactCycleKoide.positive_coherent_sector_nonempty`
 
 Principal-root transfer: `External.Mass.CompactCycleKoide.coherent_positive_physical_ratio` proves the physical mass quotient under the explicitly positive branch; no observed masses enter the proof.
+
+## Verification receipt
+
+[CI #8, e729684](https://github.com/rickyjreyes/wct-adoption/actions/runs/48867363260) verified the partial implementation and audited its theorem roots. Latest refinements and the independent reduced-model contract are under review. The principal external publication's mathematical fidelity is not certified.

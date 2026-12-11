@@ -23,7 +23,7 @@
     "source_status": "abstract matched",
     "module": "External/Authentication/RawCurveFingerprints.lean",
     "dossier": "Papers/WCT-01.md",
-    "proof_status": "partial; CI pending",
+    "proof_status": "partial mathematical results kernel-verified at e729684 (CI #8); latest refinements and case contracts pending; full source fidelity open",
     "bridge_status": "not established",
     "incident_group": null,
     "formalized_results": [
@@ -53,7 +53,7 @@
     "source_status": "abstract matched",
     "module": "External/Topology/GiantVortices.lean",
     "dossier": "Papers/WCT-02.md",
-    "proof_status": "partial; CI pending",
+    "proof_status": "partial mathematical results kernel-verified at e729684 (CI #8); latest refinements and case contracts pending; full source fidelity open",
     "bridge_status": "not established",
     "incident_group": null,
     "formalized_results": [
@@ -81,7 +81,7 @@
     "source_status": "publisher text indexed; full operator not retrieved",
     "module": "External/Photonics/TimeCavity.lean",
     "dossier": "Papers/WCT-03.md",
-    "proof_status": "partial; CI pending",
+    "proof_status": "partial mathematical results kernel-verified at e729684 (CI #8); latest refinements and case contracts pending; full source fidelity open",
     "bridge_status": "not established",
     "incident_group": null,
     "formalized_results": [
@@ -106,7 +106,7 @@
     "source_status": "exact DOI unconfirmed",
     "module": "External/Mass/VortonKoide.lean",
     "dossier": "Papers/WCT-04.md",
-    "proof_status": "partial; CI pending",
+    "proof_status": "partial mathematical results kernel-verified at e729684 (CI #8); latest refinements and case contracts pending; full source fidelity open",
     "bridge_status": "not established",
     "incident_group": null,
     "formalized_results": [
@@ -131,7 +131,7 @@
     "source_status": "abstract matched; longer indexed title",
     "module": "External/Solitons/GaugeQuasiparticles.lean",
     "dossier": "Papers/WCT-05.md",
-    "proof_status": "partial; CI pending",
+    "proof_status": "partial mathematical results kernel-verified at e729684 (CI #8); latest refinements and case contracts pending; full source fidelity open",
     "bridge_status": "not established",
     "incident_group": null,
     "formalized_results": [
@@ -159,8 +159,8 @@
     "source_status": "publisher abstract matched",
     "module": "External/Topology/WindingEngineering.lean",
     "dossier": "Papers/WCT-06.md",
-    "proof_status": "partial; CI pending",
-    "bridge_status": "R25 additive closure coordinate map candidate",
+    "proof_status": "partial mathematical results kernel-verified at e729684 (CI #8); latest refinements and case contracts pending; full source fidelity open",
+    "bridge_status": "R25 additive closure coordinate map kernel-verified at e729684; no condensate dynamics equivalence",
     "incident_group": null,
     "formalized_results": [
       "External.Topology.WindingEngineering.reversed_slip_restores",
@@ -184,8 +184,8 @@
     "source_status": "arXiv v1 section IV eqs. 18–31 retrieved",
     "module": "External/Mass/CompactCycleKoide.lean",
     "dossier": "Papers/WCT-07.md",
-    "proof_status": "partial; CI pending",
-    "bridge_status": "R14 scalar quotient equivalence candidate",
+    "proof_status": "partial mathematical results kernel-verified at e729684 (CI #8); latest refinements and case contracts pending; full source fidelity open",
+    "bridge_status": "R14 scalar quotient equivalence and sample implication kernel-verified at e729684; no physical mechanism equivalence",
     "incident_group": null,
     "formalized_results": [
       "External.Mass.CompactCycleKoide.sample_sum",
@@ -216,7 +216,7 @@
     "source_status": "publisher abstract matched",
     "module": "External/Curvature/QuantumWires.lean",
     "dossier": "Papers/WCT-08.md",
-    "proof_status": "partial; CI pending",
+    "proof_status": "partial mathematical results kernel-verified at e729684 (CI #8); latest refinements and case contracts pending; full source fidelity open",
     "bridge_status": "not established",
     "incident_group": null,
     "formalized_results": [
@@ -241,7 +241,7 @@
     "source_status": "abstract matched",
     "module": "External/Photonics/NonlinearTimeCrystals.lean",
     "dossier": "Papers/WCT-09.md",
-    "proof_status": "partial; CI pending",
+    "proof_status": "partial mathematical results kernel-verified at e729684 (CI #8); latest refinements and case contracts pending; full source fidelity open",
     "bridge_status": "not established",
     "incident_group": null,
     "formalized_results": [
@@ -272,7 +272,7 @@
     "source_status": "abstract/index matched",
     "module": "External/Photonics/KGapSolitons.lean",
     "dossier": "Papers/WCT-10.md",
-    "proof_status": "partial; CI pending",
+    "proof_status": "partial mathematical results kernel-verified at e729684 (CI #8); latest refinements and case contracts pending; full source fidelity open",
     "bridge_status": "not established",
     "incident_group": null,
     "formalized_results": [
@@ -298,7 +298,7 @@
     "source_status": "METR report accessed",
     "module": "RCA/External/Incidents/MetrInvestigation.lean",
     "dossier": "Papers/RCA-01.md",
-    "proof_status": "partial; CI pending",
+    "proof_status": "partial mathematical results kernel-verified at e729684 (CI #8); latest refinements and case contracts pending; full source fidelity open",
     "bridge_status": "not established",
     "incident_group": "HF-2026-07",
     "formalized_results": [
@@ -323,7 +323,7 @@
     "source_status": "arXiv v1 accessed; theorem target identified",
     "module": "RCA/External/Propagation/AutonomousWorms.lean",
     "dossier": "Papers/RCA-02.md",
-    "proof_status": "partial; CI pending",
+    "proof_status": "partial mathematical results kernel-verified at e729684 (CI #8); latest refinements and case contracts pending; full source fidelity open",
     "bridge_status": "not established",
     "incident_group": null,
     "formalized_results": [
@@ -352,7 +352,7 @@
     "source_status": "official report accessed",
     "module": "RCA/External/Incidents/RoadAhead.lean",
     "dossier": "Papers/RCA-03.md",
-    "proof_status": "partial; CI pending",
+    "proof_status": "partial mathematical results kernel-verified at e729684 (CI #8); latest refinements and case contracts pending; full source fidelity open",
     "bridge_status": "not established",
     "incident_group": "HF-2026-07",
     "formalized_results": [
@@ -390,8 +390,8 @@
     "source_status": "arXiv v1 sections 5 / appendix B accessed",
     "module": "RCA/External/Oversight/RewardHacking.lean",
     "dossier": "Papers/RCA-04.md",
-    "proof_status": "partial; CI pending",
-    "bridge_status": "conditional report-only detection impossibility tied to pinned Wavelock RCA proposed model; not empirical equivalence",
+    "proof_status": "partial mathematical results kernel-verified at e729684 (CI #8); latest refinements and case contracts pending; full source fidelity open",
+    "bridge_status": "conditional report-only detection impossibility kernel-verified at e729684; no empirical equivalence",
     "incident_group": null,
     "formalized_results": [
       "RCA.External.Oversight.RewardHacking.reported_count_order",
@@ -417,7 +417,7 @@
     "source_status": "official report accessed",
     "module": "RCA/External/Oversight/ReportingFramework.lean",
     "dossier": "Papers/RCA-05.md",
-    "proof_status": "partial; CI pending",
+    "proof_status": "partial mathematical results kernel-verified at e729684 (CI #8); latest refinements and case contracts pending; full source fidelity open",
     "bridge_status": "not established",
     "incident_group": null,
     "formalized_results": [
@@ -450,7 +450,7 @@
     "source_status": "arXiv v1 accessed; title ClawWorm rather than supplied AgentWorm",
     "module": "RCA/External/Propagation/AgentWorm.lean",
     "dossier": "Papers/RCA-06.md",
-    "proof_status": "partial; CI pending",
+    "proof_status": "partial mathematical results kernel-verified at e729684 (CI #8); latest refinements and case contracts pending; full source fidelity open",
     "bridge_status": "not established",
     "incident_group": null,
     "formalized_results": [
@@ -474,7 +474,7 @@
     "source_status": "official initial disclosure accessed",
     "module": "RCA/External/Incidents/InitialDisclosure.lean",
     "dossier": "Papers/RCA-07.md",
-    "proof_status": "partial; CI pending",
+    "proof_status": "partial mathematical results kernel-verified at e729684 (CI #8); latest refinements and case contracts pending; full source fidelity open",
     "bridge_status": "not established",
     "incident_group": "HF-2026-07",
     "formalized_results": [
@@ -503,7 +503,7 @@
     "source_status": "abstract matched",
     "module": "RCA/External/Dynamics/EvolutionarySafety.lean",
     "dossier": "Papers/RCA-08.md",
-    "proof_status": "partial; CI pending",
+    "proof_status": "partial mathematical results kernel-verified at e729684 (CI #8); latest refinements and case contracts pending; full source fidelity open",
     "bridge_status": "not established",
     "incident_group": null,
     "formalized_results": [
@@ -531,7 +531,7 @@
     "source_status": "indexed v1 title and author list differ; version not resolved",
     "module": "RCA/External/Oversight/SelfCorrection.lean",
     "dossier": "Papers/RCA-09.md",
-    "proof_status": "partial; CI pending",
+    "proof_status": "partial mathematical results kernel-verified at e729684 (CI #8); latest refinements and case contracts pending; full source fidelity open",
     "bridge_status": "not established",
     "incident_group": null,
     "formalized_results": [
@@ -559,7 +559,7 @@
     "source_status": "arXiv v1 section II.2 eq. (2) accessed",
     "module": "RCA/External/Dynamics/CollectiveConformity.lean",
     "dossier": "Papers/RCA-10.md",
-    "proof_status": "partial; CI pending",
+    "proof_status": "partial mathematical results kernel-verified at e729684 (CI #8); latest refinements and case contracts pending; full source fidelity open",
     "bridge_status": "not established",
     "incident_group": null,
     "formalized_results": [

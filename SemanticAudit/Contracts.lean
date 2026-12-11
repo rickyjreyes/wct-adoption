@@ -98,3 +98,4 @@ example (m : ℝ) (hm : 0 < m) : (33/505 : ℝ) < (33+m)/(505+m) :=
 #print axioms ReleaseProofs.R25.zero_winding_coordinate
 #print axioms WaveLockProofs.RCA.manipulated_reports_hide_any_deviation
 #print axioms External.Mass.CompactCycleKoide.coherent_positive_physical_ratio
+#print axioms Counterexamples.AssumptionNecessity.zero_threshold_cannot_hide

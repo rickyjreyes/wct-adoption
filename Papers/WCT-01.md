@@ -38,3 +38,7 @@ The source/principal-result fidelity gate remains open. No adoption is establish
 Additional source-indexed algebra: affine-noise squared-distance ratio increases when bc-ad>0 and denominators are positive. The Gaussian expectation and confidence approximation remain separate.
 
 - `External.Authentication.RawCurveFingerprints.variance_ratio_increases`
+
+## Verification receipt
+
+[CI #8, e729684](https://github.com/rickyjreyes/wct-adoption/actions/runs/48867363260) verified the partial implementation and audited its theorem roots. Latest refinements and the independent reduced-model contract are under review. The principal external publication's mathematical fidelity is not certified.

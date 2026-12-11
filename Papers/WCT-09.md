@@ -42,3 +42,7 @@ Added constrained first-tongue discriminant, completing-square identity and stri
 - `External.Photonics.NonlinearTimeCrystals.gain_center_unique`
 
 Assumption audit: the completing-square equality holds whenever 4−δ² is nonzero. Strict δ²<4 remains essential to establish the maximum and uniqueness.
+
+## Verification receipt
+
+[CI #8, e729684](https://github.com/rickyjreyes/wct-adoption/actions/runs/48867363260) verified the partial implementation and audited its theorem roots. Latest refinements and the independent reduced-model contract are under review. The principal external publication's mathematical fidelity is not certified.

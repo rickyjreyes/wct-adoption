@@ -36,3 +36,7 @@ New theorem roots (build pending):
 The source/principal-result fidelity gate remains open. No adoption is established.
 
 Additional bridge: `Bridges.ObservationRCA.no_exact_unconstrained_report_detector` separates observed reports and latent truth. The proof is conditional on the unconstrained report model; the experiment remains a distinct empirical case.
+
+## Verification receipt
+
+[CI #8, e729684](https://github.com/rickyjreyes/wct-adoption/actions/runs/48867363260) verified the partial implementation and audited its theorem roots. Latest refinements and the independent reduced-model contract are under review. The principal external publication's mathematical fidelity is not certified.

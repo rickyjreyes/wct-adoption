@@ -39,3 +39,7 @@ The source/principal-result fidelity gate remains open. No adoption is establish
 Added the algebraic spinodal amplitude equation from IV.5, conditional on the critical derivative equation; derivative and sufficiency remain open.
 
 - `RCA.External.Dynamics.CollectiveConformity.spinodal_amplitude_squared`
+
+## Verification receipt
+
+[CI #8, e729684](https://github.com/rickyjreyes/wct-adoption/actions/runs/48867363260) verified the partial implementation and audited its theorem roots. Latest refinements and the independent reduced-model contract are under review. The principal external publication's mathematical fidelity is not certified.
