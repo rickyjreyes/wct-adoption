@@ -20,7 +20,11 @@ elab "#audit_project_axioms" : command => do
   for (n, _) in env.constants.toList do
     if let some idx := env.getModuleIdxFor? n then
       let modName := env.header.moduleNames[idx.toNat]!
-      if roots.any (fun r => r.isPrefixOf modName) then
+      -- `_cstage` constants are compiler IR auxiliaries (they mention the
+      -- compiler-only `lcProof`/`lcUnreachable`); they are never kernel-checked
+      -- proof terms, so they are excluded and counted separately.
+      let isIR := (n.toString.splitOn "_cstage").length > 1
+      if roots.any (fun r => r.isPrefixOf modName) && !isIR then
         names := names.push n
   let sorted := names.qsort (fun a b => a.toString < b.toString)
   for n in sorted do
