@@ -17,3 +17,15 @@ Run [#8](https://github.com/rickyjreyes/wct-adoption/actions/runs/48867363260) o
 ## Final proof receipt
 
 [CI #11](https://github.com/rickyjreyes/wct-adoption/actions/runs/48868028978) on `ab2c3d9af9d1c7abff00763fb7ee523bae6a85c8`: build and 20 case contracts passed; 83 theorem roots audited; 36/36 tracked Lean files scanned; 1,150 lines; zero scan errors; independent source replay passed. Four E10 candidates remain. In coherent_positive_physical_ratio, the three strict-positive hypotheses are passed via their `.le` projections to Real.sqrt_sq; the scanner does not tokenize that usage. These assumptions select the paper's positive physical-mass branch, although the algebraic transfer also works on a nonnegative branch with nonzero denominator. In the pinned observation theorem, the threshold premise is used by omega and its necessity is evidenced by the compiled zero-threshold counterexample. No confirmed headline defect is implied. Full semantic source fidelity and elaborated dependency extraction are still unresolved.
+
+## Second-pass receipt
+
+[CI #23](https://github.com/rickyjreyes/wct-adoption/actions/runs/48876322286) on `1b2aac19c4685ac0fa2887e918637e5525c5e5c9` passed the following:
+
+- build;
+- the 20 case contracts and the new principal-result restatements in `Contracts.lean`, written in standard notation (tanh, explicit Koide trig form, Rⁿ Wᵏ, nearest-integer winding);
+- the 83 legacy roots;
+- the new exhaustive audit `AllDeclarations.lean`, which enumerates every constant of the repository's own modules from the elaborated environment: 538 declarations, 339 theorems, foundations ⊆ {propext, Classical.choice, Quot.sound}. Compiler-IR `_cstage` auxiliaries are excluded; they reference the compiler-only `lcProof` and are not kernel terms;
+- the Trojan Horse scan (42/42 files) with a passing independent replay.
+
+19 E10 candidates were adjudicated in [STATUS](../STATUS.md). The audit found three premises that were unnecessary or too strong. Each was weakened, and necessity counterexamples were added (`geometric_bound_needs_eps_le_one`, `idler_bounded_at_zero`, `physical_ratio_needs_sign`).
