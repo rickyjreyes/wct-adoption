@@ -124,8 +124,9 @@ theorem physical_ratio_needs_sign :
       rw [Real.sqrt_sq (by linarith)]; ring
     rw [e0, e1]
     intro h
-    have hden : (Real.sqrt 2 - 1 + (1 + Real.sqrt 2/2) + (1 + Real.sqrt 2/2))^2 ≠ 0 := by
-      positivity
+    have hpos : 0 < Real.sqrt 2 - 1 + (1 + Real.sqrt 2/2) + (1 + Real.sqrt 2/2) := by linarith
+    have hden : (Real.sqrt 2 - 1 + (1 + Real.sqrt 2/2) + (1 + Real.sqrt 2/2))^2 ≠ 0 :=
+      pow_ne_zero 2 hpos.ne'
     rw [div_eq_iff hden] at h
     nlinarith [h2, hlt]
 
