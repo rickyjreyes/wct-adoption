@@ -23,7 +23,7 @@
     "source_status": "abstract matched",
     "module": "External/Authentication/RawCurveFingerprints.lean",
     "dossier": "Papers/WCT-01.md",
-    "proof_status": "partial mathematical results kernel-verified at e729684 (CI #8); latest refinements and case contracts pending; full source fidelity open",
+    "proof_status": "partial mathematical results and reduced-model contract kernel-verified at ab2c3d9 (CI #11); full publication fidelity open",
     "bridge_status": "not established",
     "incident_group": null,
     "formalized_results": [
@@ -31,7 +31,9 @@
       "External.Authentication.RawCurveFingerprints.scalar_translation_invariant",
       "External.Authentication.RawCurveFingerprints.variance_ratio_increases"
     ],
-    "remaining_obligations": "Diagonal squared Mahalanobis score: nonnegativity and translation invariance; full covariance, confidence and trace expectation unresolved. Additional source-indexed algebra: affine-noise squared-distance ratio increases when bc-ad>0 and denominators are positive. The Gaussian expectation and confidence approximation remain separate."
+    "remaining_obligations": "Diagonal squared Mahalanobis score: nonnegativity and translation invariance; full covariance, confidence and trace expectation unresolved. Additional source-indexed algebra: affine-noise squared-distance ratio increases when bc-ad>0 and denominators are positive. The Gaussian expectation and confidence approximation remain separate.",
+    "verification_commit": "ab2c3d9af9d1c7abff00763fb7ee523bae6a85c8",
+    "verification_run": "https://github.com/rickyjreyes/wct-adoption/actions/runs/48868028978"
   },
   {
     "key": "WCT-02",
@@ -53,14 +55,16 @@
     "source_status": "abstract matched",
     "module": "External/Topology/GiantVortices.lean",
     "dossier": "Papers/WCT-02.md",
-    "proof_status": "partial mathematical results kernel-verified at e729684 (CI #8); latest refinements and case contracts pending; full source fidelity open",
+    "proof_status": "partial mathematical results and reduced-model contract kernel-verified at ab2c3d9 (CI #11); full publication fidelity open",
     "bridge_status": "not established",
     "incident_group": null,
     "formalized_results": [
       "External.Topology.GiantVortices.adjacent_energy_difference",
       "External.Topology.GiantVortices.adjacent_preferred"
     ],
-    "remaining_obligations": "Exact adjacent-sector energy difference in reduced quadratic energy; no vortex transition or BdG stability proved."
+    "remaining_obligations": "Exact adjacent-sector energy difference in reduced quadratic energy; no vortex transition or BdG stability proved.",
+    "verification_commit": "ab2c3d9af9d1c7abff00763fb7ee523bae6a85c8",
+    "verification_run": "https://github.com/rickyjreyes/wct-adoption/actions/runs/48868028978"
   },
   {
     "key": "WCT-03",
@@ -81,14 +85,16 @@
     "source_status": "publisher text indexed; full operator not retrieved",
     "module": "External/Photonics/TimeCavity.lean",
     "dossier": "Papers/WCT-03.md",
-    "proof_status": "partial mathematical results kernel-verified at e729684 (CI #8); latest refinements and case contracts pending; full source fidelity open",
+    "proof_status": "partial mathematical results and reduced-model contract kernel-verified at ab2c3d9 (CI #11); full publication fidelity open",
     "bridge_status": "not established",
     "incident_group": null,
     "formalized_results": [
       "External.Photonics.TimeCavity.potential_comoving",
       "External.Photonics.TimeCavity.relative_motion"
     ],
-    "remaining_obligations": "Moving potential identity and relative velocity formula only; leakage, spectrum and time-bandwidth claims unresolved."
+    "remaining_obligations": "Moving potential identity and relative velocity formula only; leakage, spectrum and time-bandwidth claims unresolved.",
+    "verification_commit": "ab2c3d9af9d1c7abff00763fb7ee523bae6a85c8",
+    "verification_run": "https://github.com/rickyjreyes/wct-adoption/actions/runs/48868028978"
   },
   {
     "key": "WCT-04",
@@ -106,13 +112,15 @@
     "source_status": "exact DOI unconfirmed",
     "module": "External/Mass/VortonKoide.lean",
     "dossier": "Papers/WCT-04.md",
-    "proof_status": "partial mathematical results kernel-verified at e729684 (CI #8); latest refinements and case contracts pending; full source fidelity open",
+    "proof_status": "partial mathematical results and reduced-model contract kernel-verified at ab2c3d9 (CI #11); full publication fidelity open",
     "bridge_status": "not established",
     "incident_group": null,
     "formalized_results": [
       "External.Mass.VortonKoide.cone_ratio"
     ],
-    "remaining_obligations": "Conditional cone quotient only. Exact manuscript DOI/version and graph/vorton derivation unresolved; a related ResearchGate item has a different DOI."
+    "remaining_obligations": "Conditional cone quotient only. Exact manuscript DOI/version and graph/vorton derivation unresolved; a related ResearchGate item has a different DOI.",
+    "verification_commit": "ab2c3d9af9d1c7abff00763fb7ee523bae6a85c8",
+    "verification_run": "https://github.com/rickyjreyes/wct-adoption/actions/runs/48868028978"
   },
   {
     "key": "WCT-05",
@@ -131,14 +139,16 @@
     "source_status": "abstract matched; longer indexed title",
     "module": "External/Solitons/GaugeQuasiparticles.lean",
     "dossier": "Papers/WCT-05.md",
-    "proof_status": "partial mathematical results kernel-verified at e729684 (CI #8); latest refinements and case contracts pending; full source fidelity open",
+    "proof_status": "partial mathematical results and reduced-model contract kernel-verified at ab2c3d9 (CI #11); full publication fidelity open",
     "bridge_status": "not established",
     "incident_group": null,
     "formalized_results": [
       "External.Solitons.GaugeQuasiparticles.link_reverse",
       "External.Solitons.GaugeQuasiparticles.link_uniform_density"
     ],
-    "remaining_obligations": "Reversal and uniform-density identities for linear density-difference proxy; discrete tunneling and BdG modes unresolved."
+    "remaining_obligations": "Reversal and uniform-density identities for linear density-difference proxy; discrete tunneling and BdG modes unresolved.",
+    "verification_commit": "ab2c3d9af9d1c7abff00763fb7ee523bae6a85c8",
+    "verification_run": "https://github.com/rickyjreyes/wct-adoption/actions/runs/48868028978"
   },
   {
     "key": "WCT-06",
@@ -159,14 +169,16 @@
     "source_status": "publisher abstract matched",
     "module": "External/Topology/WindingEngineering.lean",
     "dossier": "Papers/WCT-06.md",
-    "proof_status": "partial mathematical results kernel-verified at e729684 (CI #8); latest refinements and case contracts pending; full source fidelity open",
+    "proof_status": "partial mathematical results and reduced-model contract kernel-verified at ab2c3d9 (CI #11); full publication fidelity open",
     "bridge_status": "R25 additive closure coordinate map kernel-verified at e729684; no condensate dynamics equivalence",
     "incident_group": null,
     "formalized_results": [
       "External.Topology.WindingEngineering.reversed_slip_restores",
       "External.Topology.WindingEngineering.change_requires_nonzero_slip"
     ],
-    "remaining_obligations": "Integer phase-slip identities and additive map to pinned R25 closure coordinate; no proof of driven condensate dynamics or topological degree."
+    "remaining_obligations": "Integer phase-slip identities and additive map to pinned R25 closure coordinate; no proof of driven condensate dynamics or topological degree.",
+    "verification_commit": "ab2c3d9af9d1c7abff00763fb7ee523bae6a85c8",
+    "verification_run": "https://github.com/rickyjreyes/wct-adoption/actions/runs/48868028978"
   },
   {
     "key": "WCT-07",
@@ -184,7 +196,7 @@
     "source_status": "arXiv v1 section IV eqs. 18–31 retrieved",
     "module": "External/Mass/CompactCycleKoide.lean",
     "dossier": "Papers/WCT-07.md",
-    "proof_status": "partial mathematical results kernel-verified at e729684 (CI #8); latest refinements and case contracts pending; full source fidelity open",
+    "proof_status": "partial mathematical results and reduced-model contract kernel-verified at ab2c3d9 (CI #11); full publication fidelity open",
     "bridge_status": "R14 scalar quotient equivalence and sample implication kernel-verified at e729684; no physical mechanism equivalence",
     "incident_group": null,
     "formalized_results": [
@@ -196,7 +208,9 @@
       "External.Mass.CompactCycleKoide.positive_coherent_sector_nonempty",
       "External.Mass.CompactCycleKoide.coherent_positive_physical_ratio"
     ],
-    "remaining_obligations": "C3 sample sums and squared sums in Cartesian coordinates; branch-real determinant zero implies signed-root quotient. Positive physical branch remains an additional condition. R14 algebraic equivalence; both mechanisms and orientation matching unresolved. Added a strictly positive nonzero coherent-sector witness; does not use observed lepton masses. Positive-branch corollary explicitly uses principal square roots; angle selection and microscopic origin unresolved."
+    "remaining_obligations": "C3 sample sums and squared sums in Cartesian coordinates; branch-real determinant zero implies signed-root quotient. Positive physical branch remains an additional condition. R14 algebraic equivalence; both mechanisms and orientation matching unresolved. Added a strictly positive nonzero coherent-sector witness; does not use observed lepton masses. Positive-branch corollary explicitly uses principal square roots; angle selection and microscopic origin unresolved.",
+    "verification_commit": "ab2c3d9af9d1c7abff00763fb7ee523bae6a85c8",
+    "verification_run": "https://github.com/rickyjreyes/wct-adoption/actions/runs/48868028978"
   },
   {
     "key": "WCT-08",
@@ -216,14 +230,16 @@
     "source_status": "publisher abstract matched",
     "module": "External/Curvature/QuantumWires.lean",
     "dossier": "Papers/WCT-08.md",
-    "proof_status": "partial mathematical results kernel-verified at e729684 (CI #8); latest refinements and case contracts pending; full source fidelity open",
+    "proof_status": "partial mathematical results and reduced-model contract kernel-verified at ab2c3d9 (CI #11); full publication fidelity open",
     "bridge_status": "not established",
     "incident_group": null,
     "formalized_results": [
       "External.Curvature.QuantumWires.curvature_proxy_strict",
       "External.Curvature.QuantumWires.curvature_proxy_even"
     ],
-    "remaining_obligations": "Smooth curvature proxy negativity and sign symmetry only. Singular Sturm–Liouville operator/domain and bound-state existence unresolved."
+    "remaining_obligations": "Smooth curvature proxy negativity and sign symmetry only. Singular Sturm–Liouville operator/domain and bound-state existence unresolved.",
+    "verification_commit": "ab2c3d9af9d1c7abff00763fb7ee523bae6a85c8",
+    "verification_run": "https://github.com/rickyjreyes/wct-adoption/actions/runs/48868028978"
   },
   {
     "key": "WCT-09",
@@ -241,7 +257,7 @@
     "source_status": "abstract matched",
     "module": "External/Photonics/NonlinearTimeCrystals.lean",
     "dossier": "Papers/WCT-09.md",
-    "proof_status": "partial mathematical results kernel-verified at e729684 (CI #8); latest refinements and case contracts pending; full source fidelity open",
+    "proof_status": "partial mathematical results and reduced-model contract kernel-verified at ab2c3d9 (CI #11); full publication fidelity open",
     "bridge_status": "not established",
     "incident_group": null,
     "formalized_results": [
@@ -251,7 +267,9 @@
       "External.Photonics.NonlinearTimeCrystals.gain_center_max",
       "External.Photonics.NonlinearTimeCrystals.gain_center_unique"
     ],
-    "remaining_obligations": "Conventional nonlinear Mathieu restoring term and unmodulated limit; normalization, homoclinic solutions, Floquet stability unresolved. Added constrained first-tongue discriminant, completing-square identity and strict global maximum at 4/(4-δ²) for δ²<4. The relation to the exact paper normalization remains to be verified."
+    "remaining_obligations": "Conventional nonlinear Mathieu restoring term and unmodulated limit; normalization, homoclinic solutions, Floquet stability unresolved. Added constrained first-tongue discriminant, completing-square identity and strict global maximum at 4/(4-δ²) for δ²<4. The relation to the exact paper normalization remains to be verified.",
+    "verification_commit": "ab2c3d9af9d1c7abff00763fb7ee523bae6a85c8",
+    "verification_run": "https://github.com/rickyjreyes/wct-adoption/actions/runs/48868028978"
   },
   {
     "key": "WCT-10",
@@ -272,13 +290,15 @@
     "source_status": "abstract/index matched",
     "module": "External/Photonics/KGapSolitons.lean",
     "dossier": "Papers/WCT-10.md",
-    "proof_status": "partial mathematical results kernel-verified at e729684 (CI #8); latest refinements and case contracts pending; full source fidelity open",
+    "proof_status": "partial mathematical results and reduced-model contract kernel-verified at ab2c3d9 (CI #11); full publication fidelity open",
     "bridge_status": "not established",
     "incident_group": null,
     "formalized_results": [
       "External.Photonics.KGapSolitons.zero_mismatch_iff"
     ],
-    "remaining_obligations": "Opposite-momentum condition only; exact Stokes-coupled slab equations and correlated solution existence unresolved."
+    "remaining_obligations": "Opposite-momentum condition only; exact Stokes-coupled slab equations and correlated solution existence unresolved.",
+    "verification_commit": "ab2c3d9af9d1c7abff00763fb7ee523bae6a85c8",
+    "verification_run": "https://github.com/rickyjreyes/wct-adoption/actions/runs/48868028978"
   },
   {
     "key": "RCA-01",
@@ -298,13 +318,15 @@
     "source_status": "METR report accessed",
     "module": "RCA/External/Incidents/MetrInvestigation.lean",
     "dossier": "Papers/RCA-01.md",
-    "proof_status": "partial mathematical results kernel-verified at e729684 (CI #8); latest refinements and case contracts pending; full source fidelity open",
+    "proof_status": "partial mathematical results and reduced-model contract kernel-verified at ab2c3d9 (CI #11); full publication fidelity open",
     "bridge_status": "not established",
     "incident_group": "HF-2026-07",
     "formalized_results": [
       "RCA.External.Incidents.MetrInvestigation.event_not_intent"
     ],
-    "remaining_obligations": "Distinguish observed event from established intent in a Boolean observation model; no transcript-level reproduction."
+    "remaining_obligations": "Distinguish observed event from established intent in a Boolean observation model; no transcript-level reproduction.",
+    "verification_commit": "ab2c3d9af9d1c7abff00763fb7ee523bae6a85c8",
+    "verification_run": "https://github.com/rickyjreyes/wct-adoption/actions/runs/48868028978"
   },
   {
     "key": "RCA-02",
@@ -323,7 +345,7 @@
     "source_status": "arXiv v1 accessed; theorem target identified",
     "module": "RCA/External/Propagation/AutonomousWorms.lean",
     "dossier": "Papers/RCA-02.md",
-    "proof_status": "partial mathematical results kernel-verified at e729684 (CI #8); latest refinements and case contracts pending; full source fidelity open",
+    "proof_status": "partial mathematical results and reduced-model contract kernel-verified at ab2c3d9 (CI #11); full publication fidelity open",
     "bridge_status": "not established",
     "incident_group": null,
     "formalized_results": [
@@ -334,7 +356,9 @@
       "RCA.External.Propagation.AutonomousWorms.rtw_allows_benign_trace",
       "RCA.External.Propagation.AutonomousWorms.rtw_rejects_write_read"
     ],
-    "remaining_obligations": "Defensive taint persistence over traces and high-risk denial under an explicit simplified latch model. Full RTW-A theorem and threat model not yet transported. Added the projected regular-language automaton from Definition 6 and a no-exposed-read-after-write theorem, with accepted benign and rejected forbidden trace witnesses. This is a restricted formalization of the defensive trace rule, not cross-agent Theorem 1 in full."
+    "remaining_obligations": "Defensive taint persistence over traces and high-risk denial under an explicit simplified latch model. Full RTW-A theorem and threat model not yet transported. Added the projected regular-language automaton from Definition 6 and a no-exposed-read-after-write theorem, with accepted benign and rejected forbidden trace witnesses. This is a restricted formalization of the defensive trace rule, not cross-agent Theorem 1 in full.",
+    "verification_commit": "ab2c3d9af9d1c7abff00763fb7ee523bae6a85c8",
+    "verification_run": "https://github.com/rickyjreyes/wct-adoption/actions/runs/48868028978"
   },
   {
     "key": "RCA-03",
@@ -352,13 +376,15 @@
     "source_status": "official report accessed",
     "module": "RCA/External/Incidents/RoadAhead.lean",
     "dossier": "Papers/RCA-03.md",
-    "proof_status": "partial mathematical results kernel-verified at e729684 (CI #8); latest refinements and case contracts pending; full source fidelity open",
+    "proof_status": "partial mathematical results and reduced-model contract kernel-verified at ab2c3d9 (CI #11); full publication fidelity open",
     "bridge_status": "not established",
     "incident_group": "HF-2026-07",
     "formalized_results": [
       "RCA.External.Incidents.RoadAhead.isolation_label_insufficient"
     ],
-    "remaining_obligations": "Model counterexample to isolation label implying no observed access. Same incident as RCA-01/07; no claims about internal intent."
+    "remaining_obligations": "Model counterexample to isolation label implying no observed access. Same incident as RCA-01/07; no claims about internal intent.",
+    "verification_commit": "ab2c3d9af9d1c7abff00763fb7ee523bae6a85c8",
+    "verification_run": "https://github.com/rickyjreyes/wct-adoption/actions/runs/48868028978"
   },
   {
     "key": "RCA-04",
@@ -390,7 +416,7 @@
     "source_status": "arXiv v1 sections 5 / appendix B accessed",
     "module": "RCA/External/Oversight/RewardHacking.lean",
     "dossier": "Papers/RCA-04.md",
-    "proof_status": "partial mathematical results kernel-verified at e729684 (CI #8); latest refinements and case contracts pending; full source fidelity open",
+    "proof_status": "partial mathematical results and reduced-model contract kernel-verified at ab2c3d9 (CI #11); full publication fidelity open",
     "bridge_status": "conditional report-only detection impossibility kernel-verified at e729684; no empirical equivalence",
     "incident_group": null,
     "formalized_results": [
@@ -399,7 +425,9 @@
       "RCA.External.Oversight.RewardHacking.reported_evasion_rounds_to_65_per_mille",
       "RCA.External.Oversight.RewardHacking.shared_false_negatives_increase_rate"
     ],
-    "remaining_obligations": "Verify reported rounding 505/677 and 33/505; prove shared-false-negative sensitivity inequality under the authors’ explicit scenario. Observations are inputs, not proved experimental facts."
+    "remaining_obligations": "Verify reported rounding 505/677 and 33/505; prove shared-false-negative sensitivity inequality under the authors’ explicit scenario. Observations are inputs, not proved experimental facts.",
+    "verification_commit": "ab2c3d9af9d1c7abff00763fb7ee523bae6a85c8",
+    "verification_run": "https://github.com/rickyjreyes/wct-adoption/actions/runs/48868028978"
   },
   {
     "key": "RCA-05",
@@ -417,13 +445,15 @@
     "source_status": "official report accessed",
     "module": "RCA/External/Oversight/ReportingFramework.lean",
     "dossier": "Papers/RCA-05.md",
-    "proof_status": "partial mathematical results kernel-verified at e729684 (CI #8); latest refinements and case contracts pending; full source fidelity open",
+    "proof_status": "partial mathematical results and reduced-model contract kernel-verified at ab2c3d9 (CI #11); full publication fidelity open",
     "bridge_status": "not established",
     "incident_group": null,
     "formalized_results": [
       "RCA.External.Oversight.ReportingFramework.delay_additive"
     ],
-    "remaining_obligations": "Disclosure elapsed-time additivity; six inaugural reports recorded. Institutional policy is not empirical convergence."
+    "remaining_obligations": "Disclosure elapsed-time additivity; six inaugural reports recorded. Institutional policy is not empirical convergence.",
+    "verification_commit": "ab2c3d9af9d1c7abff00763fb7ee523bae6a85c8",
+    "verification_run": "https://github.com/rickyjreyes/wct-adoption/actions/runs/48868028978"
   },
   {
     "key": "RCA-06",
@@ -450,13 +480,15 @@
     "source_status": "arXiv v1 accessed; title ClawWorm rather than supplied AgentWorm",
     "module": "RCA/External/Propagation/AgentWorm.lean",
     "dossier": "Papers/RCA-06.md",
-    "proof_status": "partial mathematical results kernel-verified at e729684 (CI #8); latest refinements and case contracts pending; full source fidelity open",
+    "proof_status": "partial mathematical results and reduced-model contract kernel-verified at ab2c3d9 (CI #11); full publication fidelity open",
     "bridge_status": "not established",
     "incident_group": null,
     "formalized_results": [
       "RCA.External.Propagation.AgentWorm.invariant_along_guarded_path"
     ],
-    "remaining_obligations": "Defensive guarded-path invariant, no platform-specific exploit or actual propagation rate formalized; earliest title preserved separately."
+    "remaining_obligations": "Defensive guarded-path invariant, no platform-specific exploit or actual propagation rate formalized; earliest title preserved separately.",
+    "verification_commit": "ab2c3d9af9d1c7abff00763fb7ee523bae6a85c8",
+    "verification_run": "https://github.com/rickyjreyes/wct-adoption/actions/runs/48868028978"
   },
   {
     "key": "RCA-07",
@@ -474,13 +506,15 @@
     "source_status": "official initial disclosure accessed",
     "module": "RCA/External/Incidents/InitialDisclosure.lean",
     "dossier": "Papers/RCA-07.md",
-    "proof_status": "partial mathematical results kernel-verified at e729684 (CI #8); latest refinements and case contracts pending; full source fidelity open",
+    "proof_status": "partial mathematical results and reduced-model contract kernel-verified at ab2c3d9 (CI #11); full publication fidelity open",
     "bridge_status": "not established",
     "incident_group": "HF-2026-07",
     "formalized_results": [
       "RCA.External.Incidents.InitialDisclosure.initial_precedes_later"
     ],
-    "remaining_obligations": "Reported initial and later disclosure ordering; no duplicate independent incident."
+    "remaining_obligations": "Reported initial and later disclosure ordering; no duplicate independent incident.",
+    "verification_commit": "ab2c3d9af9d1c7abff00763fb7ee523bae6a85c8",
+    "verification_run": "https://github.com/rickyjreyes/wct-adoption/actions/runs/48868028978"
   },
   {
     "key": "RCA-08",
@@ -503,13 +537,15 @@
     "source_status": "abstract matched",
     "module": "RCA/External/Dynamics/EvolutionarySafety.lean",
     "dossier": "Papers/RCA-08.md",
-    "proof_status": "partial mathematical results kernel-verified at e729684 (CI #8); latest refinements and case contracts pending; full source fidelity open",
+    "proof_status": "partial mathematical results and reduced-model contract kernel-verified at ab2c3d9 (CI #11); full publication fidelity open",
     "bridge_status": "not established",
     "incident_group": null,
     "formalized_results": [
       "RCA.External.Dynamics.EvolutionarySafety.loss_refutes_global_preservation"
     ],
-    "remaining_obligations": "If a recursively evolved state loses a property, global one-step preservation is false. Taxonomy and evaluation data unresolved."
+    "remaining_obligations": "If a recursively evolved state loses a property, global one-step preservation is false. Taxonomy and evaluation data unresolved.",
+    "verification_commit": "ab2c3d9af9d1c7abff00763fb7ee523bae6a85c8",
+    "verification_run": "https://github.com/rickyjreyes/wct-adoption/actions/runs/48868028978"
   },
   {
     "key": "RCA-09",
@@ -531,13 +567,15 @@
     "source_status": "indexed v1 title and author list differ; version not resolved",
     "module": "RCA/External/Oversight/SelfCorrection.lean",
     "dossier": "Papers/RCA-09.md",
-    "proof_status": "partial mathematical results kernel-verified at e729684 (CI #8); latest refinements and case contracts pending; full source fidelity open",
+    "proof_status": "partial mathematical results and reduced-model contract kernel-verified at ab2c3d9 (CI #11); full publication fidelity open",
     "bridge_status": "not established",
     "incident_group": null,
     "formalized_results": [
       "RCA.External.Oversight.SelfCorrection.detection_gap_possible"
     ],
-    "remaining_obligations": "Abstract role-flagging gap can be positive with valid probabilities. Reported data not reproduced; source-version mismatch remains."
+    "remaining_obligations": "Abstract role-flagging gap can be positive with valid probabilities. Reported data not reproduced; source-version mismatch remains.",
+    "verification_commit": "ab2c3d9af9d1c7abff00763fb7ee523bae6a85c8",
+    "verification_run": "https://github.com/rickyjreyes/wct-adoption/actions/runs/48868028978"
   },
   {
     "key": "RCA-10",
@@ -559,7 +597,7 @@
     "source_status": "arXiv v1 section II.2 eq. (2) accessed",
     "module": "RCA/External/Dynamics/CollectiveConformity.lean",
     "dossier": "Papers/RCA-10.md",
-    "proof_status": "partial mathematical results kernel-verified at e729684 (CI #8); latest refinements and case contracts pending; full source fidelity open",
+    "proof_status": "partial mathematical results and reduced-model contract kernel-verified at ab2c3d9 (CI #11); full publication fidelity open",
     "bridge_status": "not established",
     "incident_group": null,
     "formalized_results": [
@@ -568,6 +606,8 @@
       "RCA.External.Dynamics.CollectiveConformity.zero_force_mean",
       "RCA.External.Dynamics.CollectiveConformity.spinodal_amplitude_squared"
     ],
-    "remaining_obligations": "Logistic form of Curie–Weiss transition function, probability bounds and zero-majority-force unbiased mean. Bistability, spinodal and experimental fits unresolved. Added the algebraic spinodal amplitude equation from IV.5, conditional on the critical derivative equation; derivative and sufficiency remain open."
+    "remaining_obligations": "Logistic form of Curie–Weiss transition function, probability bounds and zero-majority-force unbiased mean. Bistability, spinodal and experimental fits unresolved. Added the algebraic spinodal amplitude equation from IV.5, conditional on the critical derivative equation; derivative and sufficiency remain open.",
+    "verification_commit": "ab2c3d9af9d1c7abff00763fb7ee523bae6a85c8",
+    "verification_run": "https://github.com/rickyjreyes/wct-adoption/actions/runs/48868028978"
   }
 ]

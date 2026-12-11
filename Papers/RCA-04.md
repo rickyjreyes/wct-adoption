@@ -7,7 +7,7 @@
 - Supplied relationship: Empirical convergence; potential adoption (unverified)
 - Intake: indexed abstract
 - Lean: `RCA/External/Oversight/RewardHacking.lean`
-- Status: starter abstraction only; no external theorem or bridge certified.
+- Status: partial case mathematics and reduced-model contract kernel-verified; full external theorem fidelity not certified.
 
 ## Mathematical target
 
@@ -39,4 +39,6 @@ Additional bridge: `Bridges.ObservationRCA.no_exact_unconstrained_report_detecto
 
 ## Verification receipt
 
-[CI #8, e729684](https://github.com/rickyjreyes/wct-adoption/actions/runs/48867363260) verified the partial implementation and audited its theorem roots. Latest refinements and the independent reduced-model contract are under review. The principal external publication's mathematical fidelity is not certified.
+[CI #8, e729684](https://github.com/rickyjreyes/wct-adoption/actions/runs/48867363260) verified the partial implementation and audited its theorem roots. The latest source refinements and case contract passed CI #11 at ab2c3d9. The principal external publication's mathematical fidelity is not certified.
+
+Latest verified code: [CI run #11](https://github.com/rickyjreyes/wct-adoption/actions/runs/48868028978), commit `ab2c3d9af9d1c7abff00763fb7ee523bae6a85c8`.

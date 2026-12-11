@@ -23,4 +23,4 @@
 | [RCA-09](../Papers/RCA-09.md) | [The Self-Correction Illusion: Role Relabeling Gates Explicit Error Flagging in Large Language Models](https://doi.org/10.48550/arXiv.2606.05976) | indexed v1 title and author list differ; version not resolved | [Partial Lean](../RCA/External/Oversight/SelfCorrection.lean) |
 | [RCA-10](../Papers/RCA-10.md) | [Conformity Generates Collective Misalignment in AI Agents Societies](https://doi.org/10.48550/arXiv.2605.10721) | arXiv v1 section II.2 eq. (2) accessed | [Partial Lean](../RCA/External/Dynamics/CollectiveConformity.lean) |
 
-Scores and candidate labels are supplied, unverified. No full source theorem or adoption is certified.
+Scores and candidate labels are supplied, unverified. All 20 reduced-model case contracts and 83 named theorem roots passed [CI #11](https://github.com/rickyjreyes/wct-adoption/actions/runs/48868028978) at ab2c3d9. No full external principal theorem or adoption is certified.
