@@ -7,3 +7,7 @@
 - RCA-04 and RCA-10 contain source-specific calculations, not complete reproductions of experiments. RCA-01/03/07 remain one incident.
 - Trojan Horse source integrity scanner and replay wired to CI; coverage and findings pending. Explicit theorem-root axiom audit and two contracts added.
 - No case has full principal theorem fidelity, physical equivalence or verified adoption. See [case ledger](References/First20.md) and [bridge manuscript](Papers/Bridges.md).
+
+## Audit receipt
+
+[f062fe9 CI #6](https://github.com/rickyjreyes/wct-adoption/actions/runs/48866542166) passed build, 42-root foundation audit and complete 31-file Trojan Horse scan/replay. Three possibly-unused-premise hits were reviewed; necessary assumptions now have explicit counterexample theorems. A third bridge module maps the current pinned RCA observation-contract result to a report-only detector impossibility model. Latest source includes 81 enumerated theorem roots; new CI pending.

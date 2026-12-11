@@ -9,4 +9,4 @@ rev = "v4.19.0"
 
 [[lean_lib]]
 name = "WCTAdoption"
-roots = ["WCTAdoption", "External", "RCA", "WCT", "Bridges", "SemanticAudit"]
+roots = ["WCTAdoption", "External", "RCA", "WCT", "Bridges", "Counterexamples", "SemanticAudit"]

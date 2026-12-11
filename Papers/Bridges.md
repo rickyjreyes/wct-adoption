@@ -27,3 +27,7 @@ The indexed source reports q=aδ/2 and a maximal gain point a₀=4/(4−δ²). F
 ## RCA-02 defensive trace language
 
 Definition 6 of arXiv:2605.02812v1 specifies a projected per-carrier trace R*W*. The formal automaton changes from unwritten to written on a write event, and accepts exposed reads only in the unwritten state. Induction on remaining events proves no exposed read is accepted once written. The examples distinguish valid and invalid histories. Complete mediation and conservative taint labeling of actual systems require external justification.
+
+## RCA observation contract and source-grounded oversights
+
+The Wavelock RCA proposed model (pinned in WCT/Pinned/README.md) measures anchored deviation from the reported observation. An unconstrained reporting channel can give the same report [0] for both truth [0] and truth [θ]. At θ>0 the required detector results differ. Consequently no deterministic report-only function can be an exact true-state detector for all unrestricted reporting channels. This is a mathematical indistinguishability result, not identity with the external reward-hacking protocol or its measured outcomes. A fidelity or independent observation assumption is necessary.

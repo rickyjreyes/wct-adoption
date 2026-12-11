@@ -31,8 +31,8 @@ theorem reported_evasion_rounds_to_65_per_mille :
 /-- Appendix B sensitivity scenario: additional jointly missed positive cases. -/
 theorem shared_false_negatives_increase_rate (m : ℝ) (hm : 0 < m) :
     (33/505 : ℝ) < (33+m)/(505+m) := by
-  have hden : 0 < 505+m := by linarith
+  have hden : 0 < 505+m := by linarith only [hm]
   apply (lt_div_iff₀ hden).2
-  linarith
+  linarith only [hm]
 
 end RCA.External.Oversight.RewardHacking
