@@ -1,1 +1,20 @@
-/-! Research scaffold. No external mathematical claims certified. -/
+import External.Authentication.RawCurveFingerprints
+import External.Topology.GiantVortices
+import External.Photonics.TimeCavity
+import External.Mass.VortonKoide
+import External.Solitons.GaugeQuasiparticles
+import External.Topology.WindingEngineering
+import External.Mass.CompactCycleKoide
+import External.Curvature.QuantumWires
+import External.Photonics.NonlinearTimeCrystals
+import External.Photonics.KGapSolitons
+import RCA.External.Incidents.MetrInvestigation
+import RCA.External.Propagation.AutonomousWorms
+import RCA.External.Incidents.RoadAhead
+import RCA.External.Oversight.RewardHacking
+import RCA.External.Oversight.ReportingFramework
+import RCA.External.Propagation.AgentWorm
+import RCA.External.Incidents.InitialDisclosure
+import RCA.External.Dynamics.EvolutionarySafety
+import RCA.External.Oversight.SelfCorrection
+import RCA.External.Dynamics.CollectiveConformity

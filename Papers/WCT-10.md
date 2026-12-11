@@ -1,0 +1,22 @@
+# WCT-10: Time domain Stokes mechanism of pair correlated k gap solitons in nonlinear photonic time crystal slabs
+
+- Authors: Jiaxiang Sun; Guowei Chen; Liang Zhang; Yiming Pan
+- Source: https://doi.org/10.48550/arXiv.2607.07340
+- Supplied date: 2026-07
+- Supplied overlap score: 9.6/10
+- Supplied relationship: Post-date convergence; potential adoption (unverified)
+- Intake: unverified
+- Lean: `External/Photonics/KGapSolitons.lean`
+- Status: starter abstraction only; no external theorem or bridge certified.
+
+## Mathematical target
+
+Extract slab model, Stokes coupling and momentum-gap pair correlation; verify boundary conditions and compare actual invariant with WCT.
+
+## Acceptance gates
+
+1. Archive exact source version and locate the governing equations or precise empirical protocol; transcribe assumptions and claimed result independently of WCT.
+2. Formalize the actual object, domain, hypotheses and conclusion; compare against the source, with human-readable derivation. The starter lemma is illustrative only and is not a completion criterion.
+3. Pin the relevant dated Reyes source and matching Lean declaration; explicitly map variables, units, domains and assumptions. Never assume the bridge conclusion.
+4. Independently test nonvacuity, counterexamples, dependencies and axioms, and run the Trojan Horse semantic audit at a reviewed pinned revision.
+5. Classify as structural correspondence, implication, equivalence, strict generalization, incompatible or inconclusive; empirical/chronological evidence and documented adoption belong to separate fields.

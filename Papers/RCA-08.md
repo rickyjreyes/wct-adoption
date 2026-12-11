@@ -1,0 +1,22 @@
+# RCA-08: Evolutionary Safety of Recursive Self-Improving AI: Taxonomy, Risk Discovery, and Evaluation
+
+- Authors: Chang Gong; Jingping Bi; Di Yao; Xinjian Liang; Chao Xiang; Ruijie Guo
+- Source: https://doi.org/10.48550/arXiv.2609.31186
+- Supplied date: 2026-09
+- Supplied overlap score: 9.8/10
+- Supplied relationship: Post-date convergence; potential adoption (unverified)
+- Intake: indexed abstract
+- Lean: `RCA/External/Dynamics/EvolutionarySafety.lean`
+- Status: starter abstraction only; no external theorem or bridge certified.
+
+## Mathematical target
+
+Extract state and update taxonomy; compare safety preservation across trajectories and lineages against RCA, with explicit stability assumptions.
+
+## Acceptance gates
+
+1. Archive exact source version and locate the governing equations or precise empirical protocol; transcribe assumptions and claimed result independently of RCA.
+2. Formalize the actual object, domain, hypotheses and conclusion; compare against the source, with human-readable derivation. The starter lemma is illustrative only and is not a completion criterion.
+3. Pin the relevant dated Reyes source and matching Lean declaration; explicitly map variables, units, domains and assumptions. Never assume the bridge conclusion.
+4. Independently test nonvacuity, counterexamples, dependencies and axioms, and run the Trojan Horse semantic audit at a reviewed pinned revision.
+5. Classify as structural correspondence, implication, equivalence, strict generalization, incompatible or inconclusive; empirical/chronological evidence and documented adoption belong to separate fields.

@@ -1,0 +1,22 @@
+# WCT-01: Raw-Curve Quantum Fingerprints: A Mahalanobis Authentication Framework with Drift Early Warning and Adversarial Detection
+
+- Authors: Geyuyan Ma; Xiangdong Meng; Yangyang Fei; Zhiqiang Fan; Hanshi Zhao; Chenhui Wang; Haoran Yang; Weilong Wang; Zheng Shan
+- Source: https://doi.org/10.48550/arXiv.2606.11644
+- Supplied date: 2026-06
+- Supplied overlap score: 9.9/10
+- Supplied relationship: Structural overlap; potential adoption (unverified)
+- Intake: unverified
+- Lean: `External/Authentication/RawCurveFingerprints.lean`
+- Status: starter abstraction only; no external theorem or bridge certified.
+
+## Mathematical target
+
+Extract the exact feature vector, covariance estimator, threshold and drift statistics. Prove whitening invariance only for invertible covariance; separate statistical false alarms from cryptographic security.
+
+## Acceptance gates
+
+1. Archive exact source version and locate the governing equations or precise empirical protocol; transcribe assumptions and claimed result independently of WCT.
+2. Formalize the actual object, domain, hypotheses and conclusion; compare against the source, with human-readable derivation. The starter lemma is illustrative only and is not a completion criterion.
+3. Pin the relevant dated Reyes source and matching Lean declaration; explicitly map variables, units, domains and assumptions. Never assume the bridge conclusion.
+4. Independently test nonvacuity, counterexamples, dependencies and axioms, and run the Trojan Horse semantic audit at a reviewed pinned revision.
+5. Classify as structural correspondence, implication, equivalence, strict generalization, incompatible or inconclusive; empirical/chronological evidence and documented adoption belong to separate fields.

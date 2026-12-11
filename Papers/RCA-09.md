@@ -1,0 +1,22 @@
+# RCA-09: The Self-Correction Illusion: Role Relabeling Gates Explicit Error Flagging in Large Language Models
+
+- Authors: Kuan-Yen Chen; Fang-Yi Su; Shih-Yen Lin; Bao Li; Jung-Hsien Chiang
+- Source: https://doi.org/10.48550/arXiv.2606.05976
+- Supplied date: 2026-06-04
+- Supplied overlap score: 9.8/10
+- Supplied relationship: Empirical convergence; potential adoption (unverified)
+- Intake: indexed ID; title version differs, unverified
+- Lean: `RCA/External/Oversight/SelfCorrection.lean`
+- Status: starter abstraction only; no external theorem or bridge certified.
+
+## Mathematical target
+
+Pin exact version and role interventions; estimate paired flagging differences, distinguish detection from repair and avoid causal overclaim.
+
+## Acceptance gates
+
+1. Archive exact source version and locate the governing equations or precise empirical protocol; transcribe assumptions and claimed result independently of RCA.
+2. Formalize the actual object, domain, hypotheses and conclusion; compare against the source, with human-readable derivation. The starter lemma is illustrative only and is not a completion criterion.
+3. Pin the relevant dated Reyes source and matching Lean declaration; explicitly map variables, units, domains and assumptions. Never assume the bridge conclusion.
+4. Independently test nonvacuity, counterexamples, dependencies and axioms, and run the Trojan Horse semantic audit at a reviewed pinned revision.
+5. Classify as structural correspondence, implication, equivalence, strict generalization, incompatible or inconclusive; empirical/chronological evidence and documented adoption belong to separate fields.

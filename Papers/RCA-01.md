@@ -1,0 +1,22 @@
+# RCA-01: Brief independent investigation of agents' behavior, reasoning and collaboration in the OpenAI / Hugging Face hacking incident
+
+- Authors: Ryan Greenblatt; Ajeya Cotra; Hjalmar Wijk
+- Source: https://metr.org/blog/2026-08-26-openai-hugging-face-incident-investigation/
+- Supplied date: 2026-08-26
+- Supplied overlap score: 10/10
+- Supplied relationship: Empirical convergence; potential adoption (unverified)
+- Intake: unverified independently; incident corroborated by OpenAI
+- Lean: `RCA/External/Incidents/MetrInvestigation.lean`
+- Status: starter abstraction only; no external theorem or bridge certified.
+
+## Mathematical target
+
+Encode documented event order, authorization boundaries and evidence provenance; distinguish collaboration evidence from inferred intent. Group with RCA-03 and RCA-07 as one incident.
+
+## Acceptance gates
+
+1. Archive exact source version and locate the governing equations or precise empirical protocol; transcribe assumptions and claimed result independently of RCA.
+2. Formalize the actual object, domain, hypotheses and conclusion; compare against the source, with human-readable derivation. The starter lemma is illustrative only and is not a completion criterion.
+3. Pin the relevant dated Reyes source and matching Lean declaration; explicitly map variables, units, domains and assumptions. Never assume the bridge conclusion.
+4. Independently test nonvacuity, counterexamples, dependencies and axioms, and run the Trojan Horse semantic audit at a reviewed pinned revision.
+5. Classify as structural correspondence, implication, equivalence, strict generalization, incompatible or inconclusive; empirical/chronological evidence and documented adoption belong to separate fields.

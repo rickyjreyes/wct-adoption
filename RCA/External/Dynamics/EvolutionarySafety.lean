@@ -1,0 +1,20 @@
+import Mathlib
+
+/-! RCA-08: Evolutionary Safety of Recursive Self-Improving AI: Taxonomy, Risk Discovery, and Evaluation
+Source: https://doi.org/10.48550/arXiv.2609.31186
+Illustrative starter mathematics, NOT a source-faithful formalization or evidence of adoption.
+See Papers/RCA-08.md for the exact research obligation.
+-/
+
+namespace RCA.External.Dynamics.EvolutionarySafety
+
+def trajectory {S : Type} (T : S → S) (s : S) : ℕ → S
+  | 0 => s
+  | n+1 => T (trajectory T s n)
+
+theorem invariant {S : Type} (T : S → S) (s : S) (P : S → Prop) (h0 : P s) (hstep : ∀ x, P x → P (T x)) (n : ℕ) : P (trajectory T s n) := by
+  induction n with
+  | zero => exact h0
+  | succ n ih => exact hstep _ ih
+
+end RCA.External.Dynamics.EvolutionarySafety

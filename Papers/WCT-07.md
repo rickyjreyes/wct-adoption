@@ -1,0 +1,22 @@
+# WCT-07: Charged-Lepton Koide Geometry from a Green-Dressed Compact Family Cycle
+
+- Authors: Kirill Shulga
+- Source: https://doi.org/10.48550/arXiv.2605.10245
+- Supplied date: 2026-05-11
+- Supplied overlap score: 9.7/10
+- Supplied relationship: Post-date convergence; potential adoption (unverified)
+- Intake: abstract verified v2; v1 comparison pending
+- Lean: `External/Mass/CompactCycleKoide.lean`
+- Status: starter abstraction only; no external theorem or bridge certified.
+
+## Mathematical target
+
+Formalize equal singlet/doublet norms in the explicitly assumed rank-one branch and derive Koide algebra. Distinguish the free matching coefficient from any exact numeric prediction.
+
+## Acceptance gates
+
+1. Archive exact source version and locate the governing equations or precise empirical protocol; transcribe assumptions and claimed result independently of WCT.
+2. Formalize the actual object, domain, hypotheses and conclusion; compare against the source, with human-readable derivation. The starter lemma is illustrative only and is not a completion criterion.
+3. Pin the relevant dated Reyes source and matching Lean declaration; explicitly map variables, units, domains and assumptions. Never assume the bridge conclusion.
+4. Independently test nonvacuity, counterexamples, dependencies and axioms, and run the Trojan Horse semantic audit at a reviewed pinned revision.
+5. Classify as structural correspondence, implication, equivalence, strict generalization, incompatible or inconclusive; empirical/chronological evidence and documented adoption belong to separate fields.

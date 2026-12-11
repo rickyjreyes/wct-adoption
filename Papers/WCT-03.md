@@ -1,0 +1,22 @@
+# WCT-03: Photon trapping in a time cavity flying at the speed of light
+
+- Authors: Ihar Babushkin; Oliver Melchert; Uwe Morgner; Ayhan Demircan
+- Source: https://doi.org/10.1038/s41467-026-77059-1
+- Supplied date: 2026-08-29
+- Supplied overlap score: 9.8/10
+- Supplied relationship: Post-date convergence; potential adoption (unverified)
+- Intake: indexed abstract
+- Lean: `External/Photonics/TimeCavity.lean`
+- Status: starter abstraction only; no external theorem or bridge certified.
+
+## Mathematical target
+
+Recover the moving-frame wave operator, pump dependence, boundary conditions and leakage criterion; compare localized eigenmodes with WCT without treating the pump as self-induced.
+
+## Acceptance gates
+
+1. Archive exact source version and locate the governing equations or precise empirical protocol; transcribe assumptions and claimed result independently of WCT.
+2. Formalize the actual object, domain, hypotheses and conclusion; compare against the source, with human-readable derivation. The starter lemma is illustrative only and is not a completion criterion.
+3. Pin the relevant dated Reyes source and matching Lean declaration; explicitly map variables, units, domains and assumptions. Never assume the bridge conclusion.
+4. Independently test nonvacuity, counterexamples, dependencies and axioms, and run the Trojan Horse semantic audit at a reviewed pinned revision.
+5. Classify as structural correspondence, implication, equivalence, strict generalization, incompatible or inconclusive; empirical/chronological evidence and documented adoption belong to separate fields.

@@ -1,0 +1,22 @@
+# WCT-08: Curvature-induced bound states in quantum wires
+
+- Authors: Tim Bergmann; Benjamin Schwager; Jamal Berakdar
+- Source: https://doi.org/10.1103/rt1z-yf5j
+- Supplied date: 2026-08-25
+- Supplied overlap score: 9.7/10
+- Supplied relationship: Post-date convergence; potential adoption (unverified)
+- Intake: publisher abstract verified
+- Lean: `External/Curvature/QuantumWires.lean`
+- Status: starter abstraction only; no external theorem or bridge certified.
+
+## Mathematical target
+
+Recover the singular Sturm–Liouville operator, distributional potential and self-adjoint domain; prove localization under the actual hypotheses. Smooth scalar proxy is not the singular problem.
+
+## Acceptance gates
+
+1. Archive exact source version and locate the governing equations or precise empirical protocol; transcribe assumptions and claimed result independently of WCT.
+2. Formalize the actual object, domain, hypotheses and conclusion; compare against the source, with human-readable derivation. The starter lemma is illustrative only and is not a completion criterion.
+3. Pin the relevant dated Reyes source and matching Lean declaration; explicitly map variables, units, domains and assumptions. Never assume the bridge conclusion.
+4. Independently test nonvacuity, counterexamples, dependencies and axioms, and run the Trojan Horse semantic audit at a reviewed pinned revision.
+5. Classify as structural correspondence, implication, equivalence, strict generalization, incompatible or inconclusive; empirical/chronological evidence and documented adoption belong to separate fields.
