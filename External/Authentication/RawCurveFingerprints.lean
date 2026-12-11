@@ -70,10 +70,18 @@ theorem mahalanobis_affine_invariant (A C : Matrix (Fin n) (Fin n) ℝ)
   have hd : A *ᵥ x + c - (A *ᵥ μ + c) = A *ᵥ (x - μ) := by
     rw [mulVec_sub]; abel
   have hAt : IsUnit Aᵀ.det := by rw [det_transpose]; exact hA
-  rw [hd, Matrix.mul_inv_rev, Matrix.mul_inv_rev, dotProduct_mulVec, ← mulVec_transpose,
-    mulVec_mulVec, mulVec_mulVec, ← Matrix.mul_assoc, ← Matrix.mul_assoc,
-    mul_nonsing_inv _ hAt, Matrix.one_mul, Matrix.mul_assoc, nonsing_inv_mul _ hA,
-    Matrix.mul_one, mulVec_transpose, ← dotProduct_mulVec]
+  rw [hd]
+  have hinv : (A * C * Aᵀ)⁻¹ = Aᵀ⁻¹ * (C⁻¹ * A⁻¹) := by
+    rw [Matrix.mul_inv_rev, Matrix.mul_inv_rev]
+  have hstep : (Aᵀ⁻¹ * (C⁻¹ * A⁻¹)) *ᵥ (A *ᵥ (x - μ)) = Aᵀ⁻¹ *ᵥ (C⁻¹ *ᵥ (x - μ)) := by
+    rw [mulVec_mulVec, Matrix.mul_assoc, Matrix.mul_assoc, nonsing_inv_mul _ hA,
+      Matrix.mul_one, ← mulVec_mulVec]
+  rw [hinv, hstep]
+  calc (A *ᵥ (x - μ)) ⬝ᵥ (Aᵀ⁻¹ *ᵥ (C⁻¹ *ᵥ (x - μ)))
+      = (((x - μ) ᵥ* Aᵀ) ᵥ* Aᵀ⁻¹) ⬝ᵥ (C⁻¹ *ᵥ (x - μ)) := by
+        rw [dotProduct_mulVec, vecMul_transpose]
+    _ = (x - μ) ⬝ᵥ (C⁻¹ *ᵥ (x - μ)) := by
+        rw [vecMul_vecMul, mul_nonsing_inv _ hAt, vecMul_one]
 
 theorem mahalanobis_translation_invariant (C : Matrix (Fin n) (Fin n) ℝ) (c μ x : Fin n → ℝ) :
     mahalanobisSq C (μ + c) (x + c) = mahalanobisSq C μ x := by
@@ -105,8 +113,9 @@ theorem mahalanobis_diagonal (p μ x : Fin n → ℝ) (hp : ∀ i, p i ≠ 0) :
     mahalanobisSq (diagonal (fun i => 1 / p i)) μ x = diagonalDistance x μ p := by
   have hinv : (diagonal (fun i => 1 / p i))⁻¹ = diagonal p := by
     apply Matrix.inv_eq_left_inv
-    rw [diagonal_mul_diagonal, ← diagonal_one]
-    congr 1; funext i; field_simp [hp i]
+    have hfun : (fun i => p i * (1 / p i)) = fun _ => (1:ℝ) := by
+      funext i; field_simp [hp i]
+    rw [diagonal_mul_diagonal, hfun, diagonal_one]
   unfold mahalanobisSq diagonalDistance
   rw [hinv]
   simp only [dotProduct, mulVec_diagonal, Pi.sub_apply]

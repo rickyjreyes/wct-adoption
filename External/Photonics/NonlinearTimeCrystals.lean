@@ -89,13 +89,14 @@ theorem tongue_exponential_solution (p r κ : ℝ) (hp : p ≠ 0) (hκ : κ^2 = 
   have hexp : HasDerivAt (fun t => Real.exp (κ*t)) (Real.exp (κ*t) * κ) t := by
     have := ((hasDerivAt_id t).const_mul κ).exp
     simpa using this
+  have hr' : r + κ^2/p = 0 := by
+    rw [hκ, neg_div, mul_div_cancel_left₀ r hp]; ring
   constructor
   · convert hexp using 1
-    simp only [B]; field_simp
+    simp only [B]; field_simp; ring
   · convert hexp.const_mul (-(κ/p)) using 1
     simp only [A]
-    have : r = -(κ^2)/p := by field_simp; linarith
-    rw [this]; field_simp; ring
+    linear_combination (Real.exp (κ*t)) * hr'
 
 theorem outside_conserved (p r : ℝ) (A B : ℝ → ℝ)
     (hA : ∀ t, HasDerivAt A (-p * B t) t) (hB : ∀ t, HasDerivAt B (r * A t) t) (t : ℝ) :
