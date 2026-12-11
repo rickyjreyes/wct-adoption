@@ -8,7 +8,7 @@ See Papers/WCT-08.md for the exact research obligation.
 
 namespace External.Curvature.QuantumWires
 
-def smoothProxy (κ : ℝ) : ℝ := -(κ^2)/4
+noncomputable def smoothProxy (κ : ℝ) : ℝ := -(κ^2)/4
 
 theorem proxy_nonpositive (κ : ℝ) : smoothProxy κ ≤ 0 := by
   unfold smoothProxy

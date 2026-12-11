@@ -8,7 +8,7 @@ See Papers/WCT-03.md for the exact research obligation.
 
 namespace External.Photonics.TimeCavity
 
-def movingCoordinate (x t v : ℝ) : ℝ := x - v*t
+noncomputable def movingCoordinate (x t v : ℝ) : ℝ := x - v*t
 
 theorem movingCoordinate_along (x t v : ℝ) : movingCoordinate (x + v*t) t v = x := by
   unfold movingCoordinate

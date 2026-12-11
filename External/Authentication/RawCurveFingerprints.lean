@@ -8,7 +8,7 @@ See Papers/WCT-01.md for the exact research obligation.
 
 namespace External.Authentication.RawCurveFingerprints
 
-def scalarScore (x μ precision : ℝ) : ℝ := precision * (x - μ)^2
+noncomputable def scalarScore (x μ precision : ℝ) : ℝ := precision * (x - μ)^2
 
 theorem scalarScore_nonneg (x μ p : ℝ) (hp : 0 ≤ p) : 0 ≤ scalarScore x μ p := by
   unfold scalarScore

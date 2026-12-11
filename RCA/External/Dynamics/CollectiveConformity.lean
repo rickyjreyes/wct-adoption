@@ -8,7 +8,7 @@ See Papers/RCA-10.md for the exact research obligation.
 
 namespace RCA.External.Dynamics.CollectiveConformity
 
-def affineUpdate (a b x : ℝ) : ℝ := a*x+b
+noncomputable def affineUpdate (a b x : ℝ) : ℝ := a*x+b
 
 theorem difference_update (a b x y : ℝ) : affineUpdate a b x - affineUpdate a b y = a*(x-y) := by
   unfold affineUpdate

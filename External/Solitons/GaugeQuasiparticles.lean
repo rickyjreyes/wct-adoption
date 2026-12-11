@@ -8,7 +8,7 @@ See Papers/WCT-05.md for the exact research obligation.
 
 namespace External.Solitons.GaugeQuasiparticles
 
-def gaugeShift (g density momentum : ℝ) : ℝ := momentum - g*density
+noncomputable def gaugeShift (g density momentum : ℝ) : ℝ := momentum - g*density
 
 theorem uncoupled (density momentum : ℝ) : gaugeShift 0 density momentum = momentum := by
   simp [gaugeShift]

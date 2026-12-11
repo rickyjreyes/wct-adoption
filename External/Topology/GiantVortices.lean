@@ -8,7 +8,7 @@ See Papers/WCT-02.md for the exact research obligation.
 
 namespace External.Topology.GiantVortices
 
-def sectorEnergy (a b : ℝ) (w : ℤ) : ℝ := a * (w : ℝ)^2 - b * (w : ℝ)
+noncomputable def sectorEnergy (a b : ℝ) (w : ℤ) : ℝ := a * (w : ℝ)^2 - b * (w : ℝ)
 
 theorem zero_sector (a b : ℝ) : sectorEnergy a b 0 = 0 := by
   simp [sectorEnergy]

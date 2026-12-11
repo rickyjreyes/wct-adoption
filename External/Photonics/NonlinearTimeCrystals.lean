@@ -8,7 +8,7 @@ See Papers/WCT-09.md for the exact research obligation.
 
 namespace External.Photonics.NonlinearTimeCrystals
 
-def cubicRestoring (a b x : ℝ) : ℝ := a*x + b*x^3
+noncomputable def cubicRestoring (a b x : ℝ) : ℝ := a*x + b*x^3
 
 theorem odd_restoring (a b x : ℝ) : cubicRestoring a b (-x) = -cubicRestoring a b x := by
   unfold cubicRestoring

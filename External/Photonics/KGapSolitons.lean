@@ -8,7 +8,7 @@ See Papers/WCT-10.md for the exact research obligation.
 
 namespace External.Photonics.KGapSolitons
 
-def pairMismatch (k₁ k₂ : ℝ) : ℝ := k₁+k₂
+noncomputable def pairMismatch (k₁ k₂ : ℝ) : ℝ := k₁+k₂
 
 theorem opposite_pair (k : ℝ) : pairMismatch k (-k) = 0 := by
   simp [pairMismatch]

@@ -8,7 +8,7 @@ See Papers/WCT-04.md for the exact research obligation.
 
 namespace External.Mass.VortonKoide
 
-def coneConstraint (x y z : ℝ) : Prop := (x+y+z)^2 = 3*(x^2+y^2+z^2)/2
+noncomputable def coneConstraint (x y z : ℝ) : Prop := (x+y+z)^2 = 3*(x^2+y^2+z^2)/2
 
 theorem scaled_cone (x y z c : ℝ) (h : coneConstraint x y z) : coneConstraint (c*x) (c*y) (c*z) := by
   unfold coneConstraint at *

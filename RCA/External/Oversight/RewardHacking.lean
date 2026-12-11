@@ -8,7 +8,7 @@ See Papers/RCA-04.md for the exact research obligation.
 
 namespace RCA.External.Oversight.RewardHacking
 
-def rewardMismatch (score threshold : ℝ) (goal : Prop) : Prop := threshold ≤ score ∧ ¬goal
+noncomputable def rewardMismatch (score threshold : ℝ) (goal : Prop) : Prop := threshold ≤ score ∧ ¬goal
 
 /-- Counterexample to the claim that threshold attainment alone implies an independent goal. -/
 theorem threshold_not_sufficient : ∃ score threshold : ℝ, rewardMismatch score threshold False := by

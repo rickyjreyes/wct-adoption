@@ -8,7 +8,7 @@ See Papers/RCA-09.md for the exact research obligation.
 
 namespace RCA.External.Oversight.SelfCorrection
 
-def flaggingGap (self other : ℝ) : ℝ := other - self
+noncomputable def flaggingGap (self other : ℝ) : ℝ := other - self
 
 theorem identical_rates (rate : ℝ) : flaggingGap rate rate = 0 := by
   simp [flaggingGap]
