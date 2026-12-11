@@ -38,3 +38,18 @@ The source/principal-result fidelity gate remains open. No adoption is establish
 [CI #8, e729684](https://github.com/rickyjreyes/wct-adoption/actions/runs/48867363260) verified the partial implementation and audited its theorem roots. The latest source refinements and case contract passed CI #11 at ab2c3d9. The principal external publication's mathematical fidelity is not certified.
 
 Latest verified code: [CI run #11](https://github.com/rickyjreyes/wct-adoption/actions/runs/48868028978), commit `ab2c3d9af9d1c7abff00763fb7ee523bae6a85c8`.
+
+## Second pass 2026-12-11
+
+Phase continuity on a moving boundary is equivalent to invariance of ω−vk; frequency-conversion law; luminal degeneracy (n₂v=c forces zero incident comoving frequency). Assumption c≠0 eliminated. Full Maxwell model and trapping time remain open.
+
+Bridge/classification: not established.
+
+New theorem roots:
+- `External.Photonics.TimeCavity.phase_matching_invariant`
+- `External.Photonics.TimeCavity.phase_matching_iff`
+- `External.Photonics.TimeCavity.frequency_conversion`
+- `External.Photonics.TimeCavity.luminal_blocks_transmission`
+- `External.Photonics.TimeCavity.conversion_nonvacuous`
+
+Derivations: [second-pass manuscript](SecondPass.md). Full-text access to the external source was unavailable in this pass (host not reachable); the source-fidelity gate remains open.

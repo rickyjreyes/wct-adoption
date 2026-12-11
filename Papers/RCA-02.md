@@ -47,3 +47,16 @@ Added the projected regular-language automaton from Definition 6 and a no-expose
 [CI #8, e729684](https://github.com/rickyjreyes/wct-adoption/actions/runs/48867363260) verified the partial implementation and audited its theorem roots. The latest source refinements and case contract passed CI #11 at ab2c3d9. The principal external publication's mathematical fidelity is not certified.
 
 Latest verified code: [CI run #11](https://github.com/rickyjreyes/wct-adoption/actions/runs/48868028978), commit `ab2c3d9af9d1c7abff00763fb7ee523bae6a85c8`.
+
+## Second pass 2026-12-11
+
+Exact accepted language Rⁿ Wᵏ and rejection characterisation. Bridge Bridges.LatchRTW: on the reset-free two-letter fragment the verbatim pinned Wavelock kernel accepts exactly the same traces; with credential-bound resets the kernel is strictly more permissive.
+
+Bridge/classification: exact automaton specialisation; RCA strictly more general (Bridges.LatchRTW).
+
+New theorem roots:
+- `RCA.External.Propagation.AutonomousWorms.rtwAccept_true_iff`
+- `RCA.External.Propagation.AutonomousWorms.rtwAccept_false_iff`
+- `RCA.External.Propagation.AutonomousWorms.rtw_rejects_iff_write_before_read`
+
+Derivations: [second-pass manuscript](SecondPass.md). Full-text access to the external source was unavailable in this pass (host not reachable); the source-fidelity gate remains open.

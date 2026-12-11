@@ -38,7 +38,7 @@ positive survival floor is possible, so the uniform-risk hypothesis is
 essential (`no_decay_without_uniform_risk`). -/
 
 theorem survival_geometric_bound (p : ℕ → ℝ) (ε : ℝ) (hε1 : ε ≤ 1)
-    (hp : ∀ n, 0 ≤ p n) (hstep : ∀ n, p (n+1) ≤ (1-ε) * p n) (n : ℕ) :
+    (hstep : ∀ n, p (n+1) ≤ (1-ε) * p n) (n : ℕ) :
     p n ≤ (1-ε)^n * p 0 := by
   induction n with
   | zero => simp
@@ -53,7 +53,24 @@ theorem survival_tends_to_zero (p : ℕ → ℝ) (ε : ℝ) (hε0 : 0 < ε) (hε
   have hg : Filter.Tendsto (fun n => (1-ε)^n * p 0) Filter.atTop (nhds 0) := by
     have := tendsto_pow_atTop_nhds_zero_of_lt_one (r := 1-ε) (by linarith) (by linarith)
     simpa using this.mul_const (p 0)
-  exact squeeze_zero hp (survival_geometric_bound p ε hε1 hp hstep) hg
+  exact squeeze_zero hp (survival_geometric_bound p ε hε1 hstep) hg
+
+/-- `ε ≤ 1` cannot be dropped from the geometric bound when positivity is not
+assumed: with `ε = 3` the sequence `0, -1, 2, -4, …` meets every step bound,
+yet `p 2 = 2 > (1-3)² p 0 = 0`. -/
+theorem geometric_bound_needs_eps_le_one :
+    ∃ p : ℕ → ℝ, (∀ n, p (n+1) ≤ (1-3) * p n) ∧ ¬ (p 2 ≤ (1-3)^2 * p 0) := by
+  refine ⟨fun n => if n = 0 then 0 else -(-2 : ℝ)^(n-1), ?_, ?_⟩
+  · intro n
+    cases n with
+    | zero => norm_num
+    | succ n =>
+      have h1 : (n+1+1 : ℕ) ≠ 0 := by omega
+      have h2 : (n+1 : ℕ) ≠ 0 := by omega
+      simp only [h1, h2, if_false, Nat.add_sub_cancel]
+      rw [pow_succ]
+      linarith
+  · norm_num
 
 /-- Without a uniform per-generation risk, survival need not decay: the
 constant sequence `1` satisfies every step bound with `ε = 0`. -/

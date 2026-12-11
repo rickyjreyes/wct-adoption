@@ -37,3 +37,11 @@ The source/principal-result fidelity gate remains open. No adoption is establish
 [CI #8, e729684](https://github.com/rickyjreyes/wct-adoption/actions/runs/48867363260) verified the partial implementation and audited its theorem roots. The latest source refinements and case contract passed CI #11 at ab2c3d9. The principal external publication's mathematical fidelity is not certified.
 
 Latest verified code: [CI run #11](https://github.com/rickyjreyes/wct-adoption/actions/runs/48868028978), commit `ab2c3d9af9d1c7abff00763fb7ee523bae6a85c8`.
+
+## Second pass 2026-12-11
+
+Bridge Bridges.KoideTriangle: the 45° cone constraint is equivalent to R14's Q=2/3 and cos²=1/2 and to WCT-07's coherent C3 sector; the condition underdetermines mass ratios (explicit positive counterexample pair). DSM-861 manifold derivation not accessed.
+
+Bridge/classification: scalar equivalence with R14 and WCT-07 (Bridges.KoideTriangle).
+
+Derivations: [second-pass manuscript](SecondPass.md). Full-text access to the external source was unavailable in this pass (host not reachable); the source-fidelity gate remains open.

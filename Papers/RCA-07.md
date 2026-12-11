@@ -37,3 +37,7 @@ The source/principal-result fidelity gate remains open. No adoption is establish
 [CI #8, e729684](https://github.com/rickyjreyes/wct-adoption/actions/runs/48867363260) verified the partial implementation and audited its theorem roots. The latest source refinements and case contract passed CI #11 at ab2c3d9. The principal external publication's mathematical fidelity is not certified.
 
 Latest verified code: [CI run #11](https://github.com/rickyjreyes/wct-adoption/actions/runs/48868028978), commit `ab2c3d9af9d1c7abff00763fb7ee523bae6a85c8`.
+
+## Second pass 2026-12-11
+
+The source is an incident or disclosure report and states no mathematical theorem, model equation or quantitative law to formalise. The first-pass event-logic lemmas stand. Classification: non-mathematical source; WCT/RCA mathematical correspondence inconclusive by construction. No adoption is inferred.

@@ -49,3 +49,22 @@ Principal-root transfer: `External.Mass.CompactCycleKoide.coherent_positive_phys
 [CI #8, e729684](https://github.com/rickyjreyes/wct-adoption/actions/runs/48867363260) verified the partial implementation and audited its theorem roots. The latest source refinements and case contract passed CI #11 at ab2c3d9. The principal external publication's mathematical fidelity is not certified.
 
 Latest verified code: [CI run #11](https://github.com/rickyjreyes/wct-adoption/actions/runs/48868028978), commit `ab2c3d9af9d1c7abff00763fb7ee523bae6a85c8`.
+
+## Second pass 2026-12-11
+
+Complete classification: the determinant condition (18) is exactly the Koide cone in C3 Fourier coordinates (no additional prediction); Koide ⇔ trigonometric form s(1+√2cos(θ+2πk/3)); strict positivity eliminated in favour of nonnegativity, with a counterexample showing some sign condition is necessary.
+
+Bridge/classification: scalar equivalence with R14 and WCT-04 (Bridges.KoideR14, Bridges.KoideTriangle).
+
+New theorem roots:
+- `External.Mass.CompactCycleKoide.fourier_reconstructs`
+- `External.Mass.CompactCycleKoide.samples_injective`
+- `External.Mass.CompactCycleKoide.coherent_iff_equal_norms`
+- `External.Mass.CompactCycleKoide.equal_norms_iff_coherent`
+- `External.Mass.CompactCycleKoide.trig_is_coherent`
+- `External.Mass.CompactCycleKoide.equal_norms_trig_complete`
+- `External.Mass.CompactCycleKoide.koide_iff_trig`
+- `External.Mass.CompactCycleKoide.coherent_nonneg_physical_ratio`
+- `External.Mass.CompactCycleKoide.physical_ratio_needs_sign`
+
+Derivations: [second-pass manuscript](SecondPass.md). Full-text access to the external source was unavailable in this pass (host not reachable); the source-fidelity gate remains open.

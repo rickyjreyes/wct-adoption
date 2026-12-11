@@ -44,3 +44,19 @@ Additional source-indexed algebra: affine-noise squared-distance ratio increases
 [CI #8, e729684](https://github.com/rickyjreyes/wct-adoption/actions/runs/48867363260) verified the partial implementation and audited its theorem roots. The latest source refinements and case contract passed CI #11 at ab2c3d9. The principal external publication's mathematical fidelity is not certified.
 
 Latest verified code: [CI run #11](https://github.com/rickyjreyes/wct-adoption/actions/runs/48868028978), commit `ab2c3d9af9d1c7abff00763fb7ee523bae6a85c8`.
+
+## Second pass 2026-12-11
+
+Full-covariance squared Mahalanobis distance: affine equivariance under invertible recalibration, positivity and identifiability for positive-definite covariance, and the diagonal score as the special case. Chi-square law, thresholds and datasets remain open.
+
+Bridge/classification: not established: no Mahalanobis statistic in WCT sources; classified independent.
+
+New theorem roots:
+- `External.Authentication.RawCurveFingerprints.mahalanobis_affine_invariant`
+- `External.Authentication.RawCurveFingerprints.mahalanobis_translation_invariant`
+- `External.Authentication.RawCurveFingerprints.mahalanobis_pos`
+- `External.Authentication.RawCurveFingerprints.mahalanobis_self`
+- `External.Authentication.RawCurveFingerprints.mahalanobis_eq_zero_iff`
+- `External.Authentication.RawCurveFingerprints.mahalanobis_diagonal`
+
+Derivations: [second-pass manuscript](SecondPass.md). Full-text access to the external source was unavailable in this pass (host not reachable); the source-fidelity gate remains open.

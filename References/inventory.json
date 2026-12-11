@@ -24,16 +24,23 @@
     "module": "External/Authentication/RawCurveFingerprints.lean",
     "dossier": "Papers/WCT-01.md",
     "proof_status": "partial mathematical results and reduced-model contract kernel-verified at ab2c3d9 (CI #11); full publication fidelity open",
-    "bridge_status": "not established",
+    "bridge_status": "not established: no Mahalanobis statistic in WCT sources; classified independent",
     "incident_group": null,
     "formalized_results": [
       "External.Authentication.RawCurveFingerprints.diagonal_nonnegative",
       "External.Authentication.RawCurveFingerprints.scalar_translation_invariant",
-      "External.Authentication.RawCurveFingerprints.variance_ratio_increases"
+      "External.Authentication.RawCurveFingerprints.variance_ratio_increases",
+      "External.Authentication.RawCurveFingerprints.mahalanobis_affine_invariant",
+      "External.Authentication.RawCurveFingerprints.mahalanobis_translation_invariant",
+      "External.Authentication.RawCurveFingerprints.mahalanobis_pos",
+      "External.Authentication.RawCurveFingerprints.mahalanobis_self",
+      "External.Authentication.RawCurveFingerprints.mahalanobis_eq_zero_iff",
+      "External.Authentication.RawCurveFingerprints.mahalanobis_diagonal"
     ],
     "remaining_obligations": "Diagonal squared Mahalanobis score: nonnegativity and translation invariance; full covariance, confidence and trace expectation unresolved. Additional source-indexed algebra: affine-noise squared-distance ratio increases when bc-ad>0 and denominators are positive. The Gaussian expectation and confidence approximation remain separate.",
     "verification_commit": "ab2c3d9af9d1c7abff00763fb7ee523bae6a85c8",
-    "verification_run": "https://github.com/rickyjreyes/wct-adoption/actions/runs/48868028978"
+    "verification_run": "https://github.com/rickyjreyes/wct-adoption/actions/runs/48868028978",
+    "second_pass_2026_12_11": "Full-covariance squared Mahalanobis distance: affine equivariance under invertible recalibration, positivity and identifiability for positive-definite covariance, and the diagonal score as the special case. Chi-square law, thresholds and datasets remain open."
   },
   {
     "key": "WCT-02",
@@ -56,15 +63,21 @@
     "module": "External/Topology/GiantVortices.lean",
     "dossier": "Papers/WCT-02.md",
     "proof_status": "partial mathematical results and reduced-model contract kernel-verified at ab2c3d9 (CI #11); full publication fidelity open",
-    "bridge_status": "not established",
+    "bridge_status": "reduced selection-rule equivalence under explicit parameter identification (Bridges.LockingWinding)",
     "incident_group": null,
     "formalized_results": [
       "External.Topology.GiantVortices.adjacent_energy_difference",
-      "External.Topology.GiantVortices.adjacent_preferred"
+      "External.Topology.GiantVortices.adjacent_preferred",
+      "External.Topology.GiantVortices.nearest_integer_iff",
+      "External.Topology.GiantVortices.sectorEnergy_complete_square",
+      "External.Topology.GiantVortices.ground_winding_iff",
+      "External.Topology.GiantVortices.ground_winding_exists",
+      "External.Topology.GiantVortices.no_ground_winding_of_neg"
     ],
     "remaining_obligations": "Exact adjacent-sector energy difference in reduced quadratic energy; no vortex transition or BdG stability proved.",
     "verification_commit": "ab2c3d9af9d1c7abff00763fb7ee523bae6a85c8",
-    "verification_run": "https://github.com/rickyjreyes/wct-adoption/actions/runs/48868028978"
+    "verification_run": "https://github.com/rickyjreyes/wct-adoption/actions/runs/48868028978",
+    "second_pass_2026_12_11": "Exact ground-state winding selection rule for the reduced sector energy (nearest integer to b/2a), existence, and necessity of a>0. Bridge Bridges.LockingWinding: the discretised Reyes E3/E4 locking minimum is the same quadratic sector energy; the selection rules are equivalent under the unjustified identification Σσ = πb/a. Nonlinear Gross–Pitaevskii dynamics remain open."
   },
   {
     "key": "WCT-03",
@@ -90,11 +103,17 @@
     "incident_group": null,
     "formalized_results": [
       "External.Photonics.TimeCavity.potential_comoving",
-      "External.Photonics.TimeCavity.relative_motion"
+      "External.Photonics.TimeCavity.relative_motion",
+      "External.Photonics.TimeCavity.phase_matching_invariant",
+      "External.Photonics.TimeCavity.phase_matching_iff",
+      "External.Photonics.TimeCavity.frequency_conversion",
+      "External.Photonics.TimeCavity.luminal_blocks_transmission",
+      "External.Photonics.TimeCavity.conversion_nonvacuous"
     ],
     "remaining_obligations": "Moving potential identity and relative velocity formula only; leakage, spectrum and time-bandwidth claims unresolved.",
     "verification_commit": "ab2c3d9af9d1c7abff00763fb7ee523bae6a85c8",
-    "verification_run": "https://github.com/rickyjreyes/wct-adoption/actions/runs/48868028978"
+    "verification_run": "https://github.com/rickyjreyes/wct-adoption/actions/runs/48868028978",
+    "second_pass_2026_12_11": "Phase continuity on a moving boundary is equivalent to invariance of ω−vk; frequency-conversion law; luminal degeneracy (n₂v=c forces zero incident comoving frequency). Assumption c≠0 eliminated. Full Maxwell model and trapping time remain open."
   },
   {
     "key": "WCT-04",
@@ -113,14 +132,15 @@
     "module": "External/Mass/VortonKoide.lean",
     "dossier": "Papers/WCT-04.md",
     "proof_status": "partial mathematical results and reduced-model contract kernel-verified at ab2c3d9 (CI #11); full publication fidelity open",
-    "bridge_status": "not established",
+    "bridge_status": "scalar equivalence with R14 and WCT-07 (Bridges.KoideTriangle)",
     "incident_group": null,
     "formalized_results": [
       "External.Mass.VortonKoide.cone_ratio"
     ],
     "remaining_obligations": "Conditional cone quotient only. Exact manuscript DOI/version and graph/vorton derivation unresolved; a related ResearchGate item has a different DOI.",
     "verification_commit": "ab2c3d9af9d1c7abff00763fb7ee523bae6a85c8",
-    "verification_run": "https://github.com/rickyjreyes/wct-adoption/actions/runs/48868028978"
+    "verification_run": "https://github.com/rickyjreyes/wct-adoption/actions/runs/48868028978",
+    "second_pass_2026_12_11": "Bridge Bridges.KoideTriangle: the 45° cone constraint is equivalent to R14's Q=2/3 and cos²=1/2 and to WCT-07's coherent C3 sector; the condition underdetermines mass ratios (explicit positive counterexample pair). DSM-861 manifold derivation not accessed."
   },
   {
     "key": "WCT-05",
@@ -148,7 +168,8 @@
     ],
     "remaining_obligations": "Reversal and uniform-density identities for linear density-difference proxy; discrete tunneling and BdG modes unresolved.",
     "verification_commit": "ab2c3d9af9d1c7abff00763fb7ee523bae6a85c8",
-    "verification_run": "https://github.com/rickyjreyes/wct-adoption/actions/runs/48868028978"
+    "verification_run": "https://github.com/rickyjreyes/wct-adoption/actions/runs/48868028978",
+    "second_pass_2026_12_11": "No new results: full-text equations not retrievable in this pass."
   },
   {
     "key": "WCT-06",
@@ -170,15 +191,20 @@
     "module": "External/Topology/WindingEngineering.lean",
     "dossier": "Papers/WCT-06.md",
     "proof_status": "partial mathematical results and reduced-model contract kernel-verified at ab2c3d9 (CI #11); full publication fidelity open",
-    "bridge_status": "R25 additive closure coordinate map kernel-verified at e729684; no condensate dynamics equivalence",
+    "bridge_status": "integer-additive correspondence with R25 only (first pass); no WCT derivation of the mechanism",
     "incident_group": null,
     "formalized_results": [
       "External.Topology.WindingEngineering.reversed_slip_restores",
-      "External.Topology.WindingEngineering.change_requires_nonzero_slip"
+      "External.Topology.WindingEngineering.change_requires_nonzero_slip",
+      "External.Topology.WindingEngineering.grayJump_endpoints",
+      "External.Topology.WindingEngineering.grayJump_strictAnti",
+      "External.Topology.WindingEngineering.grayJump_range",
+      "External.Topology.WindingEngineering.acceleration_changes_winding"
     ],
     "remaining_obligations": "Integer phase-slip identities and additive map to pinned R25 closure coordinate; no proof of driven condensate dynamics or topological degree.",
     "verification_commit": "ab2c3d9af9d1c7abff00763fb7ee523bae6a85c8",
-    "verification_run": "https://github.com/rickyjreyes/wct-adoption/actions/runs/48868028978"
+    "verification_run": "https://github.com/rickyjreyes/wct-adoption/actions/runs/48868028978",
+    "second_pass_2026_12_11": "Gray-soliton phase jump 2 arccos u: endpoints, strict monotonicity, range, and exact unit winding change when the soliton is driven from u=1 to u=−1 with background restored. Source normalisation unverified."
   },
   {
     "key": "WCT-07",
@@ -197,7 +223,7 @@
     "module": "External/Mass/CompactCycleKoide.lean",
     "dossier": "Papers/WCT-07.md",
     "proof_status": "partial mathematical results and reduced-model contract kernel-verified at ab2c3d9 (CI #11); full publication fidelity open",
-    "bridge_status": "R14 scalar quotient equivalence and sample implication kernel-verified at e729684; no physical mechanism equivalence",
+    "bridge_status": "scalar equivalence with R14 and WCT-04 (Bridges.KoideR14, Bridges.KoideTriangle)",
     "incident_group": null,
     "formalized_results": [
       "External.Mass.CompactCycleKoide.sample_sum",
@@ -206,11 +232,21 @@
       "External.Mass.CompactCycleKoide.coherent_koide_ratio",
       "External.Mass.CompactCycleKoide.coherent_sector_nonempty",
       "External.Mass.CompactCycleKoide.positive_coherent_sector_nonempty",
-      "External.Mass.CompactCycleKoide.coherent_positive_physical_ratio"
+      "External.Mass.CompactCycleKoide.coherent_positive_physical_ratio",
+      "External.Mass.CompactCycleKoide.fourier_reconstructs",
+      "External.Mass.CompactCycleKoide.samples_injective",
+      "External.Mass.CompactCycleKoide.coherent_iff_equal_norms",
+      "External.Mass.CompactCycleKoide.equal_norms_iff_coherent",
+      "External.Mass.CompactCycleKoide.trig_is_coherent",
+      "External.Mass.CompactCycleKoide.equal_norms_trig_complete",
+      "External.Mass.CompactCycleKoide.koide_iff_trig",
+      "External.Mass.CompactCycleKoide.coherent_nonneg_physical_ratio",
+      "External.Mass.CompactCycleKoide.physical_ratio_needs_sign"
     ],
     "remaining_obligations": "C3 sample sums and squared sums in Cartesian coordinates; branch-real determinant zero implies signed-root quotient. Positive physical branch remains an additional condition. R14 algebraic equivalence; both mechanisms and orientation matching unresolved. Added a strictly positive nonzero coherent-sector witness; does not use observed lepton masses. Positive-branch corollary explicitly uses principal square roots; angle selection and microscopic origin unresolved.",
     "verification_commit": "ab2c3d9af9d1c7abff00763fb7ee523bae6a85c8",
-    "verification_run": "https://github.com/rickyjreyes/wct-adoption/actions/runs/48868028978"
+    "verification_run": "https://github.com/rickyjreyes/wct-adoption/actions/runs/48868028978",
+    "second_pass_2026_12_11": "Complete classification: the determinant condition (18) is exactly the Koide cone in C3 Fourier coordinates (no additional prediction); Koide ⇔ trigonometric form s(1+√2cos(θ+2πk/3)); strict positivity eliminated in favour of nonnegativity, with a counterexample showing some sign condition is necessary."
   },
   {
     "key": "WCT-08",
@@ -231,15 +267,20 @@
     "module": "External/Curvature/QuantumWires.lean",
     "dossier": "Papers/WCT-08.md",
     "proof_status": "partial mathematical results and reduced-model contract kernel-verified at ab2c3d9 (CI #11); full publication fidelity open",
-    "bridge_status": "not established",
+    "bridge_status": "not established: no linear bound-state theorem in WCT sources",
     "incident_group": null,
     "formalized_results": [
       "External.Curvature.QuantumWires.curvature_proxy_strict",
-      "External.Curvature.QuantumWires.curvature_proxy_even"
+      "External.Curvature.QuantumWires.curvature_proxy_even",
+      "External.Curvature.QuantumWires.tent_lipschitz",
+      "External.Curvature.QuantumWires.kinetic_le",
+      "External.Curvature.QuantumWires.tent_ge",
+      "External.Curvature.QuantumWires.weak_coupling_bound_state"
     ],
     "remaining_obligations": "Smooth curvature proxy negativity and sign symmetry only. Singular Sturm–Liouville operator/domain and bound-state existence unresolved.",
     "verification_commit": "ab2c3d9af9d1c7abff00763fb7ee523bae6a85c8",
-    "verification_run": "https://github.com/rickyjreyes/wct-adoption/actions/runs/48868028978"
+    "verification_run": "https://github.com/rickyjreyes/wct-adoption/actions/runs/48868028978",
+    "second_pass_2026_12_11": "Lattice weak-coupling binding: every nonpositive finitely supported potential with negative total has a negative-energy trial state. Unneeded hypothesis R≤L eliminated. Min–max step, thin-tube limit and singular potentials remain open."
   },
   {
     "key": "WCT-09",
@@ -265,11 +306,16 @@
       "External.Photonics.NonlinearTimeCrystals.mathieu_odd",
       "External.Photonics.NonlinearTimeCrystals.gain_gap",
       "External.Photonics.NonlinearTimeCrystals.gain_center_max",
-      "External.Photonics.NonlinearTimeCrystals.gain_center_unique"
+      "External.Photonics.NonlinearTimeCrystals.gain_center_unique",
+      "External.Photonics.NonlinearTimeCrystals.averaged_rate_eq_gain",
+      "External.Photonics.NonlinearTimeCrystals.tongue_exponential_solution",
+      "External.Photonics.NonlinearTimeCrystals.outside_conserved",
+      "External.Photonics.NonlinearTimeCrystals.outside_bounded"
     ],
     "remaining_obligations": "Conventional nonlinear Mathieu restoring term and unmodulated limit; normalization, homoclinic solutions, Floquet stability unresolved. Added constrained first-tongue discriminant, completing-square identity and strict global maximum at 4/(4-δ²) for δ²<4. The relation to the exact paper normalization remains to be verified.",
     "verification_commit": "ab2c3d9af9d1c7abff00763fb7ee523bae6a85c8",
-    "verification_run": "https://github.com/rickyjreyes/wct-adoption/actions/runs/48868028978"
+    "verification_run": "https://github.com/rickyjreyes/wct-adoption/actions/runs/48868028978",
+    "second_pass_2026_12_11": "First-tongue averaged dynamics: rate identity with the gain discriminant, exact exponential solution inside the tongue, conserved definite form and boundedness outside. Averaging step, nonlinear/homoclinic results remain open."
   },
   {
     "key": "WCT-10",
@@ -294,11 +340,16 @@
     "bridge_status": "not established",
     "incident_group": null,
     "formalized_results": [
-      "External.Photonics.KGapSolitons.zero_mismatch_iff"
+      "External.Photonics.KGapSolitons.zero_mismatch_iff",
+      "External.Photonics.KGapSolitons.manley_rowe",
+      "External.Photonics.KGapSolitons.pair_solution",
+      "External.Photonics.KGapSolitons.seeded_pair_correlation",
+      "External.Photonics.KGapSolitons.idler_unbounded"
     ],
     "remaining_obligations": "Opposite-momentum condition only; exact Stokes-coupled slab equations and correlated solution existence unresolved.",
     "verification_commit": "ab2c3d9af9d1c7abff00763fb7ee523bae6a85c8",
-    "verification_run": "https://github.com/rickyjreyes/wct-adoption/actions/runs/48868028978"
+    "verification_run": "https://github.com/rickyjreyes/wct-adoption/actions/runs/48868028978",
+    "second_pass_2026_12_11": "Reduced parametric pair amplifier: Manley–Rowe invariant for all solutions, explicit cosh/sinh solution, seeded pair correlation and unbounded idler. Source equations not transcribed."
   },
   {
     "key": "RCA-01",
@@ -346,7 +397,7 @@
     "module": "RCA/External/Propagation/AutonomousWorms.lean",
     "dossier": "Papers/RCA-02.md",
     "proof_status": "partial mathematical results and reduced-model contract kernel-verified at ab2c3d9 (CI #11); full publication fidelity open",
-    "bridge_status": "not established",
+    "bridge_status": "exact automaton specialisation; RCA strictly more general (Bridges.LatchRTW)",
     "incident_group": null,
     "formalized_results": [
       "RCA.External.Propagation.AutonomousWorms.taint_persists",
@@ -354,11 +405,15 @@
       "RCA.External.Propagation.AutonomousWorms.taint_survives_trace",
       "RCA.External.Propagation.AutonomousWorms.no_exposed_read_after_write",
       "RCA.External.Propagation.AutonomousWorms.rtw_allows_benign_trace",
-      "RCA.External.Propagation.AutonomousWorms.rtw_rejects_write_read"
+      "RCA.External.Propagation.AutonomousWorms.rtw_rejects_write_read",
+      "RCA.External.Propagation.AutonomousWorms.rtwAccept_true_iff",
+      "RCA.External.Propagation.AutonomousWorms.rtwAccept_false_iff",
+      "RCA.External.Propagation.AutonomousWorms.rtw_rejects_iff_write_before_read"
     ],
     "remaining_obligations": "Defensive taint persistence over traces and high-risk denial under an explicit simplified latch model. Full RTW-A theorem and threat model not yet transported. Added the projected regular-language automaton from Definition 6 and a no-exposed-read-after-write theorem, with accepted benign and rejected forbidden trace witnesses. This is a restricted formalization of the defensive trace rule, not cross-agent Theorem 1 in full.",
     "verification_commit": "ab2c3d9af9d1c7abff00763fb7ee523bae6a85c8",
-    "verification_run": "https://github.com/rickyjreyes/wct-adoption/actions/runs/48868028978"
+    "verification_run": "https://github.com/rickyjreyes/wct-adoption/actions/runs/48868028978",
+    "second_pass_2026_12_11": "Exact accepted language Rⁿ Wᵏ and rejection characterisation. Bridge Bridges.LatchRTW: on the reset-free two-letter fragment the verbatim pinned Wavelock kernel accepts exactly the same traces; with credential-bound resets the kernel is strictly more permissive."
   },
   {
     "key": "RCA-03",
@@ -538,14 +593,18 @@
     "module": "RCA/External/Dynamics/EvolutionarySafety.lean",
     "dossier": "Papers/RCA-08.md",
     "proof_status": "partial mathematical results and reduced-model contract kernel-verified at ab2c3d9 (CI #11); full publication fidelity open",
-    "bridge_status": "not established",
+    "bridge_status": "candidate only",
     "incident_group": null,
     "formalized_results": [
-      "RCA.External.Dynamics.EvolutionarySafety.loss_refutes_global_preservation"
+      "RCA.External.Dynamics.EvolutionarySafety.loss_refutes_global_preservation",
+      "RCA.External.Dynamics.EvolutionarySafety.survival_geometric_bound",
+      "RCA.External.Dynamics.EvolutionarySafety.survival_tends_to_zero",
+      "RCA.External.Dynamics.EvolutionarySafety.no_decay_without_uniform_risk"
     ],
     "remaining_obligations": "If a recursively evolved state loses a property, global one-step preservation is false. Taxonomy and evaluation data unresolved.",
     "verification_commit": "ab2c3d9af9d1c7abff00763fb7ee523bae6a85c8",
-    "verification_run": "https://github.com/rickyjreyes/wct-adoption/actions/runs/48868028978"
+    "verification_run": "https://github.com/rickyjreyes/wct-adoption/actions/runs/48868028978",
+    "second_pass_2026_12_11": "Reduced compounding-risk model: geometric survival bound and decay to zero under uniform per-generation risk; counterexample without uniform risk. Correspondence to Wavelock step_detector_evaded is candidate only."
   },
   {
     "key": "RCA-09",
@@ -598,16 +657,27 @@
     "module": "RCA/External/Dynamics/CollectiveConformity.lean",
     "dossier": "Papers/RCA-10.md",
     "proof_status": "partial mathematical results and reduced-model contract kernel-verified at ab2c3d9 (CI #11); full publication fidelity open",
-    "bridge_status": "not established",
+    "bridge_status": "independent: no RCA population/mean-field model; not encompassed",
     "incident_group": null,
     "formalized_results": [
       "RCA.External.Dynamics.CollectiveConformity.probability_strictly_between",
       "RCA.External.Dynamics.CollectiveConformity.zero_majority_force",
       "RCA.External.Dynamics.CollectiveConformity.zero_force_mean",
-      "RCA.External.Dynamics.CollectiveConformity.spinodal_amplitude_squared"
+      "RCA.External.Dynamics.CollectiveConformity.spinodal_amplitude_squared",
+      "RCA.External.Dynamics.CollectiveConformity.meanField_eq_oddLogistic",
+      "RCA.External.Dynamics.CollectiveConformity.oddLogistic_eq_tanh",
+      "RCA.External.Dynamics.CollectiveConformity.meanField_eq_tanh",
+      "RCA.External.Dynamics.CollectiveConformity.oddLogistic_lt_self",
+      "RCA.External.Dynamics.CollectiveConformity.lt_oddLogistic_of_small",
+      "RCA.External.Dynamics.CollectiveConformity.paramagnetic_unique",
+      "RCA.External.Dynamics.CollectiveConformity.ferromagnetic_fixed_point",
+      "RCA.External.Dynamics.CollectiveConformity.ferromagnetic_bistability",
+      "RCA.External.Dynamics.CollectiveConformity.unique_fixed_point_iff",
+      "RCA.External.Dynamics.CollectiveConformity.biased_fixed_point_exists"
     ],
     "remaining_obligations": "Logistic form of Curie–Weiss transition function, probability bounds and zero-majority-force unbiased mean. Bistability, spinodal and experimental fits unresolved. Added the algebraic spinodal amplitude equation from IV.5, conditional on the critical derivative equation; derivative and sufficiency remain open.",
     "verification_commit": "ab2c3d9af9d1c7abff00763fb7ee523bae6a85c8",
-    "verification_run": "https://github.com/rickyjreyes/wct-adoption/actions/runs/48868028978"
+    "verification_run": "https://github.com/rickyjreyes/wct-adoption/actions/runs/48868028978",
+    "second_pass_2026_12_11": "Mean-field map of eq. (2) equals tanh(β(m+h)); sharp threshold: unique unbiased fixed point iff β≤1; symmetric nonzero consensus states for β>1; biased fixed points exist for all β,h. Finite-N dynamics, stability and fits remain open."
   }
 ]

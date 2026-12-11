@@ -45,3 +45,23 @@ Added the algebraic spinodal amplitude equation from IV.5, conditional on the cr
 [CI #8, e729684](https://github.com/rickyjreyes/wct-adoption/actions/runs/48867363260) verified the partial implementation and audited its theorem roots. The latest source refinements and case contract passed CI #11 at ab2c3d9. The principal external publication's mathematical fidelity is not certified.
 
 Latest verified code: [CI run #11](https://github.com/rickyjreyes/wct-adoption/actions/runs/48868028978), commit `ab2c3d9af9d1c7abff00763fb7ee523bae6a85c8`.
+
+## Second pass 2026-12-11
+
+Mean-field map of eq. (2) equals tanh(β(m+h)); sharp threshold: unique unbiased fixed point iff β≤1; symmetric nonzero consensus states for β>1; biased fixed points exist for all β,h. Finite-N dynamics, stability and fits remain open.
+
+Bridge/classification: independent: no RCA population/mean-field model; not encompassed.
+
+New theorem roots:
+- `RCA.External.Dynamics.CollectiveConformity.meanField_eq_oddLogistic`
+- `RCA.External.Dynamics.CollectiveConformity.oddLogistic_eq_tanh`
+- `RCA.External.Dynamics.CollectiveConformity.meanField_eq_tanh`
+- `RCA.External.Dynamics.CollectiveConformity.oddLogistic_lt_self`
+- `RCA.External.Dynamics.CollectiveConformity.lt_oddLogistic_of_small`
+- `RCA.External.Dynamics.CollectiveConformity.paramagnetic_unique`
+- `RCA.External.Dynamics.CollectiveConformity.ferromagnetic_fixed_point`
+- `RCA.External.Dynamics.CollectiveConformity.ferromagnetic_bistability`
+- `RCA.External.Dynamics.CollectiveConformity.unique_fixed_point_iff`
+- `RCA.External.Dynamics.CollectiveConformity.biased_fixed_point_exists`
+
+Derivations: [second-pass manuscript](SecondPass.md). Full-text access to the external source was unavailable in this pass (host not reachable); the source-fidelity gate remains open.

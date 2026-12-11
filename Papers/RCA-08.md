@@ -37,3 +37,16 @@ The source/principal-result fidelity gate remains open. No adoption is establish
 [CI #8, e729684](https://github.com/rickyjreyes/wct-adoption/actions/runs/48867363260) verified the partial implementation and audited its theorem roots. The latest source refinements and case contract passed CI #11 at ab2c3d9. The principal external publication's mathematical fidelity is not certified.
 
 Latest verified code: [CI run #11](https://github.com/rickyjreyes/wct-adoption/actions/runs/48868028978), commit `ab2c3d9af9d1c7abff00763fb7ee523bae6a85c8`.
+
+## Second pass 2026-12-11
+
+Reduced compounding-risk model: geometric survival bound and decay to zero under uniform per-generation risk; counterexample without uniform risk. Correspondence to Wavelock step_detector_evaded is candidate only.
+
+Bridge/classification: candidate only.
+
+New theorem roots:
+- `RCA.External.Dynamics.EvolutionarySafety.survival_geometric_bound`
+- `RCA.External.Dynamics.EvolutionarySafety.survival_tends_to_zero`
+- `RCA.External.Dynamics.EvolutionarySafety.no_decay_without_uniform_risk`
+
+Derivations: [second-pass manuscript](SecondPass.md). Full-text access to the external source was unavailable in this pass (host not reachable); the source-fidelity gate remains open.

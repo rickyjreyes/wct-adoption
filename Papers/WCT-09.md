@@ -48,3 +48,17 @@ Assumption audit: the completing-square equality holds whenever 4−δ² is nonz
 [CI #8, e729684](https://github.com/rickyjreyes/wct-adoption/actions/runs/48867363260) verified the partial implementation and audited its theorem roots. The latest source refinements and case contract passed CI #11 at ab2c3d9. The principal external publication's mathematical fidelity is not certified.
 
 Latest verified code: [CI run #11](https://github.com/rickyjreyes/wct-adoption/actions/runs/48868028978), commit `ab2c3d9af9d1c7abff00763fb7ee523bae6a85c8`.
+
+## Second pass 2026-12-11
+
+First-tongue averaged dynamics: rate identity with the gain discriminant, exact exponential solution inside the tongue, conserved definite form and boundedness outside. Averaging step, nonlinear/homoclinic results remain open.
+
+Bridge/classification: not established.
+
+New theorem roots:
+- `External.Photonics.NonlinearTimeCrystals.averaged_rate_eq_gain`
+- `External.Photonics.NonlinearTimeCrystals.tongue_exponential_solution`
+- `External.Photonics.NonlinearTimeCrystals.outside_conserved`
+- `External.Photonics.NonlinearTimeCrystals.outside_bounded`
+
+Derivations: [second-pass manuscript](SecondPass.md). Full-text access to the external source was unavailable in this pass (host not reachable); the source-fidelity gate remains open.

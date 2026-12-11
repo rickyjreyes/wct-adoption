@@ -38,3 +38,17 @@ The source/principal-result fidelity gate remains open. No adoption is establish
 [CI #8, e729684](https://github.com/rickyjreyes/wct-adoption/actions/runs/48867363260) verified the partial implementation and audited its theorem roots. The latest source refinements and case contract passed CI #11 at ab2c3d9. The principal external publication's mathematical fidelity is not certified.
 
 Latest verified code: [CI run #11](https://github.com/rickyjreyes/wct-adoption/actions/runs/48868028978), commit `ab2c3d9af9d1c7abff00763fb7ee523bae6a85c8`.
+
+## Second pass 2026-12-11
+
+Gray-soliton phase jump 2 arccos u: endpoints, strict monotonicity, range, and exact unit winding change when the soliton is driven from u=1 to u=−1 with background restored. Source normalisation unverified.
+
+Bridge/classification: integer-additive correspondence with R25 only (first pass); no WCT derivation of the mechanism.
+
+New theorem roots:
+- `External.Topology.WindingEngineering.grayJump_endpoints`
+- `External.Topology.WindingEngineering.grayJump_strictAnti`
+- `External.Topology.WindingEngineering.grayJump_range`
+- `External.Topology.WindingEngineering.acceleration_changes_winding`
+
+Derivations: [second-pass manuscript](SecondPass.md). Full-text access to the external source was unavailable in this pass (host not reachable); the source-fidelity gate remains open.

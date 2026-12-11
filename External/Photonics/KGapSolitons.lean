@@ -59,12 +59,15 @@ theorem seeded_pair_correlation (g t : ℝ) :
     Real.cosh (g*t) ^ 2 - Real.sinh (g*t) ^ 2 = 1 := by
   rw [Real.cosh_sq]; ring
 
-theorem idler_unbounded (g : ℝ) (hg : 0 < g) (M : ℝ) :
+theorem idler_unbounded (g : ℝ) (hg : g ≠ 0) (M : ℝ) :
     ∃ t : ℝ, M < Real.sinh (g*t) := by
   obtain ⟨y, hy⟩ : ∃ y, M < Real.sinh y := by
     have hsurj := Real.sinh_surjective (M+1)
     obtain ⟨y, hy⟩ := hsurj
     exact ⟨y, by linarith⟩
-  exact ⟨y/g, by rw [mul_div_cancel₀ y hg.ne']; exact hy⟩
+  exact ⟨y/g, by rw [mul_div_cancel₀ y hg]; exact hy⟩
+
+/-- `g ≠ 0` is necessary: with `g = 0` the idler stays at `0`. -/
+theorem idler_bounded_at_zero (t : ℝ) : Real.sinh (0*t) = 0 := by simp
 
 end External.Photonics.KGapSolitons

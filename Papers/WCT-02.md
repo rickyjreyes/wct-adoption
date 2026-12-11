@@ -38,3 +38,18 @@ The source/principal-result fidelity gate remains open. No adoption is establish
 [CI #8, e729684](https://github.com/rickyjreyes/wct-adoption/actions/runs/48867363260) verified the partial implementation and audited its theorem roots. The latest source refinements and case contract passed CI #11 at ab2c3d9. The principal external publication's mathematical fidelity is not certified.
 
 Latest verified code: [CI run #11](https://github.com/rickyjreyes/wct-adoption/actions/runs/48868028978), commit `ab2c3d9af9d1c7abff00763fb7ee523bae6a85c8`.
+
+## Second pass 2026-12-11
+
+Exact ground-state winding selection rule for the reduced sector energy (nearest integer to b/2a), existence, and necessity of a>0. Bridge Bridges.LockingWinding: the discretised Reyes E3/E4 locking minimum is the same quadratic sector energy; the selection rules are equivalent under the unjustified identification Σσ = πb/a. Nonlinear Gross–Pitaevskii dynamics remain open.
+
+Bridge/classification: reduced selection-rule equivalence under explicit parameter identification (Bridges.LockingWinding).
+
+New theorem roots:
+- `External.Topology.GiantVortices.nearest_integer_iff`
+- `External.Topology.GiantVortices.sectorEnergy_complete_square`
+- `External.Topology.GiantVortices.ground_winding_iff`
+- `External.Topology.GiantVortices.ground_winding_exists`
+- `External.Topology.GiantVortices.no_ground_winding_of_neg`
+
+Derivations: [second-pass manuscript](SecondPass.md). Full-text access to the external source was unavailable in this pass (host not reachable); the source-fidelity gate remains open.

@@ -112,7 +112,7 @@ theorem outside_conserved (p r : ℝ) (A B : ℝ → ℝ)
     (fun s => (hE s).differentiableAt) (fun s => (hE s).deriv) t 0
   exact hc
 
-theorem outside_bounded (p r : ℝ) (hp : 0 < p) (hr : 0 < r) (A B : ℝ → ℝ)
+theorem outside_bounded (p r : ℝ) (hp : 0 ≤ p) (hr : 0 < r) (A B : ℝ → ℝ)
     (hA : ∀ t, HasDerivAt A (-p * B t) t) (hB : ∀ t, HasDerivAt B (r * A t) t) (t : ℝ) :
     A t ^ 2 ≤ (r * A 0 ^ 2 + p * B 0 ^ 2) / r := by
   rw [le_div_iff₀ hr]

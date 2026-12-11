@@ -38,3 +38,17 @@ The source/principal-result fidelity gate remains open. No adoption is establish
 [CI #8, e729684](https://github.com/rickyjreyes/wct-adoption/actions/runs/48867363260) verified the partial implementation and audited its theorem roots. The latest source refinements and case contract passed CI #11 at ab2c3d9. The principal external publication's mathematical fidelity is not certified.
 
 Latest verified code: [CI run #11](https://github.com/rickyjreyes/wct-adoption/actions/runs/48868028978), commit `ab2c3d9af9d1c7abff00763fb7ee523bae6a85c8`.
+
+## Second pass 2026-12-11
+
+Lattice weak-coupling binding: every nonpositive finitely supported potential with negative total has a negative-energy trial state. Unneeded hypothesis R≤L eliminated. Min–max step, thin-tube limit and singular potentials remain open.
+
+Bridge/classification: not established: no linear bound-state theorem in WCT sources.
+
+New theorem roots:
+- `External.Curvature.QuantumWires.tent_lipschitz`
+- `External.Curvature.QuantumWires.kinetic_le`
+- `External.Curvature.QuantumWires.tent_ge`
+- `External.Curvature.QuantumWires.weak_coupling_bound_state`
+
+Derivations: [second-pass manuscript](SecondPass.md). Full-text access to the external source was unavailable in this pass (host not reachable); the source-fidelity gate remains open.
