@@ -20,3 +20,15 @@ Extract rotating Gross–Pitaevskii energy and boundary conditions, compare ener
 3. Pin the relevant dated Reyes source and matching Lean declaration; explicitly map variables, units, domains and assumptions. Never assume the bridge conclusion.
 4. Independently test nonvacuity, counterexamples, dependencies and axioms, and run the Trojan Horse semantic audit at a reviewed pinned revision.
 5. Classify as structural correspondence, implication, equivalence, strict generalization, incompatible or inconclusive; empirical/chronological evidence and documented adoption belong to separate fields.
+
+## Implementation pass 2026-12-11
+
+Source review: abstract matched.
+
+Exact adjacent-sector energy difference in reduced quadratic energy; no vortex transition or BdG stability proved.
+
+New theorem roots (build pending):
+- `External.Topology.GiantVortices.adjacent_energy_difference`
+- `External.Topology.GiantVortices.adjacent_preferred`
+
+The source/principal-result fidelity gate remains open. No adoption is established.

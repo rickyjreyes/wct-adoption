@@ -20,3 +20,15 @@ Extract the exact feature vector, covariance estimator, threshold and drift stat
 3. Pin the relevant dated Reyes source and matching Lean declaration; explicitly map variables, units, domains and assumptions. Never assume the bridge conclusion.
 4. Independently test nonvacuity, counterexamples, dependencies and axioms, and run the Trojan Horse semantic audit at a reviewed pinned revision.
 5. Classify as structural correspondence, implication, equivalence, strict generalization, incompatible or inconclusive; empirical/chronological evidence and documented adoption belong to separate fields.
+
+## Implementation pass 2026-12-11
+
+Source review: abstract matched.
+
+Diagonal squared Mahalanobis score: nonnegativity and translation invariance; full covariance, confidence and trace expectation unresolved.
+
+New theorem roots (build pending):
+- `External.Authentication.RawCurveFingerprints.diagonal_nonnegative`
+- `External.Authentication.RawCurveFingerprints.scalar_translation_invariant`
+
+The source/principal-result fidelity gate remains open. No adoption is established.

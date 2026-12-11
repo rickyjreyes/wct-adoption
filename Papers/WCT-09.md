@@ -20,3 +20,15 @@ Extract nonlinear Mathieu equation, periodic modulation, homoclinic existence an
 3. Pin the relevant dated Reyes source and matching Lean declaration; explicitly map variables, units, domains and assumptions. Never assume the bridge conclusion.
 4. Independently test nonvacuity, counterexamples, dependencies and axioms, and run the Trojan Horse semantic audit at a reviewed pinned revision.
 5. Classify as structural correspondence, implication, equivalence, strict generalization, incompatible or inconclusive; empirical/chronological evidence and documented adoption belong to separate fields.
+
+## Implementation pass 2026-12-11
+
+Source review: abstract matched.
+
+Conventional nonlinear Mathieu restoring term and unmodulated limit; normalization, homoclinic solutions, Floquet stability unresolved.
+
+New theorem roots (build pending):
+- `External.Photonics.NonlinearTimeCrystals.unmodulated_restoring`
+- `External.Photonics.NonlinearTimeCrystals.mathieu_odd`
+
+The source/principal-result fidelity gate remains open. No adoption is established.

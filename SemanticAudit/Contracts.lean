@@ -1,0 +1,59 @@
+import Bridges
+import External
+import RCA
+
+/-! Independent public statement checks for selected substantive results. -/
+
+example (s u v : ℝ)
+    (hs : s ≠ 0) (hdet : External.Mass.CompactCycleKoide.coherentDet s u v = 0) :
+    ReleaseProofs.R14.koideFromRoots
+      (External.Mass.CompactCycleKoide.sample0 s u)
+      (External.Mass.CompactCycleKoide.sample1 s u v)
+      (External.Mass.CompactCycleKoide.sample2 s u v) = 2/3 :=
+  Bridges.KoideR14.coherent_samples_r14 s u v hs hdet
+
+example (m : ℝ) (hm : 0 < m) : (33/505 : ℝ) < (33+m)/(505+m) :=
+  RCA.External.Oversight.RewardHacking.shared_false_negatives_increase_rate m hm
+
+#print axioms External.Authentication.RawCurveFingerprints.diagonal_nonnegative
+#print axioms External.Authentication.RawCurveFingerprints.scalar_translation_invariant
+#print axioms External.Topology.GiantVortices.adjacent_energy_difference
+#print axioms External.Topology.GiantVortices.adjacent_preferred
+#print axioms External.Photonics.TimeCavity.potential_comoving
+#print axioms External.Photonics.TimeCavity.relative_motion
+#print axioms External.Mass.VortonKoide.cone_ratio
+#print axioms External.Solitons.GaugeQuasiparticles.link_reverse
+#print axioms External.Solitons.GaugeQuasiparticles.link_uniform_density
+#print axioms External.Topology.WindingEngineering.reversed_slip_restores
+#print axioms External.Topology.WindingEngineering.change_requires_nonzero_slip
+#print axioms External.Mass.CompactCycleKoide.sample_sum
+#print axioms External.Mass.CompactCycleKoide.sample_squared_sum
+#print axioms External.Mass.CompactCycleKoide.coherent_samples_equal_norms
+#print axioms External.Mass.CompactCycleKoide.coherent_koide_ratio
+#print axioms External.Mass.CompactCycleKoide.coherent_sector_nonempty
+#print axioms External.Curvature.QuantumWires.curvature_proxy_strict
+#print axioms External.Curvature.QuantumWires.curvature_proxy_even
+#print axioms External.Photonics.NonlinearTimeCrystals.unmodulated_restoring
+#print axioms External.Photonics.NonlinearTimeCrystals.mathieu_odd
+#print axioms External.Photonics.KGapSolitons.zero_mismatch_iff
+#print axioms RCA.External.Incidents.MetrInvestigation.event_not_intent
+#print axioms RCA.External.Propagation.AutonomousWorms.taint_persists
+#print axioms RCA.External.Propagation.AutonomousWorms.high_risk_denied_after_untrusted_read
+#print axioms RCA.External.Propagation.AutonomousWorms.taint_survives_trace
+#print axioms RCA.External.Incidents.RoadAhead.isolation_label_insufficient
+#print axioms RCA.External.Oversight.RewardHacking.reported_count_order
+#print axioms RCA.External.Oversight.RewardHacking.reported_success_rounds_to_746_per_mille
+#print axioms RCA.External.Oversight.RewardHacking.reported_evasion_rounds_to_65_per_mille
+#print axioms RCA.External.Oversight.RewardHacking.shared_false_negatives_increase_rate
+#print axioms RCA.External.Oversight.ReportingFramework.delay_additive
+#print axioms RCA.External.Propagation.AgentWorm.invariant_along_guarded_path
+#print axioms RCA.External.Incidents.InitialDisclosure.initial_precedes_later
+#print axioms RCA.External.Dynamics.EvolutionarySafety.loss_refutes_global_preservation
+#print axioms RCA.External.Oversight.SelfCorrection.detection_gap_possible
+#print axioms RCA.External.Dynamics.CollectiveConformity.probability_strictly_between
+#print axioms RCA.External.Dynamics.CollectiveConformity.zero_majority_force
+#print axioms RCA.External.Dynamics.CollectiveConformity.zero_force_mean
+#print axioms Bridges.KoideR14.equal_norms_iff_r14
+#print axioms Bridges.KoideR14.coherent_samples_r14
+#print axioms Bridges.KoideR14.cone_cosine_squared
+#print axioms Bridges.WindingR25.slip_transport

@@ -20,3 +20,14 @@ Recover vorton geometry and prove or refute the Koide constraint without fitting
 3. Pin the relevant dated Reyes source and matching Lean declaration; explicitly map variables, units, domains and assumptions. Never assume the bridge conclusion.
 4. Independently test nonvacuity, counterexamples, dependencies and axioms, and run the Trojan Horse semantic audit at a reviewed pinned revision.
 5. Classify as structural correspondence, implication, equivalence, strict generalization, incompatible or inconclusive; empirical/chronological evidence and documented adoption belong to separate fields.
+
+## Implementation pass 2026-12-11
+
+Source review: exact DOI unconfirmed.
+
+Conditional cone quotient only. Exact manuscript DOI/version and graph/vorton derivation unresolved; a related ResearchGate item has a different DOI.
+
+New theorem roots (build pending):
+- `External.Mass.VortonKoide.cone_ratio`
+
+The source/principal-result fidelity gate remains open. No adoption is established.

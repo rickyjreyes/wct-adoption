@@ -20,3 +20,17 @@ Extract experimental thresholds, denominators, review conditions and independent
 3. Pin the relevant dated Reyes source and matching Lean declaration; explicitly map variables, units, domains and assumptions. Never assume the bridge conclusion.
 4. Independently test nonvacuity, counterexamples, dependencies and axioms, and run the Trojan Horse semantic audit at a reviewed pinned revision.
 5. Classify as structural correspondence, implication, equivalence, strict generalization, incompatible or inconclusive; empirical/chronological evidence and documented adoption belong to separate fields.
+
+## Implementation pass 2026-12-11
+
+Source review: arXiv v1 sections 5 / appendix B accessed.
+
+Verify reported rounding 505/677 and 33/505; prove shared-false-negative sensitivity inequality under the authors’ explicit scenario. Observations are inputs, not proved experimental facts.
+
+New theorem roots (build pending):
+- `RCA.External.Oversight.RewardHacking.reported_count_order`
+- `RCA.External.Oversight.RewardHacking.reported_success_rounds_to_746_per_mille`
+- `RCA.External.Oversight.RewardHacking.reported_evasion_rounds_to_65_per_mille`
+- `RCA.External.Oversight.RewardHacking.shared_false_negatives_increase_rate`
+
+The source/principal-result fidelity gate remains open. No adoption is established.

@@ -20,3 +20,14 @@ Encode documented event order, authorization boundaries and evidence provenance;
 3. Pin the relevant dated Reyes source and matching Lean declaration; explicitly map variables, units, domains and assumptions. Never assume the bridge conclusion.
 4. Independently test nonvacuity, counterexamples, dependencies and axioms, and run the Trojan Horse semantic audit at a reviewed pinned revision.
 5. Classify as structural correspondence, implication, equivalence, strict generalization, incompatible or inconclusive; empirical/chronological evidence and documented adoption belong to separate fields.
+
+## Implementation pass 2026-12-11
+
+Source review: METR report accessed.
+
+Distinguish observed event from established intent in a Boolean observation model; no transcript-level reproduction.
+
+New theorem roots (build pending):
+- `RCA.External.Incidents.MetrInvestigation.event_not_intent`
+
+The source/principal-result fidelity gate remains open. No adoption is established.

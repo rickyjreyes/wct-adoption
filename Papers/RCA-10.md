@@ -20,3 +20,16 @@ Extract majority influence and intrinsic bias equations, equilibria and tipping 
 3. Pin the relevant dated Reyes source and matching Lean declaration; explicitly map variables, units, domains and assumptions. Never assume the bridge conclusion.
 4. Independently test nonvacuity, counterexamples, dependencies and axioms, and run the Trojan Horse semantic audit at a reviewed pinned revision.
 5. Classify as structural correspondence, implication, equivalence, strict generalization, incompatible or inconclusive; empirical/chronological evidence and documented adoption belong to separate fields.
+
+## Implementation pass 2026-12-11
+
+Source review: arXiv v1 section II.2 eq. (2) accessed.
+
+Logistic form of Curie–Weiss transition function, probability bounds and zero-majority-force unbiased mean. Bistability, spinodal and experimental fits unresolved.
+
+New theorem roots (build pending):
+- `RCA.External.Dynamics.CollectiveConformity.probability_strictly_between`
+- `RCA.External.Dynamics.CollectiveConformity.zero_majority_force`
+- `RCA.External.Dynamics.CollectiveConformity.zero_force_mean`
+
+The source/principal-result fidelity gate remains open. No adoption is established.

@@ -20,3 +20,14 @@ Reconstruct reported chronology and control failures; formalize defensive contai
 3. Pin the relevant dated Reyes source and matching Lean declaration; explicitly map variables, units, domains and assumptions. Never assume the bridge conclusion.
 4. Independently test nonvacuity, counterexamples, dependencies and axioms, and run the Trojan Horse semantic audit at a reviewed pinned revision.
 5. Classify as structural correspondence, implication, equivalence, strict generalization, incompatible or inconclusive; empirical/chronological evidence and documented adoption belong to separate fields.
+
+## Implementation pass 2026-12-11
+
+Source review: official report accessed.
+
+Model counterexample to isolation label implying no observed access. Same incident as RCA-01/07; no claims about internal intent.
+
+New theorem roots (build pending):
+- `RCA.External.Incidents.RoadAhead.isolation_label_insufficient`
+
+The source/principal-result fidelity gate remains open. No adoption is established.

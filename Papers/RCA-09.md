@@ -20,3 +20,14 @@ Pin exact version and role interventions; estimate paired flagging differences, 
 3. Pin the relevant dated Reyes source and matching Lean declaration; explicitly map variables, units, domains and assumptions. Never assume the bridge conclusion.
 4. Independently test nonvacuity, counterexamples, dependencies and axioms, and run the Trojan Horse semantic audit at a reviewed pinned revision.
 5. Classify as structural correspondence, implication, equivalence, strict generalization, incompatible or inconclusive; empirical/chronological evidence and documented adoption belong to separate fields.
+
+## Implementation pass 2026-12-11
+
+Source review: indexed v1 title and author list differ; version not resolved.
+
+Abstract role-flagging gap can be positive with valid probabilities. Reported data not reproduced; source-version mismatch remains.
+
+New theorem roots (build pending):
+- `RCA.External.Oversight.SelfCorrection.detection_gap_possible`
+
+The source/principal-result fidelity gate remains open. No adoption is established.

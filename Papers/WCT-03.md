@@ -20,3 +20,15 @@ Recover the moving-frame wave operator, pump dependence, boundary conditions and
 3. Pin the relevant dated Reyes source and matching Lean declaration; explicitly map variables, units, domains and assumptions. Never assume the bridge conclusion.
 4. Independently test nonvacuity, counterexamples, dependencies and axioms, and run the Trojan Horse semantic audit at a reviewed pinned revision.
 5. Classify as structural correspondence, implication, equivalence, strict generalization, incompatible or inconclusive; empirical/chronological evidence and documented adoption belong to separate fields.
+
+## Implementation pass 2026-12-11
+
+Source review: publisher text indexed; full operator not retrieved.
+
+Moving potential identity and relative velocity formula only; leakage, spectrum and time-bandwidth claims unresolved.
+
+New theorem roots (build pending):
+- `External.Photonics.TimeCavity.potential_comoving`
+- `External.Photonics.TimeCavity.relative_motion`
+
+The source/principal-result fidelity gate remains open. No adoption is established.

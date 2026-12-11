@@ -20,3 +20,14 @@ Extract state and update taxonomy; compare safety preservation across trajectori
 3. Pin the relevant dated Reyes source and matching Lean declaration; explicitly map variables, units, domains and assumptions. Never assume the bridge conclusion.
 4. Independently test nonvacuity, counterexamples, dependencies and axioms, and run the Trojan Horse semantic audit at a reviewed pinned revision.
 5. Classify as structural correspondence, implication, equivalence, strict generalization, incompatible or inconclusive; empirical/chronological evidence and documented adoption belong to separate fields.
+
+## Implementation pass 2026-12-11
+
+Source review: abstract matched.
+
+If a recursively evolved state loses a property, global one-step preservation is false. Taxonomy and evaluation data unresolved.
+
+New theorem roots (build pending):
+- `RCA.External.Dynamics.EvolutionarySafety.loss_refutes_global_preservation`
+
+The source/principal-result fidelity gate remains open. No adoption is established.

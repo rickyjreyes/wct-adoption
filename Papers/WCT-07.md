@@ -20,3 +20,18 @@ Formalize equal singlet/doublet norms in the explicitly assumed rank-one branch 
 3. Pin the relevant dated Reyes source and matching Lean declaration; explicitly map variables, units, domains and assumptions. Never assume the bridge conclusion.
 4. Independently test nonvacuity, counterexamples, dependencies and axioms, and run the Trojan Horse semantic audit at a reviewed pinned revision.
 5. Classify as structural correspondence, implication, equivalence, strict generalization, incompatible or inconclusive; empirical/chronological evidence and documented adoption belong to separate fields.
+
+## Implementation pass 2026-12-11
+
+Source review: arXiv v1 section IV eqs. 18–31 retrieved.
+
+C3 sample sums and squared sums in Cartesian coordinates; branch-real determinant zero implies signed-root quotient. Positive physical branch remains an additional condition. R14 algebraic equivalence; both mechanisms and orientation matching unresolved.
+
+New theorem roots (build pending):
+- `External.Mass.CompactCycleKoide.sample_sum`
+- `External.Mass.CompactCycleKoide.sample_squared_sum`
+- `External.Mass.CompactCycleKoide.coherent_samples_equal_norms`
+- `External.Mass.CompactCycleKoide.coherent_koide_ratio`
+- `External.Mass.CompactCycleKoide.coherent_sector_nonempty`
+
+The source/principal-result fidelity gate remains open. No adoption is established.

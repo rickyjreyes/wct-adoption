@@ -20,3 +20,16 @@ Extract formal No Persistent Worm Propagation theorem and its temporal threat mo
 3. Pin the relevant dated Reyes source and matching Lean declaration; explicitly map variables, units, domains and assumptions. Never assume the bridge conclusion.
 4. Independently test nonvacuity, counterexamples, dependencies and axioms, and run the Trojan Horse semantic audit at a reviewed pinned revision.
 5. Classify as structural correspondence, implication, equivalence, strict generalization, incompatible or inconclusive; empirical/chronological evidence and documented adoption belong to separate fields.
+
+## Implementation pass 2026-12-11
+
+Source review: arXiv v1 accessed; theorem target identified.
+
+Defensive taint persistence over traces and high-risk denial under an explicit simplified latch model. Full RTW-A theorem and threat model not yet transported.
+
+New theorem roots (build pending):
+- `RCA.External.Propagation.AutonomousWorms.taint_persists`
+- `RCA.External.Propagation.AutonomousWorms.high_risk_denied_after_untrusted_read`
+- `RCA.External.Propagation.AutonomousWorms.taint_survives_trace`
+
+The source/principal-result fidelity gate remains open. No adoption is established.

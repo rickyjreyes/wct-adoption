@@ -7,4 +7,28 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
       - uses: leanprover/lean-action@v1
+      - name: Explicit theorem-root axiom audit
+        run: |
+          set -o pipefail
+          lake env lean SemanticAudit/Contracts.lean | tee "$RUNNER_TEMP/axioms.txt"
+          python3 SemanticAudit/check_axioms.py "$RUNNER_TEMP/axioms.txt"
+      - uses: actions/checkout@v4
+        with:
+          repository: rickyjreyes/lean4-trojan-horse
+          ref: c3426e04831e74cefefba93891e2b04d83fb637c
+          path: .trojan-checker
+          persist-credentials: false
+      - name: Pinned Trojan Horse source integrity screening
+        run: |
+          python3 .trojan-checker/integrity_lint.py . "$GITHUB_SHA" "$RUNNER_TEMP/trojan" --repository rickyjreyes/wct-adoption
+          python3 .trojan-checker/validate_scan.py . "$GITHUB_SHA" "$RUNNER_TEMP/trojan" --repository rickyjreyes/wct-adoption
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: proof-audit
+          path: |
+            ${{ runner.temp }}/axioms.txt
+            ${{ runner.temp }}/trojan
