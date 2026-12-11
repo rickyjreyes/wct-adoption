@@ -88,14 +88,46 @@ This transfers the algebraic identity on the explicitly positive branch. -/
 noncomputable def physicalMassRatio (x y z : ℝ) : ℝ :=
     (x^2+y^2+z^2)/(Real.sqrt (x^2)+Real.sqrt (y^2)+Real.sqrt (z^2))^2
 
+/-- Assumption-eliminated form: nonnegative samples suffice (strict positivity
+is not needed); `s ≠ 0` is still required for a nonzero denominator. -/
+theorem coherent_nonneg_physical_ratio (s u v : ℝ) (hs : s ≠ 0)
+    (hdet : coherentDet s u v = 0)
+    (hx : 0 ≤ sample0 s u) (hy : 0 ≤ sample1 s u v) (hz : 0 ≤ sample2 s u v) :
+    physicalMassRatio (sample0 s u) (sample1 s u v) (sample2 s u v) = 2/3 := by
+  unfold physicalMassRatio
+  rw [Real.sqrt_sq hx, Real.sqrt_sq hy, Real.sqrt_sq hz]
+  exact coherent_koide_ratio s u v hs hdet
+
 theorem coherent_positive_physical_ratio (s u v : ℝ) (hs : s ≠ 0)
     (hdet : coherentDet s u v = 0)
     (hx : 0 < sample0 s u) (hy : 0 < sample1 s u v) (hz : 0 < sample2 s u v) :
-    physicalMassRatio (sample0 s u) (sample1 s u v) (sample2 s u v) = 2/3 := by
-  unfold physicalMassRatio
-  rw [Real.sqrt_sq hx.le, Real.sqrt_sq hy.le, Real.sqrt_sq hz.le]
-  exact coherent_koide_ratio s u v hs hdet
+    physicalMassRatio (sample0 s u) (sample1 s u v) (sample2 s u v) = 2/3 :=
+  coherent_nonneg_physical_ratio s u v hs hdet hx.le hy.le hz.le
 
+/-- The sign condition cannot be dropped entirely: a coherent triple with a
+negative sample has physical (principal-root) ratio different from `2/3`. -/
+theorem physical_ratio_needs_sign :
+    coherentDet 1 (-(Real.sqrt 2)/2) 0 = 0 ∧ sample0 1 (-(Real.sqrt 2)/2) < 0 ∧
+      physicalMassRatio (sample0 1 (-(Real.sqrt 2)/2)) (sample1 1 (-(Real.sqrt 2)/2) 0)
+        (sample2 1 (-(Real.sqrt 2)/2) 0) ≠ 2/3 := by
+  have h2 : Real.sqrt 2 ^ 2 = 2 := Real.sq_sqrt (by norm_num)
+  have hlt : 1 < Real.sqrt 2 := by nlinarith [Real.sqrt_nonneg 2]
+  have hle : Real.sqrt 2 < 2 := by nlinarith [Real.sqrt_nonneg 2]
+  refine ⟨?_, ?_, ?_⟩
+  · unfold coherentDet; linear_combination (1/4) * h2
+  · unfold sample0; linarith
+  · unfold physicalMassRatio sample0 sample1 sample2
+    simp only [mul_zero, sub_zero, add_zero]
+    have e0 : Real.sqrt ((1 + 2*(-(Real.sqrt 2)/2))^2) = Real.sqrt 2 - 1 := by
+      rw [Real.sqrt_sq_eq_abs, abs_of_neg (by linarith)]; ring
+    have e1 : Real.sqrt ((1 - -(Real.sqrt 2)/2)^2) = 1 + Real.sqrt 2/2 := by
+      rw [Real.sqrt_sq (by linarith)]; ring
+    rw [e0, e1]
+    intro h
+    have hden : (Real.sqrt 2 - 1 + (1 + Real.sqrt 2/2) + (1 + Real.sqrt 2/2))^2 ≠ 0 := by
+      positivity
+    rw [div_eq_iff hden] at h
+    nlinarith [h2, hlt]
 
 /-! ## Exact classification of the coherent sector
 

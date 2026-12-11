@@ -79,7 +79,7 @@ theorem kinetic_le (L : ℕ) :
       have : ((L:ℤ) + 1 - (-(L:ℤ)-1)).toNat = 2*L+2 := by omega
       rw [this]; push_cast; ring
 
-theorem tent_ge (L R : ℕ) (hRL : R ≤ L) (n : ℤ) (hn : n ∈ Finset.Icc (-(R:ℤ)) R) :
+theorem tent_ge (L R : ℕ) (n : ℤ) (hn : n ∈ Finset.Icc (-(R:ℤ)) R) :
     (L:ℝ) - R ≤ tent L n := by
   unfold tent
   rw [Finset.mem_Icc] at hn
@@ -110,7 +110,7 @@ theorem weak_coupling_bound_state (V : ℤ → ℝ) (R : ℕ)
     rw [hS, Finset.mul_sum]
     apply Finset.sum_le_sum
     intro n hn
-    have hge := tent_ge (R+k) R (by omega) n hn
+    have hge := tent_ge (R+k) R n hn
     push_cast at hge
     have hk0 : (0:ℝ) ≤ k := by positivity
     have : (k:ℝ)^2 ≤ (tent (R+k) n)^2 := by
