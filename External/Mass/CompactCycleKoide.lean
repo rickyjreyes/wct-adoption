@@ -4,6 +4,7 @@ import Mathlib
 Source: https://doi.org/10.48550/arXiv.2605.10245
 Partial formalization. Claims and limitations are recorded in the dossier; not a full reproduction or evidence of adoption.
 See Papers/WCT-07.md for the exact research obligation.
+Fourth pass (source-verified, arXiv 2605.10245v2): Secs. VI–IX (Green sum, determinant anisotropy, angle selection, τ test) are in `CompactCycleKoideSource`.
 -/
 
 namespace External.Mass.CompactCycleKoide

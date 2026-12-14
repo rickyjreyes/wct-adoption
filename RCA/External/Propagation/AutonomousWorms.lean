@@ -4,6 +4,7 @@ import Mathlib
 Source: https://doi.org/10.48550/arXiv.2605.02812
 Partial formalization. Claims and limitations are recorded in the dossier; not a full reproduction or evidence of adoption.
 See Papers/RCA-02.md for the exact research obligation.
+Fourth pass (source-verified, arXiv 2605.02812v1 Sec. 5): the RTW-A runtime monitor, Theorem 1 and its counterexamples are in `AutonomousWormsSource`.
 -/
 
 namespace RCA.External.Propagation.AutonomousWorms

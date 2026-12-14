@@ -65,3 +65,13 @@ New theorem roots:
 - `RCA.External.Dynamics.CollectiveConformity.biased_fixed_point_exists`
 
 Derivations: [second-pass manuscript](SecondPass.md). Full-text access to the external source was unavailable in this pass (host not reachable); the source-fidelity gate remains open.
+
+## Fourth pass 2026-12-14: source verification
+
+- Source text: arXiv 2605.10721v1 Methods E, G.
+- Classification: SV; IND.
+- Verified: `CollectiveConformitySource`: F′, spinodal conditions, h = artanh(m)/β − m, eq. (5) with sign (`eq5`), attainment, population identity, eq. (6), tipping condition.
+- Findings: None (eq. (5) is correct as printed, including its sign).
+- Unresolved: Saddle-node non-degeneracy, finite-N dynamics, fits.
+
+Details and the completion matrix: [SourceVerification.md](SourceVerification.md).

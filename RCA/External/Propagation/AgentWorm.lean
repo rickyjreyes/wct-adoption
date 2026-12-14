@@ -5,6 +5,7 @@ import Mathlib
 Source: https://doi.org/10.48550/arXiv.2603.15727
 Partial formalization. Claims and limitations are recorded in the dossier; not a full reproduction or evidence of adoption.
 See Papers/RCA-06.md for the exact research obligation.
+Fourth pass (source arXiv 2603.15727v2, titled ClawWorm): the source has no equations. The reachability model here is Algorithm 1, Phase III, idealised with certain per-hop success, whereas the source reports a 64.5 % aggregate ASR. Reduced model.
 -/
 
 namespace RCA.External.Propagation.AgentWorm

@@ -60,3 +60,13 @@ New theorem roots:
 - `External.Authentication.RawCurveFingerprints.mahalanobis_diagonal`
 
 Derivations: [second-pass manuscript](SecondPass.md). Full-text access to the external source was unavailable in this pass (host not reachable); the source-fidelity gate remains open.
+
+## Fourth pass 2026-12-14: source verification
+
+- Source text: arXiv 2606.11644v1 (arXiv dataset mirror).
+- Classification: SV for App. C; RM for the older module; IND from WCT.
+- Verified: `RawCurveFingerprintsSource`: whitening identity, confidence score sign, App. C-A exact expectation for any mean-0, covariance-σ²I noise (`expected_quadratic`), App. C-B derivative, monotonicity cases and limit, device numbers (`critical_287`).
+- Findings: Notation: D_M is square-rooted in the main text but squared in App. C. E[R] ≈ √E[R²] is an approximation (an upper bound by Jensen).
+- Unresolved: Ledoit–Wolf, PCA, chi-square thresholds, data experiments.
+
+Details and the completion matrix: [SourceVerification.md](SourceVerification.md).

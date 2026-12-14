@@ -52,3 +52,13 @@ Source: abstract-level description ([arXiv 2606.05976](https://arxiv.org/abs/260
 - `role_dependent_gap`: nondegeneracy witness.
 - `no_uniform_best_role`, with necessity witness `uniform_best_without_reversal`: the reported reversal (memory best on math, user best on logic) means no single relabeling is uniformly best.
 - Relationship to RCA: RCA's observation theorem is about report channels, not source labels. **Independent; no bridge claimed.**
+
+## Fourth pass 2026-12-14: source verification
+
+- Source text: arXiv 2606.05976v1/v2 (v2 title and authors match the supplied entry).
+- Classification: Table 2 arithmetic verified; RM role-gap model.
+- Verified: `SelfCorrectionSource`: n = 30 grid, rate bounds, 10 of 12 significant, 23.3–93.3 pp range.
+- Findings: None.
+- Unresolved: p-values need per-task data.
+
+Details and the completion matrix: [SourceVerification.md](SourceVerification.md).

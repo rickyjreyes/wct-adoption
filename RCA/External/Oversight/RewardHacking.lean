@@ -4,6 +4,7 @@ import Mathlib
 Source: https://doi.org/10.48550/arXiv.2609.28614
 Partial formalization. Claims and limitations are recorded in the dossier; not a full reproduction or evidence of adoption.
 See Papers/RCA-04.md for the exact research obligation.
+Fourth pass (source-verified, arXiv 2609.28614v1 App. E): Propositions 1–4 are in `RewardHackingSource`; Proposition 4 is false as stated.
 -/
 
 namespace RCA.External.Oversight.RewardHacking

@@ -60,3 +60,13 @@ New theorem roots:
 - `RCA.External.Propagation.AutonomousWorms.rtw_rejects_iff_write_before_read`
 
 Derivations: [second-pass manuscript](SecondPass.md). Full-text access to the external source was unavailable in this pass (host not reachable); the source-fidelity gate remains open.
+
+## Fourth pass 2026-12-14: source verification
+
+- Source text: arXiv 2605.02812v1 Sec. 5.
+- Classification: SV\* (two counterexamples); CB `LatchRTW` (reset-free fragment).
+- Verified: `AutonomousWormsSource`: RTW-A monitor; Theorem 1 in causal form for declassification-free traces (`theorem1_reset_free`).
+- Findings: The literal invariant fails with declassification (`declassify_violates`). The dynamic rule does not enforce the static RTW constraint (`dynamic_rule_not_rtw`). The kernel's reset escape (`LatchRTW`) has an RTW-A analogue in declassification.
+- Unresolved: Hitting-set formulation; a bridge for the full RTW-A monitor.
+
+Details and the completion matrix: [SourceVerification.md](SourceVerification.md).

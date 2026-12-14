@@ -52,3 +52,13 @@ New theorem roots:
 - `External.Curvature.QuantumWires.weak_coupling_bound_state`
 
 Derivations: [second-pass manuscript](SecondPass.md). Full-text access to the external source was unavailable in this pass (host not reachable); the source-fidelity gate remains open.
+
+## Fourth pass 2026-12-14: source verification
+
+- Source text: arXiv 2604.01856v1 (published version not compared).
+- Classification: SV\* (admissibility claim false); IND.
+- Verified: `QuantumWiresSource`: eq. (15) units, eq. (25) ⇔ total turning, odd-part analysis.
+- Findings: For α = 1/2 the eq. (27)/(28) regularisation is not admissible: the printed U_ε is discontinuous, and the odd-part gap diverges pointwise.
+- Unresolved: The final L² step (standard measure theory) is not formalised.
+
+Details and the completion matrix: [SourceVerification.md](SourceVerification.md).

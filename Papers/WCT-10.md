@@ -51,3 +51,13 @@ New theorem roots:
 - `External.Photonics.KGapSolitons.idler_unbounded`
 
 Derivations: [second-pass manuscript](SecondPass.md). Full-text access to the external source was unavailable in this pass (host not reachable); the source-fidelity gate remains open.
+
+## Fourth pass 2026-12-14: source verification
+
+- Source text: arXiv 2607.07340v1.
+- Classification: SV\* (three corrections); RM older module (proved equal to the M14–15 centre quadrature); IND.
+- Verified: `KGapSolitonsSource`: eq. (2) → (3) averaging, eq. (4) rescaling, M13–M17, M19, M20, M22, Q conservation.
+- Findings: The ramp coefficient is δ₀γ/8, not δ₀γ/2. "∝ e^r" is false. M21's 75 % is not the standard threshold-detector HOM model (`m21_not_standard_threshold_model`).
+- Unresolved: Airy asymptotics (5), (6), FDTD, soliton dynamics.
+
+Details and the completion matrix: [SourceVerification.md](SourceVerification.md).

@@ -56,3 +56,13 @@ Source: abstract-level description ([arXiv 2609.28614](https://arxiv.org/abs/260
 - `full_trace_review_exact` (nondegeneracy): with an injective, full-trace observation, exact review exists.
 - `undetected_rate_factorizes`: 33/677 = (505/677)(33/505) ≈ 4.87%, the unconditional undetected-hack rate under explicit permission.
 - Relationship to RCA: `Bridges.ObservationRCA.no_exact_unconstrained_report_detector` is the special case where the artifact is an unconstrained report. Wavelock's observation theorem (reports hide any deviation) is a collision instance. **Specialisation (RCA ⊂ factorisation theorem), model-level only; no empirical equivalence.**
+
+## Fourth pass 2026-12-14: source verification
+
+- Source text: arXiv 2609.28614v1 App. E.
+- Classification: SV\* (Prop. 4 false); App. E is IND from RCA. The reduced artifact-review layer keeps its model-level specialisation `ObservationRCA`.
+- Verified: `RewardHackingSource`: eq. (1) as the FOC, Prop. 1 (strengthened: any maximisers, no convexity), Props. 2, 3, strict Prop. 4.
+- Findings: Prop. 1's proof ("φ′ invertible") is invalid under Assumption 2. Prop. 4 is false for the linear frontier (`prop4_counterexample`).
+- Unresolved: Corollary 1 (qualitative).
+
+Details and the completion matrix: [SourceVerification.md](SourceVerification.md).

@@ -4,6 +4,7 @@ import Mathlib
 Source: https://doi.org/10.48550/arXiv.2607.07340
 Partial formalization. Claims and limitations are recorded in the dossier; not a full reproduction or evidence of adoption.
 See Papers/WCT-10.md for the exact research obligation.
+Fourth pass (source-verified, arXiv 2607.07340v1): the pair model here is exactly the centre quadrature of Methods M14–M15 at Δ = 0 (`KGapSolitonsSource.reduced_model_is_centre_quadrature`). The source's eqs. (2)–(8) and M13–M22 are checked in `KGapSolitonsSource`.
 -/
 
 namespace External.Photonics.KGapSolitons

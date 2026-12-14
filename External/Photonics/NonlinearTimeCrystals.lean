@@ -4,6 +4,7 @@ import Mathlib
 Source: https://doi.org/10.48550/arXiv.2608.13743
 Partial formalization. Claims and limitations are recorded in the dossier; not a full reproduction or evidence of adoption.
 See Papers/WCT-09.md for the exact research obligation.
+Fourth pass (source-verified, arXiv 2608.13743v1): the source's reduction chain eqs. (6)–(16) is in `NonlinearTimeCrystalsSource`; the averaged-tongue results here are reduced models.
 -/
 
 namespace External.Photonics.NonlinearTimeCrystals

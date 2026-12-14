@@ -53,3 +53,13 @@ New theorem roots:
 - `External.Topology.GiantVortices.no_ground_winding_of_neg`
 
 Derivations: [second-pass manuscript](SecondPass.md). Full-text access to the external source was unavailable in this pass (host not reachable); the source-fidelity gate remains open.
+
+## Fourth pass 2026-12-14: source verification
+
+- Source text: arXiv 2607.19840v1.
+- Classification: SV\* (eq. 16 corrected); RM `sectorEnergy`; CB `LockingWinding` under Σσ = πb/a.
+- Verified: `GiantVorticesSource`: eqs. (11)–(14), eq. (12) as the exact first variation, eq. (13) root branch, eq. (14) turning points, eq. (16).
+- Findings: Eq. (16): only "+" gives R*² > 0 for 0 ≤ Ω < 1, ν ≠ 0 (`eq16_unique_positive_branch`).
+- Unresolved: GP dynamics, normalisation (15), Bogoliubov eqs. (18)–(29).
+
+Details and the completion matrix: [SourceVerification.md](SourceVerification.md).

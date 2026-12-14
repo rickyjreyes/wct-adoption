@@ -68,3 +68,13 @@ New theorem roots:
 - `External.Mass.CompactCycleKoide.physical_ratio_needs_sign`
 
 Derivations: [second-pass manuscript](SecondPass.md). Full-text access to the external source was unavailable in this pass (host not reachable); the source-fidelity gate remains open.
+
+## Fourth pass 2026-12-14: source verification
+
+- Source text: arXiv 2605.10245v1, v2.
+- Classification: SV; CB Koide-cone layer (R14); IND Green/selection layer.
+- Verified: `CompactCycleKoideSource`: eq. (39) link factor, eq. (41) stationary value, eq. (43) Green sum 2π²/9, γ = 2λ_B/9, eq. (58) determinant, eqs. (61)–(63) selection.
+- Findings: λ_B is free (`lambda_reaches_every_angle`), and −2/9 ⇔ λ_B = 1. The minimum is 3-fold degenerate (`orientation_min_degenerate`). The τ test is Koide-only (`trig_masses_on_cone`). Table I is reproduced numerically (mpmath).
+- Unresolved: A microscopic derivation of λ_B (open in the source itself).
+
+Details and the completion matrix: [SourceVerification.md](SourceVerification.md).

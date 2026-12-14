@@ -52,3 +52,13 @@ New theorem roots:
 - `External.Topology.WindingEngineering.acceleration_changes_winding`
 
 Derivations: [second-pass manuscript](SecondPass.md). Full-text access to the external source was unavailable in this pass (host not reachable); the source-fidelity gate remains open.
+
+## Fourth pass 2026-12-14: source verification
+
+- Source text: arXiv 2412.07101v1/v2; identification with the supplied DOI is probable, by content.
+- Classification: SV (probable source); RM older module; CB `WindingR25` (structural).
+- Verified: `WindingEngineeringSource`: eq. (2) GP profile, density zeros, phase jump −2 arctan(k/v), eq. (4) limits, eq. (3) winding step.
+- Findings: The older `grayJump` equals the source jump only mod 2π. The older theorem's net +1 agrees, but its mechanism differs (`background_carries_winding`).
+- Unresolved: 2D functional eq. (1), coupling, numerics; confirmation of the published version.
+
+Details and the completion matrix: [SourceVerification.md](SourceVerification.md).

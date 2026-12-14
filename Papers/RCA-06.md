@@ -55,3 +55,13 @@ New results in `RCA/External/Propagation/AgentWorm.lean` (reduced model):
 - `reported_trial_arithmetic`: 36 cells × 50 = 1,800 trials, and an ASR of 0.85 corresponds to 1,530 successes. The 1,800-trial and 3×3×4 breakdown is from a search snippet of the project page; 0.85 is confirmed on arXiv.
 - Not modelled: the reported semantic degradation of payloads over multiple hops.
 - Relationship to RCA: the Wavelock latch kernel's credential-bound transitions play the role of `authorized` edges. `guarded_messaging_contains` is the propagation analogue of RCA's credential requirement (`Bridges.LatchRTW.kernel_reset_needs_credential`). **Analogy, not a proved bridge.**
+
+## Fourth pass 2026-12-14: source verification
+
+- Source text: arXiv 2603.15727v1/v2 (title ClawWorm).
+- Classification: RM.
+- Verified: Algorithm 1 and the three-condition infection definition were read; there are no equations.
+- Findings: The reachability model equals Algorithm 1 Phase III only with certain per-hop success (the source's ASR is 64.5 %).
+- Unresolved: The source specifies no stochastic model.
+
+Details and the completion matrix: [SourceVerification.md](SourceVerification.md).

@@ -4,6 +4,7 @@ import Mathlib
 Source: https://doi.org/10.48550/arXiv.2609.31186
 Partial formalization. Claims and limitations are recorded in the dossier; not a full reproduction or evidence of adoption.
 See Papers/RCA-08.md for the exact research obligation.
+Fourth pass (source-verified, arXiv 2609.31186v2): the compounding-risk bounds here are a reduced model, not equations of the source. The source's eqs. (3) and (5) are in `EvolutionarySafetySource`.
 -/
 
 namespace RCA.External.Dynamics.EvolutionarySafety

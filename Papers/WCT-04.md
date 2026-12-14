@@ -45,3 +45,13 @@ Bridge Bridges.KoideTriangle: the 45° cone constraint is equivalent to R14's Q=
 Bridge/classification: scalar equivalence with R14 and WCT-07 (Bridges.KoideTriangle).
 
 Derivations: [second-pass manuscript](SecondPass.md). Full-text access to the external source was unavailable in this pass (host not reachable); the source-fidelity gate remains open.
+
+## Fourth pass 2026-12-14: source verification
+
+- Source text: not retrieved (Zenodo unreachable).
+- Classification: BLK; RM; CB R14 ⇔ reduced Koide statement.
+- Verified: none
+- Findings: none
+- Unresolved: Source text; the R14 equivalence concerns the reduced statement only.
+
+Details and the completion matrix: [SourceVerification.md](SourceVerification.md).

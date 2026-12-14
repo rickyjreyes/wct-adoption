@@ -53,3 +53,13 @@ New theorem roots:
 - `External.Photonics.TimeCavity.conversion_nonvacuous`
 
 Derivations: [second-pass manuscript](SecondPass.md). Full-text access to the external source was unavailable in this pass (host not reachable); the source-fidelity gate remains open.
+
+## Fourth pass 2026-12-14: source verification
+
+- Source text: not retrieved (publisher and preprint hosts unreachable).
+- Classification: BLK; RM only.
+- Verified: none
+- Findings: none
+- Unresolved: Full operator and principal result; nothing was transcribed and no equations were invented.
+
+Details and the completion matrix: [SourceVerification.md](SourceVerification.md).

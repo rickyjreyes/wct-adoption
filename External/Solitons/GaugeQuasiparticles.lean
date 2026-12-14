@@ -4,6 +4,7 @@ import Mathlib
 Source: https://doi.org/10.48550/arXiv.2607.29309
 Partial formalization. Claims and limitations are recorded in the dossier; not a full reproduction or evidence of adoption.
 See Papers/WCT-05.md for the exact research obligation.
+Fourth pass (source-verified, arXiv 2607.29309v1): `gaugeShift` (a momentum shift by g·density) is a reduced model and is not an equation of the source. The source's eqs. (2), (10)–(12), including the eq. (11) misprint, are in `D4NLSE`.
 -/
 
 namespace External.Solitons.GaugeQuasiparticles

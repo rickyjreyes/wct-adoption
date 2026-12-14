@@ -4,6 +4,7 @@ import Mathlib
 Source: https://doi.org/10.48550/arXiv.2606.05976
 Partial formalization. Claims and limitations are recorded in the dossier; not a full reproduction or evidence of adoption.
 See Papers/RCA-09.md for the exact research obligation.
+Fourth pass (source arXiv 2606.05976v2): the source is empirical; the Table 2 arithmetic is checked in `SelfCorrectionSource`.
 -/
 
 namespace RCA.External.Oversight.SelfCorrection

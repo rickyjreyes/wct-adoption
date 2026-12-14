@@ -50,3 +50,13 @@ New theorem roots:
 - `RCA.External.Dynamics.EvolutionarySafety.no_decay_without_uniform_risk`
 
 Derivations: [second-pass manuscript](SecondPass.md). Full-text access to the external source was unavailable in this pass (host not reachable); the source-fidelity gate remains open.
+
+## Fourth pass 2026-12-14: source verification
+
+- Source text: arXiv 2609.31186v1/v2.
+- Classification: SV for eqs. (3), (5); RM compounding model; candidate CB only.
+- Verified: `EvolutionarySafetySource`: eq. (3) telescoping, eq. (5) worked example (+0.10), shift invariance, Price form Δ_sel = Cov_q(w,r)/E_q w, sign theorems.
+- Findings: None.
+- Unresolved: Eq. (4) (the source gives no probabilistic model).
+
+Details and the completion matrix: [SourceVerification.md](SourceVerification.md).

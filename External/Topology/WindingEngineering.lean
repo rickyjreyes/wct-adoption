@@ -4,6 +4,7 @@ import Mathlib
 Source: https://doi.org/10.1103/l9b2-pt7r
 Partial formalization. Claims and limitations are recorded in the dossier; not a full reproduction or evidence of adoption.
 See Papers/WCT-06.md for the exact research obligation.
+Fourth pass (source arXiv 2412.07101v2, probable match by content): `grayJump u = 2 arccos u` agrees with the source phase jump only modulo 2π, and `acceleration_changes_winding` gets the right net count by a mechanism the source does not use. See `WindingEngineeringSource`.
 -/
 
 namespace External.Topology.WindingEngineering

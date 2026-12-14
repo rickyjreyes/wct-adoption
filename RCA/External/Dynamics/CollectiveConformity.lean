@@ -4,6 +4,7 @@ import Mathlib
 Source: https://doi.org/10.48550/arXiv.2605.10721
 Partial formalization. Claims and limitations are recorded in the dossier; not a full reproduction or evidence of adoption.
 See Papers/RCA-10.md for the exact research obligation.
+Fourth pass (source-verified, arXiv 2605.10721v1 Methods E, G): the spinodal line eq. (5) and tipping point eq. (6) are in `CollectiveConformitySource`.
 -/
 
 namespace RCA.External.Dynamics.CollectiveConformity

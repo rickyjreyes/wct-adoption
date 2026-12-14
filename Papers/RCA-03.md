@@ -41,3 +41,13 @@ Latest verified code: [CI run #11](https://github.com/rickyjreyes/wct-adoption/a
 ## Second pass 2026-12-11
 
 The source is an incident or disclosure report and states no mathematical theorem, model equation or quantitative law to formalise. The first-pass event-logic lemmas stand. Classification: non-mathematical source; WCT/RCA mathematical correspondence inconclusive by construction. No adoption is inferred.
+
+## Fourth pass 2026-12-14: source verification
+
+- Source text: official report (earlier pass).
+- Classification: RM; no source mathematics.
+- Verified: none
+- Findings: none
+- Unresolved: None verifiable mathematically.
+
+Details and the completion matrix: [SourceVerification.md](SourceVerification.md).

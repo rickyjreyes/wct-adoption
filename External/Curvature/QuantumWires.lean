@@ -4,6 +4,7 @@ import Mathlib
 Source: https://doi.org/10.1103/rt1z-yf5j
 Partial formalization. Claims and limitations are recorded in the dossier; not a full reproduction or evidence of adoption.
 See Papers/WCT-08.md for the exact research obligation.
+Fourth pass (source-verified, arXiv 2604.01856v1): `smoothProxy κ = −κ²/4` is eq. (15) in units ħ²/2m = 1. The regularisation analysis (eq. (28) and Definition A.3) is in `QuantumWiresSource`.
 -/
 
 namespace External.Curvature.QuantumWires

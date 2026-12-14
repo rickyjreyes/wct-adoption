@@ -4,6 +4,7 @@ import Mathlib
 Source: https://doi.org/10.1038/s41467-026-77059-1
 Partial formalization. Claims and limitations are recorded in the dossier; not a full reproduction or evidence of adoption.
 See Papers/WCT-03.md for the exact research obligation.
+Fourth pass: the full source (doi:10.1038/s41467-026-77059-1) could not be retrieved, so this module remains a reduced model and is not source-verified.
 -/
 
 namespace External.Photonics.TimeCavity

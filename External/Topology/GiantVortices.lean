@@ -4,6 +4,7 @@ import Mathlib
 Source: https://doi.org/10.48550/arXiv.2607.19840
 Partial formalization. Claims and limitations are recorded in the dossier; not a full reproduction or evidence of adoption.
 See Papers/WCT-02.md for the exact research obligation.
+Fourth pass (source-verified, arXiv 2607.19840v1): `sectorEnergy a w² − b w` is a reduced winding-selection model, not an equation of the source; the source's Thomas–Fermi layer eqs. (11)–(16), including the eq. (16) sign correction, is in `GiantVorticesSource`.
 -/
 
 namespace External.Topology.GiantVortices

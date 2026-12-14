@@ -4,6 +4,7 @@ import Mathlib
 Source: https://doi.org/10.5281/zenodo.21195612
 Partial formalization. Claims and limitations are recorded in the dossier; not a full reproduction or evidence of adoption.
 See Papers/WCT-04.md for the exact research obligation.
+Fourth pass: the source (doi:10.5281/zenodo.21195612) could not be retrieved, so this module remains a reduced model and is not source-verified.
 -/
 
 namespace External.Mass.VortonKoide

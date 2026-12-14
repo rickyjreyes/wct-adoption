@@ -4,6 +4,7 @@ import Mathlib
 Source: https://doi.org/10.48550/arXiv.2606.11644
 Partial formalization. Claims and limitations are recorded in the dossier; not a full reproduction or evidence of adoption.
 See Papers/WCT-01.md for the exact research obligation.
+Fourth pass (source-verified, arXiv 2606.11644v1): these are reduced statistics (scalar and full-covariance Mahalanobis). The source's own formulas (whitening, confidence score, App. C-A expectation, App. C-B monotonicity and device numbers) are in `RawCurveFingerprintsSource`.
 -/
 
 namespace External.Authentication.RawCurveFingerprints

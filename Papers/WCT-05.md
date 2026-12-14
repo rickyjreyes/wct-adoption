@@ -57,3 +57,13 @@ Source: abstract-level description only ([arXiv 2607.29309](https://arxiv.org/ab
 - Necessity: `stability_needs_hopping` (J = 0), `lower_bound_needs_nonneg_hopping`, `ground_unique_needs_hopping`.
 - Not formalised: density-dependent corrections to the fluctuation operator, the soliton profile, and the critical coupling. Abstract snippets give inconsistent values for the critical coupling, so no number is asserted.
 - Relationship to WCT: no WCT/Reyes statement contains a density-dependent gauge DNLS. The nearest WCT objects (E3–E4 winding locking) give a momentum-locking minimiser of the same cosine form: compare `locking_attained` with `planeWave_ground_momentum`. The analogy is formal only: **independent; no bridge claimed.**
+
+## Fourth pass 2026-12-14: source verification
+
+- Source text: arXiv 2607.29309v1.
+- Classification: SV\* (eq. 11 misprint); RM `gaugeShift`; IND.
+- Verified: `D4NLSE`: eq. (2), linearisation eq. (10), BdG ansatz, eq. (12) dispersion, threshold γ_I > JL/2.
+- Findings: The printed eq. (11) σ_y coefficient (4γ_I/L) sin k must be (4γ_I/L)(1 − cos k) (`printed_eq11_ne_derived`). The older `gaugeShift` is not a source equation.
+- Unresolved: Eq. (8) inhomogeneous BdG, phase diagram, dynamics.
+
+Details and the completion matrix: [SourceVerification.md](SourceVerification.md).

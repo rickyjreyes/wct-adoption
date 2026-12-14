@@ -62,3 +62,13 @@ New theorem roots:
 - `External.Photonics.NonlinearTimeCrystals.outside_bounded`
 
 Derivations: [second-pass manuscript](SecondPass.md). Full-text access to the external source was unavailable in this pass (host not reachable); the source-fidelity gate remains open.
+
+## Fourth pass 2026-12-14: source verification
+
+- Source text: arXiv 2608.13743v1.
+- Classification: SV; RM older module; IND.
+- Verified: `NonlinearTimeCrystalsSource`: the reduction chain eqs. (6)–(16), conserved H, fixed points, gap edges (7), (8), homoclinic level, eq. (16).
+- Findings: No error was found.
+- Unresolved: Averaging eq. (5) → (6), spatial model; eqs. (18)–(20) were checked numerically only.
+
+Details and the completion matrix: [SourceVerification.md](SourceVerification.md).
