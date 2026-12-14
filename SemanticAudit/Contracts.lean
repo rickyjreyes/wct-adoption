@@ -131,3 +131,58 @@ example (es : List RCA.External.Propagation.AutonomousWorms.CarrierEvent) :
 example (a b : ℝ) (ha : 0 < a) (w : ℤ) :
     (∀ m : ℤ, a*(w:ℝ)^2 - b*w ≤ a*(m:ℝ)^2 - b*m) ↔ |(w:ℝ) - b/(2*a)| ≤ 1/2 :=
   External.Topology.GiantVortices.ground_winding_iff a b ha w
+
+/-! ### Fourth pass: source-verified statements in standard notation
+
+Each `example` restates a source equation or a counterexample with the module's
+definitions unfolded, so that it can be compared with the paper directly. -/
+
+-- WCT-07, eq. (43): the C3 Green sum.
+example : HasSum (fun n : ℕ => (1 - Real.cos (2*Real.pi*n/3)) / (n:ℝ)^2) (2*Real.pi^2/9) :=
+  External.Mass.CompactCycleKoideSource.green_sum
+
+-- WCT-07, eqs. (42), (63): the selected angle is -2/9 exactly when λ_B = 1.
+example (lamB : ℝ) :
+    -(3*(lamB / Real.pi^2 * (2*Real.pi^2/9)))/3 = -2/9 ↔ lamB = 1 :=
+  External.Mass.CompactCycleKoideSource.minus_two_ninths_iff lamB
+
+-- RCA-10, eq. (5), with artanh written out.
+example (β h m : ℝ) (hβ : 1 < β) (hfix : m = Real.tanh (β*(m+h)))
+    (hcrit : β*(1 - m^2) = 1) :
+    |h| = Real.sqrt (1 - 1/β) -
+      ((1/2) * Real.log ((1 + Real.sqrt (1 - 1/β)) / (1 - Real.sqrt (1 - 1/β)))) / β :=
+  RCA.External.Dynamics.CollectiveConformitySource.eq5 hβ hfix hcrit
+
+-- RCA-04, Proposition 4 at the level of eq. (1): monotone (convex-frontier) marginal
+-- detectability and Assumption 3 do not imply a weakly lower chosen reward.
+example : ¬ ∀ (d0 d1 : ℝ → ℝ) (lam r0 r1 : ℝ), Monotone d1 → (∀ r, d0 r ≤ d1 r) →
+    0 < lam → lam * d0 r0 = 1 → lam * d1 r1 = 1 → r1 ≤ r0 := by
+  intro h
+  have := h (fun _ => 1) (fun _ => 1) 1 (1/4) (1/2) monotone_const (fun _ => le_refl _)
+    one_pos (by norm_num) (by norm_num)
+  norm_num at this
+
+-- RCA-04, Proposition 4 under strictly increasing marginal detectability.
+example (d0 d1 : ℝ → ℝ) (hd1 : StrictMono d1) (hA3 : ∀ r, d0 r ≤ d1 r)
+    (lam r0 r1 : ℝ) (hlam : 0 < lam) (h0 : lam * d0 r0 = 1) (h1 : lam * d1 r1 = 1) : r1 ≤ r0 :=
+  RCA.External.Oversight.RewardHackingSource.prop4_strict d0 d1 hd1 hA3 hlam h0 h1
+
+-- RCA-08, eq. (5): weight-proportional selection comonotone with risk has Δ_sel ≥ 0.
+example {n : ℕ} (q w r : Fin n → ℝ) (hq0 : ∀ k, 0 ≤ q k) (hq : ∑ k, q k = 1)
+    (hZ : 0 < ∑ k, q k * w k) (hco : ∀ k l, 0 ≤ (w k - w l) * (r k - r l)) :
+    0 ≤ ∑ k, (q k * w k / ∑ j, q j * w j) * r k - ∑ k, q k * r k :=
+  RCA.External.Dynamics.EvolutionarySafetySource.selection_shift_nonneg q w r hq0 hq hZ hco
+
+-- RCA-02: Theorem 1 (causal form) for every declassification-free trace.
+example (es : List RCA.External.Propagation.AutonomousWormsSource.Ev)
+    (st : RCA.External.Propagation.AutonomousWormsSource.St)
+    (h : RCA.External.Propagation.AutonomousWormsSource.Ev.declassify ∉ es) :
+    RCA.External.Propagation.AutonomousWormsSource.violates st es = false :=
+  RCA.External.Propagation.AutonomousWormsSource.theorem1_reset_free es st h
+
+-- RCA-02: the dynamic rule admits a trace that Definition 6 rejects.
+example : ¬ RCA.External.Propagation.AutonomousWorms.rtwAccept false
+    [RCA.External.Propagation.AutonomousWorms.CarrierEvent.write,
+     RCA.External.Propagation.AutonomousWorms.CarrierEvent.exposedRead] := by
+  rw [← RCA.External.Propagation.AutonomousWormsSource.overwrite_projection]
+  exact RCA.External.Propagation.AutonomousWormsSource.dynamic_rule_not_rtw
