@@ -557,16 +557,20 @@ theorem pair_number_not_O_exp_r (C : ℝ) : ∃ r : ℝ, 0 ≤ r ∧ C * Real.ex
   have hCu : C * u ≤ |C| * u := mul_le_mul_of_nonneg_right (le_abs_self C) hupos.le
   have e1 : ((u - 1)/2)^2 = 4*|C|^2 + 4*|C| + 1 := by rw [hu]; ring
   have e2 : |C| * u = 4*|C|^2 + 3*|C| := by rw [hu]; ring
-  linarith
+  calc C * u ≤ |C| * u := hCu
+    _ = 4*|C|^2 + 3*|C| := e2
+    _ < 4*|C|^2 + 4*|C| + 1 := by linarith
+    _ = ((u - 1)/2)^2 := e1.symm
+    _ ≤ ((u - u⁻¹)/2)^2 := hsq
 
 /-- The exact identity sinh² r = (e^{2r} − 2 + e^{−2r})/4: N grows as e^{2r}/4. -/
 theorem pair_number_exact (r : ℝ) :
     Real.sinh r ^ 2 = (Real.exp (2*r) - 2 + Real.exp (-(2*r)))/4 := by
   rw [Real.sinh_eq]
   have h1 : Real.exp (2*r) = Real.exp r ^ 2 := by
-    rw [← Real.exp_nat_mul]; congr 1; push_cast; ring
+    rw [← Real.exp_nat_mul]; congr 1; first | (push_cast; done) | (push_cast; ring)
   have h2 : Real.exp (-(2*r)) = Real.exp (-r) ^ 2 := by
-    rw [← Real.exp_nat_mul]; congr 1; push_cast; ring
+    rw [← Real.exp_nat_mul]; congr 1; first | (push_cast; done) | (push_cast; ring)
   have h3 : Real.exp r * Real.exp (-r) = 1 := by rw [← Real.exp_add]; simp
   rw [h1, h2]
   linear_combination (-1/2) * h3
