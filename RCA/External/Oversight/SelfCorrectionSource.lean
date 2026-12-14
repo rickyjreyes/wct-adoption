@@ -41,7 +41,7 @@ def table2 : List Row :=
 
 /-- A value in tenths of a point is a rounded multiple of `100/30`. -/
 def onGrid (v : Int) : Bool :=
-  (List.range 31).any fun k => decide ((3 * (v.natAbs : Int) - 1000 * (k : Int)).natAbs ≤ 15)
+  (List.range 31).any fun k => decide ((3 * (v.natAbs : Int) - 100 * (k : Int)).natAbs ≤ 1)
 
 theorem table2_on_grid :
     table2.all (fun r => r.lift.all onGrid && onGrid r.base) = true := by decide
