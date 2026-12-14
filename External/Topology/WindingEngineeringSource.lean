@@ -34,7 +34,7 @@ spin-soliton oscillation, the two-soliton protocol and all numerics. -/
 
 namespace External.Topology.WindingEngineeringSource
 
-open Real Filter Topology
+open Real Filter _root_.Topology
 
 /-- k = √(1 − v²). -/
 noncomputable def kk (v : ℝ) : ℝ := Real.sqrt (1 - v^2)

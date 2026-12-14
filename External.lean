@@ -1,4 +1,5 @@
 import External.Authentication.RawCurveFingerprints
+import External.Authentication.RawCurveFingerprintsSource
 import External.Topology.GiantVortices
 import External.Topology.GiantVorticesSource
 import External.Photonics.TimeCavity
