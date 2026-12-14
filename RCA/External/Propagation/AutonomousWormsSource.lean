@@ -36,6 +36,8 @@ evaluation.
 
 namespace RCA.External.Propagation.AutonomousWormsSource
 
+noncomputable section
+
 open RCA.External.Propagation.AutonomousWorms
 
 inductive Ev where
@@ -185,5 +187,7 @@ theorem dynamic_rule_not_rtw : ¬ rtwAccept false (proj 0 (run St.init traceOver
   simp [rtwAccept]
 
 theorem overwrite_not_causal : violates St.init traceOverwrite = false := by decide
+
+end
 
 end RCA.External.Propagation.AutonomousWormsSource

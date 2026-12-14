@@ -83,17 +83,17 @@ theorem prop2_evasion (φ : ℝ → ℝ) (hφ : StrictMono φ) : StrictAnti (fun
   fun a b h => by have := hφ h; dsimp only; linarith
 
 /-- Proposition 3: a pointwise lower frontier makes cheating at least as likely. -/
-theorem prop3_propensity (φ1 φ2 : ℝ → ℝ) (S : Set ℝ) {lam Rh : ℝ} (hλ : 0 ≤ lam)
+theorem prop3_propensity (φ1 φ2 : ℝ → ℝ) (S : Set ℝ) {lam Rh : ℝ} (hlam : 0 ≤ lam)
     (hle : ∀ r, φ1 r ≤ φ2 r) (hcheat2 : ∃ r ∈ S, Rh < U lam φ2 r) :
     ∃ r ∈ S, Rh < U lam φ1 r := by
   obtain ⟨r, hr, h⟩ := hcheat2
   refine ⟨r, hr, ?_⟩
   unfold U at h ⊢
-  nlinarith [mul_le_mul_of_nonneg_left (hle r) hλ]
+  nlinarith [mul_le_mul_of_nonneg_left (hle r) hlam]
 
 /-- Proposition 4 under strictly increasing marginal detectability of the updated estimate. -/
 theorem prop4_strict (d0 d1 : ℝ → ℝ) (hd1 : StrictMono d1) (hA3 : ∀ r, d0 r ≤ d1 r)
-    {lam r0 r1 : ℝ} (hλ : 0 < lam) (h0 : lam * d0 r0 = 1) (h1 : lam * d1 r1 = 1) : r1 ≤ r0 := by
+    {lam r0 r1 : ℝ} (hlam : 0 < lam) (h0 : lam * d0 r0 = 1) (h1 : lam * d1 r1 = 1) : r1 ≤ r0 := by
   by_contra hc
   push_neg at hc
   have := hd1 hc

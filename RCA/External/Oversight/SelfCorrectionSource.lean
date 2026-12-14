@@ -17,6 +17,8 @@ arithmetic of Table 2, transcribed below in tenths of a percentage point
 
 namespace RCA.External.Oversight.SelfCorrectionSource
 
+noncomputable section
+
 /-- One row of Table 2: lifts (tenths of pp), significance flags, baseline (tenths of %). -/
 structure Row where
   lift : List Int
@@ -59,5 +61,7 @@ theorem best_lift_range :
       ((table2.filter fun r => r.sig.any id).map bestSig).contains 233 = true ∧
       ((table2.filter fun r => r.sig.any id).map bestSig).contains 933 = true := by
   decide
+
+end
 
 end RCA.External.Oversight.SelfCorrectionSource
