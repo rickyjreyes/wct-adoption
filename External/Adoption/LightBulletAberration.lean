@@ -41,7 +41,10 @@ theorem transverse_flow_unitary (B S k t : ℝ) :
   rw [this, Complex.norm_exp_ofReal_mul_I]
 
 theorem pff_band_mode_grows (σ t : ℝ) (hσ : 0 < σ) (ht : 0 < t) : 1 < Real.exp (σ * t) :=
-  Real.one_lt_exp.2 (mul_pos hσ ht)
+  by
+  have hp := mul_pos hσ ht
+  have := Real.add_one_lt_exp hp.ne'
+  linarith
 
 theorem no_transverse_band_growth (B S : ℝ) :
     ¬ ∃ k t : ℝ, 1 < ‖exp (-I * ((B * k ^ 2 - S * k ^ 4 : ℝ) : ℂ) * t)‖ := by
