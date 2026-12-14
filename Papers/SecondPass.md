@@ -231,3 +231,7 @@ Full texts are still unreachable, so these are reduced models built from abstrac
 
 No adoption is established.
 
+
+## 12. Fourth pass: source verification
+
+The fourth pass compares each case with the full text of its source, and it supersedes the source-access caveat of §11. Several statements there are corrected for the source text: WCT-05 eq. (11) is misprinted, and RCA-04 Proposition 4 is false as stated. See [SourceVerification.md](SourceVerification.md) for the completion matrix, the corrections and the blocked cases (WCT-03, WCT-04).

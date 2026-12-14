@@ -270,10 +270,23 @@ checked in three ways:
 - **Trojan Horse scan.** The pinned scanner (c3426e04) is run with independent replay.
 
 The audit rejected one revision of this pass. Two computable definitions containing lambdas
-produced compiler `_elambda` auxiliaries, which the audit flags as axioms. Making those
-sections `noncomputable` resolved it, with no change to any statement.
+produced compiler `_elambda` auxiliaries, which the audit flags as axioms. Later revisions hit
+the same problem with Finset and List `_spec` auxiliaries. A `noncomputable section` did not
+help. Marking each such definition `noncomputable def` resolved it, with no change to any
+statement; `decide` still works through kernel reduction.
 
-Final receipt: see [STATUS](../STATUS.md).
+**Premise audit.** The pinned scan flagged 73 new "unmentioned premise" (E10) candidates in
+the source layers. Every one is consumed by a tactic (the build has no unused-variable
+warnings). Four premises in three theorems were stronger than necessary and have been
+weakened:
+- `prop4_strict` no longer needs λ>0;
+- `dsel_price` needs only Z≠0;
+- `total_magnetization` needs only N≠0 and N+Nₛ≠0.
+
+The rest are nondegeneracy conditions or the source's own domain hypotheses. For the
+per-premise adjudication, see [SemanticAudit/README](../SemanticAudit/README.md).
+
+Final receipt: [f76dd27](https://github.com/rickyjreyes/wct-adoption/commit/f76dd27117ae7607591da6518d8cc3094d5fb0c1), [CI run 49380914450](https://github.com/rickyjreyes/wct-adoption/actions/runs/49380914450). It audited 1094 project declarations (758 theorems: 498 new in this pass), with standard axioms only. The Trojan scan covered 55/55 tracked Lean files, 6,277 lines, with 0 errors, the independent replay passing and 98 E10 candidates, all adjudicated.
 
 **Non-vacuity of the new layer.**
 

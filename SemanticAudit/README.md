@@ -29,3 +29,50 @@ Run [#8](https://github.com/rickyjreyes/wct-adoption/actions/runs/48867363260) o
 - the Trojan Horse scan (42/42 files) with a passing independent replay.
 
 19 E10 candidates were adjudicated in [STATUS](../STATUS.md). The audit found three premises that were unnecessary or too strong. Each was weakened, and necessity counterexamples were added (`geometric_bound_needs_eps_le_one`, `idler_bounded_at_zero`, `physical_ratio_needs_sign`).
+
+## Fourth-pass receipt (source verification)
+
+The source-layer modules (`*Source.lean`, `D4NLSE.lean`) added 498 declarations. Receipt: [f76dd27](https://github.com/rickyjreyes/wct-adoption/commit/f76dd27117ae7607591da6518d8cc3094d5fb0c1), [CI run 49380914450](https://github.com/rickyjreyes/wct-adoption/actions/runs/49380914450) passed. It audited 1094 project declarations (758 theorems) with standard axioms only, and the Trojan scan covered 55/55 files, 6,277 lines, with 0 errors and replay passing. The pinned scan raised the E10 count from 27 to 100 at cf5ca0f; the 73 new candidates are in the source layers. After the weakenings below, the count is 98: the four dropped premises are gone, and the two new `≠ 0` premises of `total_magnetization` are flagged in turn. The CI log has no "unused variable" warning, so every flagged premise is consumed by a tactic (`field_simp`, `nlinarith`, `positivity`, `simp_all`, `convert`, or a term projection such as `hf.intervalIntegrable`). Adjudication, by kind:
+
+- **Removed or weakened (3 theorems, 4 premises).** Each premise was stronger than the proof needs, so it was dropped or weakened:
+  - `RewardHackingSource.prop4_strict`: `0 < λ` is dropped, since eq. (1), `λ·φ̂′ = 1`, already forces `λ ≠ 0`.
+  - `EvolutionarySafetySource.dsel_price`: `0 < Z` is weakened to `Z ≠ 0`. The sign results still assume `0 < Z` and need it, because flipping the sign of `Z` flips the sign of `Δ_sel`.
+  - `CollectiveConformitySource.total_magnetization`: `0 < N, 0 ≤ Nₛ` is weakened to `N ≠ 0, N + Nₛ ≠ 0`.
+- **Nondegeneracy (denominators that must be nonzero).** The identity fails or is undefined at 0 (Lean's `x/0 = 0` makes it false):
+  - `complete_square` κ, k;
+  - `polar_rho`/`polar_theta` u²+v²;
+  - `eq8_*_root` Δ;
+  - `homoclinic_level` a;
+  - `derived_dispersion_eq12`/`derived_stability_iff` J, L;
+  - `eq12_*` r;
+  - `eq16_quadratic` R;
+  - `positive_root_unique` / `eq16_minus_branch_negative` ν;
+  - `gHBT_large_delay` τc;
+  - `printed_eq11_unstable_below_threshold` γ_I.
+- **Source domain hypotheses (stated in the paper; the conclusion is false or undefined outside them).**
+  - Curve fit:
+    - `r2_strictMono`/`r2_strictAnti` c>0 (at c<0 the monotonicity reverses);
+    - `r2_tendsto` e>0.
+  - Quantum wires:
+    - `right_piece` α<1;
+    - `eq25_iff_total_turning` a<0<b (the interval orientation);
+    - `printed_Ueps_not_continuous` ε>0;
+    - `odd_part_gap_diverges` c>0.
+  - Koide and orientation:
+    - `orientation_min_iff` ρ,r>0 (at ρ=0 the potential is constant);
+    - `koide_quadratic_iff` x,y≥0 (needed for √ and for the cone root).
+  - Gap and threshold conditions:
+    - `kgap_iff` g>0;
+    - `m21_not_standard_threshold_model` sinh²r<1/8 (the regime the paper discusses);
+    - the time-crystal a>0, 0<Δ<2, 15Δ²≤9 bounds (the gap and the real-root conditions of eqs. 7–8, 15);
+    - `eq13`/`other_branch` coefG>0 and `eq16_*` Ω²<1 (sub-critical rotation);
+    - `kk_sq` v²≤1, `lift_neg`/`source_vs_grayJump_neg` v<0 (the branch);
+    - `tanh_artanh` |x|<1;
+    - `artanh_nonneg`, `tanh_bound` t≥0;
+    - `eq5` β>1 (the spinodal exists only above criticality; for β≤1 the √ argument is negative);
+    - `prop1_monotone` strict monotonicity of φ (the strict ordering fails for constant φ);
+    - `foc` interior point and derivative (Fermat's theorem);
+    - `contaminated_persists` e≠declassify, contaminated (declassify clears the flag, see `declassify_violates`).
+- **Scanner artefacts.** `gHBT_zero_eq_m19` "n : ℝ" is a lambda binder, not a premise. `cont_ii` hf is used by term projection.
+
+The `first | … | …` fallbacks that Lean reports as "never executed" (WindingEngineeringSource, KGapSolitonsSource, NonlinearTimeCrystals) are linter notes, not proof gaps.

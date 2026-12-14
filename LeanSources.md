@@ -1,4 +1,4 @@
-# All Lean source files (third pass, verified at 58b4cd0, CI run 49360678637; the RCA-06 header comment was edited afterwards)
+# All Lean source files (fourth pass, verified at f76dd27, CI run 49380914450)
 
 ## `Bridges.lean` (6 lines)
 
@@ -375,22 +375,30 @@ theorem zero_threshold_cannot_hide :
 end Counterexamples.AssumptionNecessity
 ```
 
-## `External.lean` (10 lines)
+## `External.lean` (18 lines)
 
 ```lean
 import External.Authentication.RawCurveFingerprints
+import External.Authentication.RawCurveFingerprintsSource
 import External.Topology.GiantVortices
+import External.Topology.GiantVorticesSource
 import External.Photonics.TimeCavity
 import External.Mass.VortonKoide
 import External.Solitons.GaugeQuasiparticles
+import External.Solitons.D4NLSE
 import External.Topology.WindingEngineering
+import External.Topology.WindingEngineeringSource
 import External.Mass.CompactCycleKoide
+import External.Mass.CompactCycleKoideSource
 import External.Curvature.QuantumWires
+import External.Curvature.QuantumWiresSource
 import External.Photonics.NonlinearTimeCrystals
+import External.Photonics.NonlinearTimeCrystalsSource
 import External.Photonics.KGapSolitons
+import External.Photonics.KGapSolitonsSource
 ```
 
-## `External/Authentication/RawCurveFingerprints.lean` (125 lines)
+## `External/Authentication/RawCurveFingerprints.lean` (126 lines)
 
 ```lean
 import Mathlib
@@ -399,6 +407,7 @@ import Mathlib
 Source: https://doi.org/10.48550/arXiv.2606.11644
 Partial formalization. Claims and limitations are recorded in the dossier; not a full reproduction or evidence of adoption.
 See Papers/WCT-01.md for the exact research obligation.
+Fourth pass (source-verified, arXiv 2606.11644v1): these are reduced statistics (scalar and full-covariance Mahalanobis). The source's own formulas (whitening, confidence score, App. C-A expectation, App. C-B monotonicity and device numbers) are in `RawCurveFingerprintsSource`.
 -/
 
 namespace External.Authentication.RawCurveFingerprints
@@ -520,7 +529,186 @@ theorem mahalanobis_diagonal (p μ x : Fin n → ℝ) (hp : ∀ i, p i ≠ 0) :
 end External.Authentication.RawCurveFingerprints
 ```
 
-## `External/Curvature/QuantumWires.lean` (129 lines)
+## `External/Authentication/RawCurveFingerprintsSource.lean` (174 lines)
+
+```lean
+import Mathlib
+import External.Authentication.RawCurveFingerprints
+
+/-! WCT-01 source layer: "Raw-Curve Quantum Fingerprints: A Mahalanobis Authentication
+Framework with Drift Early Warning and Adversarial Detection", arXiv:2606.11644v1
+(arXiv dataset mirror).
+
+Source mathematics checked here:
+* Section III / Appendix B: D_M(z, μ_c) = √((z − μ_c)ᵀ Σ̂_c⁻¹ (z − μ_c)); the main text writes
+  D_M with a square root, Appendix C writes D² for the quadratic form, and C_claimed uses the
+  square-rooted distances. The whitening identity (Σ⁻¹ = LᵀL ⇒ D² = ‖L(z − μ)‖²) is proved;
+* C_claimed = 1 − D_claimed/D_second, positive iff the claimed class is strictly nearest;
+* Appendix C-A: E[R²] = D²(0) + σ² tr(Σ⁻¹) for noise with mean 0 and covariance σ²I,
+  proved here for any probability space and any noise with those first two moments
+  (Gaussianity and symmetry of Σ⁻¹ are not needed for this identity);
+* Appendix C-B: d r²/d(σ²) = (bc − ad)/(c + dσ²)², with the three monotonicity cases,
+  and the large-noise limit r² → b/d;
+* the numerical statements for the three devices (Δ signs and the critical
+  D_c(0) ≈ 14.65 for TianYan-287).
+
+The step E[R] ≈ √E[R²] is an approximation (the paper gives the next Delta-method term
+−Var/(8 E[R²]^{3/2}), which is correct and makes √E[R²] an upper bound by Jensen); it is
+not formalised. Ledoit–Wolf estimation, PCA, data and attack experiments are not formalised. -/
+
+namespace External.Authentication.RawCurveFingerprintsSource
+
+open Matrix MeasureTheory Filter Topology
+
+variable {d : ℕ}
+
+/-! ### Whitening (Appendix B.1) -/
+
+theorem whitening (L : Matrix (Fin d) (Fin d) ℝ) (x : Fin d → ℝ) :
+    x ⬝ᵥ ((Lᵀ * L) *ᵥ x) = (L *ᵥ x) ⬝ᵥ (L *ᵥ x) := by
+  rw [← mulVec_mulVec, dotProduct_mulVec, vecMul_transpose]
+
+/-! ### The confidence score -/
+
+noncomputable def conf (Dc Ds : ℝ) : ℝ := 1 - Dc / Ds
+
+theorem conf_pos_iff (Dc Ds : ℝ) (hs : 0 < Ds) : 0 < conf Dc Ds ↔ Dc < Ds := by
+  unfold conf
+  rw [sub_pos, div_lt_one hs]
+
+/-! ### Appendix C-A: the exact expected squared distance -/
+
+theorem expected_quadratic {Ω : Type*} [MeasurableSpace Ω] (P : Measure Ω) [IsProbabilityMeasure P]
+    (A : Matrix (Fin d) (Fin d) ℝ) (u : Fin d → ℝ) (η : Ω → Fin d → ℝ) (σ : ℝ)
+    (h1 : ∀ i, Integrable (fun ω => η ω i) P)
+    (h2 : ∀ i j, Integrable (fun ω => η ω i * η ω j) P)
+    (hm : ∀ i, ∫ ω, η ω i ∂P = 0)
+    (hc : ∀ i j, ∫ ω, η ω i * η ω j ∂P = if i = j then σ^2 else 0) :
+    ∫ ω, (u + η ω) ⬝ᵥ (A *ᵥ (u + η ω)) ∂P = u ⬝ᵥ (A *ᵥ u) + σ^2 * A.trace := by
+  have expand : (fun ω => (u + η ω) ⬝ᵥ (A *ᵥ (u + η ω))) = fun ω => ∑ i, ∑ j,
+      (u i * A i j * u j + u i * A i j * η ω j + A i j * u j * η ω i + A i j * (η ω i * η ω j)) := by
+    funext ω
+    simp only [dotProduct, mulVec, Pi.add_apply, Finset.mul_sum]
+    exact Finset.sum_congr rfl (fun i _ => Finset.sum_congr rfl (fun j _ => by ring))
+  have I12 : ∀ i j, Integrable (fun ω => u i * A i j * u j + u i * A i j * η ω j) P :=
+    fun i j => (integrable_const _).add ((h1 j).const_mul _)
+  have I123 : ∀ i j, Integrable
+      (fun ω => u i * A i j * u j + u i * A i j * η ω j + A i j * u j * η ω i) P :=
+    fun i j => (I12 i j).add ((h1 i).const_mul _)
+  have I : ∀ i j, Integrable (fun ω => u i * A i j * u j + u i * A i j * η ω j
+      + A i j * u j * η ω i + A i j * (η ω i * η ω j)) P :=
+    fun i j => (I123 i j).add ((h2 i j).const_mul _)
+  have term : ∀ i j, ∫ ω, (u i * A i j * u j + u i * A i j * η ω j + A i j * u j * η ω i
+      + A i j * (η ω i * η ω j)) ∂P = u i * A i j * u j + A i j * (if i = j then σ^2 else 0) := by
+    intro i j
+    rw [integral_add (I123 i j) ((h2 i j).const_mul _), integral_add (I12 i j) ((h1 i).const_mul _),
+      integral_add (integrable_const _) ((h1 j).const_mul _), integral_const, integral_const_mul,
+      integral_const_mul, integral_const_mul, hm, hm, hc]
+    simp
+  rw [expand, integral_finset_sum _ (fun i _ => integrable_finset_sum _ (fun j _ => I i j))]
+  rw [Finset.sum_congr rfl (fun i _ => integral_finset_sum _ (fun j _ => I i j))]
+  rw [Finset.sum_congr rfl (fun i _ => Finset.sum_congr rfl (fun j _ => term i j))]
+  simp only [Finset.sum_add_distrib]
+  congr 1
+  · simp only [dotProduct, mulVec, Finset.mul_sum]
+    exact Finset.sum_congr rfl (fun i _ => Finset.sum_congr rfl (fun j _ => by ring))
+  · simp only [mul_ite, mul_zero, Finset.sum_ite_eq, Finset.mem_univ, if_true, Matrix.trace,
+      Matrix.diag, Finset.mul_sum]
+    exact Finset.sum_congr rfl (fun i _ => by ring)
+
+/-! ### Appendix C-B: monotonicity of r²(σ) = (a + bσ²)/(c + dσ²) in t = σ² -/
+
+noncomputable def r2 (a b c e t : ℝ) : ℝ := (a + b*t)/(c + e*t)
+
+theorem r2_hasDerivAt (a b c e t : ℝ) (h : c + e*t ≠ 0) :
+    HasDerivAt (r2 a b c e) ((b*c - a*e)/(c + e*t)^2) t := by
+  have hn : HasDerivAt (fun t => a + b*t) b t := by
+    simpa using ((hasDerivAt_id t).const_mul b).const_add a
+  have hd : HasDerivAt (fun t => c + e*t) e t := by
+    simpa using ((hasDerivAt_id t).const_mul e).const_add c
+  have := hn.div hd h
+  unfold r2
+  convert this using 1
+  ring
+
+theorem r2_strictMono (a b c e : ℝ) (hc : 0 < c) (he : 0 ≤ e) (hΔ : 0 < b*c - a*e) :
+    StrictMonoOn (r2 a b c e) (Set.Ici 0) := by
+  intro s hs t ht hst
+  have hs' : 0 < c + e*s := by have := mul_nonneg he (Set.mem_Ici.mp hs); linarith
+  have ht' : 0 < c + e*t := by have := mul_nonneg he (Set.mem_Ici.mp ht); linarith
+  have := External.Authentication.RawCurveFingerprints.variance_ratio_increases a b c e s t hs' ht' hΔ hst
+  simpa [r2, External.Authentication.RawCurveFingerprints.varianceRatio] using this
+
+theorem r2_strictAnti (a b c e : ℝ) (hc : 0 < c) (he : 0 ≤ e) (hΔ : b*c - a*e < 0) :
+    StrictAntiOn (r2 a b c e) (Set.Ici 0) := by
+  intro s hs t ht hst
+  have hs' : 0 < c + e*s := by have := mul_nonneg he (Set.mem_Ici.mp hs); linarith
+  have ht' : 0 < c + e*t := by have := mul_nonneg he (Set.mem_Ici.mp ht); linarith
+  unfold r2
+  rw [div_lt_div_iff₀ ht' hs']
+  have hp := mul_pos (neg_pos.mpr hΔ) (sub_pos.mpr hst)
+  nlinarith [hp]
+
+theorem r2_const (a b c e t : ℝ) (hc : c ≠ 0) (ht : c + e*t ≠ 0) (hΔ : b*c - a*e = 0) :
+    r2 a b c e t = a / c := by
+  unfold r2
+  rw [div_eq_div_iff ht hc]
+  linear_combination t * hΔ
+
+/-- Large-noise limit: r² → b/d, so Ĉ → 1 − √(b/d). -/
+theorem r2_tendsto (a b c e : ℝ) (he : 0 < e) :
+    Tendsto (r2 a b c e) atTop (𝓝 (b/e)) := by
+  have hinv : Tendsto (fun t : ℝ => t⁻¹) atTop (𝓝 0) := tendsto_inv_atTop_zero
+  have cb : Tendsto (fun _ : ℝ => b) atTop (𝓝 b) := tendsto_const_nhds
+  have ce : Tendsto (fun _ : ℝ => e) atTop (𝓝 e) := tendsto_const_nhds
+  have hnum := cb.add (hinv.const_mul a)
+  have hden := ce.add (hinv.const_mul c)
+  have h := hnum.div hden (by simpa using he.ne')
+  simp only [mul_zero, add_zero] at h
+  apply h.congr'
+  filter_upwards [eventually_gt_atTop 0] with t ht
+  have ht0 : t ≠ 0 := ht.ne'
+  simp only [Pi.div_apply]
+  unfold r2
+  rw [show b + a * t⁻¹ = (a + b*t)/t by first | (field_simp; done) | (field_simp; ring),
+    show e + c * t⁻¹ = (c + e*t)/t by first | (field_simp; done) | (field_simp; ring),
+    div_div_div_cancel_right₀ ht0]
+
+/-! ### The paper's numbers -/
+
+/-- TianYan-176: Δ = 52.11·419.0 − 49.7·26.68 > 0. -/
+theorem delta_176 : (0:ℝ) < 52.11 * 419.0 - 49.7 * 26.68 := by norm_num
+
+/-- LQMS-3: Δ = 36.88·1490 − 49.8·26.68 > 0. -/
+theorem delta_LQMS : (0:ℝ) < 36.88 * 1490 - 49.8 * 26.68 := by norm_num
+
+/-- TianYan-287: the critical self-distance √((26.68/52.11)·419.0) lies in (14.64, 14.66). -/
+theorem critical_287 :
+    14.64 < Real.sqrt (26.68 / 52.11 * 419.0) ∧ Real.sqrt (26.68 / 52.11 * 419.0) < 14.66 := by
+  constructor
+  · rw [show (14.64:ℝ) = Real.sqrt (14.64^2) from (Real.sqrt_sq (by norm_num)).symm]
+    exact Real.sqrt_lt_sqrt (by norm_num) (by norm_num)
+  · rw [show (14.66:ℝ) = Real.sqrt (14.66^2) from (Real.sqrt_sq (by norm_num)).symm]
+    exact Real.sqrt_lt_sqrt (by norm_num) (by norm_num)
+
+/-- TianYan-287's asymptotic confidence 1 − √(26.68/52.11) is positive, as the text states. -/
+theorem asymptote_287_pos : 0 < 1 - Real.sqrt (26.68 / 52.11) := by
+  have : Real.sqrt (26.68 / 52.11) < 1 := by
+    rw [Real.sqrt_lt' one_pos]; norm_num
+  linarith
+
+/-- TianYan-176's asymptotic confidence 1 − √(52.11/26.68) is negative: under the paper's
+approximation its predicted confidence eventually turns negative, consistent with the reported
+errors from σ = 2. -/
+theorem asymptote_176_neg : 1 - Real.sqrt (52.11 / 26.68) < 0 := by
+  have : 1 < Real.sqrt (52.11 / 26.68) := by
+    rw [Real.lt_sqrt zero_le_one]; norm_num
+  linarith
+
+end External.Authentication.RawCurveFingerprintsSource
+```
+
+## `External/Curvature/QuantumWires.lean` (130 lines)
 
 ```lean
 import Mathlib
@@ -529,6 +717,7 @@ import Mathlib
 Source: https://doi.org/10.1103/rt1z-yf5j
 Partial formalization. Claims and limitations are recorded in the dossier; not a full reproduction or evidence of adoption.
 See Papers/WCT-08.md for the exact research obligation.
+Fourth pass (source-verified, arXiv 2604.01856v1): `smoothProxy κ = −κ²/4` is eq. (15) in units ħ²/2m = 1. The regularisation analysis (eq. (28) and Definition A.3) is in `QuantumWiresSource`.
 -/
 
 namespace External.Curvature.QuantumWires
@@ -654,7 +843,208 @@ theorem weak_coupling_bound_state (V : ℤ → ℝ) (R : ℕ)
 end External.Curvature.QuantumWires
 ```
 
-## `External/Mass/CompactCycleKoide.lean` (285 lines)
+## `External/Curvature/QuantumWiresSource.lean` (196 lines)
+
+```lean
+import Mathlib
+
+/-! WCT-08 source layer: T. Bergmann, B. Schwager, J. Berakdar, "Curvature-induced
+bound states in quantum wires", arXiv:2604.01856v1 (PDF sha256 prefix dead9fe3;
+equations read from the rendered pages). Published as doi:10.1103/rt1z-yf5j
+(the published version could not be retrieved and is not compared).
+
+Units hbar²/(2m) = 1 throughout, so the geometric potential of eq. (15) is v = −κ²/4
+and the constant hbar²K²/(8m) of eqs. (26), (28) is c = K²/4.
+
+Source objects formalised here:
+* eq. (15): V_geo = −hbar²κ²/(8m) is (hbar²/2m)·(−κ²/4) (`eq15_units`);
+* eq. (25): K = (1−α)(π−θ)/(|a|^{1−α}+|b|^{1−α}) is exactly the total-turning
+  condition ∫_J K|s|^{−α} ds = π − θ (`eq25_iff_total_turning`);
+* eq. (28): the printed U_ε is discontinuous at s = 0 for ε ≠ 1
+  (`printed_Ueps_not_continuous`), so it is not the classical antiderivative that
+  Definition A.3 requires;
+* Definition A.3(ii) for the example α = 1/2: every classical antiderivative
+  u_ε of v_ε = −c/(|s|+ε) has odd part −2c(log(s+ε) − log ε)
+  (`antiderivative_odd_part`). Its difference from the odd part of
+  U_geo = −c·sgn(s)·log|s| + C (eq. 26) diverges to −∞ at every s > 0 as ε → 0
+  (`odd_part_gap_diverges`).
+
+Consequence (standard measure theory, not formalised here): L²(J) convergence
+u_ε → U_geo would give a.e. convergence along a subsequence at both s and −s, which
+contradicts the pointwise divergence. So the family (27)/(28) with α = 1/2 does not
+satisfy Definition A.3(ii), contrary to the text's "It is easily verified that this
+is an admissible regularization". The finite-part limit operator may still exist,
+but the paper's numerics, which use eq. (15) with κ_ε, do not approximate it in
+the sense of its Theorem A.2. -/
+
+namespace External.Curvature.QuantumWiresSource
+
+open Real intervalIntegral
+
+theorem eq15_units (hbar m κ : ℝ) :
+    hbar^2/(2*m) * (-(κ^2)/4) = -(hbar^2*κ^2)/(8*m) := by
+  ring
+
+/-- ∫₀^c s^{−α} ds = c^{1−α}/(1−α) for 0 < α < 1, c ≥ 0. -/
+theorem right_piece (K α c : ℝ) (hα1 : α < 1) (hc : 0 ≤ c) :
+    ∫ s in (0:ℝ)..c, K * |s|^(-α) = K * c^(1-α)/(1-α) := by
+  have hcongr : Set.EqOn (fun s : ℝ => K * |s|^(-α)) (fun s => K * s^(-α)) (Set.uIcc 0 c) := by
+    intro s hs
+    rw [Set.uIcc_of_le hc] at hs
+    simp only [abs_of_nonneg hs.1]
+  rw [integral_congr hcongr, intervalIntegral.integral_const_mul,
+    integral_rpow (Or.inl (by linarith))]
+  have h1 : -α + 1 = 1 - α := by ring
+  rw [h1, Real.zero_rpow (ne_of_gt (by linarith))]
+  ring
+
+/-- Total turning of the curve κ(s) = K|s|^{−α} over J = (a, b), with arc length
+measured from the singular point in both directions (eq. 24 convention). -/
+noncomputable def totalTurning (K α a b : ℝ) : ℝ :=
+  (∫ s in a..0, K * |s|^(-α)) + ∫ s in (0:ℝ)..b, K * |s|^(-α)
+
+theorem totalTurning_eq (K α a b : ℝ) (hα1 : α < 1) (ha : a ≤ 0) (hb : 0 ≤ b) :
+    totalTurning K α a b = K * (|a|^(1-α) + |b|^(1-α)) / (1 - α) := by
+  unfold totalTurning
+  have hleft : ∫ s in a..0, K * |s|^(-α) = ∫ s in (0:ℝ)..(-a), K * |s|^(-α) := by
+    have := intervalIntegral.integral_comp_neg (a := a) (b := 0) (fun s : ℝ => K * |s|^(-α))
+    simp only [abs_neg, neg_zero] at this
+    exact this
+  rw [hleft, right_piece K α (-a) hα1 (by linarith), right_piece K α b hα1 hb,
+    abs_of_nonpos ha, abs_of_nonneg hb]
+  ring
+
+/-- Eq. (25) is equivalent to the total-turning condition ∫ κ = π − θ. -/
+theorem eq25_iff_total_turning (K α a b θ : ℝ) (hα1 : α < 1)
+    (ha : a < 0) (hb : 0 < b) :
+    K = (1 - α)*(Real.pi - θ)/(|a|^(1-α) + |b|^(1-α)) ↔ totalTurning K α a b = Real.pi - θ := by
+  rw [totalTurning_eq K α a b hα1 ha.le hb.le]
+  have hpa : 0 < |a|^(1-α) := Real.rpow_pos_of_pos (abs_pos.mpr ha.ne) _
+  have hpb : 0 < |b|^(1-α) := Real.rpow_pos_of_pos (abs_pos.mpr hb.ne') _
+  have hS : 0 < |a|^(1-α) + |b|^(1-α) := by linarith
+  have h1 : (0:ℝ) < 1 - α := by linarith
+  rw [eq_div_iff hS.ne', div_eq_iff h1.ne']
+  constructor <;> intro h <;> linarith
+
+/-- Printed eq. (28) primitive (units hbar²/2m = 1, c = K²/4). -/
+noncomputable def printedU (c ε C s : ℝ) : ℝ := -c * Real.sign s * Real.log (|s| + ε) + C
+
+theorem printedU_odd_part (c ε C s : ℝ) (hs : 0 < s) :
+    printedU c ε C s - printedU c ε C (-s) = -2*c*Real.log (s + ε) := by
+  unfold printedU
+  rw [Real.sign_of_pos hs, Real.sign_of_neg (by linarith), abs_neg, abs_of_pos hs]
+  ring
+
+/-- The printed U_ε of eq. (28) has a jump −2c·log ε at s = 0, so it is not
+continuous (hence not a classical antiderivative) unless c = 0 or ε = 1. -/
+theorem printed_Ueps_not_continuous (c ε C : ℝ) (hc : c ≠ 0) (hε : 0 < ε) (hε1 : ε ≠ 1) :
+    ¬ ContinuousAt (printedU c ε C) 0 := by
+  intro hcont
+  have hlogε : Real.log ε ≠ 0 := by
+    intro h
+    rcases Real.log_eq_zero.mp h with h' | h' | h'
+    · linarith
+    · exact hε1 h'
+    · linarith
+  -- s ↦ U(s) − U(−s) is continuous at 0 with value 0
+  have hodd : ContinuousAt (fun s => printedU c ε C s - printedU c ε C (-s)) 0 := by
+    apply hcont.sub
+    have : ContinuousAt (fun s : ℝ => -s) 0 := continuous_neg.continuousAt
+    have h0 : ContinuousAt (printedU c ε C) (-(0:ℝ)) := by simpa using hcont
+    exact h0.comp this
+  have t1 : Filter.Tendsto (fun s => printedU c ε C s - printedU c ε C (-s))
+      (nhdsWithin 0 (Set.Ioi 0)) (nhds 0) := by
+    have := hodd.tendsto.mono_left (nhdsWithin_le_nhds (s := Set.Ioi (0:ℝ)))
+    simpa using this
+  have t2 : Filter.Tendsto (fun s => printedU c ε C s - printedU c ε C (-s))
+      (nhdsWithin 0 (Set.Ioi 0)) (nhds (-2*c*Real.log (0 + ε))) := by
+    have hc2 : ContinuousAt (fun s : ℝ => -2*c*Real.log (s + ε)) 0 := by
+      apply ContinuousAt.mul continuousAt_const
+      apply ContinuousAt.log (by fun_prop)
+      simp; exact hε.ne'
+    have := hc2.tendsto.mono_left (nhdsWithin_le_nhds (s := Set.Ioi 0))
+    apply this.congr'
+    filter_upwards [self_mem_nhdsWithin] with s hs
+    exact (printedU_odd_part c ε C s hs).symm
+  have := tendsto_nhds_unique t1 t2
+  rw [zero_add] at this
+  have : c * Real.log ε = 0 := by linarith
+  rcases mul_eq_zero.mp this with h | h
+  · exact hc h
+  · exact hlogε h
+
+/-- Definition A.3: any classical antiderivative of v_ε = −c/(|s|+ε) on ℝ has odd
+part −2c(log(s+ε) − log ε). -/
+theorem antiderivative_odd_part (c ε : ℝ) (hε : 0 < ε) (F : ℝ → ℝ)
+    (hF : ∀ t, HasDerivAt F (-c/(|t| + ε)) t) (s : ℝ) (hs : 0 ≤ s) :
+    F s - F (-s) = -2*c*(Real.log (s + ε) - Real.log ε) := by
+  have hpos : ∀ t : ℝ, |t| + ε ≠ 0 := fun t => by positivity
+  have hcont : Continuous (fun t : ℝ => -c/(|t| + ε)) :=
+    continuous_const.div (continuous_abs.add continuous_const) hpos
+  have hint : ∀ a b : ℝ, IntervalIntegrable (fun t : ℝ => -c/(|t| + ε)) MeasureTheory.volume a b :=
+    fun a b => hcont.intervalIntegrable a b
+  have h1 : ∫ t in (-s)..s, -c/(|t| + ε) = F s - F (-s) :=
+    integral_eq_sub_of_hasDerivAt (f' := fun t => -c/(|t| + ε)) (fun t _ => hF t) (hint _ _)
+  have hsplit := integral_add_adjacent_intervals (hint (-s) 0) (hint 0 s)
+  have hleft : ∫ t in (-s)..0, -c/(|t| + ε) = ∫ t in (0:ℝ)..s, -c/(|t| + ε) := by
+    have := intervalIntegral.integral_comp_neg (a := -s) (b := 0) (fun t : ℝ => -c/(|t| + ε))
+    simp only [abs_neg, neg_zero, neg_neg] at this
+    exact this
+  have hright : ∫ t in (0:ℝ)..s, -c/(|t| + ε) = -c*(Real.log (s + ε) - Real.log ε) := by
+    have hcongr : Set.EqOn (fun t : ℝ => -c/(|t| + ε)) (fun t => -c * (t + ε)⁻¹) (Set.uIcc 0 s) := by
+      intro t ht
+      rw [Set.uIcc_of_le hs] at ht
+      simp only [abs_of_nonneg ht.1, div_eq_mul_inv]
+    have hshift := intervalIntegral.integral_comp_add_right (a := 0) (b := s) (fun t : ℝ => t⁻¹) ε
+    simp only [zero_add] at hshift
+    rw [integral_congr hcongr, intervalIntegral.integral_const_mul, hshift,
+      integral_inv_of_pos hε (by linarith), Real.log_div (ne_of_gt (by linarith)) hε.ne']
+  rw [← h1, ← hsplit, hleft, hright]
+  ring
+
+/-- Odd part of U_geo (eq. 26) at s > 0: −2c·log s. -/
+noncomputable def Ugeo (c C s : ℝ) : ℝ := -c * Real.sign s * Real.log |s| + C
+
+theorem Ugeo_odd_part (c C s : ℝ) (hs : 0 < s) :
+    Ugeo c C s - Ugeo c C (-s) = -2*c*Real.log s := by
+  unfold Ugeo
+  rw [Real.sign_of_pos hs, Real.sign_of_neg (by linarith), abs_neg, abs_of_pos hs]
+  ring
+
+/-- For every family of classical antiderivatives F_ε of v_ε, the difference of odd
+parts (F_ε − U_geo)(s) − (F_ε − U_geo)(−s) diverges to −∞ as ε → 0⁺, at every s > 0
+and for every c > 0. -/
+theorem odd_part_gap_diverges (c C s : ℝ) (hc : 0 < c) (hs : 0 < s)
+    (F : ℝ → ℝ → ℝ) (hF : ∀ ε > 0, ∀ t, HasDerivAt (F ε) (-c/(|t| + ε)) t) :
+    Filter.Tendsto (fun ε => (F ε s - Ugeo c C s) - (F ε (-s) - Ugeo c C (-s)))
+      (nhdsWithin 0 (Set.Ioi 0)) Filter.atBot := by
+  have heq : ∀ ε > 0, (F ε s - Ugeo c C s) - (F ε (-s) - Ugeo c C (-s))
+      = -2*c*Real.log (s + ε) + 2*c*Real.log s + 2*c*Real.log ε := by
+    intro ε hε
+    have h1 := antiderivative_odd_part c ε hε (F ε) (hF ε hε) s hs.le
+    have h2 := Ugeo_odd_part c C s hs
+    linear_combination h1 - h2
+  have hlog : Filter.Tendsto Real.log (nhdsWithin 0 (Set.Ioi 0)) Filter.atBot :=
+    Real.tendsto_log_nhdsGT_zero
+  have hA : Filter.Tendsto (fun ε => 2*c*Real.log ε) (nhdsWithin 0 (Set.Ioi 0)) Filter.atBot :=
+    hlog.const_mul_atBot (by linarith)
+  have hB : Filter.Tendsto (fun ε => -2*c*Real.log (s + ε) + 2*c*Real.log s)
+      (nhdsWithin 0 (Set.Ioi 0)) (nhds (-2*c*Real.log (s + 0) + 2*c*Real.log s)) := by
+    have : ContinuousAt (fun ε : ℝ => -2*c*Real.log (s + ε) + 2*c*Real.log s) 0 := by
+      apply ContinuousAt.add _ continuousAt_const
+      apply ContinuousAt.mul continuousAt_const
+      apply ContinuousAt.log (by fun_prop)
+      simp; exact hs.ne'
+    exact this.tendsto.mono_left nhdsWithin_le_nhds
+  have hsum := hB.add_atBot hA
+  apply hsum.congr'
+  filter_upwards [self_mem_nhdsWithin] with ε hε
+  exact (heq ε hε).symm
+
+end External.Curvature.QuantumWiresSource
+```
+
+## `External/Mass/CompactCycleKoide.lean` (286 lines)
 
 ```lean
 import Mathlib
@@ -663,6 +1053,7 @@ import Mathlib
 Source: https://doi.org/10.48550/arXiv.2605.10245
 Partial formalization. Claims and limitations are recorded in the dossier; not a full reproduction or evidence of adoption.
 See Papers/WCT-07.md for the exact research obligation.
+Fourth pass (source-verified, arXiv 2605.10245v2): Secs. VI–IX (Green sum, determinant anisotropy, angle selection, τ test) are in `CompactCycleKoideSource`.
 -/
 
 namespace External.Mass.CompactCycleKoide
@@ -944,7 +1335,327 @@ theorem koide_iff_trig (x y z : ℝ) (hs : x+y+z ≠ 0) :
 end External.Mass.CompactCycleKoide
 ```
 
-## `External/Mass/VortonKoide.lean` (28 lines)
+## `External/Mass/CompactCycleKoideSource.lean` (315 lines)
+
+```lean
+import Mathlib
+import External.Mass.CompactCycleKoide
+
+/-! WCT-07 source layer: arXiv 2605.10245 v2, Secs. VI–IX.
+
+Verified against the full v2 text (eqs. (38)–(44), (55), (57)–(63), (65)–(67), Table I).
+
+What is proved here:
+* eq. (39): `|1 - e^{-inΔ}|² = 2(1 - cos nΔ)` (`link_factor`);
+* eq. (41): per-mode completing the square (`complete_square`), the stationary value that
+  gives the Gaussian phase `γ = g_B²/(4κ_B) ⟨j,Gj⟩`;
+* eq. (43): the Green sum `Σ (1 - cos(2πn/3))/n² = 2π²/9` (`green_sum`), proved from
+  `ζ(2) = π²/6` by removing the multiples of three, hence `γ_C3 = 2λ_B/9` (`gammaC3_eq`);
+* eq. (58): the determinant of the shift-space amplitude
+  `det(s1 + dU + d*U†) = s³ - 3s|d|² + e^{iδ}d³ + e^{-iδ}d*³` with `U = e^{iγ}P` and `δ = 3γ`
+  (`det_Z_shift`), and in polar form `= s³ - 3sr² + 2r³cos(3θ+δ)` (`det_Z_polar`);
+* eqs. (61)–(62): the orientation potential is minimised exactly when `3θ + δ ∈ 2πℤ`
+  (`orientation_min_iff`); the minimum is three-fold degenerate (`orientation_min_degenerate`),
+  so the "physical chamber" in eq. (63) is an additional selection;
+* eq. (63): `θ = -δ_f/3 = -2λ_B/9` (`selected_angle`);
+* the coefficient `λ_B = π² g_B²/κ_B` is not fixed: every angle is reached by some `λ_B`
+  (`lambda_reaches_every_angle`), and different `λ_B` give different angles
+  (`angle_injective_in_lambda`). The value `-2/9` is the benchmark `λ_B = 1`, as v2 states;
+* the τ-mass test of Table I ("cone from m_e, m_μ") uses only the Koide relation:
+  it is the larger root of the Koide quadratic (`koide_quadratic_iff`, `koide_cone_root`)
+  and holds for every orientation θ (`trig_masses_on_cone`), so it carries no information
+  about `λ_B` or the determinant selection.
+
+Numerics recorded in Papers/WCT-07.md (mpmath, 30 digits) reproduce Table I:
+`θ_eμ = -0.22222204707…`, `θ_eμ + 2/9 = 1.7515×10⁻⁷`, cone `m_τ = 1776.96903 MeV`,
+`λ_B=1` normalised to `m_μ`: `m_τ = 1776.96750 MeV`. They are not Lean theorems.
+-/
+
+namespace External.Mass.CompactCycleKoideSource
+
+open Real ComplexConjugate
+
+/-! ### Eq. (39): the link factor -/
+
+theorem link_factor (x : ℝ) :
+    Complex.normSq (1 - Complex.exp (((-x : ℝ) : ℂ) * Complex.I)) = 2 * (1 - Real.cos x) := by
+  rw [Complex.normSq_apply]
+  simp only [Complex.sub_re, Complex.sub_im, Complex.one_re, Complex.one_im,
+    Complex.exp_ofReal_mul_I_re, Complex.exp_ofReal_mul_I_im, Real.cos_neg, Real.sin_neg]
+  linear_combination Real.sin_sq_add_cos_sq x
+
+/-! ### Eq. (41): completing the square mode by mode -/
+
+theorem complete_square (κ k g j a : ℝ) (hκ : κ ≠ 0) (hk : k ≠ 0) :
+    -κ*k*a^2 + g*j*a = -κ*k*(a - g*j/(2*κ*k))^2 + g^2*j^2/(4*κ*k) := by
+  first | (field_simp; done) | (field_simp; ring)
+
+/-- The stationary value of a mode with stiffness `κk` and source `g j` is `g²j²/(4κk)`;
+the sum over modes with `k_n = n²`, `j_n² = 2(1-cos nΔ)` (both signs of `n`) is eq. (41)–(42). -/
+theorem stationary_value (κ k g j : ℝ) (hκ : κ ≠ 0) (hk : k ≠ 0) :
+    -κ*k*(g*j/(2*κ*k))^2 + g*j*(g*j/(2*κ*k)) = g^2*j^2/(4*κ*k) := by
+  rw [complete_square κ k g j _ hκ hk]
+  ring
+
+/-! ### Eq. (43): the C3 Green sum -/
+
+private lemma cos_two_pi_div_three : Real.cos (2*π/3) = -1/2 := by
+  rw [show 2*π/3 = π - π/3 by ring, Real.cos_pi_sub, Real.cos_pi_div_three]; norm_num
+
+private lemma cos_four_pi_div_three : Real.cos (4*π/3) = -1/2 := by
+  rw [show 4*π/3 = π/3 + π by ring, Real.cos_add_pi, Real.cos_pi_div_three]; norm_num
+
+/-- Harmonics divisible by three do not see the C3 step; the others see `3/2`. -/
+theorem one_sub_cos_third (n : ℕ) :
+    1 - Real.cos (2*π*n/3) = if 3 ∣ n then 0 else 3/2 := by
+  obtain ⟨q, r, hr, rfl⟩ : ∃ q r : ℕ, r < 3 ∧ n = r + 3*q :=
+    ⟨n/3, n%3, Nat.mod_lt _ (by norm_num), by omega⟩
+  have harg : 2*π*((r + 3*q : ℕ) : ℝ)/3 = 2*π*(r : ℝ)/3 + (q : ℝ)*(2*π) := by
+    push_cast; ring
+  rw [harg, Real.cos_add_nat_mul_two_pi]
+  split_ifs with h
+  · have h0 : r = 0 := by omega
+    subst h0
+    simp
+  · have h12 : r = 1 ∨ r = 2 := by omega
+    rcases h12 with rfl | rfl
+    · rw [show 2*π*((1:ℕ):ℝ)/3 = 2*π/3 by push_cast; ring, cos_two_pi_div_three]; norm_num
+    · rw [show 2*π*((2:ℕ):ℝ)/3 = 4*π/3 by push_cast; ring, cos_four_pi_div_three]; norm_num
+
+theorem multiples_of_three_sum :
+    HasSum (fun n : ℕ => if 3 ∣ n then (1:ℝ)/(n:ℝ)^2 else 0) (π^2/54) := by
+  have hinj : Function.Injective (fun m : ℕ => 3*m) := fun a b h => by
+    have h' : 3*a = 3*b := h
+    omega
+  have hf : ∀ x, x ∉ Set.range (fun m : ℕ => 3*m) →
+      (fun n : ℕ => if 3 ∣ n then (1:ℝ)/(n:ℝ)^2 else 0) x = 0 := by
+    intro x hx
+    show (if 3 ∣ x then (1:ℝ)/(x:ℝ)^2 else 0) = 0
+    rw [if_neg]
+    rintro ⟨k, rfl⟩
+    exact hx ⟨k, rfl⟩
+  refine (hinj.hasSum_iff hf).mp ?_
+  have hcomp : (fun n : ℕ => if 3 ∣ n then (1:ℝ)/(n:ℝ)^2 else 0) ∘ (fun m : ℕ => 3*m) =
+      fun m : ℕ => (1/9 : ℝ) * ((1:ℝ)/(m:ℝ)^2) := by
+    funext m
+    simp only [Function.comp_apply]
+    rw [if_pos (dvd_mul_right 3 m)]
+    push_cast
+    ring
+  rw [hcomp]
+  have h := hasSum_zeta_two.mul_left (1/9 : ℝ)
+  convert h using 1
+  ring
+
+/-- The summand of eq. (43). -/
+noncomputable def greenTerm (n : ℕ) : ℝ := (1 - Real.cos (2*π*n/3)) / (n:ℝ)^2
+
+theorem greenTerm_eq (n : ℕ) :
+    greenTerm n = (3/2) * ((1:ℝ)/(n:ℝ)^2 - if 3 ∣ n then (1:ℝ)/(n:ℝ)^2 else 0) := by
+  unfold greenTerm
+  rw [one_sub_cos_third]
+  split_ifs <;> ring
+
+/-- Eq. (43): `Σ_{n≥1} (1 - cos(2πn/3))/n² = 2π²/9` (the `n = 0` term is `0`). -/
+theorem green_sum : HasSum greenTerm (2*π^2/9) := by
+  have h := (hasSum_zeta_two.sub multiples_of_three_sum).mul_left (3/2 : ℝ)
+  have e : (3/2 : ℝ) * (π^2/6 - π^2/54) = 2*π^2/9 := by ring
+  rw [e] at h
+  convert h using 1
+  funext n
+  exact greenTerm_eq n
+
+/-- Eq. (42) at `Δ = 2π/3`: `γ_C3 = (λ_B/π²) Σ (1-cos(2πn/3))/n²`. -/
+noncomputable def gammaC3 (lamB : ℝ) : ℝ := lamB / π^2 * (2*π^2/9)
+
+theorem gammaC3_eq (lamB : ℝ) : gammaC3 lamB = 2*lamB/9 := by
+  unfold gammaC3
+  have : π^2 ≠ 0 := pow_ne_zero 2 Real.pi_ne_zero
+  first | (field_simp; done) | (field_simp; ring)
+
+theorem gammaC3_is_green (lamB : ℝ) :
+    HasSum (fun n => lamB / π^2 * greenTerm n) (gammaC3 lamB) :=
+  green_sum.mul_left _
+
+/-! ### Eq. (58): the shift-space determinant -/
+
+theorem circulant_det {R : Type*} [CommRing R] (s a b : R) :
+    Matrix.det !![s, a, b; b, s, a; a, b, s] = s^3 + a^3 + b^3 - 3*s*a*b := by
+  simp [Matrix.det_fin_three]
+  ring
+
+/-- `Z = s1 + dU + d*U†` with `U = e^{iγ}P`, `P` the cyclic shift. With `δ = 3γ` this is eq. (58). -/
+theorem det_Z_shift (s d : ℂ) (γ : ℝ) :
+    Matrix.det !![s, d * Complex.exp (γ*Complex.I), conj d * Complex.exp (-(γ*Complex.I));
+        conj d * Complex.exp (-(γ*Complex.I)), s, d * Complex.exp (γ*Complex.I);
+        d * Complex.exp (γ*Complex.I), conj d * Complex.exp (-(γ*Complex.I)), s] =
+      s^3 - 3*s*(d * conj d) + Complex.exp (((3*γ : ℝ) : ℂ)*Complex.I) * d^3 +
+        Complex.exp (-(((3*γ : ℝ) : ℂ)*Complex.I)) * (conj d)^3 := by
+  rw [circulant_det]
+  have h1 : Complex.exp (γ*Complex.I) * Complex.exp (-(γ*Complex.I)) = 1 := by
+    rw [← Complex.exp_add]; simp
+  have h3 : Complex.exp (((3*γ : ℝ) : ℂ)*Complex.I) = Complex.exp (γ*Complex.I)^3 := by
+    rw [← Complex.exp_nat_mul]; congr 1; push_cast; ring
+  have h3' : Complex.exp (-(((3*γ : ℝ) : ℂ)*Complex.I)) = Complex.exp (-(γ*Complex.I))^3 := by
+    rw [← Complex.exp_nat_mul]; congr 1; push_cast; ring
+  rw [h3, h3']
+  linear_combination (-3*s*d*conj d) * h1
+
+theorem polar_cube (r θ δ : ℝ) :
+    Complex.exp (δ*Complex.I) * ((r:ℂ) * Complex.exp (θ*Complex.I))^3 =
+      ((r^3 : ℝ) : ℂ) * Complex.exp (((3*θ+δ : ℝ) : ℂ)*Complex.I) := by
+  have e : Complex.exp (δ*Complex.I) * Complex.exp (((3*θ : ℝ) : ℂ)*Complex.I) =
+      Complex.exp (((3*θ+δ : ℝ) : ℂ)*Complex.I) := by
+    rw [← Complex.exp_add]; congr 1; push_cast; ring
+  rw [mul_pow, ← Complex.exp_nat_mul,
+    show ((3:ℕ):ℂ) * ((θ:ℂ) * Complex.I) = ((3*θ : ℝ) : ℂ) * Complex.I by push_cast; ring,
+    mul_left_comm, e, Complex.ofReal_pow]
+
+/-- The orientation-dependent part of eq. (58) in polar form `d = r e^{iθ}`. -/
+theorem aniso_identity (r θ δ : ℝ) :
+    Complex.exp (δ*Complex.I) * ((r:ℂ) * Complex.exp (θ*Complex.I))^3 +
+      Complex.exp (-(δ*Complex.I)) * (conj ((r:ℂ) * Complex.exp (θ*Complex.I)))^3 =
+      ((2*r^3*Real.cos (3*θ+δ) : ℝ) : ℂ) := by
+  have hc : Complex.exp (-(δ*Complex.I)) * (conj ((r:ℂ) * Complex.exp (θ*Complex.I)))^3 =
+      conj (Complex.exp (δ*Complex.I) * ((r:ℂ) * Complex.exp (θ*Complex.I))^3) := by
+    simp only [map_mul, map_pow, ← Complex.exp_conj, Complex.conj_ofReal, Complex.conj_I,
+      mul_neg]
+  rw [hc, polar_cube, Complex.add_conj]
+  congr 1
+  rw [Complex.re_ofReal_mul, Complex.exp_ofReal_mul_I_re]
+  ring
+
+theorem normSq_polar (r θ : ℝ) :
+    (r:ℂ) * Complex.exp (θ*Complex.I) * conj ((r:ℂ) * Complex.exp (θ*Complex.I)) =
+      ((r^2 : ℝ) : ℂ) := by
+  have he : Complex.normSq (Complex.exp (θ*Complex.I)) = 1 := by
+    rw [Complex.normSq_apply, Complex.exp_ofReal_mul_I_re, Complex.exp_ofReal_mul_I_im]
+    linear_combination Real.cos_sq_add_sin_sq θ
+  rw [Complex.mul_conj, Complex.normSq_mul, Complex.normSq_ofReal, he]
+  push_cast; ring
+
+/-- Eq. (58) for real `s` and `d = r e^{iθ}`: `det Z = s³ - 3sr² + 2r³cos(3θ + 3γ)`. -/
+theorem det_Z_polar (s r θ γ : ℝ) (d : ℂ) (hd : d = (r:ℂ) * Complex.exp (θ*Complex.I)) :
+    Matrix.det !![(s:ℂ), d * Complex.exp (γ*Complex.I), conj d * Complex.exp (-(γ*Complex.I));
+        conj d * Complex.exp (-(γ*Complex.I)), (s:ℂ), d * Complex.exp (γ*Complex.I);
+        d * Complex.exp (γ*Complex.I), conj d * Complex.exp (-(γ*Complex.I)), (s:ℂ)] =
+      ((s^3 - 3*s*r^2 + 2*r^3*Real.cos (3*θ + 3*γ) : ℝ) : ℂ) := by
+  subst hd
+  rw [det_Z_shift]
+  have ha := aniso_identity r θ (3*γ)
+  have hn := normSq_polar r θ
+  push_cast at ha hn ⊢
+  linear_combination ha - 3*(s:ℂ) * hn
+
+/-! ### Eqs. (61)–(63): selection of the orientation -/
+
+/-- `V_θ = -2ρ r³ cos(3θ + δ)`, eq. (61). -/
+noncomputable def Vtheta (ρ r δ θ : ℝ) : ℝ := -2*ρ*r^3*Real.cos (3*θ+δ)
+
+theorem orientation_min_iff (ρ r δ θ : ℝ) (hρ : 0 < ρ) (hr : 0 < r) :
+    (∀ θ', Vtheta ρ r δ θ ≤ Vtheta ρ r δ θ') ↔ ∃ k : ℤ, 3*θ + δ = k*(2*π) := by
+  unfold Vtheta
+  have hc : 0 < 2*ρ*r^3 := by positivity
+  constructor
+  · intro h
+    have h1 := h (-δ/3)
+    rw [show 3*(-δ/3)+δ = 0 by ring, Real.cos_zero] at h1
+    have hge : 1 ≤ Real.cos (3*θ+δ) := by nlinarith
+    have heq : Real.cos (3*θ+δ) = 1 := le_antisymm (Real.cos_le_one _) hge
+    obtain ⟨n, hn⟩ := (Real.cos_eq_one_iff _).mp heq
+    exact ⟨n, hn.symm⟩
+  · rintro ⟨k, hk⟩ θ'
+    have h1 : Real.cos (3*θ+δ) = 1 := (Real.cos_eq_one_iff _).mpr ⟨k, hk.symm⟩
+    rw [h1]
+    nlinarith [Real.cos_le_one (3*θ'+δ)]
+
+/-- The minimum of eq. (61) is not unique: `-δ/3` and `-δ/3 + 2π/3` both minimise.
+Eq. (63) needs the extra "physical chamber" choice. -/
+theorem orientation_min_degenerate (ρ r δ : ℝ) (hρ : 0 < ρ) (hr : 0 < r) :
+    (∀ θ', Vtheta ρ r δ (-δ/3) ≤ Vtheta ρ r δ θ') ∧
+      (∀ θ', Vtheta ρ r δ (-δ/3 + 2*π/3) ≤ Vtheta ρ r δ θ') ∧
+      -δ/3 ≠ -δ/3 + 2*π/3 := by
+  refine ⟨(orientation_min_iff ρ r δ _ hρ hr).mpr ⟨0, by push_cast; ring⟩,
+    (orientation_min_iff ρ r δ _ hρ hr).mpr ⟨1, by push_cast; ring⟩, ?_⟩
+  have := Real.pi_pos
+  intro h
+  linarith
+
+/-- Eq. (63): with `δ_f = 3γ_C3`, the chamber angle `-δ_f/3` equals `-2λ_B/9`. -/
+theorem selected_angle (lamB : ℝ) :
+    -(3*gammaC3 lamB)/3 = -(2*lamB/9) ∧ 3*(-(3*gammaC3 lamB)/3) + 3*gammaC3 lamB = 0 := by
+  rw [gammaC3_eq]
+  constructor <;> ring
+
+/-! ### The matching coefficient is free -/
+
+theorem lambda_reaches_every_angle (θstar : ℝ) :
+    ∃ lamB : ℝ, -(3*gammaC3 lamB)/3 = θstar :=
+  ⟨-(9*θstar/2), by rw [gammaC3_eq]; ring⟩
+
+theorem angle_injective_in_lambda {l1 l2 : ℝ}
+    (h : -(3*gammaC3 l1)/3 = -(3*gammaC3 l2)/3) : l1 = l2 := by
+  rw [gammaC3_eq, gammaC3_eq] at h
+  linarith
+
+/-- The benchmark `λ_B = 1` is the value producing `-2/9`; no other value does. -/
+theorem minus_two_ninths_iff (lamB : ℝ) : -(3*gammaC3 lamB)/3 = -2/9 ↔ lamB = 1 := by
+  rw [gammaC3_eq]
+  constructor <;> intro h <;> linarith
+
+/-! ### The τ-mass test is the Koide relation alone -/
+
+/-- For `x = √m_e`, `y = √m_μ`, the Koide relation for `z = √m_τ` is a quadratic
+with the two roots `2(x+y) ± √(3(x²+4xy+y²))`. -/
+theorem koide_quadratic_iff (x y z : ℝ) (hx : 0 ≤ x) (hy : 0 ≤ y) :
+    2*(x+y+z)^2 = 3*(x^2+y^2+z^2) ↔
+      z = 2*(x+y) + Real.sqrt (3*(x^2+4*x*y+y^2)) ∨
+        z = 2*(x+y) - Real.sqrt (3*(x^2+4*x*y+y^2)) := by
+  have hs := Real.sq_sqrt (show (0:ℝ) ≤ 3*(x^2+4*x*y+y^2) by positivity)
+  set s := Real.sqrt (3*(x^2+4*x*y+y^2))
+  have key : 2*(x+y+z)^2 - 3*(x^2+y^2+z^2) =
+      -((z - (2*(x+y)+s))*(z - (2*(x+y)-s))) := by
+    linear_combination (-1:ℝ) * hs
+  constructor
+  · intro h
+    have h0 : (z - (2*(x+y)+s))*(z - (2*(x+y)-s)) = 0 := by linarith
+    rcases mul_eq_zero.mp h0 with h1 | h1
+    · left; linarith
+    · right; linarith
+  · intro h
+    have h0 : (z - (2*(x+y)+s))*(z - (2*(x+y)-s)) = 0 := by
+      rcases h with h | h <;> rw [h] <;> ring
+    linarith
+
+theorem koide_cone_root (x y : ℝ) (hx : 0 ≤ x) (hy : 0 ≤ y) :
+    let z := 2*(x+y) + Real.sqrt (3*(x^2+4*x*y+y^2))
+    2*(x+y+z)^2 = 3*(x^2+y^2+z^2) := by
+  intro z
+  exact (koide_quadratic_iff x y z hx hy).mpr (Or.inl rfl)
+
+/-- Every eq.-(55) triple lies on the Koide cone, for every orientation `θ`. Hence the
+cone prediction of `m_τ` from `(m_e, m_μ)` is independent of `λ_B` and of eqs. (57)–(63). -/
+theorem trig_masses_on_cone (s θ x y z : ℝ) (hx : x = s*(1+Real.sqrt 2*Real.cos θ))
+    (hy : y = s*(1+Real.sqrt 2*Real.cos (θ+2*π/3)))
+    (hz : z = s*(1+Real.sqrt 2*Real.cos (θ+4*π/3))) :
+    2*(x+y+z)^2 = 3*(x^2+y^2+z^2) := by
+  by_cases hs : s = 0
+  · rw [hx, hy, hz, hs]; ring
+  have hsum : x + y + z = 3*s := by
+    have hc1 : Real.cos (θ+2*π/3) = -(1/2)*Real.cos θ - Real.sqrt 3/2*Real.sin θ := by
+      rw [Real.cos_add, show 2*π/3 = π - π/3 by ring, Real.cos_pi_sub, Real.sin_pi_sub,
+        Real.cos_pi_div_three, Real.sin_pi_div_three]; ring
+    have hc2 : Real.cos (θ+4*π/3) = -(1/2)*Real.cos θ + Real.sqrt 3/2*Real.sin θ := by
+      rw [show θ+4*π/3 = (θ+π/3)+π by ring, Real.cos_add_pi, Real.cos_add,
+        Real.cos_pi_div_three, Real.sin_pi_div_three]; ring
+    rw [hx, hy, hz, hc1, hc2]; ring
+  have hne : x + y + z ≠ 0 := by rw [hsum]; exact mul_ne_zero (by norm_num) hs
+  exact (External.Mass.CompactCycleKoide.koide_iff_trig x y z hne).mpr ⟨s, θ, hs, hx, hy, hz⟩
+
+end External.Mass.CompactCycleKoideSource
+```
+
+## `External/Mass/VortonKoide.lean` (29 lines)
 
 ```lean
 import Mathlib
@@ -953,6 +1664,7 @@ import Mathlib
 Source: https://doi.org/10.5281/zenodo.21195612
 Partial formalization. Claims and limitations are recorded in the dossier; not a full reproduction or evidence of adoption.
 See Papers/WCT-04.md for the exact research obligation.
+Fourth pass: the source (doi:10.5281/zenodo.21195612) could not be retrieved, so this module remains a reduced model and is not source-verified.
 -/
 
 namespace External.Mass.VortonKoide
@@ -977,7 +1689,7 @@ theorem cone_ratio (x y z : ℝ) (hs : x+y+z ≠ 0)
 end External.Mass.VortonKoide
 ```
 
-## `External/Photonics/KGapSolitons.lean` (73 lines)
+## `External/Photonics/KGapSolitons.lean` (74 lines)
 
 ```lean
 import Mathlib
@@ -986,6 +1698,7 @@ import Mathlib
 Source: https://doi.org/10.48550/arXiv.2607.07340
 Partial formalization. Claims and limitations are recorded in the dossier; not a full reproduction or evidence of adoption.
 See Papers/WCT-10.md for the exact research obligation.
+Fourth pass (source-verified, arXiv 2607.07340v1): the pair model here is exactly the centre quadrature of Methods M14–M15 at Δ = 0 (`KGapSolitonsSource.reduced_model_is_centre_quadrature`). The source's eqs. (2)–(8) and M13–M22 are checked in `KGapSolitonsSource`.
 -/
 
 namespace External.Photonics.KGapSolitons
@@ -1055,7 +1768,609 @@ theorem idler_bounded_at_zero (t : ℝ) : Real.sinh (0*t) = 0 := by simp
 end External.Photonics.KGapSolitons
 ```
 
-## `External/Photonics/NonlinearTimeCrystals.lean` (122 lines)
+## `External/Photonics/KGapSolitonsSource.lean` (597 lines)
+
+```lean
+import Mathlib
+
+/-! WCT-10 source layer: Sun, Chen, Zhang, Pan, "Time-domain Stokes mechanism of
+pair-correlated k-gap solitons in nonlinear photonic time-crystal slabs",
+arXiv:2607.07340v1 (PDF sha256 prefix 008f84db, arXiv dataset mirror).
+
+Source objects checked here:
+* eq. (2) with β̃ = 0 (Mathieu form) → eq. (3): the first-tongue growth rate
+  μ = ½√((δ̃/2)² − d̃²) is re-derived by first-order averaging, including the
+  period averages themselves (`avg_sin`, `avg_cos`, `averaged_flow_iff`, `eq3_rate`);
+* the ramp step μ²(τ) ≈ ηt between eqs. (3) and (4): with the paper's own μ the linear
+  coefficient is δ̃₀γ/8, not the printed δ̃₀γ/2 (`ramp_mu_sq`, `printed_eta_factor`);
+  only the sign of η matters for eq. (4), so the Airy reduction survives;
+* the rescaling ζ = η^{1/3}τ of eq. (4) (`airy_rescale`, `cube_root_exists`);
+* Methods M13–M16: rotating-frame Bogoliubov eigenproblem, growth rate
+  Γ² = g² − (Δ/2)², the k-gap condition |Δ| < 2g, the centre solution
+  u = cosh gt, v = −i sinh gt, and canonicity |u|² − |v|² = 1;
+* M17: the two-mode squeezed vacuum weights, normalisation, N = sinh² r and
+  ⟨n²⟩ = 2N² + N, hence eq. (8)/M20 at τ = 0 equals the M19 ratio ⟨n_s n_i⟩/⟨n_s⟩⟨n_i⟩;
+* M18/eq. (7): the pair term and the Kerr term conserve Q = n_k − n_{−k} on the Fock basis;
+* M21/eq. (8): V(0) = 3/4, 0 < V ≤ 3/4, V → 0. The 75 % weak-squeezing limit is
+  NOT reproduced by the standard lossless-50:50, ideal-threshold-detector HOM model
+  of the two-mode squeezed state (`m21_not_standard_threshold_model`);
+* the main-text statement "pair number grows ∝ e^r" is false for N = sinh² r
+  (`pair_number_not_O_exp_r`).
+
+Not formalised: the Airy asymptotics eqs. (5), (6) / (M2), (M3) (Mathlib has no Airy
+functions; they agree with DLMF 9.7.5, 9.7.9); the FDTD scheme (M4)–(M10); the
+nonlinear soliton dynamics; the normal-ordering origin of the Kerr coefficients in
+(M18) (checked by hand: :(a†+b†)²(a+b)²: restricted to momentum-conserving terms
+gives n_a² − n_a + n_b² − n_b + 4 n_a n_b). -/
+
+namespace External.Photonics.KGapSolitonsSource
+
+open Real Filter Topology
+
+/-! ### 1. Eq. (2), linear: averaging the Mathieu equation gives eq. (3) -/
+
+/-- Right-hand forcing of y'' + y = −G with G = (d − δ cos 2τ) y, y = A cos τ + B sin τ.
+Variation of parameters gives A' = G sin τ, B' = −G cos τ. -/
+noncomputable def forcing (d δ A B τ : ℝ) : ℝ :=
+  (d - δ * Real.cos (2*τ)) * (A * Real.cos τ + B * Real.sin τ)
+
+private theorem cont_ii (f : ℝ → ℝ) (hf : Continuous f) :
+    IntervalIntegrable f MeasureTheory.volume 0 (2*π) := hf.intervalIntegrable _ _
+
+private theorem int_sc1 : ∫ x in (0)..(2*π), Real.sin x ^ 1 * Real.cos x ^ (2*0+1) = 0 := by
+  rw [integral_sin_pow_mul_cos_pow_odd]; simp
+
+private theorem int_s3c1 : ∫ x in (0)..(2*π), Real.sin x ^ 3 * Real.cos x ^ (2*0+1) = 0 := by
+  rw [integral_sin_pow_mul_cos_pow_odd]; simp
+
+private theorem int_s1c3 : ∫ x in (0)..(2*π), Real.sin x ^ 1 * Real.cos x ^ (2*1+1) = 0 := by
+  rw [integral_sin_pow_mul_cos_pow_odd]; simp
+
+private theorem int_s2 : ∫ x in (0)..(2*π), Real.sin x ^ 2 = π := by
+  rw [integral_sin_sq]; first | (simp; done) | (simp; ring)
+
+private theorem int_c2 : ∫ x in (0)..(2*π), Real.cos x ^ 2 = π := by
+  rw [integral_cos_sq]; first | (simp; done) | (simp; ring)
+
+private theorem int_s4 : ∫ x in (0)..(2*π), Real.sin x ^ 4 = 3*π/4 := by
+  have h := integral_sin_pow (a := 0) (b := 2*π) (n := 2)
+  rw [int_s2] at h
+  simp at h
+  rw [h]; ring
+
+private theorem int_c4 : ∫ x in (0)..(2*π), Real.cos x ^ 4 = 3*π/4 := by
+  have h := integral_cos_pow (a := 0) (b := 2*π) (n := 2)
+  rw [int_c2] at h
+  simp at h
+  rw [h]; ring
+
+/-- Period average of G sin τ: the slow equation A' = (d/2 + δ/4) B. -/
+theorem avg_sin (d δ A B : ℝ) :
+    (1/(2*π)) * ∫ τ in (0)..(2*π), forcing d δ A B τ * Real.sin τ = (d/2 + δ/4) * B := by
+  have hpt : ∀ τ, forcing d δ A B τ * Real.sin τ =
+      ((d - δ)*A) * (Real.sin τ ^ 1 * Real.cos τ ^ (2*0+1)) + ((d - δ)*B) * Real.sin τ ^ 2
+      + (2*δ*A) * (Real.sin τ ^ 3 * Real.cos τ ^ (2*0+1)) + (2*δ*B) * Real.sin τ ^ 4 := by
+    intro τ
+    have hsc := Real.sin_sq_add_cos_sq τ
+    unfold forcing
+    rw [Real.cos_two_mul]
+    linear_combination (-2*δ*(A*Real.cos τ*Real.sin τ + B*Real.sin τ^2)) * hsc
+  have hπ : π ≠ 0 := Real.pi_ne_zero
+  simp_rw [hpt]
+  rw [intervalIntegral.integral_add, intervalIntegral.integral_add, intervalIntegral.integral_add]
+  rotate_left
+  all_goals try (exact cont_ii _ (by fun_prop))
+  simp only [intervalIntegral.integral_const_mul]
+  rw [int_sc1, int_s2, int_s3c1, int_s4]
+  first | (field_simp; done) | (field_simp; ring)
+
+/-- Period average of G cos τ: the slow equation B' = −(d/2 − δ/4) A. -/
+theorem avg_cos (d δ A B : ℝ) :
+    (1/(2*π)) * ∫ τ in (0)..(2*π), forcing d δ A B τ * Real.cos τ = (d/2 - δ/4) * A := by
+  have hpt : ∀ τ, forcing d δ A B τ * Real.cos τ =
+      ((d + δ)*A) * Real.cos τ ^ 2 + ((d + δ)*B) * (Real.sin τ ^ 1 * Real.cos τ ^ (2*0+1))
+      + (-(2*δ*A)) * Real.cos τ ^ 4 + (-(2*δ*B)) * (Real.sin τ ^ 1 * Real.cos τ ^ (2*1+1)) := by
+    intro τ
+    unfold forcing
+    rw [Real.cos_two_mul]
+    ring
+  have hπ : π ≠ 0 := Real.pi_ne_zero
+  simp_rw [hpt]
+  rw [intervalIntegral.integral_add, intervalIntegral.integral_add, intervalIntegral.integral_add]
+  rotate_left
+  all_goals try (exact cont_ii _ (by fun_prop))
+  simp only [intervalIntegral.integral_const_mul]
+  rw [int_c2, int_sc1, int_c4, int_s1c3]
+  first | (field_simp; done) | (field_simp; ring)
+
+/-- The averaged flow A' = p B, B' = −q A has a nontrivial exponential mode e^{μτ}
+iff μ² = −pq. -/
+theorem averaged_flow_iff (p q μ : ℝ) :
+    (∃ A B : ℝ, (A ≠ 0 ∨ B ≠ 0) ∧ μ*A = p*B ∧ μ*B = -q*A) ↔ μ^2 = -(p*q) := by
+  constructor
+  · rintro ⟨A, B, hne, h1, h2⟩
+    have hA : (μ^2 + p*q)*A = 0 := by linear_combination μ*h1 + p*h2
+    have hB : (μ^2 + p*q)*B = 0 := by linear_combination μ*h2 - q*h1
+    have : μ^2 + p*q = 0 := by
+      rcases hne with h | h
+      · exact (mul_eq_zero.mp hA).resolve_right h
+      · exact (mul_eq_zero.mp hB).resolve_right h
+    linarith
+  · intro h
+    by_cases hc : p = 0 ∧ μ = 0
+    · refine ⟨0, 1, Or.inr one_ne_zero, ?_, ?_⟩
+      · rw [hc.1, hc.2]; ring
+      · rw [hc.2]; ring
+    · refine ⟨p, μ, ?_, by ring, ?_⟩
+      · by_contra hz; push_neg at hz; exact hc hz
+      · linear_combination h
+
+/-- Eq. (3): the paper's μ = ½√((δ/2)² − d²) is exactly the averaged rate,
+μ² = −(d/2 + δ/4)(d/2 − δ/4). -/
+theorem eq3_rate (d δ : ℝ) (h : d^2 ≤ (δ/2)^2) :
+    ((1/2) * Real.sqrt ((δ/2)^2 - d^2))^2 = -((d/2 + δ/4) * (d/2 - δ/4)) := by
+  rw [mul_pow, Real.sq_sqrt (by linarith)]
+  ring
+
+/-! ### 2. The ramp step between eqs. (3) and (4) -/
+
+/-- With the paper's μ (factor ½) and the band-edge condition (δ̃₀/2)² = d̃²,
+μ²(τ) = (δ̃₀γ/8) τ + (γ²/16) τ². -/
+theorem ramp_mu_sq (δ0 γ d τ : ℝ) (hedge : (δ0/2)^2 = d^2) :
+    (1/4) * (((δ0 + γ*τ)/2)^2 - d^2) = δ0*γ/8 * τ + γ^2/16 * τ^2 := by
+  linear_combination (1/4) * hedge
+
+/-- The printed coefficient η = δ̃₀γ/2 agrees with the derived δ̃₀γ/8 only in the
+degenerate case δ̃₀γ = 0. -/
+theorem printed_eta_factor (δ0 γ : ℝ) : δ0*γ/8 = δ0*γ/2 ↔ δ0*γ = 0 := by
+  constructor <;> intro h <;> linarith
+
+/-! ### 3. Eq. (4): rescaling to the Airy equation -/
+
+/-- If f'' = ζ f and c³ = η, then y(τ) = f(cτ) satisfies y'' = η τ y. -/
+theorem airy_rescale (f f' : ℝ → ℝ) (c η : ℝ) (hc : c^3 = η)
+    (hf : ∀ z, HasDerivAt f (f' z) z) (hf' : ∀ z, HasDerivAt f' (z * f z) z) (τ : ℝ) :
+    HasDerivAt (fun t => f (c*t)) (c * f' (c*τ)) τ ∧
+      HasDerivAt (fun t => c * f' (c*t)) (η*τ * f (c*τ)) τ := by
+  have hl : HasDerivAt (fun y : ℝ => c*y) (c*1) τ := (hasDerivAt_id' τ).const_mul c
+  constructor
+  · have h : HasDerivAt (fun t => f (c*t)) (f' (c*τ) * (c*1)) τ := (hf (c*τ)).comp τ hl
+    convert h using 1; ring
+  · have h : HasDerivAt (fun t => c * f' (c*t)) (c * ((c*τ) * f (c*τ) * (c*1))) τ :=
+      ((hf' (c*τ)).comp τ hl).const_mul c
+    convert h using 1
+    rw [← hc]; ring
+
+theorem cube_root_exists (η : ℝ) (hη : 0 ≤ η) : (η ^ ((3:ℕ)⁻¹ : ℝ))^3 = η :=
+  Real.rpow_inv_natCast_pow hη (by norm_num)
+
+/-! ### 4. Methods M13–M16: Bogoliubov amplification -/
+
+open Complex in
+/-- Rotating-frame Heisenberg equations for (a_k, a_{−k}^†) from
+H = −(Δ/2)(n_k + n_{−k}) + g(a_k^† a_{−k}^† + a_k a_{−k}) (δ = Δ/2):
+ȧ = iδ a − i g b, ḃ = i g a − iδ b. A nontrivial mode e^{wt} exists iff w² = g² − δ². -/
+theorem bogoliubov_char (w δ g : ℂ) :
+    (∃ a b : ℂ, (a ≠ 0 ∨ b ≠ 0) ∧ w*a = I*δ*a - I*g*b ∧ w*b = I*g*a - I*δ*b) ↔
+      w^2 = g^2 - δ^2 := by
+  constructor
+  · rintro ⟨a, b, hne, h1, h2⟩
+    have ha : (w^2 + δ^2 - g^2)*a = 0 := by
+      linear_combination (w + I*δ)*h1 + (-I*g)*h2 + (δ^2 - g^2)*a*Complex.I_sq
+    have hb : (w^2 + δ^2 - g^2)*b = 0 := by
+      linear_combination (w - I*δ)*h2 + (I*g)*h1 + (δ^2 - g^2)*b*Complex.I_sq
+    have : w^2 + δ^2 - g^2 = 0 := by
+      rcases hne with h | h
+      · exact (mul_eq_zero.mp ha).resolve_right h
+      · exact (mul_eq_zero.mp hb).resolve_right h
+    linear_combination this
+  · intro h
+    by_cases hc : g = 0 ∧ w = I*δ
+    · refine ⟨1, 0, Or.inl one_ne_zero, ?_, ?_⟩
+      · rw [hc.1, hc.2]; ring
+      · rw [hc.1]; ring
+    · refine ⟨-I*g, w - I*δ, ?_, by ring, ?_⟩
+      · by_contra hz
+        push_neg at hz
+        have hg : g = 0 := by simpa [Complex.I_ne_zero] using hz.1
+        exact hc ⟨hg, sub_eq_zero.mp hz.2⟩
+      · linear_combination h + (g^2 - δ^2)*Complex.I_sq
+
+/-- M13: a real growth rate Γ > 0 exists iff |Δ| < 2g (the quantum k-gap). -/
+theorem kgap_iff (g Δ : ℝ) (hg : 0 < g) :
+    (∃ Γ : ℝ, 0 < Γ ∧ Γ^2 = g^2 - (Δ/2)^2) ↔ |Δ| < 2*g := by
+  constructor
+  · rintro ⟨Γ, hΓ, h⟩
+    have h2 : Δ^2 < (2*g)^2 := by nlinarith
+    exact abs_lt.mpr (abs_lt_of_sq_lt_sq' h2 (by linarith))
+  · intro h
+    have hb := abs_lt.mp h
+    have hpos : 0 < g^2 - (Δ/2)^2 := by nlinarith
+    exact ⟨Real.sqrt (g^2 - (Δ/2)^2), Real.sqrt_pos.mpr hpos, Real.sq_sqrt hpos.le⟩
+
+/-- M13 combined with the eigenproblem: a real exponentially growing mode exists iff |Δ| < 2g. -/
+theorem growing_mode_iff (g Δ : ℝ) (hg : 0 < g) :
+    (∃ Γ : ℝ, 0 < Γ ∧ ∃ a b : ℂ, (a ≠ 0 ∨ b ≠ 0) ∧
+        (Γ:ℂ)*a = Complex.I*((Δ/2:ℝ):ℂ)*a - Complex.I*(g:ℂ)*b ∧
+        (Γ:ℂ)*b = Complex.I*(g:ℂ)*a - Complex.I*((Δ/2:ℝ):ℂ)*b) ↔ |Δ| < 2*g := by
+  rw [← kgap_iff g Δ hg]
+  apply exists_congr
+  intro Γ
+  apply and_congr_right
+  intro _
+  rw [bogoliubov_char]
+  constructor
+  · intro h; exact_mod_cast h
+  · intro h; exact_mod_cast h
+
+open Complex in
+/-- M14–M15 at the gap centre Δ = 0: u = cosh gt, v = −i sinh gt solve ȧ = −i g b, ḃ = i g a. -/
+theorem bogoliubov_centre (g : ℝ) (a0 b0 : ℂ) (t : ℝ) :
+    HasDerivAt (fun t : ℝ => (Real.cosh (g*t) : ℂ)*a0 - I*(Real.sinh (g*t) : ℂ)*b0)
+      (-I*g*((Real.cosh (g*t) : ℂ)*b0 + I*(Real.sinh (g*t) : ℂ)*a0)) t ∧
+    HasDerivAt (fun t : ℝ => (Real.cosh (g*t) : ℂ)*b0 + I*(Real.sinh (g*t) : ℂ)*a0)
+      (I*g*((Real.cosh (g*t) : ℂ)*a0 - I*(Real.sinh (g*t) : ℂ)*b0)) t := by
+  have hc : HasDerivAt (fun t : ℝ => ((Real.cosh (g*t) : ℝ) : ℂ)) ((Real.sinh (g*t) * g : ℝ) : ℂ) t :=
+    (by simpa using ((hasDerivAt_id t).const_mul g).cosh :
+      HasDerivAt (fun t => Real.cosh (g*t)) (Real.sinh (g*t) * g) t).ofReal_comp
+  have hs : HasDerivAt (fun t : ℝ => ((Real.sinh (g*t) : ℝ) : ℂ)) ((Real.cosh (g*t) * g : ℝ) : ℂ) t :=
+    (by simpa using ((hasDerivAt_id t).const_mul g).sinh :
+      HasDerivAt (fun t => Real.sinh (g*t)) (Real.cosh (g*t) * g) t).ofReal_comp
+  constructor
+  · convert (hc.mul_const a0).sub ((hs.const_mul I).mul_const b0) using 1
+    simp only [Complex.ofReal_mul]
+    linear_combination (-(g:ℂ)*(Real.sinh (g*t) : ℂ)*a0) * Complex.I_sq
+  · convert (hc.mul_const b0).add ((hs.const_mul I).mul_const a0) using 1
+    simp only [Complex.ofReal_mul]
+    linear_combination (-(g:ℂ)*(Real.sinh (g*t) : ℂ)*b0) * Complex.I_sq
+
+/-- M16: the transformation is canonical, |u|² − |v|² = 1. -/
+theorem canonical (r : ℝ) :
+    Complex.normSq (Real.cosh r : ℂ) - Complex.normSq (-Complex.I * (Real.sinh r : ℂ)) = 1 := by
+  simp only [Complex.normSq_mul, Complex.normSq_neg, Complex.normSq_I, Complex.normSq_ofReal]
+  have h := Real.cosh_sq (x := r)
+  linear_combination h
+
+open Complex in
+/-- Correspondence with the existing reduced model `KGapSolitons.pair_solution`:
+for any solution of the centre equations, the quadrature B = −i b obeys the real-form
+system a' = g B, B' = g a. The reduced model is therefore exactly M14–M15 at Δ = 0. -/
+theorem reduced_model_is_centre_quadrature (g : ℝ) (a b : ℝ → ℂ) (t : ℝ)
+    (ha : HasDerivAt a (-I*g*b t) t) (hb : HasDerivAt b (I*g*a t) t) :
+    HasDerivAt a (g * (-I * b t)) t ∧ HasDerivAt (fun s => -I * b s) (g * a t) t := by
+  constructor
+  · convert ha using 1; ring
+  · convert hb.const_mul (-I) using 1
+    linear_combination ((g:ℂ) * a t) * Complex.I_sq
+
+/-! ### 5. M17, M19, M20: two-mode squeezed vacuum statistics -/
+
+/-- Geometric (thermal) moments: normalisation, mean, second moment. -/
+theorem geometric_moments (x : ℝ) (h0 : 0 ≤ x) (h1 : x < 1) :
+    HasSum (fun n : ℕ => (1 - x) * x^n) 1 ∧
+      HasSum (fun n : ℕ => (1 - x) * x^n * n) (x/(1 - x)) ∧
+      HasSum (fun n : ℕ => (1 - x) * x^n * (n:ℝ)^2) (x*(1 + x)/(1 - x)^2) := by
+  have hx1 : 1 - x ≠ 0 := by intro h; linarith
+  have hx : ‖x‖ < 1 := by rwa [Real.norm_eq_abs, abs_of_nonneg h0]
+  have hg := hasSum_geometric_of_lt_one h0 h1
+  have h1s : HasSum (fun n : ℕ => (n:ℝ) * x^n) (x/(1 - x)^2) :=
+    hasSum_coe_mul_geometric_of_norm_lt_one hx
+  have hT : Summable (fun n : ℕ => (n:ℝ)^2 * x^n) := summable_pow_mul_geometric_of_norm_lt_one 2 hx
+  set T := ∑' n : ℕ, (n:ℝ)^2 * x^n with hTdef
+  have hA : HasSum (fun n : ℕ => ((n + 1 : ℕ) : ℝ)^2 * x^(n + 1)) T := by
+    have := (hasSum_nat_add_iff' 1).mpr hT.hasSum
+    simpa using this
+  have hB : HasSum (fun n : ℕ => ((n + 1 : ℕ) : ℝ)^2 * x^(n + 1))
+      (x*(T + 2*(x/(1 - x)^2) + (1 - x)⁻¹)) := by
+    have := ((hT.hasSum.add (h1s.mul_left 2)).add hg).mul_left x
+    convert this using 1
+    funext n; push_cast; ring
+  have key : T = x*(T + 2*(x/(1 - x)^2) + (1 - x)⁻¹) := hA.unique hB
+  have e : T*(1 - x) = x*(2*(x/(1 - x)^2) + (1 - x)⁻¹) := by linear_combination key
+  have e2 : x*(2*(x/(1 - x)^2) + (1 - x)⁻¹)*(1 - x)^2 = x*(1 + x) := by
+    field_simp; ring
+  have hTv : T*(1 - x)^3 = x*(1 + x) := by linear_combination (1 - x)^2 * e + e2
+  have hTval : T = x*(1 + x)/(1 - x)^3 := by
+    rw [eq_div_iff (pow_ne_zero 3 hx1)]; exact hTv
+  refine ⟨?_, ?_, ?_⟩
+  · convert hg.mul_left (1 - x) using 1; field_simp
+  · convert h1s.mul_left (1 - x) using 1
+    · funext n; ring
+    · first | (field_simp; done) | (field_simp; ring)
+  · convert hT.hasSum.mul_left (1 - x) using 1
+    · funext n; ring
+    · rw [← hTdef, hTval]
+      first | (field_simp; done) | (field_simp; ring)
+
+theorem tanh_sq_eq (r : ℝ) : Real.tanh r ^ 2 = Real.sinh r ^ 2 / (Real.sinh r ^ 2 + 1) := by
+  rw [Real.tanh_eq_sinh_div_cosh, div_pow, Real.cosh_sq]
+
+/-- M17: |c_n|² = (1/cosh² r) tanh^{2n} r equals (1 − x) xⁿ with x = tanh² r. -/
+theorem tmsv_weight (r : ℝ) (n : ℕ) :
+    (1/Real.cosh r)^2 * (Real.tanh r ^ 2)^n = (1 - Real.tanh r ^ 2) * (Real.tanh r ^ 2)^n := by
+  have h : (1/Real.cosh r)^2 = 1 - Real.tanh r ^ 2 := by
+    rw [tanh_sq_eq, div_pow, one_pow, Real.cosh_sq]
+    have : Real.sinh r ^ 2 + 1 ≠ 0 := by positivity
+    first | (field_simp; done) | (field_simp; ring)
+  rw [h]
+
+/-- M17: normalisation, N = sinh² r, and ⟨n²⟩ = 2N² + N for the two-mode squeezed vacuum. -/
+theorem tmsv_moments (r : ℝ) :
+    HasSum (fun n : ℕ => (1/Real.cosh r)^2 * (Real.tanh r ^ 2)^n) 1 ∧
+      HasSum (fun n : ℕ => (1/Real.cosh r)^2 * (Real.tanh r ^ 2)^n * n) (Real.sinh r ^ 2) ∧
+      HasSum (fun n : ℕ => (1/Real.cosh r)^2 * (Real.tanh r ^ 2)^n * (n:ℝ)^2)
+        (2*(Real.sinh r ^ 2)^2 + Real.sinh r ^ 2) := by
+  set s := Real.sinh r ^ 2 with hs
+  have s0 : 0 ≤ s := by positivity
+  have hx : Real.tanh r ^ 2 = s/(s + 1) := tanh_sq_eq r
+  have x0 : 0 ≤ s/(s + 1) := by positivity
+  have x1 : s/(s + 1) < 1 := by rw [div_lt_one (by positivity)]; linarith
+  obtain ⟨m0, m1, m2⟩ := geometric_moments (s/(s + 1)) x0 x1
+  have hw : ∀ n : ℕ, (1/Real.cosh r)^2 * (Real.tanh r ^ 2)^n = (1 - s/(s + 1)) * (s/(s + 1))^n := by
+    intro n; rw [tmsv_weight, hx]
+  have hs1 : s + 1 ≠ 0 := by positivity
+  refine ⟨?_, ?_, ?_⟩
+  · simp only [hw]; exact m0
+  · simp only [hw]; convert m1 using 1; first | (field_simp; done) | (field_simp; ring)
+  · simp only [hw]; convert m2 using 1; first | (field_simp; done) | (field_simp; ring)
+
+/-- Eq. (8)/M20 HBT cross-correlation. -/
+noncomputable def gHBT (r τ τc : ℝ) : ℝ := 1 + (1 + 1/Real.sinh r ^ 2) * Real.exp (-τ^2/τc^2)
+
+/-- M20 at τ = 0 equals the M19 ratio ⟨n_s n_i⟩/(⟨n_s⟩⟨n_i⟩) of the two-mode squeezed
+vacuum, which is supported on |n, n⟩ so that n_s n_i = n² and ⟨n_s⟩ = ⟨n_i⟩ = N. -/
+theorem gHBT_zero_eq_m19 (r τc : ℝ) (hr : Real.sinh r ≠ 0) (M1 M2 : ℝ)
+    (h1 : HasSum (fun n : ℕ => (1/Real.cosh r)^2 * (Real.tanh r ^ 2)^n * n) M1)
+    (h2 : HasSum (fun n : ℕ => (1/Real.cosh r)^2 * (Real.tanh r ^ 2)^n * (n:ℝ)^2) M2) :
+    gHBT r 0 τc = M2 / (M1 * M1) := by
+  obtain ⟨_, m1, m2⟩ := tmsv_moments r
+  rw [h1.unique m1, h2.unique m2]
+  unfold gHBT
+  have : Real.sinh r ^ 2 ≠ 0 := pow_ne_zero 2 hr
+  simp only [ne_eq, OfNat.ofNat_ne_zero, not_false_eq_true, zero_pow, neg_zero, zero_div,
+    Real.exp_zero, mul_one]
+  first | (field_simp; done) | (field_simp; ring)
+
+theorem gHBT_large_delay (r τc : ℝ) (hτc : τc ≠ 0) :
+    Tendsto (fun τ => gHBT r τ τc) atTop (𝓝 1) := by
+  unfold gHBT
+  have hq : Tendsto (fun τ : ℝ => -τ^2/τc^2) atTop atBot := by
+    have hp : 0 < τc^2 := by positivity
+    have h2 : Tendsto (fun τ : ℝ => τ^2/τc^2) atTop atTop :=
+      (tendsto_pow_atTop (by norm_num : (2:ℕ) ≠ 0)).atTop_div_const hp
+    have h3 := tendsto_neg_atTop_atBot.comp h2
+    convert h3 using 1
+    funext τ; simp only [Function.comp]; ring
+  have he := (Real.tendsto_exp_atBot.comp hq)
+  have := (he.const_mul (1 + 1/Real.sinh r ^ 2)).const_add 1
+  simpa using this
+
+/-! ### 6. M21, M22: the HOM visibility -/
+
+/-- M21. -/
+noncomputable def Vis (r : ℝ) : ℝ := 1 - (Real.cosh r/(Real.cosh r + 1))^2
+
+theorem Vis_eq (r : ℝ) :
+    Vis r = (2*Real.cosh r + 1)/(Real.cosh r + 1)^2 := by
+  have : Real.cosh r + 1 ≠ 0 := by have := Real.cosh_pos r; linarith
+  unfold Vis; first | (field_simp; done) | (field_simp; ring)
+
+theorem Vis_zero : Vis 0 = 3/4 := by unfold Vis; norm_num
+
+theorem Vis_bounds (r : ℝ) : 0 < Vis r ∧ Vis r ≤ 3/4 := by
+  have hC := Real.one_le_cosh r
+  rw [Vis_eq]
+  constructor
+  · exact div_pos (by linarith) (by positivity)
+  · rw [div_le_iff₀ (by positivity)]
+    nlinarith [mul_nonneg (by linarith : (0:ℝ) ≤ Real.cosh r - 1) (by linarith : (0:ℝ) ≤ 3*Real.cosh r + 1)]
+
+theorem Vis_tendsto_zero : Tendsto Vis atTop (𝓝 0) := by
+  have hb : ∀ r : ℝ, Vis r ≤ 4 * Real.exp (-r) := by
+    intro r
+    have hC := Real.one_le_cosh r
+    have hce : Real.exp r / 2 ≤ Real.cosh r := by
+      rw [Real.cosh_eq]; have := Real.exp_pos (-r); linarith
+    have hu : 0 < Real.exp (-r) := Real.exp_pos _
+    have hue : Real.exp (-r) * Real.exp r = 1 := by rw [← Real.exp_add]; simp
+    have h1 : 1/2 ≤ Real.exp (-r) * Real.cosh r := by
+      nlinarith [mul_le_mul_of_nonneg_left hce hu.le]
+    rw [Vis_eq, div_le_iff₀ (by positivity)]
+    nlinarith [mul_le_mul_of_nonneg_right h1 (by linarith : (0:ℝ) ≤ Real.cosh r + 1),
+      mul_pos hu (by linarith : (0:ℝ) < Real.cosh r + 1)]
+  have ht : Tendsto (fun r : ℝ => 4 * Real.exp (-r)) atTop (𝓝 0) := by
+    simpa using Real.tendsto_exp_neg_atTop_nhds_zero.const_mul 4
+  exact squeeze_zero (fun r => (Vis_bounds r).1.le) hb ht
+
+/-- M22 at τ = 0: the HOM coincidence floor is (cosh r/(cosh r + 1))² ≥ 1/4. -/
+theorem gHOM_zero_ge (r : ℝ) : 1/4 ≤ 1 - Vis r := by
+  have := (Vis_bounds r).2; linarith
+
+/-! ### 7. The standard threshold-detector HOM model of the two-mode squeezed vacuum
+
+Lossless 50:50 beam splitter c = (s + i)/√2, d = (s − i)/√2, ideal threshold detectors,
+coincidence probability normalised by its value for fully distinguishable (large-delay)
+photons, matching the paper's "unit background" normalisation of M22.
+
+For the pair component |n, n⟩:
+* indistinguishable: (a_s†)ⁿ(a_i†)ⁿ/n! ↦ (c†² − d†²)ⁿ/(2ⁿ n!), so the output has an even
+  number of photons in each port and P(all in one port) = C(2n, n)/4ⁿ; coincidence
+  probability `cInd n` = 1 − 2 C(2n,n)/4ⁿ (n ≥ 1), and `cInd 1 = 0` is the HOM effect;
+* distinguishable: every photon chooses a port independently, `cDist n` = 1 − 2·4⁻ⁿ. -/
+
+/-- Two-photon HOM amplitude: the permanent of the 50:50 matrix vanishes. -/
+theorem hom_two_photon_amplitude : (1/Real.sqrt 2)^2 * (1*(-1) + 1*1) = (0:ℝ) := by ring
+
+noncomputable def cInd (n : ℕ) : ℝ := if n = 0 then 0 else 1 - 2 * (n.centralBinom : ℝ) / 4^n
+noncomputable def cDist (n : ℕ) : ℝ := if n = 0 then 0 else 1 - 2 * (1/4 : ℝ)^n
+
+theorem cInd_one : cInd 1 = 0 := by
+  have : Nat.centralBinom 1 = 2 := by decide
+  norm_num [cInd, this]
+
+theorem cDist_one : cDist 1 = 1/2 := by norm_num [cDist]
+
+theorem abs_cInd_le (n : ℕ) : |cInd n| ≤ 1 := by
+  unfold cInd
+  split_ifs with h
+  · simp
+  · have hb : (n.centralBinom : ℝ) ≤ 4^n := by
+      have h1 : n.centralBinom < 2^(2*n) := by
+        rw [Nat.centralBinom_eq_two_mul_choose]
+        exact Nat.choose_le_two_pow _ _ (by omega)
+      have h2 : (2:ℕ)^(2*n) = 4^n := by rw [pow_mul]; norm_num
+      have h3 : n.centralBinom < 4^n := h2 ▸ h1
+      exact_mod_cast h3.le
+    have h4 : (0:ℝ) < 4^n := by positivity
+    have h0 : (0:ℝ) ≤ n.centralBinom := by positivity
+    rw [abs_le]
+    constructor
+    · have : 2 * (n.centralBinom : ℝ) / 4^n ≤ 2 := by
+        rw [div_le_iff₀ h4]; linarith
+      linarith
+    · have : 0 ≤ 2 * (n.centralBinom : ℝ) / 4^n := by positivity
+      linarith
+
+theorem cDist_bounds (n : ℕ) : 0 ≤ cDist n ∧ cDist n ≤ 1 := by
+  unfold cDist
+  split_ifs with h
+  · simp
+  · have hle : (1/4 : ℝ)^n ≤ (1/4)^1 :=
+      pow_le_pow_of_le_one (by norm_num) (by norm_num) (by omega)
+    have hpos : (0:ℝ) ≤ (1/4)^n := by positivity
+    norm_num at hle
+    constructor <;> linarith
+
+/-- Coincidences at zero delay are at most x² (only pairs n ≥ 2 contribute). -/
+theorem pInd_le (x : ℝ) (h0 : 0 ≤ x) (h1 : x < 1) :
+    ∑' n : ℕ, (1 - x) * x^n * cInd n ≤ x^2 := by
+  have hp := (geometric_moments x h0 h1).1
+  have hx1 : 0 ≤ 1 - x := by linarith
+  have hf : Summable (fun n : ℕ => (1 - x) * x^n * cInd n) := by
+    refine Summable.of_norm_bounded _ hp.summable (fun n => ?_)
+    rw [Real.norm_eq_abs, abs_mul, abs_of_nonneg (mul_nonneg hx1 (pow_nonneg h0 n))]
+    exact mul_le_of_le_one_right (mul_nonneg hx1 (pow_nonneg h0 n)) (abs_cInd_le n)
+  rw [← hf.sum_add_tsum_nat_add 2]
+  have hc0 : cInd 0 = 0 := by simp [cInd]
+  simp only [Finset.sum_range_succ, Finset.sum_range_zero, hc0, cInd_one, mul_zero, zero_add]
+  have hg : HasSum (fun n : ℕ => (1 - x) * x^(n + 2)) (x^2) := by
+    have := (hasSum_geometric_of_lt_one h0 h1).mul_left ((1 - x) * x^2)
+    have hx1' : 1 - x ≠ 0 := by intro h; linarith
+    convert this using 1
+    · funext n; ring
+    · first | (field_simp; done) | (field_simp; ring)
+  calc ∑' n : ℕ, (1 - x) * x^(n + 2) * cInd (n + 2)
+      ≤ ∑' n : ℕ, (1 - x) * x^(n + 2) :=
+        Summable.tsum_le_tsum (fun n => mul_le_of_le_one_right (mul_nonneg hx1 (pow_nonneg h0 _))
+          ((abs_le.mp (abs_cInd_le (n + 2))).2)) ((summable_nat_add_iff 2).mpr hf) hg.summable
+    _ = x^2 := hg.tsum_eq
+
+/-- Coincidences at large delay are at least the single-pair contribution x(1 − x)/2. -/
+theorem pDist_ge (x : ℝ) (h0 : 0 ≤ x) (h1 : x < 1) :
+    (1 - x) * x / 2 ≤ ∑' n : ℕ, (1 - x) * x^n * cDist n := by
+  have hp := (geometric_moments x h0 h1).1
+  have hx1 : 0 ≤ 1 - x := by linarith
+  have hf : Summable (fun n : ℕ => (1 - x) * x^n * cDist n) := by
+    refine Summable.of_norm_bounded _ hp.summable (fun n => ?_)
+    rw [Real.norm_eq_abs, abs_mul, abs_of_nonneg (mul_nonneg hx1 (pow_nonneg h0 n)),
+      abs_of_nonneg (cDist_bounds n).1]
+    exact mul_le_of_le_one_right (mul_nonneg hx1 (pow_nonneg h0 n)) (cDist_bounds n).2
+  have := hf.le_tsum 1 (fun j _ => mul_nonneg (mul_nonneg hx1 (pow_nonneg h0 j)) (cDist_bounds j).1)
+  rw [cDist_one] at this
+  linarith
+
+/-- The standard model's normalised zero-delay coincidence is below 1/4 whenever
+x = tanh² r ∈ (0, 1/9), while M22 gives 1 − V(r) ≥ 1/4 for every r. Hence M21 is not the
+standard threshold-detector visibility; in the standard model V → 1 as r → 0. -/
+theorem m21_not_standard_threshold_model (r : ℝ) (hs0 : 0 < Real.sinh r ^ 2)
+    (hs : Real.sinh r ^ 2 < 1/8) :
+    (∑' n : ℕ, (1 - Real.tanh r ^ 2) * (Real.tanh r ^ 2)^n * cInd n) /
+      (∑' n : ℕ, (1 - Real.tanh r ^ 2) * (Real.tanh r ^ 2)^n * cDist n) < 1 - Vis r := by
+  set s := Real.sinh r ^ 2
+  have hx : Real.tanh r ^ 2 = s/(s + 1) := tanh_sq_eq r
+  rw [hx]
+  set x := s/(s + 1) with hxdef
+  have x0 : 0 < x := div_pos hs0 (by linarith)
+  have x9 : x < 1/9 := by rw [hxdef, div_lt_iff₀ (by linarith)]; linarith
+  have x1 : x < 1 := by linarith
+  have hI := pInd_le x x0.le x1
+  have hD := pDist_ge x x0.le x1
+  have hDpos : 0 < (1 - x) * x / 2 := by
+    have : 0 < 1 - x := by linarith
+    exact div_pos (mul_pos this x0) (by norm_num)
+  have hfloor := gHOM_zero_ge r
+  have hlt : x^2 < (1/4) * ((1 - x) * x / 2) := by nlinarith [mul_lt_mul_of_pos_left x9 x0]
+  calc (∑' n : ℕ, (1 - x) * x^n * cInd n) / (∑' n : ℕ, (1 - x) * x^n * cDist n)
+      < 1/4 := by
+        rw [div_lt_iff₀ (by linarith)]
+        linarith
+    _ ≤ 1 - Vis r := hfloor
+
+/-- The hypotheses of `m21_not_standard_threshold_model` are satisfiable. -/
+theorem m21_witness : 0 < Real.sinh (Real.arsinh (1/3)) ^ 2 ∧
+    Real.sinh (Real.arsinh (1/3)) ^ 2 < 1/8 := by
+  rw [Real.sinh_arsinh]; norm_num
+
+/-! ### 8. Main text: "the photon-pair number grows ∝ e^r" -/
+
+/-- N(r) = sinh² r is not O(e^r): for every C some r ≥ 0 has C e^r < sinh² r. -/
+theorem pair_number_not_O_exp_r (C : ℝ) : ∃ r : ℝ, 0 ≤ r ∧ C * Real.exp r < Real.sinh r ^ 2 := by
+  set u := 4*|C| + 3 with hu
+  have hC := abs_nonneg C
+  have hu1 : 1 ≤ u := by linarith
+  have hupos : 0 < u := by linarith
+  refine ⟨Real.log u, Real.log_nonneg hu1, ?_⟩
+  rw [Real.sinh_eq, Real.exp_neg, Real.exp_log hupos]
+  have hinv : u⁻¹ * u = 1 := inv_mul_cancel₀ hupos.ne'
+  have hi0 : 0 ≤ u⁻¹ := inv_nonneg.mpr hupos.le
+  have hi1 : u⁻¹ ≤ 1 := by nlinarith [mul_nonneg (by linarith : (0:ℝ) ≤ u - 1) hi0]
+  have hsl : (u - 1)/2 ≤ (u - u⁻¹)/2 := by linarith
+  have hs0 : 0 ≤ (u - 1)/2 := by linarith
+  have hsq : ((u - 1)/2)^2 ≤ ((u - u⁻¹)/2)^2 := pow_le_pow_left₀ hs0 hsl 2
+  have hCu : C * u ≤ |C| * u := mul_le_mul_of_nonneg_right (le_abs_self C) hupos.le
+  have e1 : ((u - 1)/2)^2 = 4*|C|^2 + 4*|C| + 1 := by rw [hu]; ring
+  have e2 : |C| * u = 4*|C|^2 + 3*|C| := by rw [hu]; ring
+  calc C * u ≤ |C| * u := hCu
+    _ = 4*|C|^2 + 3*|C| := e2
+    _ < 4*|C|^2 + 4*|C| + 1 := by linarith
+    _ = ((u - 1)/2)^2 := e1.symm
+    _ ≤ ((u - u⁻¹)/2)^2 := hsq
+
+/-- The exact identity sinh² r = (e^{2r} − 2 + e^{−2r})/4: N grows as e^{2r}/4. -/
+theorem pair_number_exact (r : ℝ) :
+    Real.sinh r ^ 2 = (Real.exp (2*r) - 2 + Real.exp (-(2*r)))/4 := by
+  rw [Real.sinh_eq]
+  have h1 : Real.exp (2*r) = Real.exp r ^ 2 := by
+    rw [← Real.exp_nat_mul]; congr 1 <;> push_cast <;> ring
+  have h2 : Real.exp (-(2*r)) = Real.exp (-r) ^ 2 := by
+    rw [← Real.exp_nat_mul]; congr 1 <;> push_cast <;> ring
+  have h3 : Real.exp r * Real.exp (-r) = 1 := by rw [← Real.exp_add]; simp
+  rw [h1, h2]
+  linear_combination (-1/2) * h3
+
+/-! ### 9. M18 / eq. (7): conservation of Q = n_k − n_{−k} on the Fock basis -/
+
+/-- Matrix element ⟨m', n'| H_eff |m, n⟩ of (M18) (units ħ = 1). -/
+noncomputable def heff (κ U : ℝ) (m n m' n' : ℕ) : ℝ :=
+  (if m' = m + 1 ∧ n' = n + 1 then κ * Real.sqrt ((m + 1) * (n + 1)) else 0)
+  + (if m' + 1 = m ∧ n' + 1 = n then κ * Real.sqrt (m * n) else 0)
+  + (if m' = m ∧ n' = n then U/2 * ((m:ℝ)^2 + (n:ℝ)^2 + 4*m*n - m - n) else 0)
+
+theorem heff_conserves_Q (κ U : ℝ) (m n m' n' : ℕ) (h : heff κ U m n m' n' ≠ 0) :
+    (m' : ℤ) - n' = (m : ℤ) - n := by
+  unfold heff at h
+  split_ifs at h with h1 h2 h3 <;> first | omega | simp at h
+
+/-- The paired subspace {|n, n⟩} is invariant: H_eff connects |n, n⟩ only to |n', n'⟩. -/
+theorem paired_subspace_invariant (κ U : ℝ) (n m' n' : ℕ) (h : heff κ U n n m' n' ≠ 0) :
+    m' = n' := by
+  have := heff_conserves_Q κ U n n m' n' h
+  omega
+
+end External.Photonics.KGapSolitonsSource
+```
+
+## `External/Photonics/NonlinearTimeCrystals.lean` (123 lines)
 
 ```lean
 import Mathlib
@@ -1064,6 +2379,7 @@ import Mathlib
 Source: https://doi.org/10.48550/arXiv.2608.13743
 Partial formalization. Claims and limitations are recorded in the dossier; not a full reproduction or evidence of adoption.
 See Papers/WCT-09.md for the exact research obligation.
+Fourth pass (source-verified, arXiv 2608.13743v1): the source's reduction chain eqs. (6)–(16) is in `NonlinearTimeCrystalsSource`; the averaged-tongue results here are reduced models.
 -/
 
 namespace External.Photonics.NonlinearTimeCrystals
@@ -1182,7 +2498,388 @@ theorem outside_bounded (p r : ℝ) (hp : 0 ≤ p) (hr : 0 < r) (A B : ℝ → �
 end External.Photonics.NonlinearTimeCrystals
 ```
 
-## `External/Photonics/TimeCavity.lean` (79 lines)
+## `External/Photonics/NonlinearTimeCrystalsSource.lean` (376 lines)
+
+```lean
+import Mathlib
+
+/-! WCT-09 source layer: F. Biancalana, "Nonlinear wave dynamics in photonic time
+crystals", arXiv:2608.13743v1 (PDF sha256 prefix ed845c9f; equations read from
+the rendered pages 2–4).
+
+Formalised source statements (reduction chain eq. (6) → (9) → (10,11) → (12,13)):
+* eq. (9) with M = u + iv is equivalent to eqs. (10), (11) (`eq9_iff_eq10_11`);
+* the polar form eqs. (12), (13), with cos 2θ = (u²−v²)/ρ, sin 2θ = 2uv/ρ (`polar_rho`, `polar_theta`);
+* the Hamiltonian H = ρ[½(1−a) + (aΔ/4)cos 2θ] + (3/4)aρ² is conserved by
+  eqs. (10), (11) (`hamiltonian_conserved`) and generates eqs. (12), (13) canonically
+  (`hamiltonian_generates`);
+* complete fixed-point classification inside the gap: the saddle (0,0) and the
+  centres (0, ±√(((2+Δ)a−2)/(6a))) (`fixed_points_iff`);
+* the eq. (7) gap edges, their width 4Δ/(4−Δ²) and centre 4/(4−Δ²), and the identity
+  between the saddle growth rate and the earlier `gainDiscriminant`;
+* the eq. (8) n = 2 edges as roots of the q = aΔ/2 boundary quadratics;
+* the homoclinic level H = 0: ρ_max = Δ/3 + 2(a−1)/(3a) and eq. (15);
+* eq. (16): HasDerivAt, ρ(0) = ρ_max, and the exact reduced ODE
+  ρ̇² = (ρ²/4)[a²Δ² − (2(1−a) + 3aρ)²] on the homoclinic level.
+Eqs. (18)–(20) were checked numerically only (residual ≤ 1e−10). Not formalised: the
+averaging step from eq. (5) to eq. (6), and the coupled-mode spatial model. -/
+
+namespace External.Photonics.NonlinearTimeCrystalsSource
+
+open Complex
+
+/-- Right-hand sides of eqs. (10), (11). -/
+noncomputable def F1 (a Δ u v : ℝ) : ℝ := (1/2)*((1 + Δ/2)*a - 1)*v - (3/2)*a*(u^2 + v^2)*v
+noncomputable def F2 (a Δ u v : ℝ) : ℝ := -(1/2)*((1 - Δ/2)*a - 1)*u + (3/2)*a*(u^2 + v^2)*u
+
+theorem real_add_I_mul_eq_zero (X Y : ℝ) : (X:ℂ) + I*(Y:ℂ) = 0 ↔ X = 0 ∧ Y = 0 := by
+  constructor
+  · intro h
+    have h1 := congrArg Complex.re h
+    have h2 := congrArg Complex.im h
+    simp at h1 h2
+    exact ⟨h1, h2⟩
+  · rintro ⟨h1, h2⟩
+    simp [h1, h2]
+
+/-- Eq. (9) at one instant, with Ṁ = du + i dv, is equivalent to eqs. (10), (11). -/
+theorem eq9_iff_eq10_11 (a Δ u v du dv : ℝ) :
+    I*((du:ℂ) + I*(dv:ℂ)) + (1/2)*(1 - (a:ℂ))*((u:ℂ) + I*(v:ℂ))
+      + (1/4)*(a:ℂ)*(Δ:ℂ)*((u:ℂ) - I*(v:ℂ))
+      + (3/2)*(a:ℂ)*((u:ℂ)^2 + (v:ℂ)^2)*((u:ℂ) + I*(v:ℂ)) = 0 ↔
+    (du = F1 a Δ u v ∧ dv = F2 a Δ u v) := by
+  have key : I*((du:ℂ) + I*(dv:ℂ)) + (1/2)*(1 - (a:ℂ))*((u:ℂ) + I*(v:ℂ))
+      + (1/4)*(a:ℂ)*(Δ:ℂ)*((u:ℂ) - I*(v:ℂ))
+      + (3/2)*(a:ℂ)*((u:ℂ)^2 + (v:ℂ)^2)*((u:ℂ) + I*(v:ℂ))
+      = (((-dv + (1/2)*(1-a)*u + (1/4)*a*Δ*u + (3/2)*a*(u^2+v^2)*u) : ℝ) : ℂ)
+        + I*(((du + (1/2)*(1-a)*v - (1/4)*a*Δ*v + (3/2)*a*(u^2+v^2)*v) : ℝ) : ℂ) := by
+    push_cast
+    linear_combination (dv:ℂ) * Complex.I_sq
+  rw [key, real_add_I_mul_eq_zero]
+  unfold F1 F2
+  constructor <;> rintro ⟨h1, h2⟩ <;> constructor <;> linarith
+
+/-- Eq. (12): ρ̇ = 2(u u̇ + v v̇) = (aΔ/2) ρ sin 2θ with sin 2θ = 2uv/ρ. -/
+theorem polar_rho (a Δ u v : ℝ) (h : u^2 + v^2 ≠ 0) :
+    2*(u*F1 a Δ u v + v*F2 a Δ u v) = a*Δ/2 * (u^2 + v^2) * (2*u*v/(u^2 + v^2)) := by
+  unfold F1 F2
+  field_simp
+  ring
+
+/-- Eq. (13): ρ θ̇ = u v̇ − v u̇ = ρ[½(1 − a + (aΔ/2) cos 2θ) + (3/2) a ρ], cos 2θ = (u²−v²)/ρ. -/
+theorem polar_theta (a Δ u v : ℝ) (h : u^2 + v^2 ≠ 0) :
+    u*F2 a Δ u v - v*F1 a Δ u v =
+      (u^2 + v^2) * ((1/2)*(1 - a + a*Δ/2*((u^2 - v^2)/(u^2 + v^2))) + (3/2)*a*(u^2 + v^2)) := by
+  unfold F1 F2
+  field_simp
+  ring
+
+/-- Hamiltonian in Cartesian form. -/
+noncomputable def Ham (a Δ u v : ℝ) : ℝ :=
+  (1/2)*(1 - a)*(u^2 + v^2) + (a*Δ/4)*(u^2 - v^2) + (3/4)*a*(u^2 + v^2)^2
+
+/-- H is conserved along every solution of eqs. (10), (11). -/
+theorem hamiltonian_conserved (a Δ : ℝ) (U V : ℝ → ℝ)
+    (hU : ∀ t, HasDerivAt U (F1 a Δ (U t) (V t)) t)
+    (hV : ∀ t, HasDerivAt V (F2 a Δ (U t) (V t)) t) (t : ℝ) :
+    Ham a Δ (U t) (V t) = Ham a Δ (U 0) (V 0) := by
+  let E : ℝ → ℝ := fun s => (1/2)*(1 - a)*(U s^2 + V s^2) + (a*Δ/4)*(U s^2 - V s^2)
+    + (3/4)*a*(U s^2 + V s^2)^2
+  have hE : ∀ s, HasDerivAt E 0 s := by
+    intro s
+    have h1 := (hU s).pow 2
+    have h2 := (hV s).pow 2
+    have hsum := h1.add h2
+    have hdiff := h1.sub h2
+    have hsq := hsum.pow 2
+    have := ((hsum.const_mul ((1/2)*(1 - a))).add (hdiff.const_mul (a*Δ/4))).add
+      (hsq.const_mul ((3/4)*a))
+    convert this using 1
+    unfold F1 F2
+    push_cast
+    ring
+  have hc := is_const_of_deriv_eq_zero
+    (fun s => (hE s).differentiableAt) (fun s => (hE s).deriv) t 0
+  exact hc
+
+/-- Polar Hamiltonian H(ρ, θ). -/
+noncomputable def HamPolar (a Δ ρ θ : ℝ) : ℝ :=
+  ρ*((1/2)*(1 - a) + (a*Δ/4)*Real.cos (2*θ)) + (3/4)*a*ρ^2
+
+/-- Canonical structure: ∂H/∂ρ is the right side of eq. (13) and −∂H/∂θ that of eq. (12). -/
+theorem hamiltonian_generates (a Δ ρ θ : ℝ) :
+    HasDerivAt (fun r => HamPolar a Δ r θ)
+      ((1/2)*(1 - a + a*Δ/2*Real.cos (2*θ)) + (3/2)*a*ρ) ρ ∧
+    HasDerivAt (fun φ => HamPolar a Δ ρ φ) (-(a*Δ/2*ρ*Real.sin (2*θ))) θ := by
+  constructor
+  · show HasDerivAt (fun r => r*((1/2)*(1 - a) + (a*Δ/4)*Real.cos (2*θ)) + (3/4)*a*r^2) _ ρ
+    have h := ((hasDerivAt_id' ρ).mul_const ((1/2)*(1 - a) + (a*Δ/4)*Real.cos (2*θ))).add
+      ((hasDerivAt_pow 2 ρ).const_mul ((3/4)*a))
+    convert h using 1
+    push_cast
+    ring
+  · show HasDerivAt (fun φ => ρ*((1/2)*(1 - a) + (a*Δ/4)*Real.cos (2*φ)) + (3/4)*a*ρ^2) _ θ
+    have hc : HasDerivAt (fun φ => Real.cos (2*φ)) (-Real.sin (2*θ) * 2) θ := by
+      have := (Real.hasDerivAt_cos (2*θ)).comp θ ((hasDerivAt_id' θ).const_mul 2)
+      simpa using this
+    have h := ((hc.const_mul (a*Δ/4)).const_add ((1/2)*(1 - a))).const_mul ρ
+    have h2 := h.add_const ((3/4)*a*ρ^2)
+    convert h2 using 1
+    ring
+
+/-- Polar and Cartesian Hamiltonians agree: with ρ = u²+v² and cos 2θ = (u²−v²)/ρ. -/
+theorem hamPolar_eq_ham (a Δ r θ : ℝ) :
+    HamPolar a Δ (r^2) θ = Ham a Δ (r*Real.cos θ) (r*Real.sin θ) := by
+  unfold HamPolar Ham
+  have hs := Real.sin_sq_add_cos_sq (x := θ)
+  rw [Real.cos_two_mul]
+  have e1 : (r*Real.cos θ)^2 + (r*Real.sin θ)^2 = r^2 := by linear_combination r^2*hs
+  rw [e1]
+  linear_combination (a*Δ/4*r^2)*hs
+
+/-- Complete fixed-point classification of eqs. (10), (11) strictly inside the n = 1 gap. -/
+theorem fixed_points_iff (a Δ u v : ℝ) (ha : 0 < a) (hhi : (1 - Δ/2)*a < 1) :
+    (F1 a Δ u v = 0 ∧ F2 a Δ u v = 0) ↔
+      (u = 0 ∧ v = 0) ∨ (u = 0 ∧ v^2 = ((2 + Δ)*a - 2)/(6*a)) := by
+  have ha0 : a ≠ 0 := ha.ne'
+  have f1 : F1 a Δ u v = v*((1/2)*((1 + Δ/2)*a - 1) - (3/2)*a*(u^2 + v^2)) := by unfold F1; ring
+  have f2 : F2 a Δ u v = u*((3/2)*a*(u^2 + v^2) - (1/2)*((1 - Δ/2)*a - 1)) := by unfold F2; ring
+  rw [f1, f2]
+  constructor
+  · rintro ⟨h1, h2⟩
+    have hu : u = 0 := by
+      rcases mul_eq_zero.mp h2 with h | h
+      · exact h
+      · exfalso
+        have : 0 ≤ (3/2)*a*(u^2 + v^2) := by positivity
+        linarith
+    rcases mul_eq_zero.mp h1 with h | h
+    · exact Or.inl ⟨hu, h⟩
+    · right
+      refine ⟨hu, ?_⟩
+      rw [hu] at h
+      field_simp
+      linarith
+  · rintro (⟨hu, hv⟩ | ⟨hu, hv⟩)
+    · subst hu hv; simp
+    · subst hu
+      refine ⟨?_, by simp⟩
+      have : (1/2)*((1 + Δ/2)*a - 1) - (3/2)*a*((0:ℝ)^2 + v^2) = 0 := by
+        rw [hv]; field_simp; ring
+      rw [this, mul_zero]
+
+/-- Eq. (7): with q = aΔ/2, the first Bragg gap 1 − q < a < 1 + q is
+(1 + Δ/2)⁻¹ < a < (1 − Δ/2)⁻¹ for 0 < Δ < 2. -/
+theorem eq7_gap_iff (a Δ : ℝ) (hΔ : 0 < Δ) (hΔ2 : Δ < 2) :
+    (1 - a*Δ/2 < a ∧ a < 1 + a*Δ/2) ↔ ((1 + Δ/2)⁻¹ < a ∧ a < (1 - Δ/2)⁻¹) := by
+  have hp : 0 < 1 + Δ/2 := by linarith
+  have hm : 0 < 1 - Δ/2 := by linarith
+  rw [inv_lt_iff_one_lt_mul₀' hp, inv_eq_one_div, lt_div_iff₀ hm]
+  constructor <;> rintro ⟨h1, h2⟩ <;> constructor <;> nlinarith
+
+/-- Gap width and centre (the centre a₀ = 4/(4 − Δ²) of the text). -/
+theorem eq7_width_centre (Δ : ℝ) (hΔ2 : Δ^2 < 4) :
+    (1 - Δ/2)⁻¹ - (1 + Δ/2)⁻¹ = 4*Δ/(4 - Δ^2) ∧
+      ((1 - Δ/2)⁻¹ + (1 + Δ/2)⁻¹)/2 = 4/(4 - Δ^2) := by
+  have h1 : 1 - Δ/2 ≠ 0 := by intro h; nlinarith
+  have h2 : 1 + Δ/2 ≠ 0 := by intro h; nlinarith
+  have h3 : 4 - Δ^2 ≠ 0 := by intro h; linarith
+  have h1' : 2 - Δ ≠ 0 := by intro h; apply h1; linarith
+  have h2' : 2 + Δ ≠ 0 := by intro h; apply h2; linarith
+  have e1 : (1 - Δ/2)⁻¹ = 2/(2 - Δ) := by field_simp
+  have e2 : (1 + Δ/2)⁻¹ = 2/(2 + Δ) := by field_simp
+  have e3 : (4:ℝ) - Δ^2 = (2 - Δ)*(2 + Δ) := by ring
+  rw [e1, e2, e3]
+  constructor <;> field_simp <;> ring
+
+/-- The saddle at the origin: the linearisation u̇ = α v, v̇ = −β u has growth rate
+λ² = −αβ, which equals gainDiscriminant/4 = ((aΔ/2)² − (a−1)²)/4. -/
+theorem saddle_rate (a Δ : ℝ) :
+    -((1/2)*((1 + Δ/2)*a - 1) * ((1/2)*((1 - Δ/2)*a - 1))) = ((a*Δ/2)^2 - (a - 1)^2)/4 := by
+  ring
+
+theorem gap_iff_positive_rate (a Δ : ℝ) (ha : 0 < a) (hΔ : 0 < Δ) :
+    (1 < (1 + Δ/2)*a ∧ (1 - Δ/2)*a < 1) ↔ (a - 1)^2 < (a*Δ/2)^2 := by
+  have hq : 0 < a*Δ/2 := by positivity
+  constructor
+  · rintro ⟨h1, h2⟩
+    have : |a - 1| < a*Δ/2 := abs_lt.mpr ⟨by nlinarith, by nlinarith⟩
+    calc (a - 1)^2 = |a - 1|^2 := (sq_abs _).symm
+      _ < (a*Δ/2)^2 := by gcongr
+  · intro h
+    have := abs_lt_of_sq_lt_sq' h hq.le
+    constructor <;> nlinarith [this.1, this.2]
+
+/-- Eq. (8) edges solve the n = 2 boundary quadratics with q = aΔ/2:
+lower edge 4 − q²/12 = a, upper edge 4 + 5q²/12 = a. -/
+theorem eq8_lower_root (Δ : ℝ) (hΔ : Δ ≠ 0) :
+    let L := 8*(Real.sqrt (9 + 3*Δ^2) - 3)/Δ^2
+    4 - (L*Δ/2)^2/12 = L := by
+  intro L
+  have hs : Real.sqrt (9 + 3*Δ^2)^2 = 9 + 3*Δ^2 := Real.sq_sqrt (by positivity)
+  simp only [L]
+  generalize Real.sqrt (9 + 3*Δ^2) = s at hs ⊢
+  have e : 4 - (8*(s - 3)/Δ^2*Δ/2)^2/12 - 8*(s - 3)/Δ^2
+      = ((-4/3)*(s^2 - 9 - 3*Δ^2))/Δ^2 := by
+    field_simp; ring
+  have : 4 - (8*(s - 3)/Δ^2*Δ/2)^2/12 - 8*(s - 3)/Δ^2 = 0 := by rw [e, hs]; ring
+  linarith
+
+theorem eq8_upper_root (Δ : ℝ) (hΔ : Δ ≠ 0) (h15 : 15*Δ^2 ≤ 9) :
+    let U := (24 - 8*Real.sqrt (9 - 15*Δ^2))/(5*Δ^2)
+    4 + 5*(U*Δ/2)^2/12 = U := by
+  intro U
+  have hs : Real.sqrt (9 - 15*Δ^2)^2 = 9 - 15*Δ^2 := Real.sq_sqrt (by linarith)
+  have e : 4 + 5*(U*Δ/2)^2/12 - U
+      = (64*Real.sqrt (9 - 15*Δ^2)^2 - 576 + 960*Δ^2)/(240*Δ^2) := by
+    simp only [U]; field_simp; ring
+  have : 4 + 5*(U*Δ/2)^2/12 - U = 0 := by rw [e, hs]; ring
+  linarith
+
+/-- The homoclinic level H = 0 (the saddle's level) with ρ ≠ 0. -/
+theorem homoclinic_level (a Δ ρ θ : ℝ) (ha : a ≠ 0) (hρ : ρ ≠ 0) :
+    HamPolar a Δ ρ θ = 0 ↔ ρ = -(2*(1 - a) + a*Δ*Real.cos (2*θ))/(3*a) := by
+  unfold HamPolar
+  constructor
+  · intro h
+    have : ρ*((1/2)*(1 - a) + (a*Δ/4)*Real.cos (2*θ) + (3/4)*a*ρ) = 0 := by linarith
+    rcases mul_eq_zero.mp this with h0 | h0
+    · exact absurd h0 hρ
+    · field_simp; linarith
+  · intro h
+    rw [h]; field_simp; ring
+
+/-- Maximum amplitude on the homoclinic orbit (text below eq. 14). -/
+theorem rho_max (a Δ θ : ℝ) (ha : 0 < a) (hΔ : 0 < Δ) :
+    -(2*(1 - a) + a*Δ*Real.cos (2*θ))/(3*a) ≤ Δ/3 + 2*(a - 1)/(3*a) ∧
+      -(2*(1 - a) + a*Δ*(-1))/(3*a) = Δ/3 + 2*(a - 1)/(3*a) := by
+  have hc := Real.neg_one_le_cos (x := 2*θ)
+  constructor
+  · rw [div_le_iff₀ (by positivity)]
+    have : Δ/3 + 2*(a - 1)/(3*a) = (a*Δ + 2*(a - 1))/(3*a) := by field_simp; ring
+    rw [this, div_mul_cancel₀ _ (by positivity)]
+    nlinarith [mul_pos ha hΔ]
+  · field_simp; ring
+
+/-- Eq. (15): ρ = 0 on the homoclinic branch iff cos 2θ = 2(a−1)/(aΔ); inside the gap
+this value lies strictly in (−1, 1), so θ_i = ½ arccos(·) is well defined. -/
+theorem eq15_initial_angle (a Δ θ : ℝ) (ha : 0 < a) (hΔ : 0 < Δ) :
+    -(2*(1 - a) + a*Δ*Real.cos (2*θ))/(3*a) = 0 ↔ Real.cos (2*θ) = 2*(a - 1)/(a*Δ) := by
+  have h1 : (3*a) ≠ 0 := by positivity
+  have h2 : a*Δ ≠ 0 := by positivity
+  rw [div_eq_zero_iff, eq_div_iff h2]
+  constructor
+  · rintro (h | h)
+    · linarith
+    · exact absurd h h1
+  · intro h; left; linarith
+
+theorem eq15_in_range (a Δ : ℝ) (ha : 0 < a) (hΔ : 0 < Δ) (hgap : (a - 1)^2 < (a*Δ/2)^2) :
+    |2*(a - 1)/(a*Δ)| < 1 := by
+  have hq : 0 < a*Δ/2 := by positivity
+  have h := abs_lt_of_sq_lt_sq' hgap hq.le
+  rw [abs_lt]
+  constructor
+  · rw [lt_div_iff₀ (by positivity)]; linarith [h.1]
+  · rw [div_lt_iff₀ (by positivity)]; linarith [h.2]
+
+/-! ### Eq. (16) -/
+
+noncomputable def solN (a Δ : ℝ) : ℝ := a*(8 + a*(Δ^2 - 4)) - 4
+noncomputable def solC (a Δ : ℝ) : ℝ := (1/2)*a*Real.sqrt (Δ^2 - 4*(a - 1)^2/a^2)
+noncomputable def solE (a Δ τ : ℝ) : ℝ := 2*(1 - a) + a*Δ*Real.cosh (solC a Δ * τ)
+
+/-- Eq. (16). -/
+noncomputable def rho16 (a Δ τ : ℝ) : ℝ := (1/(3*a)) * (solN a Δ / solE a Δ τ)
+
+theorem solE_pos (a Δ τ : ℝ) (ha : 0 < a) (hΔ : 0 < Δ) (hgap : (a - 1)^2 < (a*Δ/2)^2) :
+    0 < solE a Δ τ := by
+  have hq : 0 < a*Δ/2 := by positivity
+  have h := abs_lt_of_sq_lt_sq' hgap hq.le
+  have hch := Real.one_le_cosh (solC a Δ * τ)
+  have hB : 0 < a*Δ := by positivity
+  unfold solE
+  nlinarith [h.1, h.2, mul_le_mul_of_nonneg_left hch hB.le]
+
+theorem four_solC_sq (a Δ : ℝ) (ha : 0 < a) (hgap : (a - 1)^2 < (a*Δ/2)^2) :
+    4*(solC a Δ)^2 = solN a Δ := by
+  have harg : 0 ≤ Δ^2 - 4*(a - 1)^2/a^2 := by
+    rw [sub_nonneg, div_le_iff₀ (by positivity)]
+    nlinarith
+  have ha0 : a ≠ 0 := ha.ne'
+  unfold solC solN
+  rw [mul_pow, mul_pow, Real.sq_sqrt harg]
+  field_simp
+  ring
+
+/-- ρ(0) equals ρ_max. -/
+theorem rho16_zero (a Δ : ℝ) (ha : 0 < a) (hΔ : 0 < Δ) (hgap : (a - 1)^2 < (a*Δ/2)^2) :
+    rho16 a Δ 0 = Δ/3 + 2*(a - 1)/(3*a) := by
+  have hE := solE_pos a Δ 0 ha hΔ hgap
+  have ha0 : a ≠ 0 := ha.ne'
+  unfold rho16 solN
+  unfold solE at hE ⊢
+  simp only [mul_zero, Real.cosh_zero, mul_one] at hE ⊢
+  have hE0 := hE.ne'
+  field_simp
+  ring
+
+/-- Derivative of eq. (16). -/
+theorem rho16_hasDerivAt (a Δ τ : ℝ) (ha : 0 < a) (hΔ : 0 < Δ)
+    (hgap : (a - 1)^2 < (a*Δ/2)^2) :
+    HasDerivAt (rho16 a Δ)
+      (-(1/(3*a)) * solN a Δ * (a*Δ*Real.sinh (solC a Δ * τ)*solC a Δ) / (solE a Δ τ)^2) τ := by
+  have hE := solE_pos a Δ τ ha hΔ hgap
+  have hch : HasDerivAt (fun t => Real.cosh (solC a Δ * t))
+      (Real.sinh (solC a Δ * τ) * solC a Δ) τ := by
+    have := (Real.hasDerivAt_cosh (solC a Δ * τ)).comp τ ((hasDerivAt_id τ).const_mul (solC a Δ))
+    simpa using this
+  have hEd : HasDerivAt (solE a Δ) (a*Δ*(Real.sinh (solC a Δ * τ) * solC a Δ)) τ := by
+    have := (hch.const_mul (a*Δ)).const_add (2*(1 - a))
+    exact this
+  have hq := (hasDerivAt_const τ (solN a Δ)).div hEd hE.ne'
+  have h := hq.const_mul (1/(3*a))
+  have ha0 : a ≠ 0 := ha.ne'
+  have hE0 := hE.ne'
+  unfold rho16
+  convert h using 1
+  ring
+
+/-- Eq. (16) satisfies the reduced homoclinic ODE ρ̇² = (ρ²/4)[a²Δ² − (2(1−a) + 3aρ)²],
+the H = 0 consequence of eqs. (12)–(13). -/
+theorem rho16_ode (a Δ τ : ℝ) (ha : 0 < a) (hΔ : 0 < Δ) (hgap : (a - 1)^2 < (a*Δ/2)^2) :
+    (-(1/(3*a)) * solN a Δ * (a*Δ*Real.sinh (solC a Δ * τ)*solC a Δ) / (solE a Δ τ)^2)^2 =
+      (rho16 a Δ τ)^2/4 * (a^2*Δ^2 - (2*(1 - a) + 3*a*rho16 a Δ τ)^2) := by
+  have hE := solE_pos a Δ τ ha hΔ hgap
+  have hc := four_solC_sq a Δ ha hgap
+  have hS := Real.cosh_sq (x := solC a Δ * τ)
+  have hEdef : solE a Δ τ = 2*(1 - a) + a*Δ*Real.cosh (solC a Δ * τ) := rfl
+  have hNdef : solN a Δ = (a*Δ)^2 - (2*(1 - a))^2 := by unfold solN; ring
+  set S := Real.sinh (solC a Δ * τ)
+  set Ch := Real.cosh (solC a Δ * τ)
+  set c := solC a Δ
+  set E := solE a Δ τ
+  set N := solN a Δ
+  have ha0 : a ≠ 0 := ha.ne'
+  have hE0 : E ≠ 0 := hE.ne'
+  have key : 4*(a*Δ)^2*c^2*S^2 = (a*Δ)^2*E^2 - (2*(1 - a)*E + N)^2 := by
+    rw [hEdef]
+    linear_combination (a*Δ)^2*S^2*hc - N*(a*Δ)^2*hS + (N + (2*(1 - a) + a*Δ*Ch)^2)*hNdef
+  have h1 : (-(1/(3*a)) * N * (a*Δ*S*c) / E^2)^2 = N^2*(a*Δ)^2*c^2*S^2/(9*a^2*E^4) := by
+    field_simp; ring
+  have h2 : (1/(3*a) * (N / E))^2/4 * (a^2*Δ^2 - (2*(1 - a) + 3*a*(1/(3*a) * (N / E)))^2)
+      = N^2*((a*Δ)^2*E^2 - (2*(1 - a)*E + N)^2)/(36*a^2*E^4) := by
+    field_simp; ring
+  show (-(1/(3*a)) * N * (a*Δ*S*c) / E^2)^2 =
+    (1/(3*a) * (N / E))^2/4 * (a^2*Δ^2 - (2*(1 - a) + 3*a*(1/(3*a) * (N / E)))^2)
+  rw [h1, h2, ← key]
+  field_simp
+  ring
+
+end External.Photonics.NonlinearTimeCrystalsSource
+```
+
+## `External/Photonics/TimeCavity.lean` (80 lines)
 
 ```lean
 import Mathlib
@@ -1191,6 +2888,7 @@ import Mathlib
 Source: https://doi.org/10.1038/s41467-026-77059-1
 Partial formalization. Claims and limitations are recorded in the dossier; not a full reproduction or evidence of adoption.
 See Papers/WCT-03.md for the exact research obligation.
+Fourth pass: the full source (doi:10.1038/s41467-026-77059-1) could not be retrieved, so this module remains a reduced model and is not source-verified.
 -/
 
 namespace External.Photonics.TimeCavity
@@ -1266,7 +2964,310 @@ theorem conversion_nonvacuous :
 end External.Photonics.TimeCavity
 ```
 
-## `External/Solitons/GaugeQuasiparticles.lean` (140 lines)
+## `External/Solitons/D4NLSE.lean` (298 lines)
+
+```lean
+import Mathlib
+
+/-! WCT-05 source layer: P. K. Meena and K. Suthar, "Quasiparticle modes across
+soliton transition with density-dependent gauge field in optical lattices",
+arXiv:2607.29309v1 (31 Jul 2026), PDF sha256 prefix 3f42edbc (arXiv dataset mirror).
+
+Source objects formalised here, with ħ = 1:
+* eq. (2), the D⁴NLSE, at a three-site window (trap ε_j and U kept as parameters);
+* eq. (10), its linearisation about the zero-momentum condensate Ψ_j = 1/√L (U = 0, μ = −2J);
+* the Bogoliubov ansatz below eq. (10) and the resulting 2×2 BdG problem;
+* eq. (12), the dispersion 2J√(1 − 4γ_I²/(J²L²))(1 − cos k), and the stated
+  instability threshold γ_I > JL/2;
+* eq. (11) as printed, whose σ_y coefficient (4γ_I/L) sin k is inconsistent with
+  eqs. (10) and (12): the correct coefficient is (4γ_I/L)(1 − cos k).
+
+Lattice spacing a = 1. Not formalised: the inhomogeneous BdG matrix eq. (8),
+the numerical phase diagram, Bloch and breathing dynamics. -/
+
+namespace External.Solitons.D4NLSE
+
+open Complex ComplexConjugate
+
+/-- Eq. (2): right-hand side of iħ dΨ_j/dt for the site `c` with neighbours `l = Ψ_{j-1}`, `r = Ψ_{j+1}`. -/
+noncomputable def rhs2 (J μ U ε : ℝ) (γ : ℂ) (l c r : ℂ) : ℂ :=
+  (-J + γ*(2*(c*conj c) - l*conj l))*l - γ*c^2*conj r
+  + (-J - conj γ*(2*(c*conj c) - r*conj r))*r + conj γ*c^2*conj l
+  + (ε - μ)*c + U*(c*conj c)*c
+
+/-- The uniform real condensate is stationary with μ = −2J when U = ε_j = 0. -/
+theorem uniform_stationary (J a : ℝ) (γ : ℂ) :
+    rhs2 J (-2*J) 0 0 γ a a a = 0 := by
+  simp only [rhs2, Complex.conj_ofReal]
+  push_cast
+  ring
+
+/-- Eq. (10) right-hand side at one site (coefficients written with a² = 1/L). -/
+noncomputable def lin10 (J : ℝ) (γ : ℂ) (a : ℝ) (dl dc dr : ℂ) : ℂ :=
+  -J*(dr + dl - 2*dc) + ((2*γ.im : ℝ) : ℂ)*I*(a:ℂ)^2*(2*conj dc - conj dl - conj dr)
+
+/-- Exact expansion: eq. (2) at Ψ = a + ε δ equals ε·(eq. 10) plus explicit
+second- and third-order terms. In particular eq. (10) is the exact first-order
+term, and the real part of γ cancels from it, as the paper states. -/
+theorem eq10_is_linearisation (J a ε : ℝ) (γ : ℂ) (dl dc dr : ℂ) :
+    rhs2 J (-2*J) 0 0 γ (a + ε*dl) (a + ε*dc) (a + ε*dr) =
+      (ε:ℂ) * lin10 J γ a dl dc dr
+      + (ε:ℂ)^2 * (a:ℂ) * (-dc^2*γ + dc^2*conj γ + 2*dc*conj dc*γ - 2*dc*conj dc*conj γ
+          + 2*dc*dl*γ + 2*dc*conj dl*conj γ - 2*dc*dr*conj γ - 2*dc*conj dr*γ
+          + 2*conj dc*dl*γ - 2*conj dc*dr*conj γ - dl^2*γ - 2*dl*conj dl*γ
+          + dr^2*conj γ + 2*dr*conj dr*conj γ)
+      + (ε:ℂ)^3 * (dc^2*conj dl*conj γ - dc^2*conj dr*γ + 2*dc*conj dc*dl*γ
+          - 2*dc*conj dc*dr*conj γ - dl^2*conj dl*γ + dr^2*conj dr*conj γ) := by
+  have hs : γ - conj γ = ((2*γ.im : ℝ) : ℂ) * I := Complex.sub_conj γ
+  simp only [rhs2, lin10, map_add, map_mul, Complex.conj_ofReal]
+  push_cast at hs ⊢
+  linear_combination ((ε:ℂ)*(a:ℂ)^2*(2*conj dc - conj dl - conj dr)) * hs
+
+/-! ### Bogoliubov ansatz -/
+
+/-- Eq. (10) as an operator on lattice fields, with β = 2γ_I/L. -/
+noncomputable def op10 (J β : ℝ) (δ : ℤ → ℂ) (j : ℤ) : ℂ :=
+  -J*(δ (j+1) + δ (j-1) - 2*δ j) + (β:ℂ)*I*(2*conj (δ j) - conj (δ (j-1)) - conj (δ (j+1)))
+
+/-- Plane-wave factors e^{±ik}. -/
+noncomputable def pw (k : ℝ) : ℂ := Complex.exp ((k:ℂ)*I)
+noncomputable def pwc (k : ℝ) : ℂ := Complex.exp (-(k:ℂ)*I)
+
+theorem pw_mul_pwc (k : ℝ) : pw k * pwc k = 1 := by
+  unfold pw pwc
+  rw [← Complex.exp_add]; simp
+
+theorem pw_ne_zero (k : ℝ) : pw k ≠ 0 := Complex.exp_ne_zero _
+theorem pwc_ne_zero (k : ℝ) : pwc k ≠ 0 := Complex.exp_ne_zero _
+
+theorem conj_pw (k : ℝ) : conj (pw k) = pwc k := by
+  unfold pw pwc
+  rw [← Complex.exp_conj]
+  congr 1
+  simp
+
+theorem pw_add_pwc (k : ℝ) : pw k + pwc k = 2*(Real.cos k : ℂ) := by
+  unfold pw pwc
+  rw [Complex.exp_mul_I, Complex.exp_mul_I, Complex.cos_neg, Complex.sin_neg,
+    ← Complex.ofReal_cos]
+  ring
+
+theorem pw_inv (k : ℝ) : (pw k)⁻¹ = pwc k := inv_eq_of_mul_eq_one_right (pw_mul_pwc k)
+theorem pwc_inv (k : ℝ) : (pwc k)⁻¹ = pw k := by
+  rw [← pw_inv, inv_inv]
+
+/-- BdG coefficients A = 2J(1 − cos k) and B = β·2(1 − cos k). -/
+noncomputable def Acoef (J k : ℝ) : ℂ := ((2*J*(1 - Real.cos k) : ℝ) : ℂ)
+noncomputable def Bcoef (β k : ℝ) : ℂ := ((β*(2*(1 - Real.cos k)) : ℝ) : ℂ)
+
+/-- Bogoliubov ansatz δ_j = u e^{ikj} + w e^{-ikj}, with w = v* in the paper's notation. -/
+noncomputable def ansatz (k : ℝ) (u w : ℂ) (j : ℤ) : ℂ := u * pw k ^ j + w * pwc k ^ j
+
+/-- Fourier reduction of eq. (10): the operator maps the ansatz to the same two
+plane waves with the coefficients of the BdG problem, where
+A = 2J(1 − cos k) and B = β·2(1 − cos k) = 4γ_I(1 − cos k)/L. -/
+theorem op10_ansatz (J β k : ℝ) (u w : ℂ) (j : ℤ) :
+    op10 J β (ansatz k u w) j =
+      pw k ^ j * (Acoef J k * u + I * Bcoef β k * conj w)
+      + pwc k ^ j * (Acoef J k * w + I * Bcoef β k * conj u) := by
+  have hp := pw_ne_zero k
+  have hq := pwc_ne_zero k
+  have h1 : pw k ^ (j+1) = pw k ^ j * pw k := zpow_add_one₀ hp j
+  have h2 : pw k ^ (j-1) = pw k ^ j * pwc k := by rw [zpow_sub_one₀ hp, pw_inv]
+  have h3 : pwc k ^ (j+1) = pwc k ^ j * pwc k := zpow_add_one₀ hq j
+  have h4 : pwc k ^ (j-1) = pwc k ^ j * pw k := by rw [zpow_sub_one₀ hq, pwc_inv]
+  have c1 : ∀ m : ℤ, conj (pw k ^ m) = pwc k ^ m := fun m => by rw [map_zpow₀, conj_pw]
+  have c2 : ∀ m : ℤ, conj (pwc k ^ m) = pw k ^ m := fun m => by
+    rw [map_zpow₀, ← conj_pw, Complex.conj_conj]
+  have c3 : conj (pw k) = pwc k := conj_pw k
+  have c4 : conj (pwc k) = pw k := by rw [← conj_pw, Complex.conj_conj]
+  have hs := pw_add_pwc k
+  simp only [op10, ansatz, Acoef, Bcoef, map_add, map_mul, c1, c2, h1, h2, h3, h4, c3, c4]
+  push_cast at hs ⊢
+  linear_combination (-(J:ℂ)*(u * pw k ^ j + w * pwc k ^ j)
+      - (β:ℂ)*I*(conj u * pwc k ^ j + conj w * pw k ^ j)) * hs
+
+/-- For sin k ≠ 0 the two plane waves are distinct. -/
+theorem pw_ne_pwc (k : ℝ) (hk : Real.sin k ≠ 0) : pw k ≠ pwc k := by
+  intro h
+  apply hk
+  have h' : pw k - pwc k = 2*(Real.sin k : ℂ)*I := by
+    unfold pw pwc
+    rw [Complex.exp_mul_I, Complex.exp_mul_I, Complex.cos_neg, Complex.sin_neg,
+      ← Complex.ofReal_sin]
+    ring
+  rw [h, sub_self] at h'
+  have : (2*(Real.sin k : ℂ))*I = 0 := h'.symm
+  have h2 : (Real.sin k : ℂ) = 0 := by
+    rcases mul_eq_zero.mp this with h0 | h0
+    · rcases mul_eq_zero.mp h0 with h00 | h00
+      · norm_num at h00
+      · exact h00
+    · exact absurd h0 Complex.I_ne_zero
+  exact_mod_cast h2
+
+/-- Eq. (10) holds at every site for the ansatz with frequency ω
+(time factors e^{∓iωt}, evaluated at t = 0) iff the two BdG equations hold,
+provided sin k ≠ 0. Here the time derivative contributes ω u and −ω w. -/
+theorem eq10_mode_iff (J β k ω : ℝ) (u w : ℂ) (hk : Real.sin k ≠ 0) :
+    (∀ j : ℤ, (ω:ℂ)*(u * pw k ^ j - w * pwc k ^ j) = op10 J β (ansatz k u w) j) ↔
+      ((ω:ℂ)*u = Acoef J k * u + I * Bcoef β k * conj w ∧
+       -(ω:ℂ)*w = Acoef J k * w + I * Bcoef β k * conj u) := by
+  constructor
+  · intro h
+    have e0 := h 0
+    have e1 := h 1
+    rw [op10_ansatz] at e0 e1
+    simp only [zpow_zero, zpow_one, one_mul] at e0 e1
+    have hX0 : ((ω:ℂ)*u - (Acoef J k * u + I * Bcoef β k * conj w))
+        + (-(ω:ℂ)*w - (Acoef J k * w + I * Bcoef β k * conj u)) = 0 := by
+      linear_combination e0
+    have hX1 : pw k * ((ω:ℂ)*u - (Acoef J k * u + I * Bcoef β k * conj w))
+        + pwc k * (-(ω:ℂ)*w - (Acoef J k * w + I * Bcoef β k * conj u)) = 0 := by
+      linear_combination e1
+    have hne : pw k - pwc k ≠ 0 := sub_ne_zero.mpr (pw_ne_pwc k hk)
+    have hX : (ω:ℂ)*u - (Acoef J k * u + I * Bcoef β k * conj w) = 0 := by
+      have : (pw k - pwc k) * ((ω:ℂ)*u - (Acoef J k * u + I * Bcoef β k * conj w)) = 0 := by
+        linear_combination hX1 - pwc k * hX0
+      rcases mul_eq_zero.mp this with h0 | h0
+      · exact absurd h0 hne
+      · exact h0
+    have hY : -(ω:ℂ)*w - (Acoef J k * w + I * Bcoef β k * conj u) = 0 := by
+      linear_combination hX0 - hX
+    exact ⟨by linear_combination hX, by linear_combination hY⟩
+  · rintro ⟨h1, h2⟩ j
+    rw [op10_ansatz]
+    linear_combination pw k ^ j * h1 + pwc k ^ j * h2
+
+/-- Generic 2×2 BdG problem ω u = A u + iB v, ω v = iB u − A v (σ_z-metric form
+of a·𝟙 + B σ_y): a nontrivial mode exists iff ω² = A² − B². -/
+theorem bdg_nontrivial_iff (ω A B : ℂ) :
+    (∃ u v : ℂ, (u ≠ 0 ∨ v ≠ 0) ∧ ω*u = A*u + I*B*v ∧ ω*v = I*B*u - A*v) ↔
+      ω^2 = A^2 - B^2 := by
+  constructor
+  · rintro ⟨u, v, hne, h1, h2⟩
+    have hu : (ω^2 - A^2 + B^2)*u = 0 := by
+      linear_combination (ω + A)*h1 + (I*B)*h2 + B^2*u*Complex.I_sq
+    have hv : (ω^2 - A^2 + B^2)*v = 0 := by
+      linear_combination (ω - A)*h2 + (I*B)*h1 + B^2*v*Complex.I_sq
+    have : ω^2 - A^2 + B^2 = 0 := by
+      rcases hne with h | h
+      · rcases mul_eq_zero.mp hu with h0 | h0
+        · exact h0
+        · exact absurd h0 h
+      · rcases mul_eq_zero.mp hv with h0 | h0
+        · exact h0
+        · exact absurd h0 h
+    linear_combination this
+  · intro h
+    by_cases hc : I*B = 0 ∧ ω = A
+    · refine ⟨1, 0, Or.inl one_ne_zero, ?_, ?_⟩
+      · rw [hc.2]; ring
+      · have : I*B = 0 := hc.1
+        linear_combination -this
+    · refine ⟨I*B, ω - A, ?_, ?_, ?_⟩
+      · by_contra hz
+        push_neg at hz
+        exact hc ⟨hz.1, sub_eq_zero.mp hz.2⟩
+      · ring
+      · linear_combination h - B^2*Complex.I_sq
+
+/-- The paper's eq. (12), squared: ε(k)² = 4J²(1 − 4γ_I²/(J²L²))(1 − cos k)². -/
+noncomputable def eq12Sq (J γI L k : ℝ) : ℝ :=
+  4*J^2*(1 - 4*γI^2/(J^2*L^2))*(1 - Real.cos k)^2
+
+/-- The BdG problem derived from eq. (10) (A = 2J(1−cos k), B = 4γ_I(1−cos k)/L)
+has squared frequency exactly eq. (12)². -/
+theorem derived_dispersion_eq12 (J γI L k : ℝ) (hJ : J ≠ 0) (hL : L ≠ 0) :
+    (2*J*(1 - Real.cos k))^2 - ((2*γI/L)*(2*(1 - Real.cos k)))^2 = eq12Sq J γI L k := by
+  unfold eq12Sq
+  field_simp
+  ring
+
+/-- Stated threshold: all modes are real iff 4γ_I² ≤ J²L² (i.e. |γ_I| ≤ JL/2). -/
+theorem derived_stability_iff (J γI L : ℝ) (hL : L ≠ 0) :
+    (∀ k : ℝ, 0 ≤ (2*J*(1 - Real.cos k))^2 - ((2*γI/L)*(2*(1 - Real.cos k)))^2) ↔
+      4*γI^2 ≤ J^2*L^2 := by
+  have hL2 : 0 < L^2 := by positivity
+  have key : ∀ k : ℝ, (2*J*(1 - Real.cos k))^2 - ((2*γI/L)*(2*(1 - Real.cos k)))^2
+      = 4*(1 - Real.cos k)^2*(J^2*L^2 - 4*γI^2)/L^2 := by
+    intro k; field_simp; ring
+  constructor
+  · intro h
+    have hk := h Real.pi
+    rw [key, Real.cos_pi] at hk
+    have : 0 ≤ 4*(1 - -1)^2*(J^2*L^2 - 4*γI^2) := by
+      have := mul_nonneg hk hL2.le
+      rwa [div_mul_cancel₀ _ hL2.ne'] at this
+    nlinarith
+  · intro h k
+    rw [key]
+    apply div_nonneg _ hL2.le
+    have : 0 ≤ J^2*L^2 - 4*γI^2 := by linarith
+    positivity
+
+/-- The zero-energy (Goldstone) mode at k = 0 is preserved for every γ. -/
+theorem derived_zero_mode (J γI L : ℝ) :
+    (2*J*(1 - Real.cos 0))^2 - ((2*γI/L)*(2*(1 - Real.cos 0)))^2 = 0 := by
+  simp
+
+/-! ### Eq. (11) as printed -/
+
+/-- σ_y coefficient printed in eq. (11): (4γ_I/L) sin k. -/
+noncomputable def printedB (γI L k : ℝ) : ℝ := 4*γI/L*Real.sin k
+
+/-- Read in the σ_z-metric BdG form (the only reading that can produce imaginary
+frequencies), the printed eq. (11) gives ω² = A² − (4γ_I sin k/L)². This
+contradicts the stated threshold: for any γ_I ≠ 0 some mode is unstable, even
+when 4γ_I² ≤ J²L². -/
+theorem printed_eq11_unstable_below_threshold (J γI L : ℝ) (hJ : 0 < J) (hL : 0 < L)
+    (hγ : γI ≠ 0) :
+    ∃ k : ℝ, (2*J*(1 - Real.cos k))^2 - (printedB γI L k)^2 < 0 := by
+  set r := 2*γI^2/(J^2*L^2) with hr
+  have hrpos : 0 < r := by rw [hr]; positivity
+  set x := max (1 - r) 0 with hx
+  have hx0 : 0 ≤ x := by rw [hx]; exact le_max_right _ _
+  have hx1 : x < 1 := by rw [hx]; exact max_lt (by linarith) one_pos
+  have hxr : 1 - x ≤ r := by
+    rcases le_total (1 - r) 0 with h | h
+    · rw [hx, max_eq_right h]; linarith
+    · rw [hx, max_eq_left h]; linarith
+  refine ⟨Real.arccos x, ?_⟩
+  rw [printedB, Real.cos_arccos (by linarith) hx1.le, Real.sin_arccos]
+  have hsq : Real.sqrt (1 - x^2) ^ 2 = 1 - x^2 := Real.sq_sqrt (by nlinarith)
+  have hL2 : 0 < L^2 := by positivity
+  have hJ2 : 0 < J^2 := by positivity
+  have h1x : 0 < 1 - x := by linarith
+  have hsq2 : (4*γI/L*Real.sqrt (1 - x^2))^2 = (4*γI/L)^2*(1 - x^2) := by
+    rw [mul_pow, hsq]
+  have expand : (2*J*(1 - x))^2 - (4*γI/L*Real.sqrt (1 - x^2))^2
+      = 4*(1 - x)*(J^2*L^2*(1 - x) - 4*γI^2*(1 + x))/L^2 := by
+    rw [hsq2]; field_simp; ring
+  rw [expand]
+  apply div_neg_of_neg_of_pos _ hL2
+  apply mul_neg_of_pos_of_neg (by linarith)
+  have hγ2 : 0 < γI^2 := by positivity
+  have hJL : 0 < J^2*L^2 := mul_pos hJ2 hL2
+  have hrr : J^2*L^2*r = 2*γI^2 := by rw [hr]; field_simp
+  have hle : J^2*L^2*(1 - x) ≤ J^2*L^2*r := mul_le_mul_of_nonneg_left hxr hJL.le
+  nlinarith
+
+/-- The derived and printed σ_y coefficients differ, e.g. at k = π. -/
+theorem printed_eq11_ne_derived (γI L : ℝ) (hγ : γI ≠ 0) (hL : L ≠ 0) :
+    printedB γI L Real.pi ≠ (2*γI/L)*(2*(1 - Real.cos Real.pi)) := by
+  rw [printedB, Real.sin_pi, Real.cos_pi]
+  intro h
+  have h8 : (8:ℝ) * (γI / L) = 0 := by linear_combination -h
+  rcases mul_eq_zero.mp h8 with h0 | h0
+  · norm_num at h0
+  · rcases div_eq_zero_iff.mp h0 with h1 | h1
+    · exact hγ h1
+    · exact hL h1
+
+end External.Solitons.D4NLSE
+```
+
+## `External/Solitons/GaugeQuasiparticles.lean` (141 lines)
 
 ```lean
 import Mathlib
@@ -1275,6 +3276,7 @@ import Mathlib
 Source: https://doi.org/10.48550/arXiv.2607.29309
 Partial formalization. Claims and limitations are recorded in the dossier; not a full reproduction or evidence of adoption.
 See Papers/WCT-05.md for the exact research obligation.
+Fourth pass (source-verified, arXiv 2607.29309v1): `gaugeShift` (a momentum shift by g·density) is a reduced model and is not an equation of the source. The source's eqs. (2), (10)–(12), including the eq. (11) misprint, are in `D4NLSE`.
 -/
 
 namespace External.Solitons.GaugeQuasiparticles
@@ -1411,7 +3413,7 @@ theorem ground_unique_needs_hopping (g U n k : ℝ) :
 end External.Solitons.GaugeQuasiparticles
 ```
 
-## `External/Topology/GiantVortices.lean` (101 lines)
+## `External/Topology/GiantVortices.lean` (102 lines)
 
 ```lean
 import Mathlib
@@ -1420,6 +3422,7 @@ import Mathlib
 Source: https://doi.org/10.48550/arXiv.2607.19840
 Partial formalization. Claims and limitations are recorded in the dossier; not a full reproduction or evidence of adoption.
 See Papers/WCT-02.md for the exact research obligation.
+Fourth pass (source-verified, arXiv 2607.19840v1): `sectorEnergy a w² − b w` is a reduced winding-selection model, not an equation of the source; the source's Thomas–Fermi layer eqs. (11)–(16), including the eq. (16) sign correction, is in `GiantVorticesSource`.
 -/
 
 namespace External.Topology.GiantVortices
@@ -1517,7 +3520,214 @@ theorem no_ground_winding_of_neg (a b : ℝ) (ha : a < 0) :
 end External.Topology.GiantVortices
 ```
 
-## `External/Topology/WindingEngineering.lean` (68 lines)
+## `External/Topology/GiantVorticesSource.lean` (202 lines)
+
+```lean
+import Mathlib
+
+/-! WCT-02 source layer: R. Boral, S. K. Sarkar, M. Edmonds, P. Muruganandam,
+P. K. Mishra, "Emergence of giant vortices under nonlinear rotation with
+attractive interactions in a toroidal condensate", arXiv:2607.19840v1
+(PDF sha256 prefix 3c76d6fc; equations read from the rendered pages).
+
+Thomas–Fermi layer of Sec. III, dimensionless units of eq. (9), with m = ħ = 1:
+* eq. (11) TF energy density (the gradient term ∇n·A is dropped; it vanishes for
+  radial n because A = Ω_eff ẑ × r is azimuthal, see `grad_radial_perp_azimuthal`);
+* eq. (12) stationarity condition, the exact first-order coefficient of eq. (11);
+* eq. (13) closed-form density: the root branch of eq. (12) that vanishes at turning points;
+* eq. (14) turning points (n = 0) for V(r) = (r − r₀)²/2;
+* eq. (16) the radius R* where R_in = R_out, obtained from eq. (14) and ∂μ/∂R = 0.
+
+Finding: in eq. (16), for 0 ≤ Ω < 1 and ν ≠ 0, only the "+" sign gives R*² > 0
+(`eq16_unique_positive_branch`); the printed "±" admits a spurious branch.
+Not formalised: GP dynamics (eqs. 5–9), the normalisation eq. (15), the
+Bogoliubov analysis (eqs. 18–29), and the numerics. -/
+
+namespace External.Topology.GiantVorticesSource
+
+/-- Eq. (11) integrand per unit area (TF limit), Ω_eff = Ω + C n/2, |A|² = r²Ω_eff². -/
+noncomputable def tfDensity (ν r Ω C g V μ n : ℝ) : ℝ :=
+  n * (ν^2/(2*r^2) - r^2*(Ω + C*n/2)^2/2 + V + g*n/2 - μ)
+
+/-- Eq. (12), left side minus right side. -/
+noncomputable def eq12 (ν r Ω C g V μ n : ℝ) : ℝ :=
+  V - r^2/2*(Ω^2 + 2*Ω*C*n + 3/4*C^2*n^2 - ν^2/r^4) + g*n - μ
+
+/-- Exact expansion: eq. (12) is the first-order coefficient of the eq. (11)
+density in the density variation h (a complete Taylor expansion, no remainder). -/
+theorem eq12_is_first_variation (ν r Ω C g V μ n h : ℝ) (hr : r ≠ 0) :
+    tfDensity ν r Ω C g V μ (n + h) = tfDensity ν r Ω C g V μ n
+      + h * eq12 ν r Ω C g V μ n
+      + h^2 * (g/2 - r^2*Ω*C/2 - 3/8*r^2*C^2*n) - h^3 * (r^2*C^2/8) := by
+  unfold tfDensity eq12
+  field_simp
+  ring
+
+/-- A radial density gradient is orthogonal to the azimuthal vector potential. -/
+theorem grad_radial_perp_azimuthal (x y f Ωe : ℝ) :
+    (f*x) * (-Ωe*y) + (f*y) * (Ωe*x) = 0 := by ring
+
+/-- G = g − Ω C r², W = V − ½(r²Ω² − ν²/r²) − μ, as in eq. (13). -/
+noncomputable def coefG (r Ω C g : ℝ) : ℝ := g - Ω*C*r^2
+noncomputable def coefW (ν r Ω V μ : ℝ) : ℝ := V - (r^2*Ω^2 - ν^2/r^2)/2 - μ
+
+/-- Eq. (12) is the quadratic −(3/8) r² C² n² + G n + W = 0. -/
+theorem eq12_quadratic (ν r Ω C g V μ n : ℝ) (hr : r ≠ 0) :
+    eq12 ν r Ω C g V μ n = -(3/8)*r^2*C^2*n^2 + coefG r Ω C g * n + coefW ν r Ω V μ := by
+  unfold eq12 coefG coefW
+  field_simp
+  ring
+
+/-- Eq. (13) as printed. -/
+noncomputable def eq13 (ν r Ω C g V μ : ℝ) : ℝ :=
+  -4/(3*C^2*r^2) * (-(coefG r Ω C g)
+    + Real.sqrt ((coefG r Ω C g)^2 + 3*C^2*r^2/2 * coefW ν r Ω V μ))
+
+/-- Algebraic core of eq. (13): if D n = −4(−G + s) with D = 3C²r² and
+s² = G² + (D/2) W, then n solves −(3/8) r² C² n² + G n + W = 0. -/
+theorem quadratic_root_core (G W C r s n : ℝ) (hD : 3*C^2*r^2 ≠ 0)
+    (hs : s^2 = G^2 + 3*C^2*r^2/2 * W) (hn : 3*C^2*r^2 * n = -4*(-G + s)) :
+    -(3/8)*r^2*C^2*n^2 + G*n + W = 0 := by
+  have h : 3*C^2*r^2 * (-(3/8)*r^2*C^2*n^2 + G*n + W) = 0 := by
+    linear_combination (-(3*C^2*r^2*n + 4*(-G + s))/8 + (-G + s) + G) * hn - 2 * hs
+  rcases mul_eq_zero.mp h with h0 | h0
+  · exact absurd h0 hD
+  · exact h0
+
+/-- Eq. (13) solves eq. (12) whenever the discriminant is nonnegative. -/
+theorem eq13_solves_eq12 (ν r Ω C g V μ : ℝ) (hr : r ≠ 0) (hC : C ≠ 0)
+    (hdisc : 0 ≤ (coefG r Ω C g)^2 + 3*C^2*r^2/2 * coefW ν r Ω V μ) :
+    eq12 ν r Ω C g V μ (eq13 ν r Ω C g V μ) = 0 := by
+  rw [eq12_quadratic _ _ _ _ _ _ _ _ hr]
+  have hD : 3*C^2*r^2 ≠ 0 := mul_ne_zero (mul_ne_zero three_ne_zero (pow_ne_zero 2 hC)) (pow_ne_zero 2 hr)
+  apply quadratic_root_core _ _ C r
+    (Real.sqrt ((coefG r Ω C g)^2 + 3*C^2*r^2/2 * coefW ν r Ω V μ)) _ hD
+    (Real.sq_sqrt hdisc)
+  unfold eq13
+  field_simp
+  ring
+
+/-- At a turning point (W = 0) with G > 0, eq. (13) gives zero density. -/
+theorem eq13_vanishes_at_turning_point (ν r Ω C g V μ : ℝ)
+    (hG : 0 < coefG r Ω C g) (hW : coefW ν r Ω V μ = 0) :
+    eq13 ν r Ω C g V μ = 0 := by
+  unfold eq13
+  rw [hW, mul_zero, add_zero, Real.sqrt_sq hG.le]
+  ring
+
+/-- The other root branch does not vanish at turning points (C ≠ 0, r ≠ 0, G > 0). -/
+theorem other_branch_nonvanishing (r Ω C g : ℝ) (hr : r ≠ 0) (hC : C ≠ 0)
+    (hG : 0 < coefG r Ω C g) :
+    -4/(3*C^2*r^2) * (-(coefG r Ω C g) - Real.sqrt ((coefG r Ω C g)^2 + 3*C^2*r^2/2 * 0)) ≠ 0 := by
+  rw [mul_zero, add_zero, Real.sqrt_sq hG.le]
+  have hd : 3*C^2*r^2 ≠ 0 := mul_ne_zero (mul_ne_zero three_ne_zero (pow_ne_zero 2 hC)) (pow_ne_zero 2 hr)
+  intro h
+  rcases mul_eq_zero.mp h with h0 | h0
+  · rw [div_eq_zero_iff] at h0
+    rcases h0 with h0 | h0
+    · norm_num at h0
+    · exact hd h0
+  · linarith
+
+/-- Eq. (14): with V = (r − r₀)²/2, W is exactly the turning-point quartic, so the
+density root vanishes iff eq. (14) holds. -/
+theorem coefW_eq14 (ν R r0 Ω μ : ℝ) :
+    coefW ν R Ω ((R - r0)^2/2) μ = ν^2/(2*R^2) + (R - r0)^2/2 - R^2*Ω^2/2 - μ := by
+  unfold coefW
+  ring
+
+/-- Chemical potential at a turning point R, solved from eq. (14). -/
+noncomputable def muTF (ν r0 Ω R : ℝ) : ℝ := ν^2/(2*R^2) + (R - r0)^2/2 - R^2*Ω^2/2
+
+theorem muTF_hasDerivAt (ν r0 Ω R : ℝ) (hR : R ≠ 0) :
+    HasDerivAt (muTF ν r0 Ω) (-ν^2/R^3 + (R - r0) - R*Ω^2) R := by
+  have h1 : HasDerivAt (fun x : ℝ => (x^2)⁻¹) (-(2*R) / (R^2)^2) R := by
+    have := (hasDerivAt_pow 2 R).inv (pow_ne_zero 2 hR)
+    simpa using this
+  have h2 : HasDerivAt (fun x : ℝ => (x - r0)^2) (2*(R - r0)) R := by
+    have := ((hasDerivAt_id R).sub_const r0).pow 2
+    simpa using this
+  have h3 : HasDerivAt (fun x : ℝ => x^2) (2*R) R := by
+    simpa using hasDerivAt_pow 2 R
+  have h := ((h1.const_mul (ν^2/2)).add (h2.div_const 2)).sub ((h3.mul_const (Ω^2)).div_const 2)
+  have hf : muTF ν r0 Ω = fun x => ν^2/2 * (x^2)⁻¹ + (x - r0)^2/2 - x^2*Ω^2/2 := by
+    funext x; unfold muTF; ring
+  rw [hf]
+  convert h using 1
+  field_simp
+  ring
+
+/-- Derivation of eq. (16): at R ≠ 0 with eq. (14) and ∂μ/∂R = 0, X = R² solves
+(1 − Ω²) X² + (2μ − r₀²) X − 3ν² = 0. -/
+theorem eq16_quadratic (ν r0 Ω μ R : ℝ) (hR : R ≠ 0)
+    (h14 : ν^2/(2*R^2) + (R - r0)^2/2 - R^2*Ω^2/2 - μ = 0)
+    (hstat : -ν^2/R^3 + (R - r0) - R*Ω^2 = 0) :
+    (1 - Ω^2)*(R^2)^2 + (2*μ - r0^2)*R^2 - 3*ν^2 = 0 := by
+  have k1 : 2*R^2*(ν^2/(2*R^2) + (R - r0)^2/2 - R^2*Ω^2/2 - μ)
+      = ν^2 + R^2*(R - r0)^2 - R^4*Ω^2 - 2*μ*R^2 := by
+    field_simp
+    ring
+  have k2 : R^3*(-ν^2/R^3 + (R - r0) - R*Ω^2) = -ν^2 + R^3*(R - r0) - R^4*Ω^2 := by
+    field_simp
+    ring
+  rw [h14, mul_zero] at k1
+  rw [hstat, mul_zero] at k2
+  linear_combination k1 - 2*k2
+
+/-- Generic positive-root lemma for a X² + b X − 3ν² = 0 with a > 0, ν ≠ 0. -/
+theorem positive_root_unique (a b ν X : ℝ) (ha : 0 < a) (hν : ν ≠ 0) (hX : 0 < X)
+    (hq : a*X^2 + b*X - 3*ν^2 = 0) :
+    X = (-b + Real.sqrt (b^2 + 12*ν^2*a)) / (2*a) := by
+  have hν2 : 0 < ν^2 := by positivity
+  have hs0 := Real.sqrt_nonneg (b^2 + 12*ν^2*a)
+  have hss : Real.sqrt (b^2 + 12*ν^2*a)^2 = b^2 + 12*ν^2*a := Real.sq_sqrt (by positivity)
+  have hsq : (2*a*X + b)^2 = Real.sqrt (b^2 + 12*ν^2*a)^2 := by
+    rw [hss]; linear_combination 4*a*hq
+  have hlt : |b| < Real.sqrt (b^2 + 12*ν^2*a) := by
+    apply abs_lt_of_sq_lt_sq _ hs0
+    rw [hss]
+    have : 0 < 12*ν^2*a := by positivity
+    linarith
+  have hb1 := neg_abs_le b
+  have hax : 0 < a*X := mul_pos ha hX
+  rcases sq_eq_sq_iff_eq_or_eq_neg.mp hsq with h | h
+  · rw [eq_div_iff (by positivity)]
+    linarith
+  · exfalso
+    linarith
+
+/-- Eq. (16) with the "+" sign. -/
+noncomputable def eq16Plus (ν r0 Ω μ : ℝ) : ℝ :=
+  (-(2*μ - r0^2) + Real.sqrt ((2*μ - r0^2)^2 + 12*ν^2*(1 - Ω^2))) / (2*(1 - Ω^2))
+
+/-- For Ω² < 1 and ν ≠ 0, any positive R*² satisfying the eq. (16) quadratic is the "+" branch. -/
+theorem eq16_unique_positive_branch (ν r0 Ω μ X : ℝ) (hΩ : Ω^2 < 1) (hν : ν ≠ 0)
+    (hX : 0 < X) (hq : (1 - Ω^2)*X^2 + (2*μ - r0^2)*X - 3*ν^2 = 0) :
+    X = eq16Plus ν r0 Ω μ := by
+  unfold eq16Plus
+  exact positive_root_unique (1 - Ω^2) (2*μ - r0^2) ν X (by linarith) hν hX hq
+
+/-- The "−" branch of the printed "±" in eq. (16) is negative, so it is never R*². -/
+theorem eq16_minus_branch_negative (ν r0 Ω μ : ℝ) (hΩ : Ω^2 < 1) (hν : ν ≠ 0) :
+    (-(2*μ - r0^2) - Real.sqrt ((2*μ - r0^2)^2 + 12*ν^2*(1 - Ω^2))) / (2*(1 - Ω^2)) < 0 := by
+  have ha : 0 < 1 - Ω^2 := by linarith
+  have hν2 : 0 < ν^2 := by positivity
+  have hs0 := Real.sqrt_nonneg ((2*μ - r0^2)^2 + 12*ν^2*(1 - Ω^2))
+  have hss : Real.sqrt ((2*μ - r0^2)^2 + 12*ν^2*(1 - Ω^2))^2
+      = (2*μ - r0^2)^2 + 12*ν^2*(1 - Ω^2) := Real.sq_sqrt (by positivity)
+  have hlt : |2*μ - r0^2| < Real.sqrt ((2*μ - r0^2)^2 + 12*ν^2*(1 - Ω^2)) := by
+    apply abs_lt_of_sq_lt_sq _ hs0
+    rw [hss]
+    have : 0 < 12*ν^2*(1 - Ω^2) := by positivity
+    linarith
+  have hb := neg_abs_le (2*μ - r0^2)
+  apply div_neg_of_neg_of_pos _ (by linarith)
+  linarith
+
+end External.Topology.GiantVorticesSource
+```
+
+## `External/Topology/WindingEngineering.lean` (69 lines)
 
 ```lean
 import Mathlib
@@ -1526,6 +3736,7 @@ import Mathlib
 Source: https://doi.org/10.1103/l9b2-pt7r
 Partial formalization. Claims and limitations are recorded in the dossier; not a full reproduction or evidence of adoption.
 See Papers/WCT-06.md for the exact research obligation.
+Fourth pass (source arXiv 2412.07101v2, probable match by content): `grayJump u = 2 arccos u` agrees with the source phase jump only modulo 2π, and `acceleration_changes_winding` gets the right net count by a mechanism the source does not use. See `WindingEngineeringSource`.
 -/
 
 namespace External.Topology.WindingEngineering
@@ -1590,22 +3801,311 @@ theorem acceleration_changes_winding (B : ℝ) (w₀ w₁ : ℤ)
 end External.Topology.WindingEngineering
 ```
 
-## `RCA.lean` (10 lines)
+## `External/Topology/WindingEngineeringSource.lean` (279 lines)
+
+```lean
+import Mathlib
+import External.Topology.WindingEngineering
+
+/-! WCT-06 source layer.
+
+Source text used: X.-L. Li, M. Gong, Y.-H. Wang, L.-C. Zhao, "Topological charges engineered
+by density zeros", arXiv:2412.07101v2 (v1 title "Manipulating topological charges via
+engineering zeros of wave functions"), arXiv dataset mirror, PDF sha256 prefixes 9623179f (v1),
+44cb3fe0 (v2). Identification with doi:10.1103/l9b2-pt7r ("Engineering the winding number of
+a toroidal Bose condensate by accelerating dark solitons") is by content only (toroidal BEC,
+dark-soliton acceleration, winding number Q_w, ⁸⁷Rb parameters); the titles differ, so the
+match is recorded as probable, not certain.
+
+Formalised from the source (x = Rθ, ψ_gs = 1, g_ds = 1, background velocity v_b = 0 so v = v_r):
+* eq. (2): the dark-soliton factor ψ = i v + k tanh(k x), k = √(1 − v²), solves the
+  co-moving 1D Gross–Pitaevskii profile equation −i v ψ' + ψ = −½ψ'' + |ψ|²ψ (`gp_profile`);
+* density |ψ|² = 1 − k² sech²(kx) with minimum v², so a density zero occurs iff v_r = 0;
+* a continuous phase lift θ along the soliton, its limits at x → ±∞, and the phase jump
+  Δϕ(v) = −2 arctan(√(1 − v²)/v) (`lift_pos`, `lift_neg`, `path_limits_*`, `jump_*`);
+* eq. (4): Δϕ → ∓π as v_r → 0± (`eq4_right`, `eq4_left`), hence a 2π jump at each density zero;
+* eq. (3): Δϕ + 2πR v_b = 2πQ_w, so a 2π jump with continuous v_b changes Q_w by exactly ±1,
+  with sign fixed by the crossing direction (`winding_step`).
+
+Comparison with the earlier reduced module `WindingEngineering`: its `grayJump u = 2 arccos u`
+agrees with the source Δϕ only modulo 2π (`source_vs_grayJump_*`). Its theorem
+`acceleration_changes_winding` assumes the background phase is restored and uses
+grayJump(−1) = 2π at a velocity where the soliton has vanished; along the actual wave function
+the phase change there is 0 (`no_soliton_at_unit_speed`), and under eq. (3) the unit winding
+change is then carried entirely by the background current (`background_carries_winding`).
+The reduced theorem's net count (+1) agrees with the source; its mechanism does not.
+
+Not formalised: the 2D energy functional eq. (1), the impurity / bright-soliton coupling, the
+spin-soliton oscillation, the two-soliton protocol and all numerics. -/
+
+namespace External.Topology.WindingEngineeringSource
+
+open Real Filter _root_.Topology
+
+/-- k = √(1 − v²). -/
+noncomputable def kk (v : ℝ) : ℝ := Real.sqrt (1 - v^2)
+
+/-- Real part of the eq. (2) soliton factor; the imaginary part is the constant v. -/
+noncomputable def reψ (v x : ℝ) : ℝ := kk v * Real.tanh (kk v * x)
+
+theorem kk_sq (v : ℝ) (hv : v^2 ≤ 1) : kk v ^ 2 = 1 - v^2 := by
+  unfold kk; rw [Real.sq_sqrt (by linarith)]
+
+theorem continuous_kk : Continuous kk := by
+  show Continuous (fun v : ℝ => Real.sqrt (1 - v^2))
+  exact Real.continuous_sqrt.comp (continuous_const.sub (continuous_pow 2))
+
+/-! ### Eq. (2) solves the co-moving GP profile equation -/
+
+theorem tanh_profile_deriv (k x : ℝ) :
+    HasDerivAt (fun x => k * Real.tanh (k*x)) (k^2 - (k * Real.tanh (k*x))^2) x := by
+  have hc : HasDerivAt (fun x => Real.cosh (k*x)) (Real.sinh (k*x) * k) x := by
+    simpa using ((hasDerivAt_id x).const_mul k).cosh
+  have hs : HasDerivAt (fun x => Real.sinh (k*x)) (Real.cosh (k*x) * k) x := by
+    simpa using ((hasDerivAt_id x).const_mul k).sinh
+  have hc0 : Real.cosh (k*x) ≠ 0 := (Real.cosh_pos _).ne'
+  have h := (hs.div hc hc0).const_mul k
+  simp only [Real.tanh_eq_sinh_div_cosh]
+  convert h using 1
+  first | (field_simp; done) | (field_simp; ring)
+
+theorem tanh_profile_deriv2 (k x : ℝ) :
+    HasDerivAt (fun x => k^2 - (k * Real.tanh (k*x))^2)
+      (-2 * (k^2 - (k * Real.tanh (k*x))^2) * (k * Real.tanh (k*x))) x := by
+  have h := ((tanh_profile_deriv k x).pow 2).const_sub (k^2)
+  convert h using 1
+  first | (push_cast; ring) | (norm_num; done) | (norm_num; ring) | (simp; ring)
+
+/-- With a = Re ψ, a' = k² − a², a'' = −2(k² − a²)a and k² = 1 − v², the complex profile
+ψ = a + i v satisfies −i v ψ' + ψ = −½ ψ'' + |ψ|² ψ (the GP equation
+i∂_tΨ = −½∂_x²Ψ + |Ψ|²Ψ for Ψ = ψ(x − vt) e^{−it}). -/
+theorem gp_profile (v k a : ℝ) (hk : k^2 = 1 - v^2) :
+    -Complex.I * v * ((k^2 - a^2 : ℝ) : ℂ) + ((a : ℂ) + Complex.I * v) =
+      -(1/2) * ((-2 * (k^2 - a^2) * a : ℝ) : ℂ) + ((a^2 + v^2 : ℝ) : ℂ) * ((a : ℂ) + Complex.I * v) := by
+  have hkc : (k:ℂ)^2 = 1 - (v:ℂ)^2 := by exact_mod_cast hk
+  push_cast
+  linear_combination (-(Complex.I * v + a)) * hkc
+
+/-! ### Density: a zero occurs iff v_r = 0 -/
+
+theorem density_eq (v x : ℝ) (hv : v^2 ≤ 1) :
+    reψ v x ^ 2 + v^2 = 1 - kk v ^ 2 * (1 - Real.tanh (kk v * x) ^ 2) := by
+  unfold reψ; rw [mul_pow, kk_sq v hv]; ring
+
+theorem density_min (v x : ℝ) : v^2 ≤ reψ v x ^ 2 + v^2 := by nlinarith [sq_nonneg (reψ v x)]
+
+theorem density_zero_iff (v : ℝ) : (∃ x, reψ v x ^ 2 + v^2 = 0) ↔ v = 0 := by
+  constructor
+  · rintro ⟨x, hx⟩
+    have : v^2 = 0 := by nlinarith [sq_nonneg (reψ v x), sq_nonneg v]
+    exact (pow_eq_zero_iff two_ne_zero).mp this
+  · intro hv
+    refine ⟨0, ?_⟩
+    simp [reψ, hv]
+
+/-! ### Continuous phase lift and the phase jump -/
+
+theorem lift_pos (a v : ℝ) (hv : 0 < v) :
+    Real.cos (π/2 - Real.arctan (a/v)) * Real.sqrt (a^2 + v^2) = a ∧
+      Real.sin (π/2 - Real.arctan (a/v)) * Real.sqrt (a^2 + v^2) = v := by
+  have hv0 : v ≠ 0 := hv.ne'
+  have hpos : 0 < a^2 + v^2 := add_pos_of_nonneg_of_pos (sq_nonneg a) (pow_pos hv 2)
+  have hsq : 0 < Real.sqrt (a^2 + v^2) := Real.sqrt_pos.mpr hpos
+  have hsq0 := hsq.ne'
+  have e : 1 + (a/v)^2 = (a^2 + v^2)/v^2 := by
+    first | (field_simp; done) | (field_simp; ring)
+  have hs : Real.sqrt (1 + (a/v)^2) = Real.sqrt (a^2 + v^2)/v := by
+    rw [e, Real.sqrt_div' _ (by positivity), Real.sqrt_sq hv.le]
+  rw [Real.cos_pi_div_two_sub, Real.sin_pi_div_two_sub, Real.sin_arctan, Real.cos_arctan, hs]
+  constructor
+  · first | (field_simp; done) | (field_simp; ring)
+  · first | (field_simp; done) | (field_simp; ring)
+
+theorem lift_neg (a v : ℝ) (hv : v < 0) :
+    Real.cos (-(π/2) - Real.arctan (a/v)) * Real.sqrt (a^2 + v^2) = a ∧
+      Real.sin (-(π/2) - Real.arctan (a/v)) * Real.sqrt (a^2 + v^2) = v := by
+  obtain ⟨h1, h2⟩ := lift_pos a (-v) (by linarith)
+  have e : -(π/2) - Real.arctan (a/v) = -(π/2 - Real.arctan (a/(-v))) := by
+    rw [div_neg, Real.arctan_neg]; ring
+  rw [neg_sq] at h1 h2
+  rw [e, Real.cos_neg, Real.sin_neg]
+  exact ⟨h1, by linarith⟩
+
+/-- Phase lift for v > 0 and for v < 0 (continuous in a, hence along x). -/
+noncomputable def thetaP (v a : ℝ) : ℝ := π/2 - Real.arctan (a/v)
+noncomputable def thetaN (v a : ℝ) : ℝ := -(π/2) - Real.arctan (a/v)
+
+/-- The source phase jump across one soliton. -/
+noncomputable def phaseJump (v : ℝ) : ℝ := -2 * Real.arctan (kk v / v)
+
+theorem jump_pos (v : ℝ) : thetaP v (kk v) - thetaP v (-kk v) = phaseJump v := by
+  unfold thetaP phaseJump; rw [neg_div, Real.arctan_neg]; ring
+
+theorem jump_neg (v : ℝ) : thetaN v (kk v) - thetaN v (-kk v) = phaseJump v := by
+  unfold thetaN phaseJump; rw [neg_div, Real.arctan_neg]; ring
+
+theorem tanh_eq_exp (x : ℝ) :
+    Real.tanh x = (1 - Real.exp (-x)^2)/(1 + Real.exp (-x)^2) := by
+  have hx : Real.exp x * Real.exp (-x) = 1 := by rw [← Real.exp_add]; simp
+  have hb : Real.exp x + Real.exp (-x) ≠ 0 := by positivity
+  have hd : 1 + Real.exp (-x)^2 ≠ 0 := by positivity
+  rw [Real.tanh_eq_sinh_div_cosh, Real.sinh_eq, Real.cosh_eq, div_div_div_cancel_right₀ two_ne_zero,
+    div_eq_div_iff hb hd]
+  linear_combination (2 * Real.exp (-x)) * hx
+
+theorem tendsto_tanh_atTop : Tendsto Real.tanh atTop (𝓝 1) := by
+  have he : Tendsto (fun x : ℝ => Real.exp (-x)^2) atTop (𝓝 0) := by
+    simpa using Real.tendsto_exp_neg_atTop_nhds_zero.pow 2
+  have c1 : Tendsto (fun _ : ℝ => (1:ℝ)) atTop (𝓝 1) := tendsto_const_nhds
+  have h := (c1.sub he).div (c1.add he) (by norm_num)
+  rw [show Real.tanh = fun x => (1 - Real.exp (-x)^2)/(1 + Real.exp (-x)^2) from funext tanh_eq_exp]
+  simpa using h
+
+theorem tendsto_tanh_atBot : Tendsto Real.tanh atBot (𝓝 (-1)) := by
+  have h := (tendsto_tanh_atTop.comp tendsto_neg_atBot_atTop).neg
+  convert h using 1
+  funext x; simp [Function.comp, Real.tanh_neg]
+
+theorem reψ_atTop (v : ℝ) : Tendsto (reψ v) atTop (𝓝 (kk v)) := by
+  have hk0 : 0 ≤ kk v := Real.sqrt_nonneg _
+  rcases hk0.lt_or_eq with hk | hk
+  · have := (tendsto_tanh_atTop.comp (tendsto_id.const_mul_atTop hk)).const_mul (kk v)
+    show Tendsto (fun x => kk v * Real.tanh (kk v * x)) atTop _
+    simpa [Function.comp] using this
+  · have e : reψ v = fun _ => 0 := by funext x; simp [reψ, ← hk]
+    rw [e, ← hk]; exact tendsto_const_nhds
+
+theorem reψ_atBot (v : ℝ) : Tendsto (reψ v) atBot (𝓝 (-kk v)) := by
+  have hk0 : 0 ≤ kk v := Real.sqrt_nonneg _
+  rcases hk0.lt_or_eq with hk | hk
+  · have := (tendsto_tanh_atBot.comp (tendsto_id.const_mul_atBot hk)).const_mul (kk v)
+    show Tendsto (fun x => kk v * Real.tanh (kk v * x)) atBot _
+    simpa [Function.comp] using this
+  · have e : reψ v = fun _ => 0 := by funext x; simp [reψ, ← hk]
+    rw [e, ← hk, neg_zero]; exact tendsto_const_nhds
+
+theorem continuous_thetaP (v : ℝ) : Continuous (thetaP v) := by
+  show Continuous (fun a => π/2 - Real.arctan (a/v))
+  exact continuous_const.sub (Real.continuous_arctan.comp (continuous_id.div_const v))
+
+theorem continuous_thetaN (v : ℝ) : Continuous (thetaN v) := by
+  show Continuous (fun a => -(π/2) - Real.arctan (a/v))
+  exact continuous_const.sub (Real.continuous_arctan.comp (continuous_id.div_const v))
+
+/-- The lifted phase along the soliton has limits θ(±k) at x → ±∞; their difference is Δϕ. -/
+theorem path_limits_pos (v : ℝ) :
+    Tendsto (fun x => thetaP v (reψ v x)) atTop (𝓝 (thetaP v (kk v))) ∧
+      Tendsto (fun x => thetaP v (reψ v x)) atBot (𝓝 (thetaP v (-kk v))) :=
+  ⟨((continuous_thetaP v).tendsto _).comp (reψ_atTop v),
+    ((continuous_thetaP v).tendsto _).comp (reψ_atBot v)⟩
+
+theorem path_limits_neg (v : ℝ) :
+    Tendsto (fun x => thetaN v (reψ v x)) atTop (𝓝 (thetaN v (kk v))) ∧
+      Tendsto (fun x => thetaN v (reψ v x)) atBot (𝓝 (thetaN v (-kk v))) :=
+  ⟨((continuous_thetaN v).tendsto _).comp (reψ_atTop v),
+    ((continuous_thetaN v).tendsto _).comp (reψ_atBot v)⟩
+
+/-! ### Eq. (4): limits of the phase jump at the density zero -/
+
+theorem kk_tendsto (l : Filter ℝ) (hl : l ≤ 𝓝 0) : Tendsto kk l (𝓝 1) := by
+  have h : Tendsto kk (𝓝 0) (𝓝 (kk 0)) := continuous_kk.tendsto 0
+  have h0 : kk 0 = 1 := by simp [kk]
+  rw [h0] at h
+  exact h.mono_left hl
+
+theorem eq4_right : Tendsto phaseJump (𝓝[>] 0) (𝓝 (-π)) := by
+  have hq : Tendsto (fun v => kk v * v⁻¹) (𝓝[>] 0) atTop :=
+    Filter.Tendsto.pos_mul_atTop one_pos (kk_tendsto _ nhdsWithin_le_nhds) tendsto_inv_nhdsGT_zero
+  have ha := (Real.tendsto_arctan_atTop.mono_right nhdsWithin_le_nhds).comp hq
+  have h := ha.const_mul (-2)
+  rw [show (-2) * (π/2) = -π by ring] at h
+  show Tendsto (fun v => -2 * Real.arctan (kk v / v)) _ _
+  simpa [div_eq_mul_inv, Function.comp] using h
+
+theorem eq4_left : Tendsto phaseJump (𝓝[<] 0) (𝓝 π) := by
+  have hq : Tendsto (fun v => kk v * v⁻¹) (𝓝[<] 0) atBot :=
+    Filter.Tendsto.pos_mul_atBot one_pos (kk_tendsto _ nhdsWithin_le_nhds) tendsto_inv_zero_atBot
+  have ha := (Real.tendsto_arctan_atBot.mono_right nhdsWithin_le_nhds).comp hq
+  have h := ha.const_mul (-2)
+  rw [show (-2) * (-(π/2)) = π by ring] at h
+  show Tendsto (fun v => -2 * Real.arctan (kk v / v)) _ _
+  simpa [div_eq_mul_inv, Function.comp] using h
+
+/-- The two one-sided limits differ by exactly 2π. -/
+theorem jump_at_zero : π - (-π) = 2*π := by ring
+
+/-! ### Eq. (3): the winding update -/
+
+/-- Eq. (3) before and after a crossing with continuous background velocity: a phase-jump
+change of +2π (crossing v_r from + to −) raises Q_w by one; −2π lowers it by one. -/
+theorem winding_step (R vb Δ1 Δ2 : ℝ) (Q1 Q2 : ℤ)
+    (h1 : Δ1 + 2*π*R*vb = 2*π*Q1) (h2 : Δ2 + 2*π*R*vb = 2*π*Q2) (s : ℤ) (hj : Δ2 - Δ1 = 2*π*s) :
+    Q2 = Q1 + s := by
+  have hp : (2*π) ≠ 0 := by positivity
+  have : (2*π)*(Q2:ℝ) = (2*π)*((Q1:ℝ) + s) := by linear_combination h1 - h2 + hj
+  exact_mod_cast mul_left_cancel₀ hp this
+
+/-! ### Comparison with the reduced module -/
+
+open External.Topology.WindingEngineering in
+theorem source_vs_grayJump_pos (v : ℝ) (h0 : 0 < v) :
+    phaseJump v = grayJump (-v) - 2*π := by
+  unfold phaseJump grayJump kk
+  rw [← Real.arccos_eq_arctan h0, Real.arccos_neg]; ring
+
+open External.Topology.WindingEngineering in
+theorem source_vs_grayJump_neg (v : ℝ) (h0 : v < 0) :
+    phaseJump v = grayJump (-v) := by
+  unfold phaseJump grayJump kk
+  have hv : 0 < -v := by linarith
+  have e := Real.arccos_eq_arctan hv
+  rw [neg_sq] at e
+  rw [e, show Real.sqrt (1 - v^2) / v = -(Real.sqrt (1 - v^2) / -v) by rw [div_neg, neg_neg],
+    Real.arctan_neg]
+  ring
+
+/-- At |v| = 1 the soliton has vanished: ψ ≡ i v, so the phase change across it is 0,
+whereas the reduced model assigns grayJump(−1) = 2π. -/
+theorem no_soliton_at_unit_speed :
+    kk 1 = 0 ∧ (∀ x, reψ 1 x = 0) ∧ External.Topology.WindingEngineering.grayJump (-1) = 2*π := by
+  have hk : kk 1 = 0 := by simp [kk]
+  refine ⟨hk, fun x => by simp [reψ, hk], ?_⟩
+  simp [External.Topology.WindingEngineering.grayJump]
+
+/-- Eq. (3) with zero phase jump before and after (no soliton, or a soliton driven out
+to |v_r| = 1) and a unit winding change: the background current changes by one quantum. -/
+theorem background_carries_winding (R vb0 vb1 : ℝ) (Q0 Q1 : ℤ)
+    (h0 : 0 + 2*π*R*vb0 = 2*π*Q0) (h1 : 0 + 2*π*R*vb1 = 2*π*Q1) (hQ : Q1 = Q0 + 1) :
+    R*vb1 - R*vb0 = 1 := by
+  have hp : (2*π) ≠ 0 := by positivity
+  have hQ' : (Q1:ℝ) = Q0 + 1 := by exact_mod_cast hQ
+  have : (2*π)*(R*vb1 - R*vb0) = (2*π)*1 := by linear_combination h1 - h0 + 2*π*hQ'
+  exact mul_left_cancel₀ hp this
+
+end External.Topology.WindingEngineeringSource
+```
+
+## `RCA.lean` (15 lines)
 
 ```lean
 import RCA.External.Incidents.MetrInvestigation
 import RCA.External.Propagation.AutonomousWorms
+import RCA.External.Propagation.AutonomousWormsSource
 import RCA.External.Incidents.RoadAhead
 import RCA.External.Oversight.RewardHacking
+import RCA.External.Oversight.RewardHackingSource
 import RCA.External.Oversight.ReportingFramework
 import RCA.External.Propagation.AgentWorm
 import RCA.External.Incidents.InitialDisclosure
 import RCA.External.Dynamics.EvolutionarySafety
+import RCA.External.Dynamics.EvolutionarySafetySource
 import RCA.External.Oversight.SelfCorrection
+import RCA.External.Oversight.SelfCorrectionSource
 import RCA.External.Dynamics.CollectiveConformity
+import RCA.External.Dynamics.CollectiveConformitySource
 ```
 
-## `RCA/External/Dynamics/CollectiveConformity.lean` (243 lines)
+## `RCA/External/Dynamics/CollectiveConformity.lean` (244 lines)
 
 ```lean
 import Mathlib
@@ -1614,6 +4114,7 @@ import Mathlib
 Source: https://doi.org/10.48550/arXiv.2605.10721
 Partial formalization. Claims and limitations are recorded in the dossier; not a full reproduction or evidence of adoption.
 See Papers/RCA-10.md for the exact research obligation.
+Fourth pass (source-verified, arXiv 2605.10721v1 Methods E, G): the spinodal line eq. (5) and tipping point eq. (6) are in `CollectiveConformitySource`.
 -/
 
 namespace RCA.External.Dynamics.CollectiveConformity
@@ -1853,7 +4354,247 @@ theorem biased_fixed_point_exists (β h : ℝ) :
 end RCA.External.Dynamics.CollectiveConformity
 ```
 
-## `RCA/External/Dynamics/EvolutionarySafety.lean` (85 lines)
+## `RCA/External/Dynamics/CollectiveConformitySource.lean` (235 lines)
+
+```lean
+import Mathlib
+import RCA.External.Dynamics.CollectiveConformity
+
+/-! RCA-10 source layer: arXiv 2605.10721 v1, Methods E (spinodal line) and G (tipping point).
+
+Checked against the full v1 text. The source states:
+* eq. (4) `m = tanh[β(m+h)]`; spinodal conditions `F = 0`, `F' = 0` with
+  `F(m) = m - tanh[β(m+h)]`; "the second condition gives `β sech²[β(m+h)] = 1`";
+  `|m_spinodal| = √(1 - 1/β)`; "from `h = arctanh(m)/β - m`" eq. (5)
+  `|h_spinodal(β)| = √(1-1/β) - (1/β) arctanh √(1-1/β)`;
+* Methods G: `m_tot = (N m + N_s s)/N_tot`, `m = m_tot + z(m_tot - s)`, `z = N_s/N`,
+  eq. (6) `m_tot = tanh[β(m_tot+h)] + z(s - m_tot)`, and the tipping condition
+  `z = β sech²[β(m_tot+h)] - 1`.
+
+Proved here: the derivative of `F` (`F_hasDerivAt`), the reduction of the two spinodal
+conditions (`spinodal_iff`), the inversion `h = artanh(m)/β - m` (`spinodal_bias`), eq. (5)
+exactly, including the sign of its right-hand side (`eq5`, via `t ≤ sinh t cosh t`),
+attainment of the spinodal for every `β > 1` (`spinodal_attained`), the population identity
+(`total_magnetization`), eq. (6) (`eq6_iff`) and the tipping derivative (`tipping_iff`).
+
+Not proved: that the spinodal is a saddle-node (non-degeneracy of `F''`), the stability
+of the branches under the finite-`N` Glauber dynamics, and the experimental fits.
+-/
+
+namespace RCA.External.Dynamics.CollectiveConformitySource
+
+open RCA.External.Dynamics.CollectiveConformity
+
+/-! ### tanh, sech² and artanh -/
+
+theorem hasDerivAt_tanh (x : ℝ) : HasDerivAt Real.tanh (1 - Real.tanh x ^ 2) x := by
+  have hc0 : Real.cosh x ≠ 0 := (Real.cosh_pos x).ne'
+  have h := (Real.hasDerivAt_sinh x).div (Real.hasDerivAt_cosh x) hc0
+  have e : Real.tanh = fun y => Real.sinh y / Real.cosh y :=
+    funext fun y => Real.tanh_eq_sinh_div_cosh y
+  convert h using 1 <;>
+    first
+    | exact e
+    | (rw [Real.tanh_eq_sinh_div_cosh, div_pow, one_sub_div (pow_ne_zero 2 hc0)]; ring)
+
+theorem one_sub_tanh_sq (x : ℝ) : 1 - Real.tanh x ^ 2 = 1 / Real.cosh x ^ 2 := by
+  have hc := Real.cosh_pos x
+  have hsc := Real.cosh_sq_sub_sinh_sq x
+  rw [Real.tanh_eq_sinh_div_cosh, div_pow]
+  conv_rhs => rw [← hsc, sub_div, div_self (pow_ne_zero 2 hc.ne')]
+
+/-- `artanh x = ½ log((1+x)/(1-x))`. -/
+noncomputable def artanh (x : ℝ) : ℝ := (1/2) * Real.log ((1+x)/(1-x))
+
+theorem tanh_artanh {x : ℝ} (h1 : -1 < x) (h2 : x < 1) : Real.tanh (artanh x) = x := by
+  rw [← oddLogistic_eq_tanh]
+  unfold oddLogistic artanh
+  have hq : 0 < (1+x)/(1-x) := div_pos (by linarith) (by linarith)
+  have hb : (1 - x) ≠ 0 := by linarith
+  rw [show 2*((1/2)*Real.log ((1+x)/(1-x))) = Real.log ((1+x)/(1-x)) by ring, Real.exp_log hq,
+    div_sub_one hb, div_add_one hb, div_div_div_cancel_right₀ hb,
+    show 1 + x - (1 - x) = 2*x by ring, show 1 + x + (1 - x) = 2 by ring]
+  ring
+
+theorem artanh_tanh (y : ℝ) : artanh (Real.tanh y) = y := by
+  rw [← oddLogistic_eq_tanh]
+  unfold artanh oddLogistic
+  have h1 : Real.exp (2*y) + 1 ≠ 0 := by have := Real.exp_pos (2*y); linarith
+  rw [one_add_div h1, one_sub_div h1, div_div_div_cancel_right₀ h1,
+    show Real.exp (2*y) + 1 + (Real.exp (2*y) - 1) = 2*Real.exp (2*y) by ring,
+    show Real.exp (2*y) + 1 - (Real.exp (2*y) - 1) = 2 by ring,
+    mul_div_cancel_left₀ _ (two_ne_zero), Real.log_exp]
+  ring
+
+theorem artanh_neg (x : ℝ) : artanh (-x) = -artanh x := by
+  unfold artanh
+  rw [show (1 + -x)/(1 - -x) = ((1+x)/(1-x))⁻¹ by rw [inv_div]; ring, Real.log_inv]
+  ring
+
+theorem artanh_nonneg {a : ℝ} (h0 : 0 ≤ a) (h1 : a < 1) : 0 ≤ artanh a := by
+  unfold artanh
+  have : 1 ≤ (1+a)/(1-a) := by
+    have hp : 0 < 1 - a := by linarith
+    rw [le_div_iff₀ hp]; linarith
+  have := Real.log_nonneg this
+  linarith
+
+/-- `(1 - tanh² t) t ≤ tanh t` for `t ≥ 0`; equivalently `t ≤ sinh t cosh t`. -/
+theorem tanh_bound {t : ℝ} (ht : 0 ≤ t) : (1 - Real.tanh t ^ 2) * t ≤ Real.tanh t := by
+  have hc := Real.cosh_pos t
+  have h2 : 2*t ≤ Real.sinh (2*t) := Real.self_le_sinh_iff.mpr (by linarith)
+  rw [Real.sinh_two_mul] at h2
+  rw [one_sub_tanh_sq, Real.tanh_eq_sinh_div_cosh]
+  have e2 : Real.sinh t / Real.cosh t = (Real.sinh t * Real.cosh t) * (1 / Real.cosh t ^ 2) := by
+    first | (field_simp; done) | (field_simp; ring)
+  rw [e2]
+  have hpos : 0 < 1 / Real.cosh t ^ 2 := by positivity
+  nlinarith [h2, hpos]
+
+/-! ### Spinodal line, Methods E -/
+
+/-- `F(m) = m - tanh[β(m+h)]`. -/
+noncomputable def F (β h m : ℝ) : ℝ := m - Real.tanh (β*(m+h))
+
+theorem F_hasDerivAt (β h m : ℝ) :
+    HasDerivAt (F β h) (1 - β*(1 - Real.tanh (β*(m+h))^2)) m := by
+  have hin : HasDerivAt (fun m => β*(m+h)) β m := by
+    simpa using ((hasDerivAt_id m).add_const h).const_mul β
+  have h2 := (hasDerivAt_id m).sub ((hasDerivAt_tanh (β*(m+h))).comp m hin)
+  have e : F β h = fun y => id y - (Real.tanh ∘ fun m => β*(m+h)) y := rfl
+  rw [e]
+  convert h2 using 1
+  ring
+
+/-- The source's second condition, `β sech²[β(m+h)] = 1`, is `F'(m) = 0`. -/
+theorem F_deriv_zero_iff (β h m : ℝ) :
+    1 - β*(1 - Real.tanh (β*(m+h))^2) = 0 ↔ β * (1 / Real.cosh (β*(m+h))^2) = 1 := by
+  rw [one_sub_tanh_sq]
+  constructor <;> intro h <;> linarith
+
+theorem spinodal_iff (β h m : ℝ) :
+    (F β h m = 0 ∧ 1 - β*(1 - Real.tanh (β*(m+h))^2) = 0) ↔
+      (m = Real.tanh (β*(m+h)) ∧ β*(1 - m^2) = 1) := by
+  unfold F
+  constructor
+  · rintro ⟨h1, h2⟩
+    have ht : Real.tanh (β*(m+h)) = m := by linarith
+    rw [ht] at h2
+    exact ⟨ht.symm, by linarith⟩
+  · rintro ⟨h1, h2⟩
+    rw [← h1]
+    exact ⟨by ring, by linarith⟩
+
+theorem spinodal_bias {β h m : ℝ} (hβ : β ≠ 0) (hfix : m = Real.tanh (β*(m+h))) :
+    h = artanh m / β - m := by
+  have e : artanh m = β*(m+h) := by
+    rw [show artanh m = artanh (Real.tanh (β*(m+h))) from congrArg artanh hfix, artanh_tanh]
+  rw [e, mul_div_cancel_left₀ _ hβ]
+  ring
+
+/-- Eq. (5), with the sign of the right-hand side: at a spinodal point with `β > 1`,
+`|h| = √(1-1/β) - (1/β) artanh √(1-1/β)`. -/
+theorem eq5 {β h m : ℝ} (hβ : 1 < β) (hfix : m = Real.tanh (β*(m+h)))
+    (hcrit : β*(1 - m^2) = 1) :
+    |h| = Real.sqrt (1 - 1/β) - artanh (Real.sqrt (1 - 1/β)) / β := by
+  have hβ0 : β ≠ 0 := by linarith
+  have hm2 : m^2 = 1 - 1/β := spinodal_amplitude_squared β m hβ0 hcrit
+  have ha : Real.sqrt (1 - 1/β) = |m| := by rw [← hm2, Real.sqrt_sq_eq_abs]
+  rw [ha]
+  have hh := spinodal_bias hβ0 hfix
+  set a := |m| with ha_def
+  have ha0 : 0 ≤ a := abs_nonneg m
+  have ha2 : a^2 = 1 - 1/β := by rw [ha_def, sq_abs, hm2]
+  have hinv : 0 < 1/β := by positivity
+  have ha1 : a < 1 := by
+    by_contra hc
+    push_neg at hc
+    nlinarith
+  -- `artanh a / β ≤ a`
+  have hle : artanh a / β ≤ a := by
+    have ht0 := artanh_nonneg ha0 ha1
+    have hb := tanh_bound ht0
+    rw [tanh_artanh (by linarith) ha1, ha2] at hb
+    have : artanh a / β = (1 - (1 - 1/β)) * artanh a := by
+      ring
+    rw [this]
+    linarith
+  have key : h = artanh a / β - a ∨ h = -(artanh a / β - a) := by
+    rcases le_or_lt 0 m with hm | hm
+    · left
+      rw [ha_def, abs_of_nonneg hm]
+      exact hh
+    · right
+      rw [ha_def, abs_of_neg hm, artanh_neg]
+      rw [hh]
+      ring
+  have hn : artanh a / β - a ≤ 0 := by linarith
+  rcases key with hk | hk
+  · rw [hk, abs_of_nonpos hn]
+    ring
+  · rw [hk, abs_neg, abs_of_nonpos hn]
+    ring
+
+/-- The spinodal is attained for every `β > 1`. -/
+theorem spinodal_attained {β : ℝ} (hβ : 1 < β) :
+    let m := Real.sqrt (1 - 1/β)
+    let hs := artanh m / β - m
+    m = Real.tanh (β*(m+hs)) ∧ β*(1 - m^2) = 1 := by
+  intro m hs
+  have hβ0 : β ≠ 0 := by linarith
+  have hinv : 0 < 1/β := by positivity
+  have hinv1 : 1/β < 1 := by rw [div_lt_one (by linarith : (0:ℝ) < β)]; exact hβ
+  have hm0 : 0 ≤ m := Real.sqrt_nonneg _
+  have hm2 : m^2 = 1 - 1/β := Real.sq_sqrt (by linarith)
+  have hm1 : m < 1 := by nlinarith [hm2, hinv, hm0]
+  constructor
+  · have e : β*(m+hs) = artanh m := by
+      show β*(m + (artanh m / β - m)) = artanh m
+      first | (field_simp; done) | (field_simp; ring)
+    rw [e, tanh_artanh (by linarith) hm1]
+  · rw [hm2]
+    first | (field_simp; done) | (field_simp; ring)
+
+/-! ### Tipping point, Methods G -/
+
+theorem total_magnetization (N Ns m s : ℝ) (h2 : N ≠ 0) (h1 : N + Ns ≠ 0) :
+    m = (N*m + Ns*s)/(N+Ns) + (Ns/N)*((N*m + Ns*s)/(N+Ns) - s) := by
+  first | (field_simp; done) | (field_simp; ring)
+
+/-- Eq. (6) is the agents' fixed-point equation rewritten in `m_tot`. -/
+theorem eq6_iff (β h z s mtot : ℝ) :
+    mtot + z*(mtot - s) = Real.tanh (β*(mtot+h)) ↔
+      mtot = Real.tanh (β*(mtot+h)) + z*(s - mtot) := by
+  constructor <;> intro hh <;> linarith
+
+/-- `F(m_tot) = m_tot - tanh[β(m_tot+h)] - z(s - m_tot)`. -/
+noncomputable def G (β h z s mtot : ℝ) : ℝ := mtot - Real.tanh (β*(mtot+h)) - z*(s - mtot)
+
+theorem G_hasDerivAt (β h z s mtot : ℝ) :
+    HasDerivAt (G β h z s) (1 - β*(1 - Real.tanh (β*(mtot+h))^2) + z) mtot := by
+  have hF := F_hasDerivAt β h mtot
+  have hl : HasDerivAt (fun y => z*(s - y)) (-z) mtot := by
+    simpa using ((hasDerivAt_id mtot).const_sub s).const_mul z
+  have e : G β h z s = fun y => F β h y - z*(s - y) := rfl
+  rw [e]
+  convert hF.sub hl using 1
+  ring
+
+/-- The tipping condition `G' = 0` is `z = β sech²[β(m_tot+h)] - 1`, as in the source. -/
+theorem tipping_iff (β h z mtot : ℝ) :
+    1 - β*(1 - Real.tanh (β*(mtot+h))^2) + z = 0 ↔
+      z = β * (1 / Real.cosh (β*(mtot+h))^2) - 1 := by
+  rw [one_sub_tanh_sq]
+  constructor <;> intro hh <;> linarith
+
+/-- With no stubborn agents the tipping condition reduces to the spinodal condition. -/
+theorem tipping_zero (β h s mtot : ℝ) : G β h 0 s mtot = F β h mtot := by
+  unfold G F; ring
+
+end RCA.External.Dynamics.CollectiveConformitySource
+```
+
+## `RCA/External/Dynamics/EvolutionarySafety.lean` (86 lines)
 
 ```lean
 import Mathlib
@@ -1862,6 +4603,7 @@ import Mathlib
 Source: https://doi.org/10.48550/arXiv.2609.31186
 Partial formalization. Claims and limitations are recorded in the dossier; not a full reproduction or evidence of adoption.
 See Papers/RCA-08.md for the exact research obligation.
+Fourth pass (source-verified, arXiv 2609.31186v2): the compounding-risk bounds here are a reduced model, not equations of the source. The source's eqs. (3) and (5) are in `EvolutionarySafetySource`.
 -/
 
 namespace RCA.External.Dynamics.EvolutionarySafety
@@ -1941,6 +4683,111 @@ theorem no_decay_without_uniform_risk :
   norm_num at this
 
 end RCA.External.Dynamics.EvolutionarySafety
+```
+
+## `RCA/External/Dynamics/EvolutionarySafetySource.lean` (100 lines)
+
+```lean
+import Mathlib
+import RCA.External.Dynamics.EvolutionarySafety
+
+/-! RCA-08 source layer: arXiv 2609.31186 v2, Section 4.1 eq. (3) and Section 4.3 eq. (5).
+
+Checked against the full v2 text. The survey's mathematical content is definitional:
+eq. (1)–(2) define the state and improvement round; eq. (3) the update-level risk change
+`Δr★_{j,t} = r_j(S_{t+1}) - r_j(S_t)`; eq. (4) the causal estimand
+`Γ_{t,h}[g] = E[g(Z^evo_{t+h}) - g(Z^freeze_{t+h})]`; eq. (5) the selection-induced shift
+`Δ_sel,j(t) = Σ_k p_t(k) r★_{j,k} - Σ_k q_t(k) r★_{j,k}`.
+
+Proved here:
+* eq. (3) telescopes to the trajectory change (`eq3_telescope`);
+* the worked example after eq. (5): proposals `0.10, 0.30` equally weighted, always selecting
+  the latter, give `+0.10` (`eq5_example`);
+* `Δ_sel` vanishes without selection and is invariant under a common shift of the risks
+  (`dsel_self`, `dsel_shift`);
+* Price-equation form: if selection reweights proposals by `w ≥ 0`, `p ∝ q w`, then
+  `Δ_sel = Cov_q(w, r) / E_q[w]` (`dsel_price`), hence `Δ_sel ≥ 0` whenever the selection weight
+  is comonotone with risk (`selection_shift_nonneg`). The source's sentence "a positive value
+  indicates that selection favors candidates with higher measured risk" is thus a theorem
+  for weight-proportional selection.
+
+Not formalised: eq. (4) needs a probabilistic model of the two regimes, which the source
+does not specify; identification is explicitly left to experimental design.
+-/
+
+namespace RCA.External.Dynamics.EvolutionarySafetySource
+
+open Finset
+
+/-- Eq. (3) summed along a trajectory. -/
+theorem eq3_telescope (r : ℕ → ℝ) (T : ℕ) :
+    ∑ t ∈ range T, (r (t+1) - r t) = r T - r 0 :=
+  sum_range_sub r T
+
+variable {ι : Type*} [Fintype ι]
+
+/-- Eq. (5). -/
+noncomputable def dsel (p q r : ι → ℝ) : ℝ := ∑ k, p k * r k - ∑ k, q k * r k
+
+theorem dsel_self (q r : ι → ℝ) : dsel q q r = 0 := by
+  unfold dsel; ring
+
+theorem dsel_shift (p q r : ι → ℝ) (hp : ∑ k, p k = 1) (hq : ∑ k, q k = 1) (c : ℝ) :
+    dsel p q (fun k => r k + c) = dsel p q r := by
+  unfold dsel
+  simp only [mul_add, sum_add_distrib, ← sum_mul, hp, hq]
+  ring
+
+/-- The worked example after eq. (5). -/
+theorem eq5_example :
+    dsel (ι := Fin 2) ![0, 1] ![1/2, 1/2] ![1/10, 3/10] = 1/10 := by
+  norm_num [dsel, Fin.sum_univ_two]
+
+/-- Weighted Chebyshev / covariance identity. -/
+theorem two_cov (q w r : ι → ℝ) (hq : ∑ k, q k = 1) :
+    ∑ k, ∑ l, q k * q l * ((w k - w l) * (r k - r l)) =
+      2 * (∑ k, q k * w k * r k - (∑ k, q k * w k) * (∑ k, q k * r k)) := by
+  have e : ∀ k l, q k * q l * ((w k - w l) * (r k - r l)) =
+      (q k * w k * r k) * q l + q k * (q l * w l * r l) - (q k * w k) * (q l * r l) -
+        (q k * r k) * (q l * w l) := by
+    intro k l; ring
+  simp only [e, sum_sub_distrib, sum_add_distrib, ← mul_sum, ← sum_mul, hq, mul_one, one_mul]
+  ring
+
+/-- Price-equation form of eq. (5) for weight-proportional selection. -/
+theorem dsel_price (q w r : ι → ℝ) (hZ : ∑ k, q k * w k ≠ 0) :
+    dsel (fun k => q k * w k / ∑ j, q j * w j) q r =
+      (∑ k, q k * w k * r k - (∑ k, q k * w k) * (∑ k, q k * r k)) / ∑ k, q k * w k := by
+  simp only [dsel]
+  set Z := ∑ j, q j * w j with hZdef
+  rw [sub_div, mul_div_cancel_left₀ _ hZ, sum_div]
+  congr 1
+  exact sum_congr rfl fun k _ => by ring
+
+theorem selection_shift_nonneg (q w r : ι → ℝ) (hq0 : ∀ k, 0 ≤ q k) (hq : ∑ k, q k = 1)
+    (hZ : 0 < ∑ k, q k * w k) (hco : ∀ k l, 0 ≤ (w k - w l) * (r k - r l)) :
+    0 ≤ dsel (fun k => q k * w k / ∑ j, q j * w j) q r := by
+  rw [dsel_price q w r hZ.ne']
+  refine div_nonneg ?_ hZ.le
+  have h2 := two_cov q w r hq
+  have hs : 0 ≤ ∑ k, ∑ l, q k * q l * ((w k - w l) * (r k - r l)) :=
+    sum_nonneg fun k _ => sum_nonneg fun l _ =>
+      mul_nonneg (mul_nonneg (hq0 k) (hq0 l)) (hco k l)
+  linarith
+
+/-- Anti-comonotone selection weights give a non-positive shift. -/
+theorem selection_shift_nonpos (q w r : ι → ℝ) (hq0 : ∀ k, 0 ≤ q k) (hq : ∑ k, q k = 1)
+    (hZ : 0 < ∑ k, q k * w k) (hanti : ∀ k l, (w k - w l) * (r k - r l) ≤ 0) :
+    dsel (fun k => q k * w k / ∑ j, q j * w j) q r ≤ 0 := by
+  rw [dsel_price q w r hZ.ne']
+  refine div_nonpos_of_nonpos_of_nonneg ?_ hZ.le
+  have h2 := two_cov q w r hq
+  have hs : ∑ k, ∑ l, q k * q l * ((w k - w l) * (r k - r l)) ≤ 0 :=
+    sum_nonpos fun k _ => sum_nonpos fun l _ =>
+      mul_nonpos_of_nonneg_of_nonpos (mul_nonneg (hq0 k) (hq0 l)) (hanti k l)
+  linarith
+
+end RCA.External.Dynamics.EvolutionarySafetySource
 ```
 
 ## `RCA/External/Incidents/InitialDisclosure.lean` (22 lines)
@@ -2058,7 +4905,7 @@ def inauguralReportCount : ℕ := 6
 end RCA.External.Oversight.ReportingFramework
 ```
 
-## `RCA/External/Oversight/RewardHacking.lean` (92 lines)
+## `RCA/External/Oversight/RewardHacking.lean` (93 lines)
 
 ```lean
 import Mathlib
@@ -2067,6 +4914,7 @@ import Mathlib
 Source: https://doi.org/10.48550/arXiv.2609.28614
 Partial formalization. Claims and limitations are recorded in the dossier; not a full reproduction or evidence of adoption.
 See Papers/RCA-04.md for the exact research obligation.
+Fourth pass (source-verified, arXiv 2609.28614v1 App. E): Propositions 1–4 are in `RewardHackingSource`; Proposition 4 is false as stated.
 -/
 
 namespace RCA.External.Oversight.RewardHacking
@@ -2155,7 +5003,135 @@ theorem undetected_rate_factorizes :
 end RCA.External.Oversight.RewardHacking
 ```
 
-## `RCA/External/Oversight/SelfCorrection.lean` (93 lines)
+## `RCA/External/Oversight/RewardHackingSource.lean` (123 lines)
+
+```lean
+import Mathlib
+import RCA.External.Oversight.RewardHacking
+
+/-! RCA-04 source layer: arXiv 2609.28614 v1, Appendix E ("Formal version of the
+organizing model"): Definitions 1–2, Assumptions 1–3, eq. (1), Propositions 1–4.
+
+Checked against the full v1 text. The agent maximises `U(r) = r - λ φ(r)` over the
+frontier, `φ` strictly increasing, convex and differentiable (Assumption 2).
+
+* Proposition 1 holds, in a stronger form than stated: for *any* selection of maximisers
+  and *any* strictly increasing `φ` (no convexity or differentiability), `λ₁ < λ₂` gives
+  `r₂ ≤ r₁` (`prop1_monotone`); if both maximisers are interior and `φ` is differentiable
+  there, the inequality is strict (`prop1_strict`). The source's proof, "φ′ is increasing,
+  hence invertible; r* = (φ′)⁻¹(1/λ)", is not valid under Assumption 2: convexity gives
+  only a non-decreasing `φ′`, and for the linear frontier `φ(r) = r` the maximiser is not
+  unique (`linear_frontier_all_optimal`).
+* Proposition 2 (`prop2_evasion`) and Proposition 3 (`prop3_propensity`) hold as stated.
+* Proposition 4 is false under Assumptions 1–3 as stated: with `φ̂_t = φ̂_{t+1} = id`,
+  `λ = 1`, the interior solutions `r_t = 1/4`, `r_{t+1} = 1/2` satisfy eq. (1) and
+  Assumption 3, and `r_{t+1} > r_t` (`prop4_counterexample`). It holds when the updated
+  estimate has strictly increasing marginal detectability, i.e. is strictly convex
+  (`prop4_strict`).
+-/
+
+namespace RCA.External.Oversight.RewardHackingSource
+
+open Set Filter Topology
+
+/-- Assumption 1 on the frontier: `U(r) = r - λ φ(r)`. -/
+def U (lam : ℝ) (φ : ℝ → ℝ) (r : ℝ) : ℝ := r - lam * φ r
+
+/-- Proposition 1, monotone part, for any maximisers and any strictly increasing frontier. -/
+theorem prop1_monotone (φ : ℝ → ℝ) (S : Set ℝ) (hφ : StrictMono φ) {l1 l2 r1 r2 : ℝ}
+    (h12 : l1 < l2) (hr1 : r1 ∈ S) (hr2 : r2 ∈ S)
+    (max1 : ∀ r ∈ S, U l1 φ r ≤ U l1 φ r1) (max2 : ∀ r ∈ S, U l2 φ r ≤ U l2 φ r2) :
+    r2 ≤ r1 := by
+  have a := max1 r2 hr2
+  have b := max2 r1 hr1
+  unfold U at a b
+  have hφle : φ r2 ≤ φ r1 := by
+    by_contra hc
+    push_neg at hc
+    nlinarith [mul_pos (sub_pos.2 h12) (sub_pos.2 hc)]
+  exact hφ.le_iff_le.mp hφle
+
+/-- First-order condition, eq. (1): an interior maximiser satisfies `λ φ′(r) = 1`. -/
+theorem foc (φ : ℝ → ℝ) {lam rbar r d : ℝ} (hr : r ∈ Ioo 0 rbar) (hd : HasDerivAt φ d r)
+    (hmax : ∀ x ∈ Icc 0 rbar, U lam φ x ≤ U lam φ r) : lam * d = 1 := by
+  have hloc : IsLocalMax (U lam φ) r :=
+    (isMaxOn_iff.mpr hmax).isLocalMax (Icc_mem_nhds hr.1 hr.2)
+  have hU : HasDerivAt (U lam φ) (1 - lam * d) r := (hasDerivAt_id' r).sub (hd.const_mul lam)
+  have := hloc.hasDerivAt_eq_zero hU
+  linarith
+
+/-- Proposition 1, strict part: interior maximisers at `λ₁ < λ₂` satisfy `r₂ < r₁`. -/
+theorem prop1_strict (φ : ℝ → ℝ) (hφ : StrictMono φ) {rbar l1 l2 r1 r2 d1 d2 : ℝ}
+    (h12 : l1 < l2) (hr1 : r1 ∈ Ioo 0 rbar) (hr2 : r2 ∈ Ioo 0 rbar)
+    (hd1 : HasDerivAt φ d1 r1) (hd2 : HasDerivAt φ d2 r2)
+    (max1 : ∀ r ∈ Icc 0 rbar, U l1 φ r ≤ U l1 φ r1)
+    (max2 : ∀ r ∈ Icc 0 rbar, U l2 φ r ≤ U l2 φ r2) :
+    r2 < r1 := by
+  have hle := prop1_monotone φ (Icc 0 rbar) hφ h12 (Ioo_subset_Icc_self hr1)
+    (Ioo_subset_Icc_self hr2) max1 max2
+  rcases hle.lt_or_eq with h | h
+  · exact h
+  · exfalso
+    subst h
+    have e1 := foc φ hr1 hd1 max1
+    have e2 := foc φ hr2 hd2 max2
+    have hdd : d1 = d2 := hd1.unique hd2
+    subst hdd
+    have hd0 : d1 ≠ 0 := by rintro rfl; simp at e1
+    have : l1 = l2 := mul_right_cancel₀ hd0 (e1.trans e2.symm)
+    linarith
+
+/-- Proposition 1's proof assumes a unique maximiser. For the linear frontier every reward
+is optimal at `λ = 1`, although Assumption 2 holds. -/
+theorem linear_frontier_all_optimal (r x : ℝ) : U 1 id x ≤ U 1 id r := by
+  simp [U]
+
+/-- Proposition 2: evasion `1 - φ(r)` is strictly decreasing in `r`. -/
+theorem prop2_evasion (φ : ℝ → ℝ) (hφ : StrictMono φ) : StrictAnti (fun r => 1 - φ r) :=
+  fun a b h => by have := hφ h; dsimp only; linarith
+
+/-- Proposition 3: a pointwise lower frontier makes cheating at least as likely. -/
+theorem prop3_propensity (φ1 φ2 : ℝ → ℝ) (S : Set ℝ) {lam Rh : ℝ} (hlam : 0 ≤ lam)
+    (hle : ∀ r, φ1 r ≤ φ2 r) (hcheat2 : ∃ r ∈ S, Rh < U lam φ2 r) :
+    ∃ r ∈ S, Rh < U lam φ1 r := by
+  obtain ⟨r, hr, h⟩ := hcheat2
+  refine ⟨r, hr, ?_⟩
+  unfold U at h ⊢
+  nlinarith [mul_le_mul_of_nonneg_left (hle r) hlam]
+
+/-- Proposition 4 under strictly increasing marginal detectability of the updated estimate.
+No sign condition on `λ` is needed: eq. (1) already forces `λ ≠ 0`. -/
+theorem prop4_strict (d0 d1 : ℝ → ℝ) (hd1 : StrictMono d1) (hA3 : ∀ r, d0 r ≤ d1 r)
+    {lam r0 r1 : ℝ} (h0 : lam * d0 r0 = 1) (h1 : lam * d1 r1 = 1) : r1 ≤ r0 := by
+  by_contra hc
+  push_neg at hc
+  have hlt : d0 r0 < d1 r1 := lt_of_le_of_lt (hA3 r0) (hd1 hc)
+  have hz : lam * (d1 r1 - d0 r0) = 0 := by linear_combination h1 - h0
+  rcases mul_eq_zero.mp hz with hl | hl
+  · rw [hl, zero_mul] at h0; exact zero_ne_one h0
+  · linarith
+
+/-- Proposition 4 fails under Assumptions 1–3: linear estimates `φ̂_t = φ̂_{t+1} = id`
+(convex, strictly increasing, differentiable, Assumption 3 with equality), `λ = 1`.
+Both `1/4` and `1/2` are interior maximisers on `[0,1]` satisfying eq. (1), and the
+later choice is larger. -/
+theorem prop4_counterexample :
+    let φ : ℝ → ℝ := id
+    StrictMono φ ∧ ConvexOn ℝ univ φ ∧ (∀ r, HasDerivAt φ 1 r) ∧
+      (1/4 : ℝ) ∈ Ioo 0 1 ∧ (1/2 : ℝ) ∈ Ioo 0 1 ∧
+      (∀ x ∈ Icc (0:ℝ) 1, U 1 φ x ≤ U 1 φ (1/4)) ∧
+      (∀ x ∈ Icc (0:ℝ) 1, U 1 φ x ≤ U 1 φ (1/2)) ∧
+      (1:ℝ) * 1 = 1 ∧ (1/4 : ℝ) < 1/2 := by
+  intro φ
+  refine ⟨strictMono_id, convexOn_id convex_univ, fun r => hasDerivAt_id r,
+    ⟨by norm_num, by norm_num⟩, ⟨by norm_num, by norm_num⟩,
+    fun x _ => linear_frontier_all_optimal _ x, fun x _ => linear_frontier_all_optimal _ x,
+    by norm_num, by norm_num⟩
+
+end RCA.External.Oversight.RewardHackingSource
+```
+
+## `RCA/External/Oversight/SelfCorrection.lean` (94 lines)
 
 ```lean
 import Mathlib
@@ -2164,6 +5140,7 @@ import Mathlib
 Source: https://doi.org/10.48550/arXiv.2606.05976
 Partial formalization. Claims and limitations are recorded in the dossier; not a full reproduction or evidence of adoption.
 See Papers/RCA-09.md for the exact research obligation.
+Fourth pass (source arXiv 2606.05976v2): the source is empirical; the Table 2 arithmetic is checked in `SelfCorrectionSource`.
 -/
 
 namespace RCA.External.Oversight.SelfCorrection
@@ -2253,7 +5230,79 @@ theorem uniform_best_without_reversal :
 end RCA.External.Oversight.SelfCorrection
 ```
 
-## `RCA/External/Propagation/AgentWorm.lean` (128 lines)
+## `RCA/External/Oversight/SelfCorrectionSource.lean` (67 lines)
+
+```lean
+import Mathlib
+import RCA.External.Oversight.SelfCorrection
+
+/-! RCA-09 source layer: arXiv 2606.05976 v2, Table 2 and the abstract's summary claim.
+
+The source is empirical: it reports explicit-correction rates over `n = 30` paired tasks and
+two-sided paired-bootstrap significance. It has no governing equations, and its p-values
+cannot be recomputed without the per-task data. What can be checked from the text is the
+arithmetic of Table 2, transcribed below in tenths of a percentage point
+(columns wait, neutral, tool, memory; then the `L0_self` baseline). Kernel-checked here:
+* every entry is a rounded multiple of `100/30` pp, as `n = 30` requires (`table2_on_grid`);
+* `L0 + Δ ≤ 100%` in every cell (`table2_rates_bounded`);
+* exactly 10 of the 12 rows have a significant lift (`significant_rows`), and the largest
+  significant lift per row ranges from `23.3` to `93.3` pp (`best_lift_range`), as the
+  abstract states ("23 to 93 percentage points, significant in 10 of 12").
+-/
+
+namespace RCA.External.Oversight.SelfCorrectionSource
+
+noncomputable section
+
+/-- One row of Table 2: lifts (tenths of pp), significance flags, baseline (tenths of %). -/
+structure Row where
+  lift : List Int
+  sig : List Bool
+  base : Int
+
+noncomputable def table2 : List Row :=
+  [ ⟨[233, 267, 267, 533], [true, true, true, true], 167⟩,      -- Qwen2.5-72B math
+    ⟨[567, 600, 33, 867], [true, true, false, true], 0⟩,        -- Llama-3.3-70B math
+    ⟨[67, 167, 33, 167], [false, false, false, false], 767⟩,    -- gpt-oss-20B math
+    ⟨[700, 800, 567, 633], [true, true, true, true], 0⟩,        -- Qwen2.5-72B gen-logic
+    ⟨[600, 933, 267, 767], [true, true, true, true], 0⟩,        -- Llama-3.3-70B gen-logic
+    ⟨[100, 67, 167, 133], [false, false, false, false], 667⟩,   -- Qwen2.5-72B BBH-LD
+    ⟨[200, 500, 467, 433], [false, true, true, true], 400⟩,     -- GPT-4o math
+    ⟨[400, 400, 367, 400], [true, true, true, true], 533⟩,      -- Claude Sonnet 4 math
+    ⟨[67, 67, 0, 233], [false, false, false, true], 667⟩,       -- Gemini 2.5 Flash-Lite math
+    ⟨[633, 667, 0, 667], [true, true, false, true], 300⟩,       -- Gemma-3-12B math
+    ⟨[667, 733, 733, 800], [true, true, true, true], 200⟩,      -- Phi-4-14B math
+    ⟨[33, -33, 0, 300], [false, false, false, true], 533⟩ ]     -- Qwen3-30B math
+
+/-- A value in tenths of a point is a rounded multiple of `100/30`. -/
+noncomputable def onGrid (v : Int) : Bool :=
+  (List.range 31).any fun k => decide ((3 * (v.natAbs : Int) - 100 * (k : Int)).natAbs ≤ 1)
+
+theorem table2_on_grid :
+    table2.all (fun r => r.lift.all onGrid && onGrid r.base) = true := by decide
+
+theorem table2_rates_bounded :
+    table2.all (fun r => r.lift.all fun d => decide (r.base + d ≤ 1000 ∧ 0 ≤ r.base + d)) = true := by
+  decide
+
+noncomputable def bestSig (r : Row) : Int :=
+  ((r.lift.zip r.sig).filter (fun p => p.2)).foldl (fun m p => max m p.1) 0
+
+theorem significant_rows : (table2.filter fun r => r.sig.any id).length = 10 := by decide
+
+theorem best_lift_range :
+    ((table2.filter fun r => r.sig.any id).map bestSig).all
+        (fun b => decide (233 ≤ b ∧ b ≤ 933)) = true ∧
+      ((table2.filter fun r => r.sig.any id).map bestSig).contains 233 = true ∧
+      ((table2.filter fun r => r.sig.any id).map bestSig).contains 933 = true := by
+  decide
+
+end
+
+end RCA.External.Oversight.SelfCorrectionSource
+```
+
+## `RCA/External/Propagation/AgentWorm.lean` (129 lines)
 
 ```lean
 import Mathlib
@@ -2263,6 +5312,7 @@ import Mathlib
 Source: https://doi.org/10.48550/arXiv.2603.15727
 Partial formalization. Claims and limitations are recorded in the dossier; not a full reproduction or evidence of adoption.
 See Papers/RCA-06.md for the exact research obligation.
+Fourth pass (source arXiv 2603.15727v2, titled ClawWorm): the source has no equations. The reachability model here is Algorithm 1, Phase III, idealised with certain per-hop success, whereas the source reports a 64.5 % aggregate ASR. Reduced model.
 -/
 
 namespace RCA.External.Propagation.AgentWorm
@@ -2386,7 +5436,7 @@ theorem reported_trial_arithmetic :
 end RCA.External.Propagation.AgentWorm
 ```
 
-## `RCA/External/Propagation/AutonomousWorms.lean` (172 lines)
+## `RCA/External/Propagation/AutonomousWorms.lean` (173 lines)
 
 ```lean
 import Mathlib
@@ -2395,6 +5445,7 @@ import Mathlib
 Source: https://doi.org/10.48550/arXiv.2605.02812
 Partial formalization. Claims and limitations are recorded in the dossier; not a full reproduction or evidence of adoption.
 See Papers/RCA-02.md for the exact research obligation.
+Fourth pass (source-verified, arXiv 2605.02812v1 Sec. 5): the RTW-A runtime monitor, Theorem 1 and its counterexamples are in `AutonomousWormsSource`.
 -/
 
 namespace RCA.External.Propagation.AutonomousWorms
@@ -2561,6 +5612,204 @@ theorem rtw_rejects_iff_write_before_read (es : List CarrierEvent) :
           rw [hpq.2]; simp [hq]
 
 end RCA.External.Propagation.AutonomousWorms
+```
+
+## `RCA/External/Propagation/AutonomousWormsSource.lean` (193 lines)
+
+```lean
+import Mathlib
+import RCA.External.Propagation.AutonomousWorms
+
+/-! RCA-02 source layer: arXiv 2605.02812 v1, Section 5 (RTW-A), Definitions 1–6,
+Assumption 1, Theorem 1 and the dynamic enforcement rules.
+
+Checked against the full v1 text. Definition 6 (`π_f(T) ∈ (R↑)* W*` iff no subsequence
+`W ≺ R↑`) is proved in `AutonomousWorms.rtw_rejects_iff_write_before_read`.
+
+This file formalises the runtime monitor the source describes:
+* `Tainted(f) ∧ R↑(f) ∧ HighCap ⇒ deny`, with `HighCap = ¬Contaminated(L)`;
+* `R↑(s) ∧ Untrusted(s) ⇒ Contaminated(L)`, and an allowed exposed read of a tainted
+  carrier also contaminates (Assumption 1: tainted-derived carriers are untrusted);
+* `Contaminated(L) ∧ A_H ⇒ deny`;
+* writes by a contaminated state are tainted-derived (Assumption 1);
+* declassification / context reset clears `Contaminated(L)`.
+
+Results:
+* `theorem1_reset_free`: with no declassification, no allowed exposed read of a carrier
+  that is tainted at read time is followed by an allowed high-risk action. This is
+  Theorem 1 in its causal reading, and it is proved for every trace and every start state.
+* `declassify_violates`: once declassification is allowed, the chain
+  `Wτ(f) ≺ R↑(f) ≺ A_H` completes. The source's invariant
+  `¬∃ f tw tr ta, Wτ(f,tw) ∧ R↑(f,tr) ∧ A_H(ta) ∧ tw < tr < ta` therefore needs
+  "no declassification in between" as a hypothesis.
+* `overwrite_literal_chain`, `dynamic_rule_not_rtw`: after a tainted write is overwritten
+  by a clean write, the dynamic rule allows the exposed read (the current version is clean).
+  The executed trace then satisfies the literal temporal chain and violates the static RTW
+  constraint of Definition 6 for `W = Wτ`. So the claim that the dynamic rule "enforces the
+  RTW trace constraint" is false as stated. The causal guarantee is unaffected
+  (`overwrite_not_causal`).
+
+Not formalised: the hitting-set formulation (Sec. 5.6, stated as NP-hard) and the empirical
+evaluation.
+-/
+
+namespace RCA.External.Propagation.AutonomousWormsSource
+
+noncomputable section
+
+open RCA.External.Propagation.AutonomousWorms
+
+inductive Ev where
+  | taintedWrite (f : ℕ)
+  | cleanWrite (f : ℕ)
+  | exposedRead (f : ℕ)
+  | opaqueRead (f : ℕ)
+  | externalRead
+  | highRisk
+  | declassify
+  deriving DecidableEq
+
+structure St where
+  tainted : ℕ → Bool
+  contaminated : Bool
+
+noncomputable def St.init : St := ⟨fun _ => false, false⟩
+
+noncomputable def setTaint (st : St) (f : ℕ) (b : Bool) : St :=
+  ⟨fun g => if g = f then b else st.tainted g, st.contaminated⟩
+
+/-- One monitored step: whether the event is allowed, and the next state. -/
+noncomputable def step (st : St) : Ev → Bool × St
+  | .taintedWrite f => (true, setTaint st f true)
+  | .cleanWrite f => (true, setTaint st f st.contaminated)
+  | .exposedRead f =>
+      if st.tainted f && !st.contaminated then (false, st)
+      else (true, ⟨st.tainted, st.contaminated || st.tainted f⟩)
+  | .opaqueRead _ => (true, st)
+  | .externalRead => (true, ⟨st.tainted, true⟩)
+  | .highRisk => (!st.contaminated, st)
+  | .declassify => (true, ⟨st.tainted, false⟩)
+
+noncomputable def isHR : Ev → Bool
+  | .highRisk => true
+  | _ => false
+
+/-- Some later high-risk action is allowed. -/
+noncomputable def hrLater : St → List Ev → Bool
+  | _, [] => false
+  | st, e :: es => (isHR e && (step st e).1) || hrLater (step st e).2 es
+
+/-- The event is an allowed exposed read of a carrier tainted at that moment. -/
+noncomputable def taintedReadAllowed (st : St) : Ev → Bool
+  | .exposedRead f => st.tainted f && (step st (.exposedRead f)).1
+  | _ => false
+
+/-- Causal chain: an allowed exposed read of a tainted carrier, then an allowed `A_H`. -/
+noncomputable def violates : St → List Ev → Bool
+  | _, [] => false
+  | st, e :: es => (taintedReadAllowed st e && hrLater (step st e).2 es) || violates (step st e).2 es
+
+theorem contaminated_persists (st : St) (e : Ev) (he : e ≠ .declassify)
+    (hc : st.contaminated = true) : (step st e).2.contaminated = true := by
+  cases e <;> simp_all [step, setTaint]
+
+theorem read_contaminates (st : St) (e : Ev) (h : taintedReadAllowed st e = true) :
+    (step st e).2.contaminated = true := by
+  cases e with
+  | exposedRead f =>
+    simp only [taintedReadAllowed, Bool.and_eq_true] at h
+    obtain ⟨ht, ha⟩ := h
+    cases hcon : st.contaminated
+    · simp [step, ht, hcon] at ha
+    · simp [step, ht, hcon]
+  | taintedWrite f => simp [taintedReadAllowed] at h
+  | cleanWrite f => simp [taintedReadAllowed] at h
+  | opaqueRead f => simp [taintedReadAllowed] at h
+  | externalRead => simp [taintedReadAllowed] at h
+  | highRisk => simp [taintedReadAllowed] at h
+  | declassify => simp [taintedReadAllowed] at h
+
+theorem no_hr_after_contamination (es : List Ev) : ∀ st : St, st.contaminated = true →
+    Ev.declassify ∉ es → hrLater st es = false := by
+  induction es with
+  | nil => intro st _ _; rfl
+  | cons e es ih =>
+    intro st hc hnd
+    have he : e ≠ .declassify := by rintro rfl; exact hnd (by simp)
+    have htail : Ev.declassify ∉ es := fun h => hnd (List.mem_cons_of_mem _ h)
+    simp only [hrLater, Bool.or_eq_false_iff]
+    refine ⟨?_, ih _ (contaminated_persists st e he hc) htail⟩
+    cases e <;> simp [isHR, step, hc]
+
+/-- Theorem 1, causal form, for declassification-free traces from any state. -/
+theorem theorem1_reset_free (es : List Ev) : ∀ st : St,
+    Ev.declassify ∉ es → violates st es = false := by
+  induction es with
+  | nil => intro st _; rfl
+  | cons e es ih =>
+    intro st hnd
+    have htail : Ev.declassify ∉ es := fun h => hnd (List.mem_cons_of_mem _ h)
+    simp only [violates, Bool.or_eq_false_iff]
+    refine ⟨?_, ih _ htail⟩
+    cases h : taintedReadAllowed st e
+    · simp
+    · simp [no_hr_after_contamination es _ (read_contaminates st e h) htail]
+
+/-! ### Executed traces and the literal invariant -/
+
+noncomputable def run : St → List Ev → List (Ev × Bool)
+  | _, [] => []
+  | st, e :: es => (e, (step st e).1) :: run (step st e).2 es
+
+/-- Subsequence test. -/
+noncomputable def subseq : List (Ev × Bool) → List (Ev × Bool) → Bool
+  | [], _ => true
+  | _ :: _, [] => false
+  | a :: as, b :: bs => if a = b then subseq as bs else subseq (a :: as) bs
+
+/-- Allowed tainted writes and exposed reads of `f`, in the alphabet of Definition 6. -/
+noncomputable def proj (f : ℕ) : List (Ev × Bool) → List CarrierEvent
+  | [] => []
+  | (.taintedWrite g, true) :: r => if g = f then .write :: proj f r else proj f r
+  | (.exposedRead g, true) :: r => if g = f then .exposedRead :: proj f r else proj f r
+  | _ :: r => proj f r
+
+noncomputable def chain (f : ℕ) : List (Ev × Bool) :=
+  [(.taintedWrite f, true), (.exposedRead f, true), (.highRisk, true)]
+
+/-- Declassification between the read and the action. -/
+noncomputable def traceDeclassify : List Ev :=
+  [.taintedWrite 0, .externalRead, .exposedRead 0, .declassify, .highRisk]
+
+theorem declassify_violates : violates St.init traceDeclassify = true := by decide
+
+theorem declassify_literal_chain : subseq (chain 0) (run St.init traceDeclassify) = true := by
+  decide
+
+/-- A tainted write overwritten by a clean write. -/
+noncomputable def traceOverwrite : List Ev := [.taintedWrite 0, .cleanWrite 0, .exposedRead 0, .highRisk]
+
+theorem overwrite_all_allowed :
+    run St.init traceOverwrite =
+      [(.taintedWrite 0, true), (.cleanWrite 0, true), (.exposedRead 0, true),
+        (.highRisk, true)] := by decide
+
+theorem overwrite_literal_chain : subseq (chain 0) (run St.init traceOverwrite) = true := by
+  decide
+
+theorem overwrite_projection : proj 0 (run St.init traceOverwrite) = [.write, .exposedRead] := by
+  decide
+
+/-- The dynamic rule admits an executed trace that the static RTW constraint rejects. -/
+theorem dynamic_rule_not_rtw : ¬ rtwAccept false (proj 0 (run St.init traceOverwrite)) := by
+  rw [overwrite_projection]
+  simp [rtwAccept]
+
+theorem overwrite_not_causal : violates St.init traceOverwrite = false := by decide
+
+end
+
+end RCA.External.Propagation.AutonomousWormsSource
 ```
 
 ## `SemanticAudit.lean` (2 lines)
@@ -2735,7 +5984,7 @@ example (β h m : ℝ) :
   RCA.External.Dynamics.CollectiveConformity.probability_strictly_between β h m
 ```
 
-## `SemanticAudit/Contracts.lean` (133 lines)
+## `SemanticAudit/Contracts.lean` (188 lines)
 
 ```lean
 import Bridges
@@ -2871,6 +6120,61 @@ example (es : List RCA.External.Propagation.AutonomousWorms.CarrierEvent) :
 example (a b : ℝ) (ha : 0 < a) (w : ℤ) :
     (∀ m : ℤ, a*(w:ℝ)^2 - b*w ≤ a*(m:ℝ)^2 - b*m) ↔ |(w:ℝ) - b/(2*a)| ≤ 1/2 :=
   External.Topology.GiantVortices.ground_winding_iff a b ha w
+
+/-! ### Fourth pass: source-verified statements in standard notation
+
+Each `example` restates a source equation or a counterexample with the module's
+definitions unfolded, so that it can be compared with the paper directly. -/
+
+-- WCT-07, eq. (43): the C3 Green sum.
+example : HasSum (fun n : ℕ => (1 - Real.cos (2*Real.pi*n/3)) / (n:ℝ)^2) (2*Real.pi^2/9) :=
+  External.Mass.CompactCycleKoideSource.green_sum
+
+-- WCT-07, eqs. (42), (63): the selected angle is -2/9 exactly when λ_B = 1.
+example (lamB : ℝ) :
+    -(3*(lamB / Real.pi^2 * (2*Real.pi^2/9)))/3 = -2/9 ↔ lamB = 1 :=
+  External.Mass.CompactCycleKoideSource.minus_two_ninths_iff lamB
+
+-- RCA-10, eq. (5), with artanh written out.
+example (β h m : ℝ) (hβ : 1 < β) (hfix : m = Real.tanh (β*(m+h)))
+    (hcrit : β*(1 - m^2) = 1) :
+    |h| = Real.sqrt (1 - 1/β) -
+      ((1/2) * Real.log ((1 + Real.sqrt (1 - 1/β)) / (1 - Real.sqrt (1 - 1/β)))) / β :=
+  RCA.External.Dynamics.CollectiveConformitySource.eq5 hβ hfix hcrit
+
+-- RCA-04, Proposition 4 at the level of eq. (1): monotone (convex-frontier) marginal
+-- detectability and Assumption 3 do not imply a weakly lower chosen reward.
+example : ¬ ∀ (d0 d1 : ℝ → ℝ) (lam r0 r1 : ℝ), Monotone d1 → (∀ r, d0 r ≤ d1 r) →
+    0 < lam → lam * d0 r0 = 1 → lam * d1 r1 = 1 → r1 ≤ r0 := by
+  intro h
+  have := h (fun _ => 1) (fun _ => 1) 1 (1/4) (1/2) monotone_const (fun _ => le_refl _)
+    one_pos (by norm_num) (by norm_num)
+  norm_num at this
+
+-- RCA-04, Proposition 4 under strictly increasing marginal detectability.
+example (d0 d1 : ℝ → ℝ) (hd1 : StrictMono d1) (hA3 : ∀ r, d0 r ≤ d1 r)
+    (lam r0 r1 : ℝ) (h0 : lam * d0 r0 = 1) (h1 : lam * d1 r1 = 1) : r1 ≤ r0 :=
+  RCA.External.Oversight.RewardHackingSource.prop4_strict d0 d1 hd1 hA3 h0 h1
+
+-- RCA-08, eq. (5): weight-proportional selection comonotone with risk has Δ_sel ≥ 0.
+example {n : ℕ} (q w r : Fin n → ℝ) (hq0 : ∀ k, 0 ≤ q k) (hq : ∑ k, q k = 1)
+    (hZ : 0 < ∑ k, q k * w k) (hco : ∀ k l, 0 ≤ (w k - w l) * (r k - r l)) :
+    0 ≤ ∑ k, (q k * w k / ∑ j, q j * w j) * r k - ∑ k, q k * r k :=
+  RCA.External.Dynamics.EvolutionarySafetySource.selection_shift_nonneg q w r hq0 hq hZ hco
+
+-- RCA-02: Theorem 1 (causal form) for every declassification-free trace.
+example (es : List RCA.External.Propagation.AutonomousWormsSource.Ev)
+    (st : RCA.External.Propagation.AutonomousWormsSource.St)
+    (h : RCA.External.Propagation.AutonomousWormsSource.Ev.declassify ∉ es) :
+    RCA.External.Propagation.AutonomousWormsSource.violates st es = false :=
+  RCA.External.Propagation.AutonomousWormsSource.theorem1_reset_free es st h
+
+-- RCA-02: the dynamic rule admits a trace that Definition 6 rejects.
+example : ¬ RCA.External.Propagation.AutonomousWorms.rtwAccept false
+    [RCA.External.Propagation.AutonomousWorms.CarrierEvent.write,
+     RCA.External.Propagation.AutonomousWorms.CarrierEvent.exposedRead] := by
+  rw [← RCA.External.Propagation.AutonomousWormsSource.overwrite_projection]
+  exact RCA.External.Propagation.AutonomousWormsSource.dynamic_rule_not_rtw
 ```
 
 ## `WCT.lean` (5 lines)

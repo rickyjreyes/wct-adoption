@@ -1,6 +1,21 @@
 # Status
 
-Third pass (2026-12-14): [58b4cd0](https://github.com/rickyjreyes/wct-adoption/commit/58b4cd0), [CI run 49360678637](https://github.com/rickyjreyes/wct-adoption/actions/runs/49360678637). **596 project declarations (383 theorems)**, standard axioms only. Trojan scan 42/42 files, 0 errors. 27 E10 candidates adjudicated; the 8 new ones are premises consumed by `linarith`/`nlinarith`/`positivity`, each backed by a necessity counterexample or the opposite-regime theorem. New: WCT-05 Bogoliubov stability and gauge momentum drag; RCA-04 artifact-review factorisation; RCA-06 infection ⇔ reachability with persistence necessity; RCA-09 role-gap refutes content-only correction. The RCA-06 title was corrected to ClawWorm.
+Fourth pass, source verification (2026-12-14): [f76dd27](https://github.com/rickyjreyes/wct-adoption/commit/f76dd27117ae7607591da6518d8cc3094d5fb0c1), [CI run 49380914450](https://github.com/rickyjreyes/wct-adoption/actions/runs/49380914450). **1094 project declarations (758 theorems)**, standard axioms only. Trojan scan: 55/55 files, 6,277 lines, 0 errors, replay passing. All 98 E10 candidates are adjudicated in [SemanticAudit/README](SemanticAudit/README.md#fourth-pass-receipt-source-verification); four premises in three theorems were weakened. Manuscript and completion matrix: [Papers/SourceVerification.md](Papers/SourceVerification.md).
+
+- Full texts were read for 18/20 cases: 14 papers from the official arXiv GCS mirror, plus 4 non-mathematical reports. **Blocked:** WCT-03 (Nature Communications; the publisher and Research Square were unreachable) and WCT-04 (Zenodo was unreachable). No equations were invented for them.
+- Source-verified Lean layers (`*Source.lean`, `D4NLSE.lean`) exist for WCT-01, 02, 05, 06 (source identity probable), 07, 08, 09, 10 and RCA-02, 04, 08, 09 (table arithmetic), 10. RCA-06 has no equations, and RCA-01/03/05/07 are not mathematical.
+- **Source statements found false or misprinted** (each corrected version proved, each failure shown by counterexample):
+  - WCT-02 eq. (16): "±" must be "+".
+  - WCT-05 eq. (11): sin k should be 1−cos k.
+  - WCT-08 eq. (28): the regularisation is not admissible at α=½.
+  - WCT-10: the ramp factor is δ₀γ/8; the pair number goes as e^{2r}/4, not e^r; M21's 75 % is not the standard threshold-detector model.
+  - RCA-02 Theorem 1: the literal invariant fails with declassification, and the dynamic rule does not enforce static RTW.
+  - RCA-04 Proposition 4 is false; the strict variant is proved.
+  - Also: the proof of RCA-04 Proposition 1 is invalid, although the statement holds.
+  - Also: WCT-07 −2/9 requires λ_B=1 (λ_B is free in the source), and the selected minimum is three-fold degenerate.
+- Relationships: no WCT or RCA result derives an external principal result without added assumptions. The exact bridges are still R14 ⇔ Koide cone (WCT-07 on that scalar level) and LatchRTW on the reset-free RCA-02 fragment. Specialisation: `ObservationRCA` is a special case of the RCA-04 artifact-review reduced model. Everything else is independent or reduced-model only.
+
+Third pass: [58b4cd0](https://github.com/rickyjreyes/wct-adoption/commit/58b4cd0), [CI run 49360678637](https://github.com/rickyjreyes/wct-adoption/actions/runs/49360678637). **596 project declarations (383 theorems)**, standard axioms only. Trojan scan 42/42 files, 0 errors. 27 E10 candidates adjudicated; the 8 new ones are premises consumed by `linarith`/`nlinarith`/`positivity`, each backed by a necessity counterexample or the opposite-regime theorem. New: WCT-05 Bogoliubov stability and gauge momentum drag; RCA-04 artifact-review factorisation; RCA-06 infection ⇔ reachability with persistence necessity; RCA-09 role-gap refutes content-only correction. The RCA-06 title was corrected to ClawWorm.
 
 Verified proof revision: [1b2aac1](https://github.com/rickyjreyes/wct-adoption/commit/1b2aac19c4685ac0fa2887e918637e5525c5e5c9), [CI #23](https://github.com/rickyjreyes/wct-adoption/actions/runs/48876322286), preserved in `backup/verified-second-pass-1b2aac1`.
 
@@ -23,7 +38,7 @@ Verified proof revision: [1b2aac1](https://github.com/rickyjreyes/wct-adoption/c
   - First-pass bridges: R25 additivity and the RCA observation indistinguishability.
 - Falsified Reyes statements: E5 and E8 of `wct-lean/EQUATIONS.md` (a1e3ab5) do not follow from E3–E4. E5 holds only when α = 0. The printed E8 is false; the correct identity is Σwg = Σwσ + αN.
 - Independent, not encompassed: RCA-10 (no RCA population model), WCT-01, WCT-08. Non-mathematical sources: RCA-01, RCA-03, RCA-05, RCA-07. Reduced models from abstract-level sources (third pass): WCT-05, RCA-04, RCA-06, RCA-09; see manuscript §11.
-- Source access limit: arxiv.org, zenodo.org and the Mathlib cache host were unreachable from this environment, so no new full-text transcription was done. Results marked "reduced model" use standard equations for the setting and are not source-verified.
+- Source access limit (third pass, superseded by the fourth pass above): arxiv.org, zenodo.org and the Mathlib cache host were unreachable, so the third pass did no new full-text transcription. Results marked "reduced model" use standard equations for the setting and are not source-verified.
 - No WCT or RCA result is shown to predict or derive an external principal result without added assumptions. No adoption or historical priority is certified.
 
 Earlier baselines: `backup/verified-correspondence-ab2c3d9`, `backup/verified-partial-f15c126`, `backup/verified-starter-ea044c1`.
