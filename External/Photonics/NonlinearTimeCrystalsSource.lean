@@ -135,8 +135,7 @@ theorem hamPolar_eq_ham (a Δ r θ : ℝ) :
   linear_combination (a*Δ/4*r^2)*hs
 
 /-- Complete fixed-point classification of eqs. (10), (11) strictly inside the n = 1 gap. -/
-theorem fixed_points_iff (a Δ u v : ℝ) (ha : 0 < a) (hΔ : 0 < Δ)
-    (hlo : 1 < (1 + Δ/2)*a) (hhi : (1 - Δ/2)*a < 1) :
+theorem fixed_points_iff (a Δ u v : ℝ) (ha : 0 < a) (hhi : (1 - Δ/2)*a < 1) :
     (F1 a Δ u v = 0 ∧ F2 a Δ u v = 0) ↔
       (u = 0 ∧ v = 0) ∨ (u = 0 ∧ v^2 = ((2 + Δ)*a - 2)/(6*a)) := by
   have ha0 : a ≠ 0 := ha.ne'
@@ -182,6 +181,12 @@ theorem eq7_width_centre (Δ : ℝ) (hΔ2 : Δ^2 < 4) :
   have h1 : 1 - Δ/2 ≠ 0 := by intro h; nlinarith
   have h2 : 1 + Δ/2 ≠ 0 := by intro h; nlinarith
   have h3 : 4 - Δ^2 ≠ 0 := by intro h; linarith
+  have h1' : 2 - Δ ≠ 0 := by intro h; apply h1; linarith
+  have h2' : 2 + Δ ≠ 0 := by intro h; apply h2; linarith
+  have e1 : (1 - Δ/2)⁻¹ = 2/(2 - Δ) := by field_simp
+  have e2 : (1 + Δ/2)⁻¹ = 2/(2 + Δ) := by field_simp
+  have e3 : (4:ℝ) - Δ^2 = (2 - Δ)*(2 + Δ) := by ring
+  rw [e1, e2, e3]
   constructor <;> field_simp <;> ring
 
 /-- The saddle at the origin: the linearisation u̇ = α v, v̇ = −β u has growth rate
@@ -209,10 +214,12 @@ theorem eq8_lower_root (Δ : ℝ) (hΔ : Δ ≠ 0) :
     4 - (L*Δ/2)^2/12 = L := by
   intro L
   have hs : Real.sqrt (9 + 3*Δ^2)^2 = 9 + 3*Δ^2 := Real.sq_sqrt (by positivity)
-  have e : 4 - (L*Δ/2)^2/12 - L
-      = ((-4/3)*(Real.sqrt (9 + 3*Δ^2)^2 - 9 - 3*Δ^2))/Δ^2 := by
-    simp only [L]; field_simp; ring
-  have : 4 - (L*Δ/2)^2/12 - L = 0 := by rw [e, hs]; ring
+  simp only [L]
+  generalize Real.sqrt (9 + 3*Δ^2) = s at hs ⊢
+  have e : 4 - (8*(s - 3)/Δ^2*Δ/2)^2/12 - 8*(s - 3)/Δ^2
+      = ((-4/3)*(s^2 - 9 - 3*Δ^2))/Δ^2 := by
+    field_simp; ring
+  have : 4 - (8*(s - 3)/Δ^2*Δ/2)^2/12 - 8*(s - 3)/Δ^2 = 0 := by rw [e, hs]; ring
   linarith
 
 theorem eq8_upper_root (Δ : ℝ) (hΔ : Δ ≠ 0) (h15 : 15*Δ^2 ≤ 9) :
@@ -333,7 +340,6 @@ theorem rho16_hasDerivAt (a Δ τ : ℝ) (ha : 0 < a) (hΔ : 0 < Δ)
   have hE0 := hE.ne'
   unfold rho16
   convert h using 1
-  field_simp
   ring
 
 /-- Eq. (16) satisfies the reduced homoclinic ODE ρ̇² = (ρ²/4)[a²Δ² − (2(1−a) + 3aρ)²],
