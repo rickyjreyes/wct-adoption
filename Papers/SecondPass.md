@@ -195,8 +195,7 @@ The averaging step itself is not formalised.
 
 RCA-01, RCA-03, RCA-05 and RCA-07 are incident or disclosure reports with no
 mathematical theorem to formalise. The first-pass event-logic lemmas stand, and the
-classification is **non-mathematical / inconclusive.** RCA-04, RCA-06, RCA-09 and
-WCT-05 need full-text equations that could not be retrieved in this pass. Their status is unchanged.
+classification is **non-mathematical / inconclusive.** RCA-04, RCA-06, RCA-09 and WCT-05 are treated in §11 (third pass).
 
 ## 10. Overall assessment
 
@@ -208,3 +207,27 @@ Across the 20 cases, the strongest established relationships are:
 None shows that WCT or RCA predicts or derives an external result without
 added assumptions. The formalisation also falsified two printed Reyes identities, E5 and E8,
 as consequences of E3–E4.
+
+## 11. Third pass (2026-12-14): WCT-05, RCA-04, RCA-06, RCA-09
+
+Full texts are still unreachable, so these are reduced models built from abstract-level descriptions. Every theorem below is kernel-checked: CI run 49360678637 at 58b4cd0 audited 596 declarations (383 theorems), all closing over the three standard axioms only.
+
+**WCT-05.** Consider the DNLS i∂ₜψⱼ = −J(e^{igρ}ψⱼ₊₁ + c.c.) + U|ψⱼ|²ψⱼ with a uniform plane wave ψⱼ = √n e^{ikj}. Its energy is E(k) = −2J cos(k − gn) + Un/2. For J > 0 the minimum is attained exactly at k ∈ gn + 2πℤ: the density drags the condensate momentum (`planeWave_ground_unique`). Linearising about the ground state gives ω²(q) = ε(q)(ε(q) + 2Un), with ε(q) = 4J sin²(q/2):
+- ω(0) = 0: the uniform phase is gapless (`bogo_goldstone`).
+- For J > 0, all modes are real iff Un ≥ 0 (`bogo_stability_iff`). If Un < 0, the intermediate value theorem gives q with ε(q) = min(−Un, 2J), and there ω² < 0.
+- A growing quasiparticle gap therefore needs the broken-translation (soliton) state.
+- Density-dependent corrections to the fluctuation operator are not formalised.
+
+**RCA-04.** Let review: A → Bool act on artifacts. Exactness for `hacked` is equivalent to `hacked` factoring through `artifact`, i.e. to the absence of a collision (`exact_review_iff_no_collision`, using choice for the inverse direction). Forgeable honest artifacts make exact review impossible. Injective full traces make it possible. The RCA report-channel impossibility is the case "artifact = unconstrained report".
+
+**RCA-06.** Infection after n rounds, Iₙ₊₁ = Iₙ ∪ E[Iₙ], is monotone (persistence). Its union is exactly the E-reachability closure of the seeds (`eventually_infected_iff_reachable`). Regions closed under unblocked edges contain the spread. Volatile storage defeats re-firing.
+
+**RCA-09.** For a correction policy d(role, content), content-only means d factors through content. That forces equal corrected counts across roles for byte-identical claims (`content_only_role_invariant`), so the reported role gap refutes content-only correction. The converse fails (`no_gap_does_not_certify`).
+
+**Classification.**
+| Case | WCT-05 | RCA-04 | RCA-06 | RCA-09 |
+|---|---|---|---|---|
+| Classification | independent (formal cosine-minimiser analogy with E3–E4 only) | the RCA observation bridge is a specialisation of the factorisation theorem | analogy to credential-bound transitions | independent |
+
+No adoption is established.
+

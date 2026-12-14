@@ -41,3 +41,17 @@ Latest verified code: [CI run #11](https://github.com/rickyjreyes/wct-adoption/a
 ## Second pass 2026-12-11
 
 No new results. Reaching the governing equations needs the full text, and its host could not be reached in this pass. Status unchanged.
+
+## Third pass 2026-12-14
+
+Title correction: the arXiv record 2603.15727 is titled **"ClawWorm: Self-Propagating Attacks Across LLM Agent Ecosystems"** ([arXiv](https://arxiv.org/abs/2603.15727), [project page](https://clawworm.github.io)). It targets OpenClaw. The earlier "AgentWorm" label was not the source title.
+
+New results in `RCA/External/Propagation/AgentWorm.lean` (reduced model):
+- `infection_persists`: persistent configuration makes infection monotone.
+- `eventually_infected_iff_reachable`: an agent is eventually infected iff it is reachable from a seed along unblocked messaging edges.
+- `one_message_complete_graph`: on a complete peer graph, one seed infects everyone in one round.
+- `contained_in_closed_region` and `guarded_messaging_contains`: containment by closed regions, specialising the first-pass `invariant_along_guarded_path`.
+- `volatile_restart_clears` (counterexample) and `persistent_restart_refires`: persistence of the planted configuration is necessary for re-firing on restart.
+- `reported_trial_arithmetic`: 36 cells × 50 = 1,800 trials, and an ASR of 0.85 corresponds to 1,530 successes. The 1,800-trial and 3×3×4 breakdown is from a search snippet of the project page; 0.85 is confirmed on arXiv.
+- Not modelled: the reported semantic degradation of payloads over multiple hops.
+- Relationship to RCA: the Wavelock latch kernel's credential-bound transitions play the role of `authorized` edges. `guarded_messaging_contains` is the propagation analogue of RCA's credential requirement (`Bridges.LatchRTW.kernel_reset_needs_credential`). **Analogy, not a proved bridge.**

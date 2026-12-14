@@ -1,6 +1,7 @@
 import Mathlib
 
-/-! RCA-06: AgentWorm: Self-Propagating Attacks Across LLM Agent Ecosystems
+/-! RCA-06: ClawWorm: Self-Propagating Attacks Across LLM Agent Ecosystems
+(namespace name `AgentWorm` kept for stability)
 Source: https://doi.org/10.48550/arXiv.2603.15727
 Partial formalization. Claims and limitations are recorded in the dossier; not a full reproduction or evidence of adoption.
 See Papers/RCA-06.md for the exact research obligation.

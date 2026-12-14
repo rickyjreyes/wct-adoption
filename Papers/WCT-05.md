@@ -46,3 +46,14 @@ No new results: full-text equations not retrievable in this pass.
 Bridge/classification: not established.
 
 Derivations: [second-pass manuscript](SecondPass.md). Full-text access to the external source was unavailable in this pass (host not reachable); the source-fidelity gate remains open.
+
+## Third pass 2026-12-14
+
+Source: abstract-level description only ([arXiv 2607.29309](https://arxiv.org/abs/2607.29309)); full text unreachable from this environment. **Reduced model, not source-verified.** It covers the uniform-condensate sector of a lattice DNLS with on-link phase g·n (`External/Solitons/GaugeQuasiparticles.lean`).
+
+- `planeWave_lower_bound`, `planeWave_ground_momentum`, `planeWave_ground_unique`: the plane-wave energy −2J cos(k − g n) + U n/2 is minimised exactly at k ≡ g n (mod 2π). The density-dependent gauge field drags the condensate momentum.
+- `bogo_goldstone`: the uniform condensate's Bogoliubov spectrum ω² = ε(ε + 2Un), with ε = 4J sin²(q/2), is gapless at q = 0. So a quasiparticle gap that grows at the transition cannot be a property of the uniform phase. That is consistent with the reported transition to a localised soliton, but it does not derive the gap.
+- `bogo_stability_iff` (for J > 0): every mode is stable iff U n ≥ 0. `modulational_instability` gives an explicit unstable mode, found by the intermediate value theorem.
+- Necessity: `stability_needs_hopping` (J = 0), `lower_bound_needs_nonneg_hopping`, `ground_unique_needs_hopping`.
+- Not formalised: density-dependent corrections to the fluctuation operator, the soliton profile, and the critical coupling. Abstract snippets give inconsistent values for the critical coupling, so no number is asserted.
+- Relationship to WCT: no WCT/Reyes statement contains a density-dependent gauge DNLS. The nearest WCT objects (E3–E4 winding locking) give a momentum-locking minimiser of the same cosine form: compare `locking_attained` with `planeWave_ground_momentum`. The analogy is formal only: **independent; no bridge claimed.**

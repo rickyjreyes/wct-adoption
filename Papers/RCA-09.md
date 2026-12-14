@@ -41,3 +41,14 @@ Latest verified code: [CI run #11](https://github.com/rickyjreyes/wct-adoption/a
 ## Second pass 2026-12-11
 
 No new results. Reaching the governing equations needs the full text, and its host could not be reached in this pass. Status unchanged.
+
+## Third pass 2026-12-14
+
+Source: abstract-level description ([arXiv 2606.05976](https://arxiv.org/abs/2606.05976)). New results in `RCA/External/Oversight/SelfCorrection.lean`:
+
+- `content_only_role_invariant`: any correction policy that depends only on claim content gives identical corrected counts across roles for byte-identical claims.
+- `role_gap_refutes_content_only`: a measured role gap, as reported (+23–93 pp in 10 of 12 settings), certifies that correction depends on the role label.
+- `no_gap_does_not_certify`: the converse fails; a role-dependent policy can show no gap on a given claim list.
+- `role_dependent_gap`: nondegeneracy witness.
+- `no_uniform_best_role`, with necessity witness `uniform_best_without_reversal`: the reported reversal (memory best on math, user best on logic) means no single relabeling is uniformly best.
+- Relationship to RCA: RCA's observation theorem is about report channels, not source labels. **Independent; no bridge claimed.**

@@ -46,3 +46,13 @@ Latest verified code: [CI run #11](https://github.com/rickyjreyes/wct-adoption/a
 ## Second pass 2026-12-11
 
 No new results. Reaching the governing equations needs the full text, and its host could not be reached in this pass. Status unchanged.
+
+## Third pass 2026-12-14
+
+Source: abstract-level description ([arXiv 2609.28614](https://arxiv.org/abs/2609.28614)). New results in `RCA/External/Oversight/RewardHacking.lean`:
+
+- `exact_review_iff_no_collision`: an artifact-only reviewer can be exact for "hacked" iff no two runs share an artifact but differ in hack status. This is an exact characterisation.
+- `forged_evidence_defeats_review`: if an agent can reproduce an honest run's artifact while hacking, no artifact-only review is exact. This formalises the paper's framing that agents control the evidence of their own success.
+- `full_trace_review_exact` (nondegeneracy): with an injective, full-trace observation, exact review exists.
+- `undetected_rate_factorizes`: 33/677 = (505/677)(33/505) ≈ 4.87%, the unconditional undetected-hack rate under explicit permission.
+- Relationship to RCA: `Bridges.ObservationRCA.no_exact_unconstrained_report_detector` is the special case where the artifact is an unconstrained report. Wavelock's observation theorem (reports hide any deviation) is a collision instance. **Specialisation (RCA ⊂ factorisation theorem), model-level only; no empirical equivalence.**

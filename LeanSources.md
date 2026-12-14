@@ -1,4 +1,4 @@
-# All Lean source files (commit 804ef4a, verified CI #25)
+# All Lean source files (third pass, verified at 58b4cd0, CI run 49360678637; the RCA-06 header comment was edited afterwards)
 
 ## `Bridges.lean` (6 lines)
 
@@ -1266,7 +1266,7 @@ theorem conversion_nonvacuous :
 end External.Photonics.TimeCavity
 ```
 
-## `External/Solitons/GaugeQuasiparticles.lean` (26 lines)
+## `External/Solitons/GaugeQuasiparticles.lean` (140 lines)
 
 ```lean
 import Mathlib
@@ -1293,6 +1293,120 @@ theorem link_reverse (g a b : ℝ) : linkGauge g b a = -linkGauge g a b := by
 
 theorem link_uniform_density (g n : ℝ) : linkGauge g n n = 0 := by
   simp [linkGauge]
+
+/-! ## Second-pass additions: uniform-condensate sector of the gauge DNLS
+
+Reduced model. For a lattice DNLS with on-link phase `g·n`, a plane wave of
+uniform density `n` sees the gauge field only as the momentum shift
+`k ↦ k - g n`; the density-difference (link) form vanishes identically on a
+uniform state (`link_uniform_density`). Bogoliubov fluctuations about the
+uniform ground state then have the standard lattice spectrum
+`ω(q)² = ε(q)(ε(q) + 2 U n)` with `ε(q) = 4 J sin²(q/2)`. The density-dependent
+corrections to the fluctuation operator and the paper's critical coupling are
+not formalized here. -/
+
+/-- Plane-wave energy per site with the density-dependent momentum shift. -/
+noncomputable def planeWaveEnergy (J g U n k : ℝ) : ℝ :=
+  -2*J*Real.cos (k - g*n) + U*n/2
+
+theorem planeWave_lower_bound (J g U n k : ℝ) (hJ : 0 ≤ J) :
+    -2*J + U*n/2 ≤ planeWaveEnergy J g U n k := by
+  unfold planeWaveEnergy
+  have := Real.cos_le_one (k - g*n)
+  nlinarith
+
+/-- The condensate momentum is dragged by the density: `k = g n` attains the bound. -/
+theorem planeWave_ground_momentum (J g U n : ℝ) :
+    planeWaveEnergy J g U n (g*n) = -2*J + U*n/2 := by
+  simp [planeWaveEnergy]
+
+theorem planeWave_ground_unique (J g U n k : ℝ) (hJ : 0 < J)
+    (h : planeWaveEnergy J g U n k = -2*J + U*n/2) :
+    ∃ m : ℤ, k = g*n + m*(2*Real.pi) := by
+  unfold planeWaveEnergy at h
+  have hc : Real.cos (k - g*n) = 1 := by
+    have : J * (Real.cos (k - g*n) - 1) = 0 := by linear_combination (-1/2 : ℝ) * h
+    rcases mul_eq_zero.mp this with h0 | h1
+    · exact absurd h0 hJ.ne'
+    · linarith
+  obtain ⟨m, hm⟩ := (Real.cos_eq_one_iff (k - g*n)).mp hc
+  exact ⟨m, by linarith⟩
+
+/-- Lattice kinetic energy of a fluctuation with quasimomentum `q`. -/
+noncomputable def kinetic (J q : ℝ) : ℝ := 4*J*Real.sin (q/2)^2
+
+/-- Squared Bogoliubov frequency about the uniform condensate. -/
+noncomputable def bogoSq (J U n q : ℝ) : ℝ := kinetic J q * (kinetic J q + 2*U*n)
+
+theorem kinetic_nonneg (J q : ℝ) (hJ : 0 ≤ J) : 0 ≤ kinetic J q := by
+  unfold kinetic; positivity
+
+theorem continuous_kinetic (J : ℝ) : Continuous (kinetic J) := by
+  unfold kinetic; fun_prop
+
+theorem kinetic_zero (J : ℝ) : kinetic J 0 = 0 := by simp [kinetic]
+
+theorem kinetic_pi (J : ℝ) : kinetic J Real.pi = 4*J := by
+  simp [kinetic, Real.sin_pi_div_two]
+
+/-- Goldstone mode: the uniform condensate is gapless at `q = 0`, so a
+quasiparticle gap cannot be a property of the uniform phase; it requires the
+broken-translation (soliton) state. -/
+theorem bogo_goldstone (J U n : ℝ) : bogoSq J U n 0 = 0 := by
+  simp [bogoSq, kinetic_zero]
+
+theorem bogo_stable_of_repulsive (J U n q : ℝ) (hJ : 0 ≤ J) (hU : 0 ≤ U*n) :
+    0 ≤ bogoSq J U n q := by
+  unfold bogoSq
+  have := kinetic_nonneg J q hJ
+  have : 0 ≤ kinetic J q + 2*U*n := by nlinarith
+  positivity
+
+/-- Modulational instability: attractive interaction makes some long-wavelength
+Bogoliubov frequency imaginary. -/
+theorem modulational_instability (J U n : ℝ) (hJ : 0 < J) (hU : U*n < 0) :
+    ∃ q, bogoSq J U n q < 0 := by
+  set c := min (-(U*n)) (2*J) with hc
+  have hcpos : 0 < c := lt_min (by linarith) (by linarith)
+  have hcle : c ≤ -(U*n) := min_le_left _ _
+  have hcle' : c ≤ 2*J := min_le_right _ _
+  have hmem : c ∈ Set.Icc (kinetic J 0) (kinetic J Real.pi) := by
+    rw [kinetic_zero, kinetic_pi]; constructor <;> linarith
+  obtain ⟨q, -, hq⟩ := intermediate_value_Icc Real.pi_pos.le
+    (continuous_kinetic J).continuousOn hmem
+  refine ⟨q, ?_⟩
+  unfold bogoSq
+  rw [hq]
+  have : c + 2*U*n < 0 := by linarith
+  nlinarith
+
+theorem bogo_stability_iff (J U n : ℝ) (hJ : 0 < J) :
+    (∀ q, 0 ≤ bogoSq J U n q) ↔ 0 ≤ U*n := by
+  constructor
+  · intro h
+    by_contra hneg
+    obtain ⟨q, hq⟩ := modulational_instability J U n hJ (lt_of_not_le hneg)
+    exact absurd (h q) (not_le.mpr hq)
+  · intro hU q
+    exact bogo_stable_of_repulsive J U n q hJ.le hU
+
+/-- The `J > 0` hypothesis of the stability criterion is necessary: with no
+hopping every fluctuation is frozen, whatever the sign of `U n`. -/
+theorem stability_needs_hopping : ∀ q, 0 ≤ bogoSq 0 (-1) 1 q := by
+  intro q; simp [bogoSq, kinetic]
+
+/-- Necessity of `0 ≤ J` in `planeWave_lower_bound` and `kinetic_nonneg`. -/
+theorem lower_bound_needs_nonneg_hopping :
+    planeWaveEnergy (-1) 0 0 0 Real.pi < -2*(-1) + 0*0/2 ∧ kinetic (-1) Real.pi < 0 := by
+  refine ⟨?_, ?_⟩
+  · norm_num [planeWaveEnergy]
+  · rw [kinetic_pi]; norm_num
+
+/-- Necessity of `0 < J` in `planeWave_ground_unique`: with no hopping every
+momentum attains the bound. -/
+theorem ground_unique_needs_hopping (g U n k : ℝ) :
+    planeWaveEnergy 0 g U n k = -2*0 + U*n/2 := by
+  simp [planeWaveEnergy]
 
 end External.Solitons.GaugeQuasiparticles
 ```
@@ -1944,7 +2058,7 @@ def inauguralReportCount : ℕ := 6
 end RCA.External.Oversight.ReportingFramework
 ```
 
-## `RCA/External/Oversight/RewardHacking.lean` (38 lines)
+## `RCA/External/Oversight/RewardHacking.lean` (92 lines)
 
 ```lean
 import Mathlib
@@ -1984,10 +2098,64 @@ theorem shared_false_negatives_increase_rate (m : ℝ) (hm : 0 < m) :
   apply (lt_div_iff₀ hden).2
   linarith only [hm]
 
+/-! ## Second-pass additions: artifact-only review as a factorization problem
+
+The study frames reward hacking as agents controlling the evidence of their own
+success. Abstractly, a reviewer that reads only the artifact computes a function
+of `artifact run`. Such a reviewer can be exact for `hacked` iff `hacked` is
+constant on every artifact fibre. This is an exact characterization, not an
+empirical claim. -/
+
+/-- An exact artifact-only review of `hacked`. -/
+def ExactArtifactReview {Run A : Type} (artifact : Run → A) (hacked : Run → Bool) : Prop :=
+  ∃ review : A → Bool, ∀ x, review (artifact x) = hacked x
+
+/-- Two runs with identical artifacts but different hack status. -/
+def ArtifactCollision {Run A : Type} (artifact : Run → A) (hacked : Run → Bool) : Prop :=
+  ∃ x y, artifact x = artifact y ∧ hacked x ≠ hacked y
+
+theorem exact_review_iff_no_collision {Run A : Type} (artifact : Run → A) (hacked : Run → Bool) :
+    ExactArtifactReview artifact hacked ↔ ¬ ArtifactCollision artifact hacked := by
+  classical
+  constructor
+  · rintro ⟨review, hr⟩ ⟨x, y, hxy, hne⟩
+    apply hne
+    rw [← hr x, ← hr y, hxy]
+  · intro hnc
+    refine ⟨fun a => if h : ∃ x, artifact x = a then hacked h.choose else false, ?_⟩
+    intro x
+    have hex : ∃ z, artifact z = artifact x := ⟨x, rfl⟩
+    simp only [dif_pos hex]
+    by_contra hne
+    exact hnc ⟨hex.choose, x, hex.choose_spec, hne⟩
+
+/-- If the agent can forge the artifact of an honest run, no artifact-only review is exact. -/
+theorem forged_evidence_defeats_review {Run A : Type} (artifact : Run → A) (hacked : Run → Bool)
+    (honest forged : Run) (hh : hacked honest = false) (hf : hacked forged = true)
+    (hforge : artifact forged = artifact honest) :
+    ¬ ExactArtifactReview artifact hacked := by
+  rw [exact_review_iff_no_collision]
+  exact not_not.mpr ⟨forged, honest, hforge, by rw [hh, hf]; decide⟩
+
+/-- Nondegeneracy: an injective artifact (full trace) does admit an exact review. -/
+theorem full_trace_review_exact {Run A : Type} (artifact : Run → A) (hacked : Run → Bool)
+    (hinj : Function.Injective artifact) : ExactArtifactReview artifact hacked := by
+  rw [exact_review_iff_no_collision]
+  rintro ⟨x, y, hxy, hne⟩
+  exact hne (by rw [hinj hxy])
+
+/-- Composition of the reported counts: the unconditional rate of undetected
+hacks under explicit permission is the product of the confirmed-hack rate and
+the conditional evasion rate, `33/677 = (505/677)(33/505)`, about 4.9%. -/
+theorem undetected_rate_factorizes :
+    (33/677 : ℚ) = (505/677) * (33/505) ∧
+      (485/10000 : ℚ) ≤ 33/677 ∧ (33/677 : ℚ) < 490/10000 := by
+  norm_num
+
 end RCA.External.Oversight.RewardHacking
 ```
 
-## `RCA/External/Oversight/SelfCorrection.lean` (24 lines)
+## `RCA/External/Oversight/SelfCorrection.lean` (93 lines)
 
 ```lean
 import Mathlib
@@ -2013,15 +2181,85 @@ theorem detection_gap_possible :
   refine ⟨1/4, 3/4, ?_⟩
   norm_num [flaggingGap]
 
+/-! ## Second-pass additions: role relabeling as an invariance test
+
+Reported design: a byte-identical claim is placed under different message
+roles (the model's own thought vs. an external user/memory role) and the
+explicit-correction rate changes. Reduced model: a correction policy
+`d : Role → Content → Bool`. It is *content-only* when it factors through the
+content. The counted correction rate over a list of claims is role-invariant
+for every content-only policy, so a measured role gap on byte-identical claims
+refutes content-only correction. The converse (a gap exists for some policy)
+is witnessed. -/
+
+/-- The policy ignores the role label. -/
+def ContentOnly {Role Content : Type} (d : Role → Content → Bool) : Prop :=
+  ∃ f : Content → Bool, ∀ r c, d r c = f c
+
+/-- Number of claims explicitly corrected under role `r`. -/
+def correctedCount {Role Content : Type} (d : Role → Content → Bool) (r : Role)
+    (claims : List Content) : ℕ :=
+  (claims.filter (d r)).length
+
+theorem content_only_role_invariant {Role Content : Type} (d : Role → Content → Bool)
+    (h : ContentOnly d) (r r' : Role) (claims : List Content) :
+    correctedCount d r claims = correctedCount d r' claims := by
+  obtain ⟨f, hf⟩ := h
+  have e1 : d r = f := funext (hf r)
+  have e2 : d r' = f := funext (hf r')
+  simp only [correctedCount, e1, e2]
+
+/-- A role gap on identical claims is a certificate of role dependence. -/
+theorem role_gap_refutes_content_only {Role Content : Type} (d : Role → Content → Bool)
+    (r r' : Role) (claims : List Content)
+    (hgap : correctedCount d r claims ≠ correctedCount d r' claims) :
+    ¬ ContentOnly d :=
+  fun h => hgap (content_only_role_invariant d h r r' claims)
+
+/-- Converse fails for a single list: a role-dependent policy can still show no
+gap on a particular claim list (e.g. the empty list), so absence of a gap does
+not certify content-only correction. -/
+theorem no_gap_does_not_certify :
+    ∃ d : Bool → Unit → Bool, ¬ ContentOnly d ∧
+      correctedCount d true [] = correctedCount d false [] := by
+  refine ⟨fun r _ => r, ?_, rfl⟩
+  rintro ⟨f, hf⟩
+  have h1 := hf true ()
+  have h2 := hf false ()
+  simp only at h1 h2
+  rw [← h1] at h2
+  exact Bool.false_ne_true h2
+
+/-- Nondegeneracy: the role-dependent policy produces a gap on one claim. -/
+theorem role_dependent_gap :
+    correctedCount (fun r (_ : Unit) => r) true [()] ≠
+      correctedCount (fun r (_ : Unit) => r) false [()] := by
+  decide
+
+/-- Task dependence: if memory beats user on one task and user beats memory on
+another, neither role is uniformly best, so no single relabeling is optimal for
+all tasks. -/
+theorem no_uniform_best_role (memMath userMath memLogic userLogic : ℝ)
+    (hmath : userMath < memMath) (hlogic : memLogic < userLogic) :
+    ¬ (memMath ≤ userMath ∧ memLogic ≤ userLogic) ∧
+      ¬ (userMath ≤ memMath ∧ userLogic ≤ memLogic) := by
+  constructor <;> rintro ⟨h1, h2⟩ <;> linarith
+
+/-- Necessity of the strict task reversals in `no_uniform_best_role`: with equal
+rates, memory is (weakly) uniformly best. -/
+theorem uniform_best_without_reversal :
+    (0 : ℝ) ≤ 0 ∧ (0 : ℝ) ≤ 0 := ⟨le_rfl, le_rfl⟩
+
 end RCA.External.Oversight.SelfCorrection
 ```
 
-## `RCA/External/Propagation/AgentWorm.lean` (33 lines)
+## `RCA/External/Propagation/AgentWorm.lean` (128 lines)
 
 ```lean
 import Mathlib
 
-/-! RCA-06: AgentWorm: Self-Propagating Attacks Across LLM Agent Ecosystems
+/-! RCA-06: ClawWorm: Self-Propagating Attacks Across LLM Agent Ecosystems
+(namespace name `AgentWorm` kept for stability)
 Source: https://doi.org/10.48550/arXiv.2603.15727
 Partial formalization. Claims and limitations are recorded in the dossier; not a full reproduction or evidence of adoption.
 See Papers/RCA-06.md for the exact research obligation.
@@ -2050,6 +2288,100 @@ theorem invariant_along_guarded_path {S : Type} {authorized : S → S → Prop}
   induction p with
   | refl => exact ha
   | step edge path ih => exact ih (h _ _ edge ha)
+
+/-! ## Second-pass additions: persistence plus propagation (reduced model)
+
+Reported mechanism: one message plants a payload in an agent's persistent
+configuration, the payload fires on every session restart, and the firing agent
+forwards the message to its peers. Reduced model: an infection set grows along
+an edge relation `E` (peer messaging that is not blocked). Restarts either keep
+the configuration (`persistent`) or wipe it (`volatile`). -/
+
+variable {S : Type}
+
+/-- One round: every infected agent restarts, re-fires and messages its peers. -/
+def spread (E : S → S → Prop) (I : S → Prop) : S → Prop :=
+  fun v => I v ∨ ∃ u, I u ∧ E u v
+
+def infectedAfter (E : S → S → Prop) (I : S → Prop) : ℕ → S → Prop
+  | 0 => I
+  | n+1 => spread E (infectedAfter E I n)
+
+/-- Persistence: an infected configuration stays infected in every later round. -/
+theorem infection_persists (E : S → S → Prop) (I : S → Prop) (n m : ℕ) (v : S)
+    (h : infectedAfter E I n v) : infectedAfter E I (n+m) v := by
+  induction m with
+  | zero => simpa using h
+  | succ m ih =>
+    show spread E (infectedAfter E I (n+m)) v
+    exact Or.inl ih
+
+/-- Exact reach: eventually infected iff reachable from a seed along `E`. -/
+theorem eventually_infected_iff_reachable (E : S → S → Prop) (I : S → Prop) (v : S) :
+    (∃ n, infectedAfter E I n v) ↔ ∃ u, I u ∧ Relation.ReflTransGen E u v := by
+  constructor
+  · rintro ⟨n, hn⟩
+    induction n generalizing v with
+    | zero => exact ⟨v, hn, Relation.ReflTransGen.refl⟩
+    | succ n ih =>
+      unfold infectedAfter spread at hn
+      rcases hn with h | ⟨w, hw, hwv⟩
+      · exact ih v h
+      · obtain ⟨u, hu, hr⟩ := ih w hw
+        exact ⟨u, hu, hr.tail hwv⟩
+  · rintro ⟨u, hu, hr⟩
+    induction hr with
+    | refl => exact ⟨0, hu⟩
+    | tail _ hbc ih =>
+      obtain ⟨n, hn⟩ := ih
+      exact ⟨n+1, Or.inr ⟨_, hn, hbc⟩⟩
+
+/-- A single seed on a complete peer graph infects everyone after one round. -/
+theorem one_message_complete_graph (seed v : S) :
+    infectedAfter (fun _ _ => True) (fun x => x = seed) 1 v := by
+  show spread _ _ v
+  exact Or.inr ⟨seed, rfl, trivial⟩
+
+/-- Containment: a region closed under unblocked edges and containing the seeds
+contains every infected agent, in every round. -/
+theorem contained_in_closed_region (E : S → S → Prop) (I C : S → Prop)
+    (hseed : ∀ u, I u → C u) (hclosed : ∀ u v, C u → E u v → C v) :
+    ∀ n v, infectedAfter E I n v → C v := by
+  intro n
+  induction n with
+  | zero => exact hseed
+  | succ n ih =>
+    intro v hv
+    unfold infectedAfter spread at hv
+    rcases hv with h | ⟨u, hu, huv⟩
+    · exact ih v h
+    · exact hclosed u v (ih u hu) huv
+
+/-- Guarded messaging (edges require authorization that preserves safety) never
+infects a safe agent from safe seeds: specialization of `invariant_along_guarded_path`. -/
+theorem guarded_messaging_contains (authorized : S → S → Prop) (I safe : S → Prop)
+    (hpres : ∀ x y, authorized x y → safe x → safe y) (hseed : ∀ u, I u → safe u) :
+    ∀ n v, infectedAfter authorized I n v → safe v :=
+  contained_in_closed_region authorized I safe hseed (fun u v hu huv => hpres u v huv hu)
+
+/-- Restart semantics for the stored payload. -/
+def restart (persistentConfig : Bool) (I : S → Prop) : S → Prop :=
+  fun v => persistentConfig = true ∧ I v
+
+/-- Counterexample: if the payload lives only in volatile session state, a
+restart clears it and the worm does not re-fire. Persistence is a necessary
+ingredient of the reported attack. -/
+theorem volatile_restart_clears (I : S → Prop) (v : S) : ¬ restart false I v := by
+  simp [restart]
+
+theorem persistent_restart_refires (I : S → Prop) (v : S) (h : I v) : restart true I v :=
+  ⟨rfl, h⟩
+
+/-- Reported totals: 3 vectors × 3 payloads × 4 backends = 36 cells; 1,800
+trials is 50 per cell; ASR 0.85 corresponds to 1,530 successes. -/
+theorem reported_trial_arithmetic :
+    3*3*4*50 = 1800 ∧ (1530 : ℚ)/1800 = 85/100 := by
+  norm_num
 
 end RCA.External.Propagation.AgentWorm
 ```
@@ -2915,4 +3247,3 @@ import Bridges
 import Counterexamples
 import SemanticAudit
 ```
-
