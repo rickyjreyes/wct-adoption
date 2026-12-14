@@ -568,9 +568,9 @@ theorem pair_number_exact (r : ℝ) :
     Real.sinh r ^ 2 = (Real.exp (2*r) - 2 + Real.exp (-(2*r)))/4 := by
   rw [Real.sinh_eq]
   have h1 : Real.exp (2*r) = Real.exp r ^ 2 := by
-    rw [← Real.exp_nat_mul]; congr 1; first | (push_cast; done) | (push_cast; ring)
+    rw [← Real.exp_nat_mul]; congr 1 <;> push_cast <;> ring
   have h2 : Real.exp (-(2*r)) = Real.exp (-r) ^ 2 := by
-    rw [← Real.exp_nat_mul]; congr 1; first | (push_cast; done) | (push_cast; ring)
+    rw [← Real.exp_nat_mul]; congr 1 <;> push_cast <;> ring
   have h3 : Real.exp r * Real.exp (-r) = 1 := by rw [← Real.exp_add]; simp
   rw [h1, h2]
   linear_combination (-1/2) * h3
