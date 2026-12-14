@@ -110,8 +110,10 @@ theorem op10_ansatz (J β k : ℝ) (u w : ℂ) (j : ℤ) :
   have c1 : ∀ m : ℤ, conj (pw k ^ m) = pwc k ^ m := fun m => by rw [map_zpow₀, conj_pw]
   have c2 : ∀ m : ℤ, conj (pwc k ^ m) = pw k ^ m := fun m => by
     rw [map_zpow₀, ← conj_pw, Complex.conj_conj]
+  have c3 : conj (pw k) = pwc k := conj_pw k
+  have c4 : conj (pwc k) = pw k := by rw [← conj_pw, Complex.conj_conj]
   have hs := pw_add_pwc k
-  simp only [op10, ansatz, Acoef, Bcoef, map_add, map_mul, c1, c2, h1, h2, h3, h4]
+  simp only [op10, ansatz, Acoef, Bcoef, map_add, map_mul, c1, c2, h1, h2, h3, h4, c3, c4]
   push_cast at hs ⊢
   linear_combination (-(J:ℂ)*(u * pw k ^ j + w * pwc k ^ j)
       - (β:ℂ)*I*(conj u * pwc k ^ j + conj w * pw k ^ j)) * hs
@@ -286,9 +288,11 @@ theorem printed_eq11_ne_derived (γI L : ℝ) (hγ : γI ≠ 0) (hL : L ≠ 0) :
     printedB γI L Real.pi ≠ (2*γI/L)*(2*(1 - Real.cos Real.pi)) := by
   rw [printedB, Real.sin_pi, Real.cos_pi]
   intro h
-  have : (8*γI)/L = 0 := by linarith
-  rcases div_eq_zero_iff.mp this with h0 | h0
-  · exact hγ (by linarith)
-  · exact hL h0
+  have h8 : (8:ℝ) * (γI / L) = 0 := by linear_combination -h
+  rcases mul_eq_zero.mp h8 with h0 | h0
+  · norm_num at h0
+  · rcases div_eq_zero_iff.mp h0 with h1 | h1
+    · exact hγ h1
+    · exact hL h1
 
 end External.Solitons.D4NLSE
