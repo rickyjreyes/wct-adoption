@@ -133,12 +133,12 @@ theorem r2_tendsto (a b c e : ℝ) (he : 0 < e) :
   simp only [mul_zero, add_zero] at h
   apply h.congr'
   filter_upwards [eventually_gt_atTop 0] with t ht
-  unfold r2
   have ht0 : t ≠ 0 := ht.ne'
-  rw [← mul_div_mul_right _ _ ht0]
-  congr 1
-  · first | (field_simp; done) | (field_simp; ring)
-  · first | (field_simp; done) | (field_simp; ring)
+  simp only [Pi.div_apply]
+  unfold r2
+  rw [show b + a * t⁻¹ = (a + b*t)/t by first | (field_simp; done) | (field_simp; ring),
+    show e + c * t⁻¹ = (c + e*t)/t by first | (field_simp; done) | (field_simp; ring),
+    div_div_div_cancel_right₀ ht0]
 
 /-! ### The paper's numbers -/
 
