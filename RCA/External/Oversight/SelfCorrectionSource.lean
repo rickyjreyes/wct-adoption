@@ -25,7 +25,7 @@ structure Row where
   sig : List Bool
   base : Int
 
-def table2 : List Row :=
+noncomputable def table2 : List Row :=
   [ ⟨[233, 267, 267, 533], [true, true, true, true], 167⟩,      -- Qwen2.5-72B math
     ⟨[567, 600, 33, 867], [true, true, false, true], 0⟩,        -- Llama-3.3-70B math
     ⟨[67, 167, 33, 167], [false, false, false, false], 767⟩,    -- gpt-oss-20B math
@@ -40,7 +40,7 @@ def table2 : List Row :=
     ⟨[33, -33, 0, 300], [false, false, false, true], 533⟩ ]     -- Qwen3-30B math
 
 /-- A value in tenths of a point is a rounded multiple of `100/30`. -/
-def onGrid (v : Int) : Bool :=
+noncomputable def onGrid (v : Int) : Bool :=
   (List.range 31).any fun k => decide ((3 * (v.natAbs : Int) - 100 * (k : Int)).natAbs ≤ 1)
 
 theorem table2_on_grid :
@@ -50,7 +50,7 @@ theorem table2_rates_bounded :
     table2.all (fun r => r.lift.all fun d => decide (r.base + d ≤ 1000 ∧ 0 ≤ r.base + d)) = true := by
   decide
 
-def bestSig (r : Row) : Int :=
+noncomputable def bestSig (r : Row) : Int :=
   ((r.lift.zip r.sig).filter (fun p => p.2)).foldl (fun m p => max m p.1) 0
 
 theorem significant_rows : (table2.filter fun r => r.sig.any id).length = 10 := by decide

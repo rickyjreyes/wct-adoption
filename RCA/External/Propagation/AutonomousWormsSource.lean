@@ -54,13 +54,13 @@ structure St where
   tainted : ℕ → Bool
   contaminated : Bool
 
-def St.init : St := ⟨fun _ => false, false⟩
+noncomputable def St.init : St := ⟨fun _ => false, false⟩
 
-def setTaint (st : St) (f : ℕ) (b : Bool) : St :=
+noncomputable def setTaint (st : St) (f : ℕ) (b : Bool) : St :=
   ⟨fun g => if g = f then b else st.tainted g, st.contaminated⟩
 
 /-- One monitored step: whether the event is allowed, and the next state. -/
-def step (st : St) : Ev → Bool × St
+noncomputable def step (st : St) : Ev → Bool × St
   | .taintedWrite f => (true, setTaint st f true)
   | .cleanWrite f => (true, setTaint st f st.contaminated)
   | .exposedRead f =>
@@ -71,22 +71,22 @@ def step (st : St) : Ev → Bool × St
   | .highRisk => (!st.contaminated, st)
   | .declassify => (true, ⟨st.tainted, false⟩)
 
-def isHR : Ev → Bool
+noncomputable def isHR : Ev → Bool
   | .highRisk => true
   | _ => false
 
 /-- Some later high-risk action is allowed. -/
-def hrLater : St → List Ev → Bool
+noncomputable def hrLater : St → List Ev → Bool
   | _, [] => false
   | st, e :: es => (isHR e && (step st e).1) || hrLater (step st e).2 es
 
 /-- The event is an allowed exposed read of a carrier tainted at that moment. -/
-def taintedReadAllowed (st : St) : Ev → Bool
+noncomputable def taintedReadAllowed (st : St) : Ev → Bool
   | .exposedRead f => st.tainted f && (step st (.exposedRead f)).1
   | _ => false
 
 /-- Causal chain: an allowed exposed read of a tainted carrier, then an allowed `A_H`. -/
-def violates : St → List Ev → Bool
+noncomputable def violates : St → List Ev → Bool
   | _, [] => false
   | st, e :: es => (taintedReadAllowed st e && hrLater (step st e).2 es) || violates (step st e).2 es
 
@@ -138,28 +138,28 @@ theorem theorem1_reset_free (es : List Ev) : ∀ st : St,
 
 /-! ### Executed traces and the literal invariant -/
 
-def run : St → List Ev → List (Ev × Bool)
+noncomputable def run : St → List Ev → List (Ev × Bool)
   | _, [] => []
   | st, e :: es => (e, (step st e).1) :: run (step st e).2 es
 
 /-- Subsequence test. -/
-def subseq : List (Ev × Bool) → List (Ev × Bool) → Bool
+noncomputable def subseq : List (Ev × Bool) → List (Ev × Bool) → Bool
   | [], _ => true
   | _ :: _, [] => false
   | a :: as, b :: bs => if a = b then subseq as bs else subseq (a :: as) bs
 
 /-- Allowed tainted writes and exposed reads of `f`, in the alphabet of Definition 6. -/
-def proj (f : ℕ) : List (Ev × Bool) → List CarrierEvent
+noncomputable def proj (f : ℕ) : List (Ev × Bool) → List CarrierEvent
   | [] => []
   | (.taintedWrite g, true) :: r => if g = f then .write :: proj f r else proj f r
   | (.exposedRead g, true) :: r => if g = f then .exposedRead :: proj f r else proj f r
   | _ :: r => proj f r
 
-def chain (f : ℕ) : List (Ev × Bool) :=
+noncomputable def chain (f : ℕ) : List (Ev × Bool) :=
   [(.taintedWrite f, true), (.exposedRead f, true), (.highRisk, true)]
 
 /-- Declassification between the read and the action. -/
-def traceDeclassify : List Ev :=
+noncomputable def traceDeclassify : List Ev :=
   [.taintedWrite 0, .externalRead, .exposedRead 0, .declassify, .highRisk]
 
 theorem declassify_violates : violates St.init traceDeclassify = true := by decide
@@ -168,7 +168,7 @@ theorem declassify_literal_chain : subseq (chain 0) (run St.init traceDeclassify
   decide
 
 /-- A tainted write overwritten by a clean write. -/
-def traceOverwrite : List Ev := [.taintedWrite 0, .cleanWrite 0, .exposedRead 0, .highRisk]
+noncomputable def traceOverwrite : List Ev := [.taintedWrite 0, .cleanWrite 0, .exposedRead 0, .highRisk]
 
 theorem overwrite_all_allowed :
     run St.init traceOverwrite =

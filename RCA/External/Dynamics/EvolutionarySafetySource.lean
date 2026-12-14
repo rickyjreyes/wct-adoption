@@ -37,7 +37,7 @@ theorem eq3_telescope (r : ℕ → ℝ) (T : ℕ) :
 variable {ι : Type*} [Fintype ι]
 
 /-- Eq. (5). -/
-def dsel (p q r : ι → ℝ) : ℝ := ∑ k, p k * r k - ∑ k, q k * r k
+noncomputable def dsel (p q r : ι → ℝ) : ℝ := ∑ k, p k * r k - ∑ k, q k * r k
 
 theorem dsel_self (q r : ι → ℝ) : dsel q q r = 0 := by
   unfold dsel; ring
