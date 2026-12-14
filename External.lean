@@ -9,6 +9,7 @@ import External.Solitons.D4NLSE
 import External.Topology.WindingEngineering
 import External.Topology.WindingEngineeringSource
 import External.Mass.CompactCycleKoide
+import External.Mass.CompactCycleKoideSource
 import External.Curvature.QuantumWires
 import External.Curvature.QuantumWiresSource
 import External.Photonics.NonlinearTimeCrystals
