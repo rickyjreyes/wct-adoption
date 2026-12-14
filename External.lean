@@ -10,4 +10,5 @@ import External.Mass.CompactCycleKoide
 import External.Curvature.QuantumWires
 import External.Curvature.QuantumWiresSource
 import External.Photonics.NonlinearTimeCrystals
+import External.Photonics.NonlinearTimeCrystalsSource
 import External.Photonics.KGapSolitons
