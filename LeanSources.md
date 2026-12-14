@@ -1,4 +1,4 @@
-# All Lean source files (fourth pass, verified at f76dd27, CI run 49380914450)
+# All Lean source files (fifth pass, verified at d35940f, CI run 49422549680)
 
 ## `Bridges.lean` (6 lines)
 
@@ -335,10 +335,54 @@ theorem slip_transport (omega : ℝ) (w d : ℤ) :
 end Bridges.WindingR25
 ```
 
-## `Counterexamples.lean` (1 lines)
+## `Counterexamples.lean` (2 lines)
 
 ```lean
 import Counterexamples.AssumptionNecessity
+import Counterexamples.AdoptionBatchPremises
+```
+
+## `Counterexamples/AdoptionBatchPremises.lean` (38 lines)
+
+```lean
+import Mathlib
+import External.Adoption.CarrierDriftHyperbolic
+import External.Adoption.LightBulletAberration
+import RCA.External.Adoption.ShadowMemoryClip
+
+/-! Necessity checks for premises flagged as E10 ("unmentioned premise") in the batch-1 and
+batch-2 adoption modules. Each premise is consumed by automation (`field_simp`,
+`positivity`, `linarith`); these counterexamples show that dropping it makes the
+statement false. Premises found unnecessary were removed from the theorems instead
+(`second_difference_exact`, `equal_mass_chirp_pow_five`) or weakened (`nss_on_ring`). -/
+
+namespace Counterexamples.AdoptionBatchPremises
+
+/-- `PhaseRigidity.second_difference_exact` needs `eps ≠ 0`. -/
+theorem second_difference_needs_eps :
+    ¬ (-(((0 + 0 * (0:ℝ) + 1 * 0 ^ 2) + (0 + 0 * (-0) + 1 * (-0) ^ 2) - 2 * 0) / (1 * 0) ^ 2)
+      = -2 * 1 / (1:ℝ) ^ 2) := by norm_num
+
+/-- `CarrierDriftHyperbolic.eps_pos_iff` needs `ω ≠ 0`. -/
+theorem eps_pos_iff_needs_omega :
+    ¬ (0 < External.Adoption.CarrierDriftHyperbolic.eps 1 2 0 0 ↔
+        (2:ℝ) ^ 2 - 0 ^ 2 < 0 ^ 2) := by
+  unfold External.Adoption.CarrierDriftHyperbolic.eps; norm_num
+
+/-- `LightBulletAberration.aberration_phase_positive` needs `k ≠ 0`. -/
+theorem aberration_needs_k : ¬ (0 < (-1:ℝ) * 0 ^ 2 - (-1) * 0 ^ 4) := by norm_num
+
+/-- `BiharmonicBlowupScaling.critical_exponent_equation` needs `N ≠ 0`. -/
+theorem critical_exponent_needs_N : ¬ ((0:ℝ) + 0 * ((8 - 2 * 0) / 0) / 2 = 4) := by norm_num
+
+/-- `ShadowMemoryClip.clip_gain_bounded` needs `0 ≤ ε`. -/
+theorem clip_gain_needs_eps :
+    ¬ (RCA.External.Adoption.ShadowMemoryClip.surrogate 0 1 (-2) ≤ (1 + -2) * 1) := by
+  unfold RCA.External.Adoption.ShadowMemoryClip.surrogate
+    RCA.External.Adoption.ShadowMemoryClip.clip
+  norm_num
+
+end Counterexamples.AdoptionBatchPremises
 ```
 
 ## `Counterexamples/AssumptionNecessity.lean` (29 lines)
@@ -375,7 +419,7 @@ theorem zero_threshold_cannot_hide :
 end Counterexamples.AssumptionNecessity
 ```
 
-## `External.lean` (18 lines)
+## `External.lean` (30 lines)
 
 ```lean
 import External.Authentication.RawCurveFingerprints
@@ -396,6 +440,945 @@ import External.Photonics.NonlinearTimeCrystals
 import External.Photonics.NonlinearTimeCrystalsSource
 import External.Photonics.KGapSolitons
 import External.Photonics.KGapSolitonsSource
+import External.Adoption.DissipativeBondSelection
+import External.Adoption.PhaseRigidity
+import External.Adoption.ParametricLimitCycle
+import External.Adoption.CarrierDriftHyperbolic
+import External.Adoption.RingSolitonNegativeMass
+import External.Adoption.SpacetimeEvents
+import External.Adoption.CurvedMagnonProfile
+import External.Adoption.MergerCoagulation
+import External.Adoption.ChirpMass
+import External.Adoption.LightBulletAberration
+import External.Adoption.GrossPitaevskiiBranch
+import External.Adoption.BiharmonicBlowupScaling
+```
+
+## `External/Adoption/BiharmonicBlowupScaling.lean` (52 lines)
+
+```lean
+import Mathlib
+
+/-! # Inventory #261 (inventory label: DIRECT ADOPTION): N. U. C. Nguyen, V. D. Dinh,
+"Nonradial Finite-Time Blow-up for the Mass-Critical Inhomogeneous Biharmonic NLS",
+arXiv 2610.24244 v1 (16 Oct 2026)
+
+Source equations (full v1 text read): (1.1)
+`i∂ₜu = Δ²u − |x|^{−b}|u|^{(8−2b)/N}u`, `0 < b < min{4, N/2}`; scaling
+`u_λ(t,x) = λ^{N/2}u(λ⁴t, λx)`; mass `M = ‖u‖²`; energy
+`E = ½‖Δu‖² − N/(2N+8−2b)∫|x|^{−b}|u|^{(2N+8−2b)/N}`.
+
+Results:
+* `critical_exponent_equation`: with `p = (8 − 2b)/N`, the nonlinearity scales like `Δ²`
+  under `u_λ` (`b + Np/2 = 4`), so `u_λ` solves (1.1) whenever `u` does.
+* `critical_exponent_energy`: the potential energy scales like `‖Δu‖²`
+  (`N(p+2)/2 + b − N = 4`), and `energy_power_matches`: `(2N+8−2b)/N = p + 2`.
+* `mass_invariant`: `(λ^{N/2})² λ^{−N} = 1`: the scaling preserves the mass
+  (mass-critical).
+* `linear_flow_unitary`: the linear biharmonic flow `e^{−i|k|⁴t}` preserves each mode,
+  unlike the real PFF band growth (see `LightBulletAberration.pff_band_mode_grows`).
+* Prior art: Karpman (1996), Karpman–Shagalov (2000), Boulenger–Lenzmann (2017),
+  Cho–Ozawa–Wang; all cited by the paper. The shared object with WCT is `Δ²` only, with an
+  imaginary coefficient and a single focusing nonlinearity.
+-/
+
+namespace External.Adoption.BiharmonicBlowupScaling
+
+open Real
+
+theorem critical_exponent_equation (N b p : ℝ) (hN : N ≠ 0) (hp : p = (8 - 2 * b) / N) :
+    b + N * p / 2 = 4 := by
+  subst hp; field_simp; ring
+
+theorem critical_exponent_energy (N b p : ℝ) (hN : N ≠ 0) (hp : p = (8 - 2 * b) / N) :
+    N * (p + 2) / 2 + b - N = 4 := by
+  subst hp; field_simp; ring
+
+theorem energy_power_matches (N b p : ℝ) (hN : N ≠ 0) (hp : p = (8 - 2 * b) / N) :
+    (2 * N + 8 - 2 * b) / N = p + 2 := by
+  subst hp; field_simp; ring
+
+theorem mass_invariant (N l : ℝ) (hl : 0 < l) : (l ^ (N / 2)) ^ (2 : ℕ) * l ^ (-N) = 1 := by
+  rw [← rpow_natCast, ← rpow_mul hl.le, ← rpow_add hl,
+    show N / 2 * ((2 : ℕ) : ℝ) + -N = 0 by push_cast; ring, rpow_zero]
+
+theorem linear_flow_unitary (k t : ℝ) :
+    ‖Complex.exp (-Complex.I * ((k ^ 4 : ℝ) : ℂ) * t)‖ = 1 := by
+  have : -Complex.I * ((k ^ 4 : ℝ) : ℂ) * t = ((-(k ^ 4) * t : ℝ) : ℂ) * Complex.I := by
+    push_cast; ring
+  rw [this, Complex.norm_exp_ofReal_mul_I]
+
+end External.Adoption.BiharmonicBlowupScaling
+```
+
+## `External/Adoption/CarrierDriftHyperbolic.lean` (65 lines)
+
+```lean
+import Mathlib
+
+/-! # Inventory #16: E. E. Narimanov, D. Shapiro, "Carrier drift modulation and hyperbolic
+time crystals", npj Metamaterials (2026), doi 10.1038/s44455-026-00043-8;
+arXiv 2601.00547 v1 (2 Jan 2026)
+
+Source equations (full v1 text read): eq. (45)
+`ε_{∥,⊥} = ε_∞ (1 − (ω_p² − Ω²_{∥,⊥}) / ω²)`; eq. (46) hyperbolic band
+`√(ω_p² − Ω∥²) < ω < √(ω_p² − Ω⊥²)`; eqs. (83), (84), (97): `Ω∥²/Ω⊥² = 3` in the drift limit.
+
+Results:
+* `eps_pos_iff`: for `ε_∞ > 0`, `ω ≠ 0`, eq. (45) is positive iff `ω² > ω_p² − Ω²`.
+* `hyperbolic_iff`: `ε∥ > 0 > ε⊥` iff `ω_p² − Ω∥² < ω² < ω_p² − Ω⊥²`, i.e. eq. (46) (squared).
+* `band_nonempty_iff`: the band is nonempty iff `Ω⊥² < Ω∥²`; with the drift ratio 3
+  (`band_nonempty_ratio_three`) it is nonempty whenever `Ω⊥ ≠ 0`.
+* No WCT functional enters; the mechanism is anisotropic Drude response under
+  nonparabolic carrier drift.
+-/
+
+namespace External.Adoption.CarrierDriftHyperbolic
+
+/-- Eq. (45). -/
+noncomputable def eps (epsInf ωp Ω ω : ℝ) : ℝ := epsInf * (1 - (ωp ^ 2 - Ω ^ 2) / ω ^ 2)
+
+theorem eps_pos_iff (epsInf ωp Ω ω : ℝ) (he : 0 < epsInf) (hω : ω ≠ 0) :
+    0 < eps epsInf ωp Ω ω ↔ ωp ^ 2 - Ω ^ 2 < ω ^ 2 := by
+  have hw : 0 < ω ^ 2 := by positivity
+  unfold eps
+  rw [mul_pos_iff_of_pos_left he, sub_pos, div_lt_one hw]
+
+theorem eps_neg_iff (epsInf ωp Ω ω : ℝ) (he : 0 < epsInf) (hω : ω ≠ 0) :
+    eps epsInf ωp Ω ω < 0 ↔ ω ^ 2 < ωp ^ 2 - Ω ^ 2 := by
+  have hw : 0 < ω ^ 2 := by positivity
+  unfold eps
+  constructor
+  · intro h
+    have h1 : 1 - (ωp ^ 2 - Ω ^ 2) / ω ^ 2 < 0 := by
+      by_contra hc; push_neg at hc; nlinarith [mul_nonneg he.le hc]
+    rw [sub_neg, one_lt_div hw] at h1; exact h1
+  · intro h
+    have h1 : 1 - (ωp ^ 2 - Ω ^ 2) / ω ^ 2 < 0 := by
+      rw [sub_neg, one_lt_div hw]; exact h
+    exact mul_neg_of_pos_of_neg he h1
+
+/-- Eq. (46), squared form: hyperbolic response `ε∥ > 0 > ε⊥`. -/
+theorem hyperbolic_iff (epsInf ωp Ωpar Ωperp ω : ℝ) (he : 0 < epsInf) (hω : ω ≠ 0) :
+    (0 < eps epsInf ωp Ωpar ω ∧ eps epsInf ωp Ωperp ω < 0) ↔
+      (ωp ^ 2 - Ωpar ^ 2 < ω ^ 2 ∧ ω ^ 2 < ωp ^ 2 - Ωperp ^ 2) := by
+  rw [eps_pos_iff _ _ _ _ he hω, eps_neg_iff _ _ _ _ he hω]
+
+theorem band_nonempty_iff (ωp Ωpar Ωperp : ℝ) :
+    (∃ w : ℝ, ωp ^ 2 - Ωpar ^ 2 < w ∧ w < ωp ^ 2 - Ωperp ^ 2) ↔ Ωperp ^ 2 < Ωpar ^ 2 := by
+  constructor
+  · rintro ⟨w, h1, h2⟩; linarith
+  · intro h
+    exact ⟨ωp ^ 2 - (Ωpar ^ 2 + Ωperp ^ 2) / 2, by linarith, by linarith⟩
+
+theorem band_nonempty_ratio_three (ωp Ωpar Ωperp : ℝ) (hr : Ωpar ^ 2 = 3 * Ωperp ^ 2)
+    (h0 : Ωperp ≠ 0) :
+    ∃ w : ℝ, ωp ^ 2 - Ωpar ^ 2 < w ∧ w < ωp ^ 2 - Ωperp ^ 2 := by
+  rw [band_nonempty_iff]
+  have : 0 < Ωperp ^ 2 := by positivity
+  linarith
+
+end External.Adoption.CarrierDriftHyperbolic
+```
+
+## `External/Adoption/ChirpMass.lean` (68 lines)
+
+```lean
+import Mathlib
+
+/-! # Inventory #37: R. Willcox, F. R. N. Schneider, E. Laplace, Ph. Podsiadlowski, K. Maltsev,
+I. Mandel et al., "New gravitational-wave data support a bimodal black-hole mass
+distribution", arXiv 2508.20787 v1 (28 Aug 2025)
+
+Source equation (full v1 text read): chirp mass `𝓜 = M₁^{3/5} M₂^{3/5} (M₁ + M₂)^{−1/5}`;
+empirical result: a peak near `10 M⊙` compared with COMPAS population synthesis.
+
+Results:
+* `chirp_pow_five`: `𝓜⁵ = (M₁M₂)³/(M₁ + M₂)` (Peters–Mathews / Cutler–Flanagan definition,
+  pre-WCT).
+* `equal_mass_chirp_pow_five`: `𝓜(m, m)⁵ = m⁵/2`; `ten_solar_equal_mass`: the equal-mass
+  `10 M⊙` binary has `8.70 < 𝓜 < 8.71`.
+* `mixed_between`: for `0 < a < b`, `𝓜(a,a) < 𝓜(a,b) < 𝓜(b,b)` (fifth powers).
+* The paper predates WCT-SPEC-001 (16 Sep 2025) and the Reyes GWTC log-periodicity paper;
+  the result is empirical and its only formula is the standard chirp mass.
+-/
+
+namespace External.Adoption.ChirpMass
+
+open Real
+
+noncomputable def chirp (a b : ℝ) : ℝ := (a * b) ^ ((3 : ℝ) / 5) * (a + b) ^ (-(1 : ℝ) / 5)
+
+theorem chirp_pow_five (a b : ℝ) (ha : 0 < a) (hb : 0 < b) :
+    chirp a b ^ 5 = (a * b) ^ 3 / (a + b) := by
+  unfold chirp
+  have hp : 0 ≤ a * b := by positivity
+  have hs : 0 ≤ a + b := by positivity
+  have h1 : ((a * b) ^ ((3 : ℝ) / 5)) ^ 5 = (a * b) ^ 3 := by
+    rw [← rpow_natCast, ← rpow_mul hp,
+      show (3 : ℝ) / 5 * ((5 : ℕ) : ℝ) = ((3 : ℕ) : ℝ) by norm_num, rpow_natCast]
+  have h2 : ((a + b) ^ (-(1 : ℝ) / 5)) ^ 5 = (a + b)⁻¹ := by
+    rw [← rpow_natCast, ← rpow_mul hs,
+      show -(1 : ℝ) / 5 * ((5 : ℕ) : ℝ) = -1 by norm_num, rpow_neg_one]
+  rw [mul_pow ((a * b) ^ ((3 : ℝ) / 5)) ((a + b) ^ (-(1 : ℝ) / 5)) 5, h1, h2, div_eq_mul_inv]
+
+noncomputable def chirp5 (a b : ℝ) : ℝ := (a * b) ^ 3 / (a + b)
+
+theorem equal_mass_chirp_pow_five (m : ℝ) : chirp5 m m = m ^ 5 / 2 := by
+  unfold chirp5
+  by_cases hm : m = 0
+  · subst hm; simp
+  · have : m + m ≠ 0 := by
+      intro h; apply hm; linarith
+    first | (field_simp; done) | (field_simp; ring)
+
+theorem ten_solar_equal_mass :
+    (8.70 : ℝ) ^ 5 < chirp5 10 10 ∧ chirp5 10 10 < (8.71 : ℝ) ^ 5 := by
+  unfold chirp5; norm_num
+
+theorem mixed_between (a b : ℝ) (ha : 0 < a) (hab : a < b) :
+    chirp5 a a < chirp5 a b ∧ chirp5 a b < chirp5 b b := by
+  have hb : 0 < b := ha.trans hab
+  have hd : 0 < b - a := sub_pos.2 hab
+  unfold chirp5
+  constructor
+  · rw [div_lt_div_iff₀ (by positivity) (by positivity)]
+    have : 0 < a ^ 4 * (b - a) * (2 * b ^ 2 + 2 * a * b + a ^ 2) :=
+      mul_pos (mul_pos (pow_pos ha 4) hd) (by positivity)
+    nlinarith [this]
+  · rw [div_lt_div_iff₀ (by positivity) (by positivity)]
+    have : 0 < b ^ 4 * (b - a) * (b ^ 2 + 2 * a * b + 2 * a ^ 2) :=
+      mul_pos (mul_pos (pow_pos hb 4) hd) (by positivity)
+    nlinarith [this]
+
+end External.Adoption.ChirpMass
+```
+
+## `External/Adoption/CurvedMagnonProfile.lean` (69 lines)
+
+```lean
+import Mathlib
+
+/-! # Inventory #23: H. Zhao, Q. Zheng, P. Yan, "Curvature-Induced Magnon Frequency Combs",
+Phys. Rev. Lett. (2026), doi 10.1103/v6pf-rgv8; arXiv 2512.14283 (v1 16 Dec, v2 17 Dec 2025)
+
+Source equations (full v1/v2 text read): eq. (3) membrane profile
+`z(r) = 2R` (`r ≤ r₁`), `R(1 + cos(π(r − r₁)/r₂))` (`r₁ < r ≤ r₁ + r₂`), `0` (`r > r₁ + r₂`),
+described as a "smooth transition", with curvatures `κ₁ = z_{r′}`, `κ₂ = z_r` built from
+derivatives of `z`; later the text cites an "abrupt curvature gradient `κ = π²R/r₂²`".
+
+Results (on the cosine piece `zc r = R(1 + cos(c(r − r₁)))`, `c = π/r₂`):
+* `zc_left`, `zc_right`: it matches the plateau `2R` and the exterior `0` (continuity).
+* `zc_deriv`: `zc' = −Rc sin(c(r − r₁))`, which vanishes at both junctions (`C¹`).
+* `zc_second_deriv`: `zc'' = −Rc² cos(c(r − r₁))`, equal to `−Rc²` at `r₁` and `+Rc²` at
+  `r₁ + r₂`, whereas the plateau and exterior have `z'' = 0`. For `R ≠ 0` the profile is
+  `C¹` but not `C²` (`second_derivative_jump`): the jump `±π²R/r₂²` is exactly the paper's
+  "abrupt curvature gradient". Curvature-derived potentials therefore contain jump
+  discontinuities, consistent with the paper's own later remark but not with "smooth".
+* Prior art: curvilinear magnetism (Gaididei, Kravchuk, Sheka, PRL 112, 257203 (2014));
+  geometric potentials (da Costa, PRA 23, 1982 (1981)). No WCT functional is used.
+-/
+
+namespace External.Adoption.CurvedMagnonProfile
+
+open Real
+
+noncomputable def zc (R c r1 r : ℝ) : ℝ := R * (1 + cos (c * (r - r1)))
+
+theorem zc_left (R c r1 : ℝ) : zc R c r1 r1 = 2 * R := by
+  unfold zc; rw [sub_self, mul_zero, cos_zero]; ring
+
+theorem zc_right (R r1 r2 : ℝ) (h : r2 ≠ 0) : zc R (π / r2) r1 (r1 + r2) = 0 := by
+  unfold zc
+  have : π / r2 * (r1 + r2 - r1) = π := by rw [add_sub_cancel_left, div_mul_cancel₀ _ h]
+  rw [this, cos_pi]; ring
+
+theorem hasDerivAt_zc (R c r1 r : ℝ) :
+    HasDerivAt (zc R c r1) (-(R * c) * sin (c * (r - r1))) r := by
+  have h := (((hasDerivAt_id r).sub_const r1).const_mul c).cos.const_add 1 |>.const_mul R
+  convert h using 1 <;> first | rfl | (simp only [id, mul_one]; ring)
+
+theorem zc_deriv (R c r1 : ℝ) :
+    deriv (zc R c r1) = fun r => -(R * c) * sin (c * (r - r1)) :=
+  funext fun r => (hasDerivAt_zc R c r1 r).deriv
+
+theorem zc_second_deriv (R c r1 r : ℝ) :
+    deriv (deriv (zc R c r1)) r = -(R * c ^ 2) * cos (c * (r - r1)) := by
+  rw [zc_deriv]
+  have h := ((((hasDerivAt_id r).sub_const r1).const_mul c).sin).const_mul (-(R * c))
+  convert h.deriv using 1 <;> first | rfl | (simp only [id, mul_one]; ring)
+
+theorem first_derivative_matches (R r1 r2 : ℝ) (h : r2 ≠ 0) :
+    deriv (zc R (π / r2) r1) r1 = 0 ∧ deriv (zc R (π / r2) r1) (r1 + r2) = 0 := by
+  rw [zc_deriv]
+  have : π / r2 * (r1 + r2 - r1) = π := by rw [add_sub_cancel_left, div_mul_cancel₀ _ h]
+  refine ⟨by simp, ?_⟩
+  simp only [this, sin_pi, mul_zero]
+
+theorem second_derivative_jump (R r1 r2 : ℝ) (h : r2 ≠ 0) (hR : R ≠ 0) :
+    deriv (deriv (zc R (π / r2) r1)) r1 = -(R * (π / r2) ^ 2) ∧
+    deriv (deriv (zc R (π / r2) r1)) (r1 + r2) = R * (π / r2) ^ 2 ∧
+    R * (π / r2) ^ 2 ≠ 0 := by
+  have hpi : π / r2 * (r1 + r2 - r1) = π := by rw [add_sub_cancel_left, div_mul_cancel₀ _ h]
+  refine ⟨?_, ?_, ?_⟩
+  · rw [zc_second_deriv]; simp
+  · rw [zc_second_deriv, hpi, cos_pi]; ring
+  · exact mul_ne_zero hR (pow_ne_zero 2 (div_ne_zero pi_ne_zero h))
+
+end External.Adoption.CurvedMagnonProfile
+```
+
+## `External/Adoption/DissipativeBondSelection.lean` (125 lines)
+
+```lean
+import Mathlib
+
+/-! # Inventory #49: Tao, Wang, Li, Hou, Jiang, Pan, "Dissipation-tunable extended and
+localized steady states in a non-disordered lattice", arXiv 2608.19694 v1 (20 Aug 2026)
+
+Source equations (full v1 text read):
+* eq. (2) hopping `t_j = t` (`j ≠ κN`), `t_{κN} = ((κ+1)/κ)^β t`; eq. (3)
+  `E ψ_j = t_j ψ_{j+1} + t_{j−1} ψ_{j−1}`; surface BIC `ψ_j = A_j sin(j k_σ)`,
+  `k_σ = πσ/N`, `A_j = 𝒩 κ^{−β}` on block `κ`, with `E_σ = −2t cos k_σ`;
+* eq. (8) jump operator `O_j = (c†_j + e^{iα} c†_{j+l})(c_j − e^{iα} c_{j+l})`.
+
+Results:
+* `bic_block_matching`: the block amplitudes `κ^{−β}` satisfy eq. (3) at every modulated
+  site. The BIC construction is correct.
+* `bulk_eigenvalue` and `printed_energy_sign_counterexample`: `sin(jk)` has eigenvalue
+  `+2t cos k` for eq. (3); the printed `E_σ = −2t cos k_σ` pairs the amplitude with the wrong
+  sign. The energy *set* is unaffected (`k ↦ π − k`).
+* `alpha0_antisymmetric_not_annihilated`, `alpha0_symmetric_annihilated`: the source states
+  that for `α = 0` "the annihilation factor `(c_j − c_{j+l})` vanishes on the antisymmetric
+  mode". It vanishes on the symmetric mode, which is why the symmetric mode is dark.
+* `target_dark_iff`: the creation profile `(1, e^{iα})` is dark iff `α ∈ πℤ`. For other
+  `α` the single-bond dark state is `(e^{iα}, 1)` (`dark_state`), with relative phase `−α`.
+  So "the phase α selects the target coherence pattern" holds only for `α ∈ {0, π}`,
+  the values the paper computes.
+-/
+
+namespace External.Adoption.DissipativeBondSelection
+
+open Complex
+
+/-- Annihilation factor `c_j − e^{iα} c_{j+l}` on a single-particle pair `(ψ_j, ψ_{j+l})`. -/
+noncomputable def ann (α : ℝ) (ψ : ℂ × ℂ) : ℂ := ψ.1 - exp (α * I) * ψ.2
+
+/-- Creation profile `c†_j + e^{iα} c†_{j+l}`. -/
+noncomputable def target (α : ℝ) : ℂ × ℂ := (1, exp (α * I))
+
+/-- Single-particle action of the jump operator (8). -/
+noncomputable def jump (α : ℝ) (ψ : ℂ × ℂ) : ℂ × ℂ := (ann α ψ * 1, ann α ψ * exp (α * I))
+
+theorem jump_eq_zero_iff (α : ℝ) (ψ : ℂ × ℂ) : jump α ψ = 0 ↔ ann α ψ = 0 := by
+  constructor
+  · intro h
+    have := congrArg Prod.fst h
+    simpa [jump] using this
+  · intro h
+    simp [jump, h]
+
+theorem alpha0_antisymmetric_not_annihilated : ann 0 (1, -1) = 2 := by
+  norm_num [ann]
+
+theorem alpha0_symmetric_annihilated : ann 0 (1, 1) = 0 := by
+  simp [ann]
+
+theorem dark_state (α : ℝ) : ann α (exp (α * I), 1) = 0 := by
+  simp [ann]
+
+theorem target_ann (α : ℝ) : ann α (target α) = 1 - exp (α * I) ^ 2 := by
+  show (1 : ℂ) - exp (α * I) * exp (α * I) = _
+  ring
+
+theorem sq_exp_eq_one_iff (α : ℝ) : exp (α * I) ^ 2 = 1 ↔ ∃ n : ℤ, α = n * Real.pi := by
+  rw [← Complex.exp_nat_mul, Complex.exp_eq_one_iff]
+  constructor
+  · rintro ⟨n, hn⟩
+    refine ⟨n, ?_⟩
+    push_cast at hn
+    have h2 : ((α : ℂ) - n * Real.pi) * (2 * I) = 0 := by linear_combination hn
+    rcases mul_eq_zero.mp h2 with h | h
+    · have h3 : (α : ℂ) = ((n * Real.pi : ℝ) : ℂ) := by
+        push_cast; exact sub_eq_zero.mp h
+      exact_mod_cast h3
+    · simp at h
+  · rintro ⟨n, rfl⟩
+    exact ⟨n, by push_cast; ring⟩
+
+theorem target_dark_iff (α : ℝ) : ann α (target α) = 0 ↔ ∃ n : ℤ, α = n * Real.pi := by
+  rw [target_ann, ← sq_exp_eq_one_iff]
+  constructor
+  · intro h; linear_combination -h
+  · intro h; linear_combination -h
+
+/-- Generic phases: the creation profile is not dark (e.g. `α = π/2`). -/
+theorem target_not_dark_half_pi : ann (Real.pi / 2) (target (Real.pi / 2)) ≠ 0 := by
+  intro h
+  obtain ⟨n, hn⟩ := (target_dark_iff _).mp h
+  have h1 : ((2 * n - 1 : ℤ) : ℝ) * Real.pi = 0 := by push_cast; linarith
+  rcases mul_eq_zero.mp h1 with h2 | h2
+  · have h3 : (2 * n - 1 : ℤ) = 0 := by exact_mod_cast h2
+    omega
+  · exact Real.pi_ne_zero h2
+
+/-- Eq. (3) in the uniform region: `sin(jk)` has eigenvalue `2t cos k`. -/
+theorem bulk_eigenvalue (t k x : ℝ) :
+    t * Real.sin (x + k) + t * Real.sin (x - k) = 2 * t * Real.cos k * Real.sin x := by
+  rw [Real.sin_add, Real.sin_sub]; ring
+
+/-- The printed energy `−2t cos k` does not satisfy eq. (3) for `ψ_j = sin(jk)`
+(`t = 1`, `k = π/2`, `j = 1`: the printed value is `0`, eq. (3) gives `t sin π + t sin 0 = 0`
+— so use `k = π/3`: `E ψ₁ = −sin(π/3)` but the right side is `sin(2π/3) + sin 0`). -/
+theorem printed_energy_sign_counterexample :
+    (-2 * 1 * Real.cos (Real.pi / 3)) * Real.sin (Real.pi / 3)
+      ≠ 1 * Real.sin (Real.pi / 3 + Real.pi / 3) + 1 * Real.sin (Real.pi / 3 - Real.pi / 3) := by
+  rw [bulk_eigenvalue 1 (Real.pi / 3) (Real.pi / 3)]
+  have hs : 0 < Real.sin (Real.pi / 3) := by
+    apply Real.sin_pos_of_pos_of_lt_pi <;> linarith [Real.pi_pos]
+  rw [Real.cos_pi_div_three]
+  intro h; nlinarith
+
+/-- Block matching at a modulated site `j = κN`: with `ψ_{κN} = 0` (`sin x = 0`), eq. (3)
+reads `t_{κN} ψ_{κN+1} + t ψ_{κN−1} = 0`, and the amplitudes `κ^{−β}` satisfy it. -/
+theorem bic_block_matching (t β κ k x : ℝ) (hκ : 0 < κ) (hx : Real.sin x = 0) :
+    ((κ + 1) / κ) ^ β * t * ((κ + 1) ^ (-β) * Real.sin (x + k))
+      + t * (κ ^ (-β) * Real.sin (x - k)) = 0 := by
+  have hκ1 : 0 < κ + 1 := by linarith
+  have key : ((κ + 1) / κ) ^ β * (κ + 1) ^ (-β) = κ ^ (-β) := by
+    rw [Real.div_rpow hκ1.le hκ.le, Real.rpow_neg hκ1.le, Real.rpow_neg hκ.le]
+    have h1 : (κ + 1) ^ β ≠ 0 := (Real.rpow_pos_of_pos hκ1 β).ne'
+    have h2 : κ ^ β ≠ 0 := (Real.rpow_pos_of_pos hκ β).ne'
+    first | (field_simp; done) | (field_simp; ring)
+  rw [Real.sin_add, Real.sin_sub, hx]
+  have e : ((κ + 1) / κ) ^ β * t * ((κ + 1) ^ (-β) * (0 * Real.cos k + Real.cos x * Real.sin k))
+      = t * (((κ + 1) / κ) ^ β * (κ + 1) ^ (-β)) * (Real.cos x * Real.sin k) := by ring
+  rw [e, key]; ring
+
+end External.Adoption.DissipativeBondSelection
+```
+
+## `External/Adoption/GrossPitaevskiiBranch.lean` (88 lines)
+
+```lean
+import Mathlib
+
+/-! # Inventory #220 (inventory label: DIRECT ADOPTION): M. Kowalczyk, J. Mederski,
+I. Miranda, "Global well-posedness and orbital stability of the Gross–Pitaevskii branch in a
+coupled defocusing Schrödinger system", arXiv 2610.24261 v1 (16 Oct 2026)
+
+Source equations (full v1 text read): (1.1)
+`iψₜ = ψₓₓ + ψ(1 − |ψ|² − α|ϕ|²)`, `iϕₜ = ϕₓₓ + ϕ(1 − α|ψ|² − β|ϕ|²)`; the branch
+`(U_c(x − ct), 0)`, `U_c = γ_c tanh(γ_c x/√2) − ic/√2`, `γ_c = √(1 − c²/2)`, `|c| < √2`;
+(1.4) energy `H`, (1.5) bright mass.
+
+Results:
+* `hasDerivAt_T`, `deriv2_T`: `T = tanh(κ·)` satisfies `T′ = κ(1 − T²)`,
+  `T″ = −2κ²T(1 − T²)` (real derivatives, from `sinh`/`cosh`).
+* `gp_branch_real`, `gp_branch_imag`: with `ϕ = 0`, `U = R − ic/√2`, `R = γT`, `κ = γ/√2`,
+  `γ² = 1 − c²/2`, the travelling-wave equation `−icU′ = U″ + U(1 − |U|²)` holds: its real
+  part `R″ + R(1 − R² − c²/2) = 0` and imaginary part `−cR′ = −(c/√2)(1 − R² − c²/2)`
+  (`|U|² = R² + c²/2`). So the stated branch solves (1.1): source-verified.
+* `branch_parameters_exist`: the parameters exist for every `c² < 2`.
+* Prior art: the GP dark/grey soliton (Tsuzuki 1971); orbital stability of the black
+  soliton (Béthuel–Gravejat–Saut–Smets 2008, Lin 2002, cited by the paper as [1], [9]).
+  The system is second order; no WCT fourth-order or locking operator occurs.
+-/
+
+namespace External.Adoption.GrossPitaevskiiBranch
+
+open Real
+
+noncomputable def T (κ s : ℝ) : ℝ := sinh (κ * s) / cosh (κ * s)
+
+theorem hasDerivAt_T (κ x : ℝ) : HasDerivAt (T κ) (κ * (1 - T κ x * T κ x)) x := by
+  have h1 := ((hasDerivAt_id x).const_mul κ).sinh
+  have h2 := ((hasDerivAt_id x).const_mul κ).cosh
+  have hc : cosh (κ * id x) ≠ 0 := (cosh_pos _).ne'
+  have hc' : cosh (κ * x) ≠ 0 := (cosh_pos _).ne'
+  have h := h1.div h2 hc
+  unfold T
+  convert h using 1
+  simp only [id, mul_one]
+  field_simp
+  ring
+
+theorem deriv_T (κ : ℝ) : deriv (T κ) = fun s => κ * (1 - T κ s * T κ s) :=
+  funext fun s => (hasDerivAt_T κ s).deriv
+
+theorem hasDerivAt_T' (κ x : ℝ) :
+    HasDerivAt (fun s => κ * (1 - T κ s * T κ s))
+      (-(2 * κ ^ 2) * T κ x * (1 - T κ x * T κ x)) x := by
+  have h := (((hasDerivAt_T κ x).mul (hasDerivAt_T κ x)).const_sub 1).const_mul κ
+  convert h using 1
+  ring
+
+theorem deriv2_T (κ x : ℝ) :
+    deriv (deriv (T κ)) x = -(2 * κ ^ 2) * T κ x * (1 - T κ x * T κ x) := by
+  rw [deriv_T]; exact (hasDerivAt_T' κ x).deriv
+
+theorem deriv_R (γ κ : ℝ) :
+    deriv (fun s => γ * T κ s) = fun s => γ * (κ * (1 - T κ s * T κ s)) :=
+  funext fun s => ((hasDerivAt_T κ s).const_mul γ).deriv
+
+theorem two_kappa_sq (γ κ : ℝ) (hκ : κ * √2 = γ) : 2 * κ ^ 2 = γ ^ 2 := by
+  rw [← hκ, mul_pow, Real.sq_sqrt (by norm_num)]; ring
+
+/-- Real part of the travelling-wave equation on the GP branch. -/
+theorem gp_branch_real (c γ κ x : ℝ) (hγ : γ ^ 2 = 1 - c ^ 2 / 2) (hκ : κ * √2 = γ) :
+    deriv (deriv (fun s => γ * T κ s)) x
+      + γ * T κ x * (1 - ((γ * T κ x) ^ 2 + c ^ 2 / 2)) = 0 := by
+  have hA := two_kappa_sq γ κ hκ
+  rw [deriv_R, ((hasDerivAt_T' κ x).const_mul γ).deriv]
+  linear_combination (-(γ * T κ x * (1 - T κ x * T κ x))) * hA + (-(γ * T κ x)) * hγ
+
+/-- Imaginary part of the travelling-wave equation on the GP branch. -/
+theorem gp_branch_imag (c γ κ x : ℝ) (hγ : γ ^ 2 = 1 - c ^ 2 / 2) (hκ : κ * √2 = γ) :
+    -c * deriv (fun s => γ * T κ s) x
+      = -(c / √2) * (1 - ((γ * T κ x) ^ 2 + c ^ 2 / 2)) := by
+  have hs : (√2 : ℝ) ≠ 0 := by positivity
+  have hk : κ = γ / √2 := (eq_div_iff hs).2 hκ
+  rw [deriv_R, hk]
+  linear_combination (-(c / √2)) * hγ
+
+theorem branch_parameters_exist (c : ℝ) (hc : c ^ 2 < 2) :
+    ∃ γ κ : ℝ, 0 < γ ∧ γ ^ 2 = 1 - c ^ 2 / 2 ∧ κ * √2 = γ := by
+  have h0 : 0 < 1 - c ^ 2 / 2 := by linarith
+  refine ⟨√(1 - c ^ 2 / 2), √(1 - c ^ 2 / 2) / √2, Real.sqrt_pos.2 h0,
+    Real.sq_sqrt h0.le, ?_⟩
+  exact div_mul_cancel₀ _ (by positivity)
+
+end External.Adoption.GrossPitaevskiiBranch
+```
+
+## `External/Adoption/LightBulletAberration.lean` (75 lines)
+
+```lean
+import Mathlib
+
+/-! # Inventory #109 (inventory label: DIRECT ADOPTION): Y. Fleck, T. G. Seidel,
+J. Yelo-Sarrión, J. Javaloyes, S. V. Gurevich, "Aberration stabilized light bullets in normal
+dispersion injected Kerr resonators", arXiv 2611.03459 v1 (2 Nov 2026)
+
+Source equation (full v1 text read): eq. (1), generalized Lugiato–Lefever equation
+`∂ₜE = Y − (1 + iθ)E + iE|E|² + i d₂∂²_z E + d₃∂³_z E + iBΔ⊥E + iSΔ⊥²E`, with the stated
+transverse phase rate `−i(Bk² − Sk⁴)` and the claim that for `S < 0` the aberration term
+supplies confinement even when `B < 0`; the "analytical CW solution".
+
+Results:
+* `transverse_symbol`: the transverse operator acts on `e^{ik·x}` as `−i(Bk² − Sk⁴)`.
+* `transverse_flow_unitary`: that linear transverse flow preserves the modulus of every mode.
+  Contrast `pff_band_mode_grows`: a mode inside the PFF band (`σ(k) > 0`, real) grows.
+  `no_transverse_band_growth`: the biharmonic term of eq. (1) is dispersive (imaginary)
+  and cannot produce the PFF finite-`k` Lyapunov band-pass; the shared object is the
+  operator `Δ²` only, with a different (imaginary) coefficient.
+* `aberration_phase_positive`: for `S < 0` and `k² > B/S` (`k ≠ 0`) the phase rate is
+  positive even if `B < 0` (the paper's confinement statement, at the level of the symbol).
+* `cw_intensity`: homogeneous stationary states satisfy `|Y|² = I(1 + (θ − I)²)`,
+  `I = |E|²`: the Lugiato–Lefever (1987) CW relation.
+* Prior art for `Δ²`/fourth-order diffraction and dispersion: Karpman (1996),
+  Fibich–Ilan–Papanicolaou (2002); pure-quartic solitons (2016); the aberration model is
+  the authors' own earlier ref. [44].
+-/
+
+namespace External.Adoption.LightBulletAberration
+
+open Complex
+
+theorem transverse_symbol (B S k : ℝ) :
+    I * B * (-(k : ℂ) ^ 2) + I * S * ((k : ℂ) ^ 2) ^ 2
+      = -I * ((B * k ^ 2 - S * k ^ 4 : ℝ) : ℂ) := by
+  push_cast; ring
+
+theorem transverse_flow_unitary (B S k t : ℝ) :
+    ‖exp (-I * ((B * k ^ 2 - S * k ^ 4 : ℝ) : ℂ) * t)‖ = 1 := by
+  have : -I * ((B * k ^ 2 - S * k ^ 4 : ℝ) : ℂ) * t
+      = ((-(B * k ^ 2 - S * k ^ 4) * t : ℝ) : ℂ) * I := by push_cast; ring
+  rw [this, Complex.norm_exp_ofReal_mul_I]
+
+theorem pff_band_mode_grows (σ t : ℝ) (hσ : 0 < σ) (ht : 0 < t) : 1 < Real.exp (σ * t) :=
+  by
+  have hp := mul_pos hσ ht
+  have := Real.add_one_lt_exp hp.ne'
+  linarith
+
+theorem no_transverse_band_growth (B S : ℝ) :
+    ¬ ∃ k t : ℝ, 1 < ‖exp (-I * ((B * k ^ 2 - S * k ^ 4 : ℝ) : ℂ) * t)‖ := by
+  rintro ⟨k, t, h⟩
+  rw [transverse_flow_unitary] at h
+  exact lt_irrefl _ h
+
+theorem aberration_phase_positive (B S k : ℝ) (hS : S < 0) (hk0 : k ≠ 0) (hk : B / S < k ^ 2) :
+    0 < B * k ^ 2 - S * k ^ 4 := by
+  have h1 : k ^ 2 * S < B := (div_lt_iff_of_neg hS).1 hk
+  have h2 : 0 < k ^ 2 := by positivity
+  have : B * k ^ 2 - S * k ^ 4 = k ^ 2 * (B - S * k ^ 2) := by ring
+  rw [this]
+  exact mul_pos h2 (by nlinarith)
+
+theorem cw_intensity (Y E : ℂ) (θ : ℝ)
+    (h : Y - (1 + I * θ) * E + I * E * (normSq E : ℂ) = 0) :
+    normSq Y = normSq E * (1 + (θ - normSq E) ^ 2) := by
+  have hY : Y = (1 + I * ((θ - normSq E : ℝ) : ℂ)) * E := by
+    push_cast; linear_combination h
+  have hn : normSq (1 + I * ((θ - normSq E : ℝ) : ℂ)) = 1 + (θ - normSq E) ^ 2 := by
+    rw [normSq_apply]
+    simp only [add_re, add_im, one_re, one_im, mul_re, mul_im, I_re, I_im, ofReal_re,
+      ofReal_im]
+    ring
+  rw [hY, normSq_mul, hn]; ring
+
+end External.Adoption.LightBulletAberration
+```
+
+## `External/Adoption/MergerCoagulation.lean` (64 lines)
+
+```lean
+import Mathlib
+
+/-! # Inventory #35: L. Blum, S. Profumo, R. Schantz, Q. H. Tran, "Self-Similar Mass Spectra of
+Hierarchical Black Hole Mergers", arXiv 2609.21033 v1 (17 Sep 2026)
+
+Source equations (full v1 text read): (2.4) `K(m,m′,t) = (m + m′)^{−α}(mm′)^{−β}t^{−δ}`;
+(2.5) `λ ≡ −(α + 2β)`; (2.6) `M_final = L(m₁ + m₂)`; (2.8)
+`dM₁/dt = −(1 − L)/2 ∫∫ (m₁ + m₂) K c c`; `z = (1 − δ)/(1 + α + 2β)`.
+
+Results:
+* `kernel_homogeneous`: `K(am, am′, t) = a^{−(α+2β)} K(m, m′, t)` for `a, m, m′ > 0`: (2.5).
+* `z_formula`: `(1 − δ)/(1 − λ) = (1 − δ)/(1 + α + 2β)`.
+* `loss_symmetrization`, `mass_loss_identity`: discrete analogue of (2.8) for a symmetric
+  kernel: the merger budget `½ΣΣ K cᵢcⱼ(L(mᵢ + mⱼ) − (mᵢ + mⱼ))` equals
+  `−(1 − L)/2 ΣΣ (mᵢ + mⱼ)K cᵢcⱼ`, so mass is conserved iff `L = 1` (given positive flux).
+* Prior art: Smoluchowski (1916); homogeneous-kernel scaling theory. No WCT functional.
+-/
+
+namespace External.Adoption.MergerCoagulation
+
+open Real Finset
+
+noncomputable def K (α β δ m m' t : ℝ) : ℝ := (m + m') ^ (-α) * (m * m') ^ (-β) * t ^ (-δ)
+
+theorem kernel_homogeneous (α β δ a m m' t : ℝ) (ha : 0 < a) (hm : 0 < m) (hm' : 0 < m') :
+    K α β δ (a * m) (a * m') t = a ^ (-(α + 2 * β)) * K α β δ m m' t := by
+  unfold K
+  have e1 : a * m + a * m' = a * (m + m') := by ring
+  have e2 : a * m * (a * m') = (a * a) * (m * m') := by ring
+  rw [e1, e2, mul_rpow ha.le (add_pos hm hm').le, mul_rpow (mul_self_nonneg a) (mul_pos hm hm').le,
+    mul_rpow ha.le ha.le]
+  have e3 : a ^ (-(α + 2 * β)) = a ^ (-α) * a ^ (-β) * a ^ (-β) := by
+    rw [← rpow_add ha, ← rpow_add ha]; congr 1; ring
+  rw [e3]; ring
+
+theorem z_formula (α β δ : ℝ) :
+    (1 - δ) / (1 - (-(α + 2 * β))) = (1 - δ) / (1 + α + 2 * β) := by
+  congr 1; ring
+
+theorem loss_symmetrization {n : ℕ} (Kij : Fin n → Fin n → ℝ) (hK : ∀ i j, Kij i j = Kij j i)
+    (m c : Fin n → ℝ) :
+    ∑ i, ∑ j, m i * Kij i j * c i * c j
+      = (1 / 2) * ∑ i, ∑ j, (m i + m j) * Kij i j * c i * c j := by
+  have h : ∑ i, ∑ j, m j * Kij i j * c i * c j = ∑ i, ∑ j, m i * Kij i j * c i * c j := by
+    rw [Finset.sum_comm]
+    refine Finset.sum_congr rfl fun i _ => Finset.sum_congr rfl fun j _ => ?_
+    rw [hK j i]; ring
+  have e : ∑ i, ∑ j, (m i + m j) * Kij i j * c i * c j
+      = ∑ i, ∑ j, m i * Kij i j * c i * c j + ∑ i, ∑ j, m j * Kij i j * c i * c j := by
+    rw [← Finset.sum_add_distrib]
+    refine Finset.sum_congr rfl fun i _ => ?_
+    rw [← Finset.sum_add_distrib]
+    exact Finset.sum_congr rfl fun j _ => by ring
+  rw [e, h]; ring
+
+theorem mass_loss_identity {n : ℕ} (Kij : Fin n → Fin n → ℝ) (m c : Fin n → ℝ) (L : ℝ) :
+    ∑ i, ∑ j, (1 / 2) * Kij i j * c i * c j * (L * (m i + m j) - (m i + m j))
+      = -((1 - L) / 2) * ∑ i, ∑ j, (m i + m j) * Kij i j * c i * c j := by
+  rw [Finset.mul_sum]
+  refine Finset.sum_congr rfl fun i _ => ?_
+  rw [Finset.mul_sum]
+  exact Finset.sum_congr rfl fun j _ => by ring
+
+end External.Adoption.MergerCoagulation
+```
+
+## `External/Adoption/ParametricLimitCycle.lean` (115 lines)
+
+```lean
+import Mathlib
+
+/-! # Inventory #68: S. Chen, A. A. Clerk, "Quantum limit cycles with continuous symmetries
+from coherent parametric driving: exact solutions and many-body extensions",
+Phys. Rev. Research (2026), doi 10.1103/xb4r-9wxk; arXiv 2604.25864 v1 (28 Apr 2026), v2
+(16 Oct 2026)
+
+Source equations (full v1/v2 text read): eq. (6) mean field
+`∂ₜaᵢ = −2iun aᵢ + 2iD aᵢ* − (κ/2) aᵢ + h Σⱼ Jᵢⱼ aⱼ`, `n = |a₁|² + |a₂|²`, `J = −iσ_y`;
+eq. (9) ring `x₁² + x₂² = (D/u)√(1 − κ²/16D²) ≡ n_ss`; eq. (11) `ϕ(t) = ht`.
+
+Results:
+* `mode_field_re`, `mode_field_im`: eq. (6) at `h = 0` in real quadratures `a = p + iq`.
+* `nontrivial_fixed_point_iff`: a mode amplitude `(p, q) ≠ 0` is stationary only if
+  `u²n² = D² − κ²/16`; `nss_on_ring` shows eq. (9) satisfies it. Eq. (9) is correct.
+* `real_rotation_equivariant`: the `h = 0` field commutes with real rotations of the two
+  modes (the weak O(2) symmetry), so the `h`-term rotates the ring of fixed points:
+  the limit cycle of eq. (11).
+* Comparison with WCT: the PFF rail admits only `ω = 0` plane waves
+  (`WCT.Formalized.PhaseFluxField.pff_plane_wave_frequency_zero`); the limit cycle here
+  needs the non-gradient `h`- and `κ`-terms.
+-/
+
+namespace External.Adoption.ParametricLimitCycle
+
+/-- Real part of eq. (6), `h = 0`, for one mode `a = p + iq`. -/
+noncomputable def fieldRe (u D κ n p q : ℝ) : ℝ := (2 * u * n + 2 * D) * q - κ / 2 * p
+
+/-- Imaginary part of eq. (6), `h = 0`. -/
+noncomputable def fieldIm (u D κ n p q : ℝ) : ℝ := (2 * D - 2 * u * n) * p - κ / 2 * q
+
+theorem mode_field (u D κ n p q : ℝ) :
+    (-2 * Complex.I * u * n * (p + q * Complex.I) + 2 * Complex.I * D * (p - q * Complex.I)
+      - κ / 2 * (p + q * Complex.I))
+      = (fieldRe u D κ n p q : ℂ) + (fieldIm u D κ n p q : ℂ) * Complex.I := by
+  apply Complex.ext <;> simp [fieldRe, fieldIm] <;> ring
+
+/-- A nonzero stationary amplitude requires `u²n² = D² − κ²/16`. -/
+theorem nontrivial_fixed_point_iff (u D κ n p q : ℝ) (hpq : (p, q) ≠ (0, 0))
+    (h1 : fieldRe u D κ n p q = 0) (h2 : fieldIm u D κ n p q = 0) :
+    u ^ 2 * n ^ 2 = D ^ 2 - κ ^ 2 / 16 := by
+  unfold fieldRe at h1; unfold fieldIm at h2
+  by_contra hne
+  have hdet : κ ^ 2 / 4 - (2 * u * n + 2 * D) * (2 * D - 2 * u * n) ≠ 0 := by
+    intro h; apply hne; linear_combination h / 4
+  apply hpq
+  have hp : p = 0 := by
+    have : (κ ^ 2 / 4 - (2 * u * n + 2 * D) * (2 * D - 2 * u * n)) * p = 0 := by
+      linear_combination (-(2 * u * n + 2 * D)) * h2 - (κ / 2) * h1
+    rcases mul_eq_zero.mp this with h | h
+    · exact absurd h hdet
+    · exact h
+  have hq : q = 0 := by
+    have : (κ ^ 2 / 4 - (2 * u * n + 2 * D) * (2 * D - 2 * u * n)) * q = 0 := by
+      linear_combination (-(κ / 2)) * h2 - (2 * D - 2 * u * n) * h1
+    rcases mul_eq_zero.mp this with h | h
+    · exact absurd h hdet
+    · exact h
+  simp [hp, hq]
+
+/-- Eq. (9) solves the fixed-point condition. -/
+theorem nss_on_ring (u D κ : ℝ) (hu : u ≠ 0) (hD : D ≠ 0) (hκ : κ ^ 2 ≤ 16 * D ^ 2) :
+    u ^ 2 * (D / u * Real.sqrt (1 - κ ^ 2 / (16 * D ^ 2))) ^ 2 = D ^ 2 - κ ^ 2 / 16 := by
+  have h0 : 0 ≤ 1 - κ ^ 2 / (16 * D ^ 2) := by
+    rw [sub_nonneg, div_le_one (by positivity)]; exact hκ
+  rw [mul_pow, Real.sq_sqrt h0, div_pow]
+  field_simp
+  ring
+
+/-- `h = 0` field on two modes, written for real-linear mode mixing. -/
+noncomputable def field (u D κ : ℝ) (a : Fin 2 → ℂ) (i : Fin 2) : ℂ :=
+  -2 * Complex.I * u * (Complex.normSq (a 0) + Complex.normSq (a 1)) * a i
+    + 2 * Complex.I * D * (starRingEnd ℂ) (a i) - κ / 2 * a i
+
+/-- Real rotation by angle `φ` in mode space. -/
+noncomputable def rot (φ : ℝ) (a : Fin 2 → ℂ) : Fin 2 → ℂ :=
+  ![Real.cos φ * a 0 - Real.sin φ * a 1, Real.sin φ * a 0 + Real.cos φ * a 1]
+
+theorem normSq_rot (φ : ℝ) (a : Fin 2 → ℂ) :
+    Complex.normSq (rot φ a 0) + Complex.normSq (rot φ a 1)
+      = Complex.normSq (a 0) + Complex.normSq (a 1) := by
+  simp [rot, Complex.normSq_apply, Complex.cos_ofReal_re, Complex.sin_ofReal_re,
+    Complex.cos_ofReal_im, Complex.sin_ofReal_im]
+  have := Real.sin_sq_add_cos_sq φ
+  linear_combination ((a 0).re ^ 2 + (a 0).im ^ 2 + (a 1).re ^ 2 + (a 1).im ^ 2) * this
+
+theorem normSq_rot_complex (φ : ℝ) (a : Fin 2 → ℂ) :
+    ((Complex.normSq (rot φ a 0) : ℂ) + (Complex.normSq (rot φ a 1) : ℂ))
+      = (Complex.normSq (a 0) : ℂ) + (Complex.normSq (a 1) : ℂ) := by
+  exact_mod_cast normSq_rot φ a
+
+theorem rot_equivariant_zero (u D κ φ : ℝ) (a : Fin 2 → ℂ) :
+    field u D κ (rot φ a) 0 = rot φ (field u D κ a) 0 := by
+  unfold field
+  rw [normSq_rot_complex]
+  simp only [rot, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.head_cons, map_sub,
+    map_add, map_mul, Complex.conj_ofReal]
+  ring
+
+theorem rot_equivariant_one (u D κ φ : ℝ) (a : Fin 2 → ℂ) :
+    field u D κ (rot φ a) 1 = rot φ (field u D κ a) 1 := by
+  unfold field
+  rw [normSq_rot_complex]
+  simp only [rot, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.head_cons, map_sub,
+    map_add, map_mul, Complex.conj_ofReal]
+  ring
+
+/-- Weak O(2) symmetry of eq. (6) at `h = 0`: the field commutes with real rotations. -/
+theorem real_rotation_equivariant (u D κ φ : ℝ) (a : Fin 2 → ℂ) (i : Fin 2) :
+    field u D κ (rot φ a) i = rot φ (field u D κ a) i := by
+  fin_cases i
+  · exact rot_equivariant_zero u D κ φ a
+  · exact rot_equivariant_one u D κ φ a
+
+end External.Adoption.ParametricLimitCycle
+```
+
+## `External/Adoption/PhaseRigidity.lean` (52 lines)
+
+```lean
+import Mathlib
+
+/-! # Inventory #56: R. Castagna, "Local Sources of Phase Curvature and Rigidity in Finite
+Quantum Matter", arXiv 2512.21940 v1 (26 Dec 2025)
+
+Source equations (full v1 text read): eq. (4) `ΔE ≃ ½ Σ δ_i K_ij δ_j`; eq. (5)
+`K_ij = K δ_ij − α²t₀² χ_ij`; eq. (7) `R ≡ K_jj = K − α²t₀² χ_loc`; eq. (8)
+`χ_loc ≃ −[E₀(+ϵ) + E₀(−ϵ) − 2E₀(0)]/(t₀ϵ)²`; Fig. 1 caption `χ_loc ≡ −∂²_δ E₀|_{δ=0}`
+with `t_j = t₀(1+δ)`.
+
+Results:
+* `second_difference_exact`: the finite difference (8) returns `−2c/t₀²` for a quadratic
+  `E₀(ϵ) = e + bϵ + cϵ²`, i.e. `−∂²E₀/∂t_j²`. Fig. 1's `−∂²_δE₀` equals `t₀² χ_loc`, so the
+  caption and eq. (8) differ by the factor `t₀²`; in units `t₀ = 1` they agree.
+* `diagonal_rigidity_not_stability`: the paper reads `R → 0` as the onset of
+  nonuniform distortion. A positive diagonal stiffness `R = K_jj > 0` does not make the
+  quadratic form (4) positive. The instability criterion is the lowest eigenvalue of `K`,
+  which is `≤ R` (`min_le_diagonal`).
+-/
+
+namespace External.Adoption.PhaseRigidity
+
+open BigOperators
+
+theorem second_difference_exact (e b c t0 eps : ℝ) (he : eps ≠ 0) :
+    -(((e + b * eps + c * eps ^ 2) + (e + b * (-eps) + c * (-eps) ^ 2) - 2 * e) / (t0 * eps) ^ 2)
+      = -2 * c / t0 ^ 2 := by
+  by_cases ht : t0 = 0
+  · subst ht; simp
+  · field_simp; ring
+
+/-- A symmetric stiffness kernel with positive diagonal (`R = 1`) but an unstable
+direction (uniform distortion `δ = (1,1)`). -/
+theorem diagonal_rigidity_not_stability :
+    ∃ (K : Fin 2 → Fin 2 → ℝ) (δ : Fin 2 → ℝ),
+      (∀ i, 0 < K i i) ∧ (∀ i j, K i j = K j i) ∧ ∑ i, ∑ j, δ i * K i j * δ j < 0 := by
+  refine ⟨fun i j => if i = j then 1 else -2, fun _ => 1, ?_, ?_, ?_⟩
+  · intro i; simp
+  · intro i j
+    by_cases h : i = j
+    · subst h; rfl
+    · simp [h, Ne.symm h]
+  · norm_num [Fin.sum_univ_two]
+
+/-- The quadratic form along a unit coordinate direction is the diagonal entry, so the
+infimum over unit directions is at most `R`. -/
+theorem min_le_diagonal {n : ℕ} (K : Fin n → Fin n → ℝ) (j : Fin n) :
+    ∑ i, ∑ k, (Pi.single j (1:ℝ) : Fin n → ℝ) i * K i k * (Pi.single j (1:ℝ) : Fin n → ℝ) k
+      = K j j := by
+  simp [Pi.single_apply]
+
+end External.Adoption.PhaseRigidity
+```
+
+## `External/Adoption/RingSolitonNegativeMass.lean` (28 lines)
+
+```lean
+import Mathlib
+
+/-! # Inventory #17: H.-X. Sun, L.-Y. Cheng, S.-G. Peng, Y.-Q. Li, P. Zou, "Finding the stable
+mechanism of ring solitons in two-dimensional Fermi superfluids", arXiv 2511.03208
+(v1 Nov 2025, v2 13 Jan 2026)
+
+The source is numerical (Bogoliubov–de Gennes spectra and time evolution); its analytic
+content used here is the effective-particle statement that a ring of negative effective mass
+`M < 0` sitting at a maximum of its free energy `F(R)` is dynamically stable.
+
+Result (`negative_mass_at_maximum_oscillates`): for `M·R̈ = −F'(R)` linearized at `R₀`,
+`δR̈ = −(F''(R₀)/M) δR`. With `F''(R₀) < 0` and `M < 0` the restoring frequency
+`ω² = F''/M` is positive. This is a stability *at an energy maximum*: it rules out reading
+"energy minimum ⇔ stability" as an unconditional criterion. The repository uses this as a
+limiting counterexample for WCT statements that equate stable confinement with
+minimal energy; it is not evidence of adoption.
+-/
+
+namespace External.Adoption.RingSolitonNegativeMass
+
+theorem negative_mass_at_maximum_oscillates (M F2 : ℝ) (hM : M < 0) (hF : F2 < 0) :
+    0 < F2 / M := div_pos_of_neg_of_neg hF hM
+
+/-- With positive mass the same maximum is unstable. -/
+theorem positive_mass_at_maximum_unstable (M F2 : ℝ) (hM : 0 < M) (hF : F2 < 0) :
+    F2 / M < 0 := div_neg_of_neg_of_pos hF hM
+
+end External.Adoption.RingSolitonNegativeMass
+```
+
+## `External/Adoption/SpacetimeEvents.lean` (66 lines)
+
+```lean
+import Mathlib
+import WCT.Formalized.PhaseFluxField
+
+/-! # Inventory #19: Y. Pan, G. Chen, "Generation and manipulation of multipole and vortex
+events in (1+1)-dimensional spacetime", arXiv 2608.00618 v1 (Aug 2026)
+
+Source equations (full v1 text read): eq. (1) `(1 − ∂ₜₜ)(1 − ∂ₓₓ)ψ − 4|ψ|²ψ = 0`;
+eq. (2) `λ(kₓ,kₜ) = (1 + kₓ²)(1 + kₜ²) ≥ 1`; eq. (3)
+`S[ψ] = ∫(|ψ|² + |ψₓ|² + |ψₜ|² + |ψₓₜ|² − 2|ψ|⁴)`; fundamental solution `sech x · sech t`.
+
+Results:
+* `one_minus_dxx_sech`: `(1 − ∂ₓₓ) sech = 2 sech³`. Since the operator is a product of a
+  pure-`x` and a pure-`t` factor, `sech_product_solves` gives `4 (sech x sech t)³`, so
+  `ψ = sech x sech t` solves eq. (1) (the paper's statement is correct).
+* `symbol_ge_one`: eq. (2).
+* `reduced_action`: for `ψ = A φ` with `L = ∫(…quadratic…)`, `N = ∫|φ|⁴`, the reduced
+  action `sL − 2s²N` (`s = A²`) is stationary at `s = L/(4N)`.
+* `not_swift_hohenberg_symbol`: the PFF/Swift–Hohenberg symbol
+  `c(−r − a|k|² + b|k|⁴)` (`|k|² = kₓ² + kₜ²`) never equals eq. (2): the mixed term
+  `kₓ²kₜ²` is not a function of `|k|²`. Structural overlap is limited to the generic
+  "gapped linear operator + Kerr term" pattern.
+-/
+
+namespace External.Adoption.SpacetimeEvents
+
+open Real WCT.Formalized.PhaseFluxField
+
+theorem one_minus_dxx_sech (x : ℝ) :
+    (cosh x)⁻¹ - deriv (deriv (fun x => (cosh x)⁻¹)) x = 2 * ((cosh x)⁻¹) ^ 3 := by
+  rw [second_deriv_sech]
+  have hc : cosh x ≠ 0 := (cosh_pos x).ne'
+  field_simp
+  ring
+
+theorem sech_product_solves (x t : ℝ) :
+    ((cosh t)⁻¹ - deriv (deriv (fun x => (cosh x)⁻¹)) t) *
+      ((cosh x)⁻¹ - deriv (deriv (fun x => (cosh x)⁻¹)) x)
+      = 4 * ((cosh x)⁻¹ * (cosh t)⁻¹) ^ 3 := by
+  rw [one_minus_dxx_sech, one_minus_dxx_sech]; ring
+
+theorem symbol_ge_one (kx kt : ℝ) : 1 ≤ (1 + kx ^ 2) * (1 + kt ^ 2) := by
+  nlinarith [sq_nonneg kx, sq_nonneg kt, mul_nonneg (sq_nonneg kx) (sq_nonneg kt)]
+
+theorem reduced_action (L N : ℝ) (hN : N ≠ 0) :
+    deriv (fun s : ℝ => s * L - 2 * (s * s) * N) (L / (4 * N)) = 0 := by
+  have h1 := (hasDerivAt_id (L / (4 * N))).mul_const L
+  have h2 := (((hasDerivAt_id (L / (4 * N))).mul (hasDerivAt_id (L / (4 * N)))).const_mul
+    (2 : ℝ)).mul_const N
+  have h := h1.sub h2
+  simp only [id] at h
+  rw [h.deriv]
+  first | (field_simp; done) | (field_simp; ring)
+
+theorem not_swift_hohenberg_symbol :
+    ¬ ∃ r a b c : ℝ, ∀ kx kt : ℝ,
+      c * (-r - a * (kx ^ 2 + kt ^ 2) + b * (kx ^ 2 + kt ^ 2) ^ 2)
+        = (1 + kx ^ 2) * (1 + kt ^ 2) := by
+  rintro ⟨r, a, b, c, h⟩
+  have h00 := h 0 0
+  have h10 := h 1 0
+  have h11 := h 1 1
+  have h20 := h 2 0
+  ring_nf at h00 h10 h11 h20
+  linarith
+
+end External.Adoption.SpacetimeEvents
 ```
 
 ## `External/Authentication/RawCurveFingerprints.lean` (126 lines)
@@ -4085,7 +5068,7 @@ theorem background_carries_winding (R vb0 vb1 : ℝ) (Q0 Q1 : ℤ)
 end External.Topology.WindingEngineeringSource
 ```
 
-## `RCA.lean` (15 lines)
+## `RCA.lean` (16 lines)
 
 ```lean
 import RCA.External.Incidents.MetrInvestigation
@@ -4103,6 +5086,56 @@ import RCA.External.Oversight.SelfCorrection
 import RCA.External.Oversight.SelfCorrectionSource
 import RCA.External.Dynamics.CollectiveConformity
 import RCA.External.Dynamics.CollectiveConformitySource
+import RCA.External.Adoption.ShadowMemoryClip
+```
+
+## `RCA/External/Adoption/ShadowMemoryClip.lean` (44 lines)
+
+```lean
+import Mathlib
+
+/-! # Inventory #325 (inventory label: DIRECT ADOPTION): Y. Wang, T. Jiang, J. Liang,
+C. Fleming, T. Wang, "MAGE: Safeguarding LLM Agents against Long-Horizon Threats via Shadow
+Memory", arXiv 2605.03228 v1 (4 May 2026)
+
+Source equations (full v1 text read): eq. (1) decision `d_t, e_t = J(a_t | τ_{t−1})`,
+`d_t ∈ {approve, reject}`; eq. (6) clipped surrogate
+`L = min(ρA, clip(ρ, 1−ε, 1+ε)A) − β D_KL(π_θ‖π_ref)` (PPO/GRPO); the design is stated to be
+inspired by the systems-security "shadow stack".
+
+RCA counterpart (WCT-AI-001, "Resonance-Confinement Architecture", zenodo.17732661, claim date
+2025-06-11): empirical drift metrics (anchor survival rate, collapse score) and an entropy
+balance `dI/dt = ∫J·∇log p`; no decision function, memory module or RL objective.
+
+Results (eq. (6) without the KL term):
+* `clip_pessimistic`: the surrogate never exceeds the unclipped `ρA`.
+* `clip_inactive`: inside the trust region it equals `ρA`.
+* `clip_gain_bounded`: for `A ≥ 0` it is at most `(1+ε)A`.
+These are properties of PPO (Schulman et al. 2017), which predates RCA. No RCA equation
+corresponds to eq. (1) or (6).
+-/
+
+namespace RCA.External.Adoption.ShadowMemoryClip
+
+noncomputable def clip (x lo hi : ℝ) : ℝ := max lo (min x hi)
+
+noncomputable def surrogate (ρ A ε : ℝ) : ℝ := min (ρ * A) (clip ρ (1 - ε) (1 + ε) * A)
+
+theorem clip_pessimistic (ρ A ε : ℝ) : surrogate ρ A ε ≤ ρ * A := min_le_left _ _
+
+theorem clip_inactive (ρ A ε : ℝ) (h1 : 1 - ε ≤ ρ) (h2 : ρ ≤ 1 + ε) :
+    surrogate ρ A ε = ρ * A := by
+  have hc : clip ρ (1 - ε) (1 + ε) = ρ := by
+    unfold clip; rw [min_eq_left h2, max_eq_right h1]
+  unfold surrogate; rw [hc, min_self]
+
+theorem clip_gain_bounded (ρ A ε : ℝ) (hA : 0 ≤ A) (hε : 0 ≤ ε) :
+    surrogate ρ A ε ≤ (1 + ε) * A := by
+  have hc : clip ρ (1 - ε) (1 + ε) ≤ 1 + ε :=
+    max_le (by linarith) (min_le_right _ _)
+  exact (min_le_right _ _).trans (mul_le_mul_of_nonneg_right hc hA)
+
+end RCA.External.Adoption.ShadowMemoryClip
 ```
 
 ## `RCA/External/Dynamics/CollectiveConformity.lean` (244 lines)
@@ -6177,7 +7210,7 @@ example : ¬ RCA.External.Propagation.AutonomousWorms.rtwAccept false
   exact RCA.External.Propagation.AutonomousWormsSource.dynamic_rule_not_rtw
 ```
 
-## `WCT.lean` (5 lines)
+## `WCT.lean` (6 lines)
 
 ```lean
 import WCT.Pinned.R14Koide
@@ -6185,6 +7218,7 @@ import WCT.Pinned.R25ScaleWinding
 import WCT.Pinned.RCAObservation
 import WCT.Pinned.RCAKernel
 import WCT.Formalized.LoopLocking
+import WCT.Formalized.PhaseFluxField
 ```
 
 ## `WCT/Formalized/LoopLocking.lean` (162 lines)
@@ -6352,6 +7386,171 @@ theorem e8_counterexample :
   nlinarith [Real.pi_gt_three]
 
 end WCT.Formalized.LoopLocking
+```
+
+## `WCT/Formalized/PhaseFluxField.lean` (160 lines)
+
+```lean
+import Mathlib
+
+/-! # Reyes PFF (WCT-PFF-001) and Geometry of Resonance (WCT-CORE-001): source layer
+
+Sources (both from `rickyjreyes/geometry_of_resonance`; Zenodo was not reachable):
+* PFF: "Phase–Flux Field (PFF): Axiomatic Substrate for Wave Confinement Theory",
+  dated "November 11, 2025, Original Release: September 8, 2025", Zenodo DOI
+  10.5281/zenodo.17578766. The text of the 2025-11-14 commit d707295 (`Papers/Phase Flux.pdf`)
+  is identical to the 2026-06-03 copy. Eq. (8): `∂ₜA = (r − aΔ − bΔ²)A − β|A|²A`,
+  symbol `σ(k) = r + a k² − b k⁴`; eq. (10) band design; eq. (13) "CGL" and eq. (14)
+  Swift–Hohenberg reductions.
+* GoR: "The Geometry of Resonance", Zenodo 10.5281/zenodo.15644222 (first release
+  2025-04-22; the copy read is dated June 11, 2025), §13.10 eqs. (86)–(88).
+
+Results:
+* `pff_band_roots`, `pff_band_peak`, `pff_band_ratio`: eq. (10) is correct.
+* `pff_unstable_iff`: "a finite ring of modes is unstable iff r > −a²/(4b)" is correct.
+* `pff_symbol_is_swift_hohenberg`: the PFF linear symbol is exactly the Swift–Hohenberg
+  symbol `μ − b(k² − k*²)²` (Swift & Hohenberg 1977) with `μ = r + a²/(4b)`,
+  `k*² = a/(2b)`. The finite-k band-pass is therefore pre-existing mathematics.
+* `pff_plane_wave_frequency_zero`: every plane wave `c·e^{i(k·x − ωt)}` of the PFF rail
+  has `ω = 0` and `|c|² = σ(k)/β`. With real coefficients the rail has no oscillating
+  (limit-cycle or time-crystal) plane waves; the "CGL" reduction (13) has real
+  coefficients as printed and is the real Ginzburg–Landau equation for a complex field.
+* `gor_eq88_not_euler_lagrange`: GoR eq. (88) is not the Euler–Lagrange equation of
+  Lagrangian (87). For the static profile `ψ = cosh x` the printed curvature-feedback
+  term vanishes at `x = 0`, while the exact variational term equals `−4α`. The printed
+  form drops the product-rule terms of `∇²(∇²ψ/ψ²)`.
+-/
+
+namespace WCT.Formalized.PhaseFluxField
+
+open Real
+
+/-- PFF linear growth symbol, eq. (8), written in `y = k²`. -/
+noncomputable def sigma (r a b y : ℝ) : ℝ := r + a * y - b * y ^ 2
+
+/-- Eq. (10): with `a = 2b k*²`, `r = −4b k*⁴ Q²/(Q²+1)²` the band edges are
+`k±² = k*²(1 ± δ)`, `δ = (Q²−1)/(Q²+1)`. -/
+theorem pff_band_roots (b ks Q : ℝ) :
+    sigma (-4 * b * ks ^ 4 * Q ^ 2 / (Q ^ 2 + 1) ^ 2) (2 * b * ks ^ 2) b
+        (ks ^ 2 * (1 + (Q ^ 2 - 1) / (Q ^ 2 + 1))) = 0 ∧
+    sigma (-4 * b * ks ^ 4 * Q ^ 2 / (Q ^ 2 + 1) ^ 2) (2 * b * ks ^ 2) b
+        (ks ^ 2 * (1 - (Q ^ 2 - 1) / (Q ^ 2 + 1))) = 0 := by
+  have hQ : Q ^ 2 + 1 ≠ 0 := by positivity
+  unfold sigma
+  constructor <;> first | (field_simp; done) | (field_simp; ring)
+
+/-- Eq. (10): peak growth `σ* = r + a²/(4b) = b k*⁴ (Q²−1)²/(Q²+1)²`. -/
+theorem pff_band_peak (b ks Q : ℝ) (hb : b ≠ 0) :
+    -4 * b * ks ^ 4 * Q ^ 2 / (Q ^ 2 + 1) ^ 2 + (2 * b * ks ^ 2) ^ 2 / (4 * b)
+      = b * ks ^ 4 * (Q ^ 2 - 1) ^ 2 / (Q ^ 2 + 1) ^ 2 := by
+  have hQ : Q ^ 2 + 1 ≠ 0 := by positivity
+  first | (field_simp; done) | (field_simp; ring)
+
+/-- Eq. (10): the width ratio is recovered, `k+²/k−² = Q²`. -/
+theorem pff_band_ratio (Q : ℝ) :
+    (1 + (Q ^ 2 - 1) / (Q ^ 2 + 1)) / (1 - (Q ^ 2 - 1) / (Q ^ 2 + 1)) = Q ^ 2 := by
+  have h1 : Q ^ 2 + 1 ≠ 0 := by positivity
+  rw [one_add_div h1, one_sub_div h1, div_div_div_cancel_right₀ h1,
+    show Q ^ 2 + 1 + (Q ^ 2 - 1) = 2 * Q ^ 2 by ring, show Q ^ 2 + 1 - (Q ^ 2 - 1) = 2 by ring]
+  ring
+
+/-- §4: some mode grows iff `r > −a²/(4b)` (for `a, b > 0`). -/
+theorem pff_unstable_iff (r a b : ℝ) (ha : 0 < a) (hb : 0 < b) :
+    (∃ y : ℝ, 0 ≤ y ∧ 0 < sigma r a b y) ↔ 0 < r + a ^ 2 / (4 * b) := by
+  have hb0 : b ≠ 0 := hb.ne'
+  unfold sigma
+  constructor
+  · rintro ⟨y, -, hy⟩
+    have key : r + a * y - b * y ^ 2 ≤ r + a ^ 2 / (4 * b) := by
+      have h := mul_nonneg hb.le (sq_nonneg (y - a / (2 * b)))
+      have e : b * (y - a / (2 * b)) ^ 2 = b * y ^ 2 - a * y + a ^ 2 / (4 * b) := by
+        first | (field_simp; done) | (field_simp; ring)
+      linarith
+    linarith
+  · intro h
+    refine ⟨a / (2 * b), by positivity, ?_⟩
+    have e : r + a * (a / (2 * b)) - b * (a / (2 * b)) ^ 2 = r + a ^ 2 / (4 * b) := by
+      first | (field_simp; done) | (field_simp; ring)
+    linarith
+
+/-- The PFF symbol is the Swift–Hohenberg symbol `μ − b(k² − k*²)²`. -/
+theorem pff_symbol_is_swift_hohenberg (r a b y : ℝ) (hb : b ≠ 0) :
+    sigma r a b y = (r + a ^ 2 / (4 * b)) - b * (y - a / (2 * b)) ^ 2 := by
+  unfold sigma; first | (field_simp; done) | (field_simp; ring)
+
+/-- Plane waves of the PFF rail (8): `−iω c = (σ(k) − β|c|²) c`, `c ≠ 0`, forces `ω = 0`
+and `σ(k) = β|c|²`. -/
+theorem pff_plane_wave_frequency_zero (s β ω : ℝ) (c : ℂ) (hc : c ≠ 0)
+    (h : -(ω : ℂ) * Complex.I * c = ((s - β * Complex.normSq c : ℝ) : ℂ) * c) :
+    ω = 0 ∧ s = β * Complex.normSq c := by
+  have h' : -(ω : ℂ) * Complex.I = ((s - β * Complex.normSq c : ℝ) : ℂ) :=
+    mul_right_cancel₀ hc h
+  have hre := congrArg Complex.re h'
+  have him := congrArg Complex.im h'
+  simp at hre him
+  constructor <;> linarith
+
+/-- No nonzero rotation frequency: a "rotating-phase" amplitude `c e^{−iωt}` with `ω ≠ 0`
+never solves the rail. -/
+theorem pff_no_rotating_plane_wave (s β ω : ℝ) (hω : ω ≠ 0) (c : ℂ) (hc : c ≠ 0) :
+    -(ω : ℂ) * Complex.I * c ≠ ((s - β * Complex.normSq c : ℝ) : ℂ) * c := fun h =>
+  hω (pff_plane_wave_frequency_zero s β ω c hc h).1
+
+/-! ### GoR eq. (88) versus Lagrangian (87)
+
+For a static profile `ψ(x)`, the curvature term `α(∇²ψ)²/ψ²` of (87) contributes
+`−2α(ψ'')²/ψ³ + (2αψ''/ψ²)''` to the Euler–Lagrange expression. The printed (88) has
+`α(2ψ''''/ψ² − 2(ψ'')²/ψ³)`. For `ψ = cosh`, `ψ'' = ψ'''' = cosh`, so the printed term is
+`0` everywhere, while `ψ''/ψ² = sech` and `sech'' = sech − 2 sech³`. -/
+
+theorem hasDerivAt_sech (x : ℝ) :
+    HasDerivAt (fun x => (cosh x)⁻¹) (-sinh x / (cosh x * cosh x)) x := by
+  have h := (hasDerivAt_cosh x).inv (cosh_pos x).ne'
+  convert h using 1
+  rw [sq]
+
+theorem hasDerivAt_sech' (x : ℝ) :
+    HasDerivAt (fun x => -sinh x / (cosh x * cosh x)) ((cosh x ^ 2 - 2) / cosh x ^ 3) x := by
+  have hc : cosh x ≠ 0 := (cosh_pos x).ne'
+  have h := ((hasDerivAt_sinh x).neg).div ((hasDerivAt_cosh x).mul (hasDerivAt_cosh x))
+    (mul_ne_zero hc hc)
+  convert h using 1
+  rw [div_eq_div_iff (pow_ne_zero 3 hc) (pow_ne_zero 2 (mul_ne_zero hc hc))]
+  linear_combination (2 * cosh x ^ 4) * (cosh_sq_sub_sinh_sq x)
+
+theorem deriv_sech : deriv (fun x => (cosh x)⁻¹) = fun x => -sinh x / (cosh x * cosh x) :=
+  funext fun x => (hasDerivAt_sech x).deriv
+
+theorem second_deriv_sech (x : ℝ) :
+    deriv (deriv (fun x => (cosh x)⁻¹)) x = (cosh x ^ 2 - 2) / cosh x ^ 3 := by
+  rw [deriv_sech]; exact (hasDerivAt_sech' x).deriv
+
+/-- Exact static Euler–Lagrange contribution of `α(ψ'')²/ψ²` for `ψ = cosh` at `x`. -/
+noncomputable def exactTerm (α x : ℝ) : ℝ :=
+  -2 * α * cosh x ^ 2 / cosh x ^ 3 + 2 * α * deriv (deriv (fun x => (cosh x)⁻¹)) x
+
+/-- Printed GoR (88) curvature term for `ψ = cosh` (`ψ'' = ψ'''' = cosh`). -/
+noncomputable def printedTerm (α x : ℝ) : ℝ :=
+  α * (2 * cosh x / cosh x ^ 2 - 2 * cosh x ^ 2 / cosh x ^ 3)
+
+theorem printedTerm_zero (α x : ℝ) : printedTerm α x = 0 := by
+  have hc : cosh x ≠ 0 := (cosh_pos x).ne'
+  unfold printedTerm
+  rw [show 2 * cosh x / cosh x ^ 2 - 2 * cosh x ^ 2 / cosh x ^ 3 = 0 by
+    first | (field_simp; done) | (field_simp; ring)]
+  ring
+
+theorem exactTerm_zero_point (α : ℝ) : exactTerm α 0 = -4 * α := by
+  unfold exactTerm; rw [second_deriv_sech, Real.cosh_zero]; ring
+
+/-- GoR (88) is not the Euler–Lagrange equation of (87): for `α ≠ 0` the two curvature
+terms differ at `ψ = cosh`, `x = 0`. -/
+theorem gor_eq88_not_euler_lagrange (α : ℝ) (hα : α ≠ 0) :
+    exactTerm α 0 ≠ printedTerm α 0 := by
+  rw [exactTerm_zero_point, printedTerm_zero]
+  intro h; exact hα (by linarith)
+
+end WCT.Formalized.PhaseFluxField
 ```
 
 ## `WCT/Pinned/R14Koide.lean` (30 lines)

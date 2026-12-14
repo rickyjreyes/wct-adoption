@@ -76,3 +76,18 @@ The source-layer modules (`*Source.lean`, `D4NLSE.lean`) added 498 declarations.
 - **Scanner artefacts.** `gHBT_zero_eq_m19` "n : ℝ" is a lambda binder, not a premise. `cont_ii` hf is used by term projection.
 
 The `first | … | …` fallbacks that Lean reports as "never executed" (WindingEngineeringSource, KGapSolitonsSource, NonlinearTimeCrystals) are linter notes, not proof gaps.
+
+
+## Fifth-pass receipt (adoption batches 1–2)
+
+[d35940f](https://github.com/rickyjreyes/wct-adoption/commit/d35940fda51014b3e84a3f865d292823b77b99e6), [CI run 49422549680](https://github.com/rickyjreyes/wct-adoption/actions/runs/49422549680) passed:
+- 1214 project declarations (860 theorems), standard axioms only;
+- Trojan scan of 70/70 tracked Lean files (7,401 lines), 0 errors, independent replay passing.
+
+E10 rose from 98 to 118. The pinned scan flagged 22 premises in the new modules. Adjudication:
+- `ht` in `second_difference_exact` and `hm` in `equal_mass_chirp_pow_five` were unnecessary and are removed.
+- `nss_on_ring` was weakened from positivity to `≠ 0`.
+- Five premises have compiled necessity counterexamples (`Counterexamples/AdoptionBatchPremises.lean`).
+- The rest guard divisions or select the source's physical branch.
+
+Details: [Papers/AdoptionBatch2.md](../Papers/AdoptionBatch2.md#premise-audit).
