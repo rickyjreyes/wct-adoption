@@ -16,3 +16,12 @@ import External.Photonics.NonlinearTimeCrystals
 import External.Photonics.NonlinearTimeCrystalsSource
 import External.Photonics.KGapSolitons
 import External.Photonics.KGapSolitonsSource
+import External.Adoption.DissipativeBondSelection
+import External.Adoption.PhaseRigidity
+import External.Adoption.ParametricLimitCycle
+import External.Adoption.CarrierDriftHyperbolic
+import External.Adoption.RingSolitonNegativeMass
+import External.Adoption.SpacetimeEvents
+import External.Adoption.CurvedMagnonProfile
+import External.Adoption.MergerCoagulation
+import External.Adoption.ChirpMass
