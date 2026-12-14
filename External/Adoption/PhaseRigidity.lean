@@ -22,10 +22,12 @@ namespace External.Adoption.PhaseRigidity
 
 open BigOperators
 
-theorem second_difference_exact (e b c t0 eps : ℝ) (ht : t0 ≠ 0) (he : eps ≠ 0) :
+theorem second_difference_exact (e b c t0 eps : ℝ) (he : eps ≠ 0) :
     -(((e + b * eps + c * eps ^ 2) + (e + b * (-eps) + c * (-eps) ^ 2) - 2 * e) / (t0 * eps) ^ 2)
       = -2 * c / t0 ^ 2 := by
-  field_simp; ring
+  by_cases ht : t0 = 0
+  · subst ht; simp
+  · field_simp; ring
 
 /-- A symmetric stiffness kernel with positive diagonal (`R = 1`) but an unstable
 direction (uniform distortion `δ = (1,1)`). -/

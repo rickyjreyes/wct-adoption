@@ -1,1 +1,2 @@
 import Counterexamples.AssumptionNecessity
+import Counterexamples.AdoptionBatchPremises

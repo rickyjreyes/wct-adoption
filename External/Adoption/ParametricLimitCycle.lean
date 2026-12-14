@@ -59,7 +59,7 @@ theorem nontrivial_fixed_point_iff (u D κ n p q : ℝ) (hpq : (p, q) ≠ (0, 0)
   simp [hp, hq]
 
 /-- Eq. (9) solves the fixed-point condition. -/
-theorem nss_on_ring (u D κ : ℝ) (hu : 0 < u) (hD : 0 < D) (hκ : κ ^ 2 ≤ 16 * D ^ 2) :
+theorem nss_on_ring (u D κ : ℝ) (hu : u ≠ 0) (hD : D ≠ 0) (hκ : κ ^ 2 ≤ 16 * D ^ 2) :
     u ^ 2 * (D / u * Real.sqrt (1 - κ ^ 2 / (16 * D ^ 2))) ^ 2 = D ^ 2 - κ ^ 2 / 16 := by
   have h0 : 0 ≤ 1 - κ ^ 2 / (16 * D ^ 2) := by
     rw [sub_nonneg, div_le_one (by positivity)]; exact hκ

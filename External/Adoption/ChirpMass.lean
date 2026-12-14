@@ -38,10 +38,13 @@ theorem chirp_pow_five (a b : ℝ) (ha : 0 < a) (hb : 0 < b) :
 
 noncomputable def chirp5 (a b : ℝ) : ℝ := (a * b) ^ 3 / (a + b)
 
-theorem equal_mass_chirp_pow_five (m : ℝ) (hm : 0 < m) : chirp5 m m = m ^ 5 / 2 := by
+theorem equal_mass_chirp_pow_five (m : ℝ) : chirp5 m m = m ^ 5 / 2 := by
   unfold chirp5
-  have : m + m ≠ 0 := by positivity
-  first | (field_simp; done) | (field_simp; ring)
+  by_cases hm : m = 0
+  · subst hm; simp
+  · have : m + m ≠ 0 := by
+      intro h; apply hm; linarith
+    first | (field_simp; done) | (field_simp; ring)
 
 theorem ten_solar_equal_mass :
     (8.70 : ℝ) ^ 5 < chirp5 10 10 ∧ chirp5 10 10 < (8.71 : ℝ) ^ 5 := by
