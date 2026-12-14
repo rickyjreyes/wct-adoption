@@ -80,6 +80,7 @@ theorem eq13_solves_eq12 (ν r Ω C g V μ : ℝ) (hr : r ≠ 0) (hC : C ≠ 0)
     (Real.sq_sqrt hdisc)
   unfold eq13
   field_simp
+  ring
 
 /-- At a turning point (W = 0) with G > 0, eq. (13) gives zero density. -/
 theorem eq13_vanishes_at_turning_point (ν r Ω C g V μ : ℝ)

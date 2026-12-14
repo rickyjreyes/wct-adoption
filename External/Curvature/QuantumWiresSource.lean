@@ -5,11 +5,11 @@ bound states in quantum wires", arXiv:2604.01856v1 (PDF sha256 prefix dead9fe3;
 equations read from the rendered pages). Published as doi:10.1103/rt1z-yf5j
 (the published version could not be retrieved and is not compared).
 
-Units ħ²/(2m) = 1 throughout, so the geometric potential of eq. (15) is v = −κ²/4
-and the constant ħ²K²/(8m) of eqs. (26), (28) is c = K²/4.
+Units hbar²/(2m) = 1 throughout, so the geometric potential of eq. (15) is v = −κ²/4
+and the constant hbar²K²/(8m) of eqs. (26), (28) is c = K²/4.
 
 Source objects formalised here:
-* eq. (15): V_geo = −ħ²κ²/(8m) is (ħ²/2m)·(−κ²/4) (`eq15_units`);
+* eq. (15): V_geo = −hbar²κ²/(8m) is (hbar²/2m)·(−κ²/4) (`eq15_units`);
 * eq. (25): K = (1−α)(π−θ)/(|a|^{1−α}+|b|^{1−α}) is exactly the total-turning
   condition ∫_J K|s|^{−α} ds = π − θ (`eq25_iff_total_turning`);
 * eq. (28): the printed U_ε is discontinuous at s = 0 for ε ≠ 1
@@ -33,12 +33,12 @@ namespace External.Curvature.QuantumWiresSource
 
 open Real intervalIntegral
 
-theorem eq15_units (ħ m κ : ℝ) :
-    ħ^2/(2*m) * (-(κ^2)/4) = -(ħ^2*κ^2)/(8*m) := by
+theorem eq15_units (hbar m κ : ℝ) :
+    hbar^2/(2*m) * (-(κ^2)/4) = -(hbar^2*κ^2)/(8*m) := by
   ring
 
 /-- ∫₀^c s^{−α} ds = c^{1−α}/(1−α) for 0 < α < 1, c ≥ 0. -/
-theorem right_piece (K α c : ℝ) (hα0 : 0 < α) (hα1 : α < 1) (hc : 0 ≤ c) :
+theorem right_piece (K α c : ℝ) (hα1 : α < 1) (hc : 0 ≤ c) :
     ∫ s in (0:ℝ)..c, K * |s|^(-α) = K * c^(1-α)/(1-α) := by
   have hcongr : Set.EqOn (fun s : ℝ => K * |s|^(-α)) (fun s => K * s^(-α)) (Set.uIcc 0 c) := by
     intro s hs
@@ -55,22 +55,22 @@ measured from the singular point in both directions (eq. 24 convention). -/
 noncomputable def totalTurning (K α a b : ℝ) : ℝ :=
   (∫ s in a..0, K * |s|^(-α)) + ∫ s in (0:ℝ)..b, K * |s|^(-α)
 
-theorem totalTurning_eq (K α a b : ℝ) (hα0 : 0 < α) (hα1 : α < 1) (ha : a ≤ 0) (hb : 0 ≤ b) :
+theorem totalTurning_eq (K α a b : ℝ) (hα1 : α < 1) (ha : a ≤ 0) (hb : 0 ≤ b) :
     totalTurning K α a b = K * (|a|^(1-α) + |b|^(1-α)) / (1 - α) := by
   unfold totalTurning
   have hleft : ∫ s in a..0, K * |s|^(-α) = ∫ s in (0:ℝ)..(-a), K * |s|^(-α) := by
     have := intervalIntegral.integral_comp_neg (a := a) (b := 0) (fun s : ℝ => K * |s|^(-α))
     simp only [abs_neg, neg_zero] at this
     exact this
-  rw [hleft, right_piece K α (-a) hα0 hα1 (by linarith), right_piece K α b hα0 hα1 hb,
+  rw [hleft, right_piece K α (-a) hα1 (by linarith), right_piece K α b hα1 hb,
     abs_of_nonpos ha, abs_of_nonneg hb]
   ring
 
 /-- Eq. (25) is equivalent to the total-turning condition ∫ κ = π − θ. -/
-theorem eq25_iff_total_turning (K α a b θ : ℝ) (hα0 : 0 < α) (hα1 : α < 1)
+theorem eq25_iff_total_turning (K α a b θ : ℝ) (hα1 : α < 1)
     (ha : a < 0) (hb : 0 < b) :
     K = (1 - α)*(Real.pi - θ)/(|a|^(1-α) + |b|^(1-α)) ↔ totalTurning K α a b = Real.pi - θ := by
-  rw [totalTurning_eq K α a b hα0 hα1 ha.le hb.le]
+  rw [totalTurning_eq K α a b hα1 ha.le hb.le]
   have hpa : 0 < |a|^(1-α) := Real.rpow_pos_of_pos (abs_pos.mpr ha.ne) _
   have hpb : 0 < |b|^(1-α) := Real.rpow_pos_of_pos (abs_pos.mpr hb.ne') _
   have hS : 0 < |a|^(1-α) + |b|^(1-α) := by linarith
@@ -78,7 +78,7 @@ theorem eq25_iff_total_turning (K α a b θ : ℝ) (hα0 : 0 < α) (hα1 : α < 
   rw [eq_div_iff hS.ne', div_eq_iff h1.ne']
   constructor <;> intro h <;> linarith
 
-/-- Printed eq. (28) primitive (units ħ²/2m = 1, c = K²/4). -/
+/-- Printed eq. (28) primitive (units hbar²/2m = 1, c = K²/4). -/
 noncomputable def printedU (c ε C s : ℝ) : ℝ := -c * Real.sign s * Real.log (|s| + ε) + C
 
 theorem printedU_odd_part (c ε C s : ℝ) (hs : 0 < s) :
@@ -106,7 +106,7 @@ theorem printed_Ueps_not_continuous (c ε C : ℝ) (hc : c ≠ 0) (hε : 0 < ε)
     exact h0.comp this
   have t1 : Filter.Tendsto (fun s => printedU c ε C s - printedU c ε C (-s))
       (nhdsWithin 0 (Set.Ioi 0)) (nhds 0) := by
-    have := hodd.tendsto.mono_left nhdsWithin_le_nhds
+    have := hodd.tendsto.mono_left (nhdsWithin_le_nhds (s := Set.Ioi (0:ℝ)))
     simpa using this
   have t2 : Filter.Tendsto (fun s => printedU c ε C s - printedU c ε C (-s))
       (nhdsWithin 0 (Set.Ioi 0)) (nhds (-2*c*Real.log (0 + ε))) := by
@@ -177,7 +177,7 @@ theorem odd_part_gap_diverges (c C s : ℝ) (hc : 0 < c) (hs : 0 < s)
     have h2 := Ugeo_odd_part c C s hs
     linear_combination h1 - h2
   have hlog : Filter.Tendsto Real.log (nhdsWithin 0 (Set.Ioi 0)) Filter.atBot :=
-    Real.tendsto_log_nhdsWithin_zero_right
+    Real.tendsto_log_nhdsGT_zero
   have hA : Filter.Tendsto (fun ε => 2*c*Real.log ε) (nhdsWithin 0 (Set.Ioi 0)) Filter.atBot :=
     hlog.const_mul_atBot (by linarith)
   have hB : Filter.Tendsto (fun ε => -2*c*Real.log (s + ε) + 2*c*Real.log s)
