@@ -3,6 +3,7 @@ import External.Topology.GiantVortices
 import External.Photonics.TimeCavity
 import External.Mass.VortonKoide
 import External.Solitons.GaugeQuasiparticles
+import External.Solitons.D4NLSE
 import External.Topology.WindingEngineering
 import External.Mass.CompactCycleKoide
 import External.Curvature.QuantumWires
