@@ -25,3 +25,6 @@ import External.Adoption.SpacetimeEvents
 import External.Adoption.CurvedMagnonProfile
 import External.Adoption.MergerCoagulation
 import External.Adoption.ChirpMass
+import External.Adoption.LightBulletAberration
+import External.Adoption.GrossPitaevskiiBranch
+import External.Adoption.BiharmonicBlowupScaling

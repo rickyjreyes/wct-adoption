@@ -13,3 +13,4 @@ import RCA.External.Oversight.SelfCorrection
 import RCA.External.Oversight.SelfCorrectionSource
 import RCA.External.Dynamics.CollectiveConformity
 import RCA.External.Dynamics.CollectiveConformitySource
+import RCA.External.Adoption.ShadowMemoryClip
