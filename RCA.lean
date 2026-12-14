@@ -1,5 +1,6 @@
 import RCA.External.Incidents.MetrInvestigation
 import RCA.External.Propagation.AutonomousWorms
+import RCA.External.Propagation.AutonomousWormsSource
 import RCA.External.Incidents.RoadAhead
 import RCA.External.Oversight.RewardHacking
 import RCA.External.Oversight.ReportingFramework

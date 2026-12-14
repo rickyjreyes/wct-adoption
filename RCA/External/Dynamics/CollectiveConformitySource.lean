@@ -33,9 +33,10 @@ theorem hasDerivAt_tanh (x : ℝ) : HasDerivAt Real.tanh (1 - Real.tanh x ^ 2) x
   have h := (Real.hasDerivAt_sinh x).div (Real.hasDerivAt_cosh x) hc0
   have e : Real.tanh = fun y => Real.sinh y / Real.cosh y :=
     funext fun y => Real.tanh_eq_sinh_div_cosh y
-  rw [e]
-  convert h using 1
-  first | (field_simp; done) | (field_simp; ring)
+  convert h using 1 <;>
+    first
+    | exact e
+    | (rw [Real.tanh_eq_sinh_div_cosh, div_pow, one_sub_div (pow_ne_zero 2 hc0)]; ring)
 
 theorem one_sub_tanh_sq (x : ℝ) : 1 - Real.tanh x ^ 2 = 1 / Real.cosh x ^ 2 := by
   have hc := Real.cosh_pos x
@@ -178,19 +179,17 @@ theorem eq5 {β h m : ℝ} (hβ : 1 < β) (hfix : m = Real.tanh (β*(m+h)))
 /-- The spinodal is attained for every `β > 1`. -/
 theorem spinodal_attained {β : ℝ} (hβ : 1 < β) :
     let m := Real.sqrt (1 - 1/β)
-    let h := artanh m / β - m
-    m = Real.tanh (β*(m+h)) ∧ β*(1 - m^2) = 1 := by
-  intro m h
+    let hs := artanh m / β - m
+    m = Real.tanh (β*(m+hs)) ∧ β*(1 - m^2) = 1 := by
+  intro m hs
   have hβ0 : β ≠ 0 := by linarith
   have hinv : 0 < 1/β := by positivity
+  have hinv1 : 1/β < 1 := by rw [div_lt_one (by linarith : (0:ℝ) < β)]; exact hβ
   have hm0 : 0 ≤ m := Real.sqrt_nonneg _
   have hm2 : m^2 = 1 - 1/β := Real.sq_sqrt (by linarith)
-  have hm1 : m < 1 := by
-    by_contra hc
-    push_neg at hc
-    nlinarith
+  have hm1 : m < 1 := by nlinarith [hm2, hinv, hm0]
   constructor
-  · have e : β*(m+h) = artanh m := by
+  · have e : β*(m+hs) = artanh m := by
       show β*(m + (artanh m / β - m)) = artanh m
       first | (field_simp; done) | (field_simp; ring)
     rw [e, tanh_artanh (by linarith) hm1]
