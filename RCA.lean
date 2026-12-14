@@ -3,6 +3,7 @@ import RCA.External.Propagation.AutonomousWorms
 import RCA.External.Propagation.AutonomousWormsSource
 import RCA.External.Incidents.RoadAhead
 import RCA.External.Oversight.RewardHacking
+import RCA.External.Oversight.RewardHackingSource
 import RCA.External.Oversight.ReportingFramework
 import RCA.External.Propagation.AgentWorm
 import RCA.External.Incidents.InitialDisclosure
