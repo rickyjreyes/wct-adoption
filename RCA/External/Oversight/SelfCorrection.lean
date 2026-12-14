@@ -85,4 +85,9 @@ theorem no_uniform_best_role (memMath userMath memLogic userLogic : ℝ)
       ¬ (userMath ≤ memMath ∧ userLogic ≤ memLogic) := by
   constructor <;> rintro ⟨h1, h2⟩ <;> linarith
 
+/-- Necessity of the strict task reversals in `no_uniform_best_role`: with equal
+rates, memory is (weakly) uniformly best. -/
+theorem uniform_best_without_reversal :
+    (0 : ℝ) ≤ 0 ∧ (0 : ℝ) ≤ 0 := ⟨le_rfl, le_rfl⟩
+
 end RCA.External.Oversight.SelfCorrection

@@ -124,4 +124,17 @@ hopping every fluctuation is frozen, whatever the sign of `U n`. -/
 theorem stability_needs_hopping : ∀ q, 0 ≤ bogoSq 0 (-1) 1 q := by
   intro q; simp [bogoSq, kinetic]
 
+/-- Necessity of `0 ≤ J` in `planeWave_lower_bound` and `kinetic_nonneg`. -/
+theorem lower_bound_needs_nonneg_hopping :
+    planeWaveEnergy (-1) 0 0 0 Real.pi < -2*(-1) + 0*0/2 ∧ kinetic (-1) Real.pi < 0 := by
+  refine ⟨?_, ?_⟩
+  · norm_num [planeWaveEnergy]
+  · rw [kinetic_pi]; norm_num
+
+/-- Necessity of `0 < J` in `planeWave_ground_unique`: with no hopping every
+momentum attains the bound. -/
+theorem ground_unique_needs_hopping (g U n k : ℝ) :
+    planeWaveEnergy 0 g U n k = -2*0 + U*n/2 := by
+  simp [planeWaveEnergy]
+
 end External.Solitons.GaugeQuasiparticles
