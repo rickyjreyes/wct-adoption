@@ -1,8 +1,8 @@
 import Mathlib
 import WCT.Formalized.PhaseFluxField
 
-/-! # Inventory #19: Pan, Chen, "spacetime events" in a nonlinear photonic spacetime crystal,
-arXiv 2608.00618 v1 (Aug 2026)
+/-! # Inventory #19: Y. Pan, G. Chen, "Generation and manipulation of multipole and vortex
+events in (1+1)-dimensional spacetime", arXiv 2608.00618 v1 (Aug 2026)
 
 Source equations (full v1 text read): eq. (1) `(1 − ∂ₜₜ)(1 − ∂ₓₓ)ψ − 4|ψ|²ψ = 0`;
 eq. (2) `λ(kₓ,kₜ) = (1 + kₓ²)(1 + kₜ²) ≥ 1`; eq. (3)

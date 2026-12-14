@@ -1,7 +1,8 @@
 import Mathlib
 
-/-! # Inventory #37: features in the GWTC-4 chirp-mass distribution,
-arXiv 2508.20787 v1 (28 Aug 2025)
+/-! # Inventory #37: R. Willcox, F. R. N. Schneider, E. Laplace, Ph. Podsiadlowski, K. Maltsev,
+I. Mandel et al., "New gravitational-wave data support a bimodal black-hole mass
+distribution", arXiv 2508.20787 v1 (28 Aug 2025)
 
 Source equation (full v1 text read): chirp mass `𝓜 = M₁^{3/5} M₂^{3/5} (M₁ + M₂)^{−1/5}`;
 empirical result: a peak near `10 M⊙` compared with COMPAS population synthesis.
@@ -52,11 +53,11 @@ theorem mixed_between (a b : ℝ) (ha : 0 < a) (hab : a < b) :
   have hd : 0 < b - a := sub_pos.2 hab
   unfold chirp5
   constructor
-  · rw [div_lt_div_iff (by positivity) (by positivity)]
+  · rw [div_lt_div_iff₀ (by positivity) (by positivity)]
     have : 0 < a ^ 4 * (b - a) * (2 * b ^ 2 + 2 * a * b + a ^ 2) :=
       mul_pos (mul_pos (pow_pos ha 4) hd) (by positivity)
     nlinarith [this]
-  · rw [div_lt_div_iff (by positivity) (by positivity)]
+  · rw [div_lt_div_iff₀ (by positivity) (by positivity)]
     have : 0 < b ^ 4 * (b - a) * (b ^ 2 + 2 * a * b + 2 * a ^ 2) :=
       mul_pos (mul_pos (pow_pos hb 4) hd) (by positivity)
     nlinarith [this]

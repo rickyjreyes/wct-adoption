@@ -1,7 +1,7 @@
 import Mathlib
 
-/-! # Inventory #16: E. E. Narimanov, D. Shapiro, "Time metamaterials from carrier drift
-modulation", npj Metamaterials (2026), doi 10.1038/s44455-026-00043-8;
+/-! # Inventory #16: E. E. Narimanov, D. Shapiro, "Carrier drift modulation and hyperbolic
+time crystals", npj Metamaterials (2026), doi 10.1038/s44455-026-00043-8;
 arXiv 2601.00547 v1 (2 Jan 2026)
 
 Source equations (full v1 text read): eq. (45)

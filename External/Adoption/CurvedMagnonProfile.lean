@@ -1,6 +1,6 @@
 import Mathlib
 
-/-! # Inventory #23: Zhao, Zheng, Yan, curvature-gradient magnon bound states,
+/-! # Inventory #23: H. Zhao, Q. Zheng, P. Yan, "Curvature-Induced Magnon Frequency Combs",
 Phys. Rev. Lett. (2026), doi 10.1103/v6pf-rgv8; arXiv 2512.14283 (v1 16 Dec, v2 17 Dec 2025)
 
 Source equations (full v1/v2 text read): eq. (3) membrane profile

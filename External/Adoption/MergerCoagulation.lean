@@ -1,7 +1,7 @@
 import Mathlib
 
-/-! # Inventory #35: Blum, Profumo, Schantz, Ha, hierarchical black-hole mergers as
-Smoluchowski coagulation, arXiv 2609.21033 v1 (17 Sep 2026)
+/-! # Inventory #35: L. Blum, S. Profumo, R. Schantz, Q. H. Tran, "Self-Similar Mass Spectra of
+Hierarchical Black Hole Mergers", arXiv 2609.21033 v1 (17 Sep 2026)
 
 Source equations (full v1 text read): (2.4) `K(m,m′,t) = (m + m′)^{−α}(mm′)^{−β}t^{−δ}`;
 (2.5) `λ ≡ −(α + 2β)`; (2.6) `M_final = L(m₁ + m₂)`; (2.8)

@@ -79,16 +79,37 @@ noncomputable def rot (φ : ℝ) (a : Fin 2 → ℂ) : Fin 2 → ℂ :=
 theorem normSq_rot (φ : ℝ) (a : Fin 2 → ℂ) :
     Complex.normSq (rot φ a 0) + Complex.normSq (rot φ a 1)
       = Complex.normSq (a 0) + Complex.normSq (a 1) := by
-  simp [rot, Complex.normSq_apply]
+  simp [rot, Complex.normSq_apply, Complex.cos_ofReal_re, Complex.sin_ofReal_re,
+    Complex.cos_ofReal_im, Complex.sin_ofReal_im]
   have := Real.sin_sq_add_cos_sq φ
   linear_combination ((a 0).re ^ 2 + (a 0).im ^ 2 + (a 1).re ^ 2 + (a 1).im ^ 2) * this
+
+theorem normSq_rot_complex (φ : ℝ) (a : Fin 2 → ℂ) :
+    ((Complex.normSq (rot φ a 0) : ℂ) + (Complex.normSq (rot φ a 1) : ℂ))
+      = (Complex.normSq (a 0) : ℂ) + (Complex.normSq (a 1) : ℂ) := by
+  exact_mod_cast normSq_rot φ a
+
+theorem rot_equivariant_zero (u D κ φ : ℝ) (a : Fin 2 → ℂ) :
+    field u D κ (rot φ a) 0 = rot φ (field u D κ a) 0 := by
+  unfold field
+  rw [normSq_rot_complex]
+  simp only [rot, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.head_cons, map_sub,
+    map_add, map_mul, Complex.conj_ofReal]
+  ring
+
+theorem rot_equivariant_one (u D κ φ : ℝ) (a : Fin 2 → ℂ) :
+    field u D κ (rot φ a) 1 = rot φ (field u D κ a) 1 := by
+  unfold field
+  rw [normSq_rot_complex]
+  simp only [rot, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.head_cons, map_sub,
+    map_add, map_mul, Complex.conj_ofReal]
+  ring
 
 /-- Weak O(2) symmetry of eq. (6) at `h = 0`: the field commutes with real rotations. -/
 theorem real_rotation_equivariant (u D κ φ : ℝ) (a : Fin 2 → ℂ) (i : Fin 2) :
     field u D κ (rot φ a) i = rot φ (field u D κ a) i := by
-  have hn := normSq_rot φ a
-  unfold field
-  rw [hn]
-  fin_cases i <;> simp [rot] <;> ring
+  fin_cases i
+  · exact rot_equivariant_zero u D κ φ a
+  · exact rot_equivariant_one u D κ φ a
 
 end External.Adoption.ParametricLimitCycle

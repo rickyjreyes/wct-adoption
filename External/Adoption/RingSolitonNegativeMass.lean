@@ -1,7 +1,8 @@
 import Mathlib
 
-/-! # Inventory #17: arXiv 2511.03208 (v1 Nov 2025, v2 13 Jan 2026), ring dark solitons in
-trapped condensates
+/-! # Inventory #17: H.-X. Sun, L.-Y. Cheng, S.-G. Peng, Y.-Q. Li, P. Zou, "Finding the stable
+mechanism of ring solitons in two-dimensional Fermi superfluids", arXiv 2511.03208
+(v1 Nov 2025, v2 13 Jan 2026)
 
 The source is numerical (Bogoliubov–de Gennes spectra and time evolution); its analytic
 content used here is the effective-particle statement that a ring of negative effective mass
