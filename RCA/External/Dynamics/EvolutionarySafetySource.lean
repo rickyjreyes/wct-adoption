@@ -65,19 +65,19 @@ theorem two_cov (q w r : ι → ℝ) (hq : ∑ k, q k = 1) :
   ring
 
 /-- Price-equation form of eq. (5) for weight-proportional selection. -/
-theorem dsel_price (q w r : ι → ℝ) (hZ : 0 < ∑ k, q k * w k) :
+theorem dsel_price (q w r : ι → ℝ) (hZ : ∑ k, q k * w k ≠ 0) :
     dsel (fun k => q k * w k / ∑ j, q j * w j) q r =
       (∑ k, q k * w k * r k - (∑ k, q k * w k) * (∑ k, q k * r k)) / ∑ k, q k * w k := by
   simp only [dsel]
   set Z := ∑ j, q j * w j with hZdef
-  rw [sub_div, mul_div_cancel_left₀ _ hZ.ne', sum_div]
+  rw [sub_div, mul_div_cancel_left₀ _ hZ, sum_div]
   congr 1
   exact sum_congr rfl fun k _ => by ring
 
 theorem selection_shift_nonneg (q w r : ι → ℝ) (hq0 : ∀ k, 0 ≤ q k) (hq : ∑ k, q k = 1)
     (hZ : 0 < ∑ k, q k * w k) (hco : ∀ k l, 0 ≤ (w k - w l) * (r k - r l)) :
     0 ≤ dsel (fun k => q k * w k / ∑ j, q j * w j) q r := by
-  rw [dsel_price q w r hZ]
+  rw [dsel_price q w r hZ.ne']
   refine div_nonneg ?_ hZ.le
   have h2 := two_cov q w r hq
   have hs : 0 ≤ ∑ k, ∑ l, q k * q l * ((w k - w l) * (r k - r l)) :=
@@ -89,7 +89,7 @@ theorem selection_shift_nonneg (q w r : ι → ℝ) (hq0 : ∀ k, 0 ≤ q k) (hq
 theorem selection_shift_nonpos (q w r : ι → ℝ) (hq0 : ∀ k, 0 ≤ q k) (hq : ∑ k, q k = 1)
     (hZ : 0 < ∑ k, q k * w k) (hanti : ∀ k l, (w k - w l) * (r k - r l) ≤ 0) :
     dsel (fun k => q k * w k / ∑ j, q j * w j) q r ≤ 0 := by
-  rw [dsel_price q w r hZ]
+  rw [dsel_price q w r hZ.ne']
   refine div_nonpos_of_nonpos_of_nonneg ?_ hZ.le
   have h2 := two_cov q w r hq
   have hs : ∑ k, ∑ l, q k * q l * ((w k - w l) * (r k - r l)) ≤ 0 :=

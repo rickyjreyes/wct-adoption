@@ -91,14 +91,17 @@ theorem prop3_propensity (φ1 φ2 : ℝ → ℝ) (S : Set ℝ) {lam Rh : ℝ} (h
   unfold U at h ⊢
   nlinarith [mul_le_mul_of_nonneg_left (hle r) hlam]
 
-/-- Proposition 4 under strictly increasing marginal detectability of the updated estimate. -/
+/-- Proposition 4 under strictly increasing marginal detectability of the updated estimate.
+No sign condition on `λ` is needed: eq. (1) already forces `λ ≠ 0`. -/
 theorem prop4_strict (d0 d1 : ℝ → ℝ) (hd1 : StrictMono d1) (hA3 : ∀ r, d0 r ≤ d1 r)
-    {lam r0 r1 : ℝ} (hlam : 0 < lam) (h0 : lam * d0 r0 = 1) (h1 : lam * d1 r1 = 1) : r1 ≤ r0 := by
+    {lam r0 r1 : ℝ} (h0 : lam * d0 r0 = 1) (h1 : lam * d1 r1 = 1) : r1 ≤ r0 := by
   by_contra hc
   push_neg at hc
-  have := hd1 hc
-  have := hA3 r0
-  nlinarith
+  have hlt : d0 r0 < d1 r1 := lt_of_le_of_lt (hA3 r0) (hd1 hc)
+  have hz : lam * (d1 r1 - d0 r0) = 0 := by linear_combination h1 - h0
+  rcases mul_eq_zero.mp hz with hl | hl
+  · rw [hl, zero_mul] at h0; exact zero_ne_one h0
+  · linarith
 
 /-- Proposition 4 fails under Assumptions 1–3: linear estimates `φ̂_t = φ̂_{t+1} = id`
 (convex, strictly increasing, differentiable, Assumption 3 with equality), `λ = 1`.

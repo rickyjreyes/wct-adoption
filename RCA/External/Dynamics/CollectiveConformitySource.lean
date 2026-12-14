@@ -198,10 +198,8 @@ theorem spinodal_attained {β : ℝ} (hβ : 1 < β) :
 
 /-! ### Tipping point, Methods G -/
 
-theorem total_magnetization (N Ns m s : ℝ) (hN : 0 < N) (hNs : 0 ≤ Ns) :
+theorem total_magnetization (N Ns m s : ℝ) (h2 : N ≠ 0) (h1 : N + Ns ≠ 0) :
     m = (N*m + Ns*s)/(N+Ns) + (Ns/N)*((N*m + Ns*s)/(N+Ns) - s) := by
-  have h1 : N + Ns ≠ 0 := by linarith
-  have h2 : N ≠ 0 := hN.ne'
   first | (field_simp; done) | (field_simp; ring)
 
 /-- Eq. (6) is the agents' fixed-point equation rewritten in `m_tot`. -/

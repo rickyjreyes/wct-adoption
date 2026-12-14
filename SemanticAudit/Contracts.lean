@@ -164,8 +164,8 @@ example : ¬ ∀ (d0 d1 : ℝ → ℝ) (lam r0 r1 : ℝ), Monotone d1 → (∀ r
 
 -- RCA-04, Proposition 4 under strictly increasing marginal detectability.
 example (d0 d1 : ℝ → ℝ) (hd1 : StrictMono d1) (hA3 : ∀ r, d0 r ≤ d1 r)
-    (lam r0 r1 : ℝ) (hlam : 0 < lam) (h0 : lam * d0 r0 = 1) (h1 : lam * d1 r1 = 1) : r1 ≤ r0 :=
-  RCA.External.Oversight.RewardHackingSource.prop4_strict d0 d1 hd1 hA3 hlam h0 h1
+    (lam r0 r1 : ℝ) (h0 : lam * d0 r0 = 1) (h1 : lam * d1 r1 = 1) : r1 ≤ r0 :=
+  RCA.External.Oversight.RewardHackingSource.prop4_strict d0 d1 hd1 hA3 h0 h1
 
 -- RCA-08, eq. (5): weight-proportional selection comonotone with risk has Δ_sel ≥ 0.
 example {n : ℕ} (q w r : Fin n → ℝ) (hq0 : ∀ k, 0 ≤ q k) (hq : ∑ k, q k = 1)
