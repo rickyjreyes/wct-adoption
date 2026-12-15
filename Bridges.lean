@@ -18,3 +18,4 @@ import Bridges.Correspondence.GreenDressedKoide
 import Bridges.Correspondence.HelicalRibbon
 import Bridges.Correspondence.CurvedWire
 import Bridges.Correspondence.SwiftHohenbergDihedral
+import Bridges.Correspondence.CubicQuinticNLS
