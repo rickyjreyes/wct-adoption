@@ -226,7 +226,7 @@ theorem re_sq_identity (w : ℂ) : 4 * w.re ^ 2 = 2 * (w ^ 2).re + 2 * normSq w 
 theorem eq25 (u0 z : ℂ) :
     -(I * (4 * ((normSq u0 * normSq z : ℝ) : ℂ) + 2 * starRingEnd ℂ u0 ^ 2 * z ^ 2)).im =
       -2 * (normSq u0 * normSq z) - 4 * (starRingEnd ℂ u0 * z).re ^ 2 := by
-  have e1 : starRingEnd ℂ u0 ^ 2 * z ^ 2 = (starRingEnd ℂ u0 * z) ^ 2 := by ring
+  have e1 : 2 * starRingEnd ℂ u0 ^ 2 * z ^ 2 = 2 * (starRingEnd ℂ u0 * z) ^ 2 := by ring
   have e2 : normSq u0 * normSq z = normSq (starRingEnd ℂ u0 * z) := by
     rw [normSq_mul, normSq_conj]
   rw [e1, e2]
