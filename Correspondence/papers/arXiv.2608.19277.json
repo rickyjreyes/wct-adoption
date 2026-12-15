@@ -1,0 +1,597 @@
+{
+ "pid": "arXiv:2608.19277",
+ "doi": "10.48550/arXiv.2608.19277",
+ "requested_case": "#23",
+ "title": "Rousselle, Effective flavor interaction for the charged-lepton mass hierarchy and the Koide relation",
+ "versions_read": [
+  "v1",
+  "v2",
+  "v3 (record follows v3, 26 Oct 2026)"
+ ],
+ "extraction_complete": true,
+ "extraction_note": "v3 has no supplement. Excluded as non-mathematical: Table 2 (electroweak/flavour analogy), Albert-algebra remark (cited, not derived), quark/neutrino outlook. Permutation invariance merged into I02; null-mass angle and the 2/9 remark merged into I23.",
+ "attribution": {
+  "cites_reyes": false,
+  "note": "Recorded in Papers/AdoptionBatch1-Corrected.md. The 45° and singlet–octet forms predate both works (Foot 1994; Koide 1990, the paper's ref. [4]). Priority does not affect classification."
+ },
+ "items": [
+  {
+   "id": "arXiv:2608.19277#I01",
+   "kind": "definition",
+   "source_location": "eq. (1), p.1",
+   "statement": "Koide ratio Q = (m_e+m_μ+m_τ)/(√m_e+√m_μ+√m_τ)², with Q ≈ 2/3 empirically",
+   "classification": "EXACT_MATCH",
+   "reyes": [
+    "KO:1"
+   ],
+   "relation": "Identical definition. KO eq. (1) defines the same ratio for a mass triplet; R14 formalises it on square roots. For nonnegative masses koideQ(m) = koideFromRoots(√m).",
+   "assumptions": [
+    "m_k ≥ 0"
+   ],
+   "lean": {
+    "reyes": "ReleaseProofs.R14.koideFromRoots",
+    "bridge": "Bridges.Correspondence.KoideFlavon.koideQ_eq_r14"
+   }
+  },
+  {
+   "id": "arXiv:2608.19277#I02",
+   "kind": "result",
+   "source_location": "p.1",
+   "statement": "Bounds 1/3 ≤ Q < 1 (Q = 1/3 degenerate, Q → 1 extreme hierarchy); permutation invariance",
+   "classification": "NO_MATCH",
+   "reyes": [],
+   "search": {
+    "terms": [
+     "1/3\\s*≤\\s*Q|Q\\s*≤\\s*1|between 1/3"
+    ],
+    "n_sources_with_all_terms": 1,
+    "top_hits": {
+     "paper:Reyes - 2026 - Log-Spectral Structure and Koide-Like Winding Geometry in Open-Data B⁰ → K⁰": [
+      1
+     ]
+    },
+    "reyes_items_considered": [
+     "KO:2"
+    ],
+    "note": "Neither KO nor LCF states the range of Q."
+   },
+   "generic_overlap": "Follows from KO eq. (2), Q = 1/(3cos²θ), with 1/3 ≤ cos²θ ≤ 1 (Cauchy–Schwarz). Not stated in the corpus."
+  },
+  {
+   "id": "arXiv:2608.19277#I03",
+   "kind": "definition",
+   "source_location": "eq. (2), p.2",
+   "statement": "Flavon Φ = Σ_{a=0}^{8} ϕ_a T_a, T_0 = I₃/√6, T_a = λ_a/2 (Gell-Mann)",
+   "classification": "NO_MATCH",
+   "reyes": [],
+   "search": {
+    "terms": [
+     "Gell-Mann"
+    ],
+    "n_sources_with_all_terms": 1,
+    "top_hits": {
+     "paper:Reyes - 2025 - The Geometry of Resonance Wave Confinement Theory and the Emergence of Mass": [
+      5
+     ]
+    },
+    "reyes_items_considered": [],
+    "note": "Corpus SU(3) mentions (GoR, constants paper) are gauge-group statements; no adjoint flavon expansion."
+   }
+  },
+  {
+   "id": "arXiv:2608.19277#I04",
+   "kind": "functional",
+   "source_location": "eq. (3), p.2",
+   "statement": "L = Tr[∂_μΦ ∂^μΦ] − V_F(Φ) + L_Y",
+   "classification": "NO_MATCH",
+   "reyes": [],
+   "search": {
+    "terms": [
+     "flavon"
+    ],
+    "n_sources_with_all_terms": 0,
+    "top_hits": {},
+    "reyes_items_considered": [],
+    "note": "No flavon Lagrangian in the corpus."
+   }
+  },
+  {
+   "id": "arXiv:2608.19277#I05",
+   "kind": "equation",
+   "source_location": "eq. (4), p.2",
+   "statement": "Effective Yukawa operator L_Y^eff = −(c_F/Λ_F²) Ψ̄_L Φ H Φ Ψ_R + h.c.",
+   "classification": "NO_MATCH",
+   "reyes": [],
+   "search": {
+    "terms": [
+     "Yukawa"
+    ],
+    "n_sources_with_all_terms": 2,
+    "top_hits": {
+     "paper:Reyes - 2025 - The Geometry of Resonance Wave Confinement Theory and the Emergence of Mass": [
+      7
+     ],
+     "paper:Reyes - 2025 - Structure and Derivation of Physical Constants through Wave Confinement.txt": [
+      1
+     ]
+    },
+    "reyes_items_considered": [],
+    "note": "GoR §19 Yukawa-like profile Y_n = κ_n W(x) is a different object."
+   }
+  },
+  {
+   "id": "arXiv:2608.19277#I06",
+   "kind": "construction",
+   "source_location": "eq. (5), p.2",
+   "statement": "UV completion: messengers F₁, F₂; c_F = y₁y₂y₃, Λ_F² = M₁M₂",
+   "classification": "NO_MATCH",
+   "reyes": [],
+   "search": {
+    "terms": [
+     "Froggatt|messenger"
+    ],
+    "n_sources_with_all_terms": 0,
+    "top_hits": {},
+    "reyes_items_considered": [],
+    "note": "No Froggatt–Nielsen construction in the corpus."
+   }
+  },
+  {
+   "id": "arXiv:2608.19277#I07",
+   "kind": "definition",
+   "source_location": "eq. (6), p.3",
+   "statement": "Singlet/octet split Φ = Φ₍₀₎ + Φ₍₈₎, I₀ = Tr Φ₍₀₎² = ϕ₀²/2, I₈ = Tr Φ₍₈₎² = ½Σϕ_a², Tr Φ² = I₀ + I₈",
+   "classification": "PARTIAL_MATCH",
+   "reyes": [
+    "LCF:70"
+   ],
+   "relation": "For the diagonal VEV the split is the LCF decomposition y = a e₀ + b u along the democratic axis: I₀ = (Σλ)²/3 is the squared democratic component, and I₈ = Σλ² − (Σλ)²/3 is the squared orthogonal component Σ(λ_k − S/3)². The general Hermitian (off-diagonal) decomposition has no LCF counterpart.",
+   "assumptions": [
+    "diagonal ⟨Φ⟩ (eq. (11))"
+   ],
+   "lean": {
+    "bridge": "Bridges.Correspondence.KoideFlavon.octet_is_orthogonal_component"
+   }
+  },
+  {
+   "id": "arXiv:2608.19277#I08",
+   "kind": "functional",
+   "source_location": "eq. (7), p.3",
+   "statement": "V_F = −μ²(I₀+I₈) + (κ/2)(I₀+I₈)² + (κ′/2)(I₀−I₈)², μ², κ, κ′ > 0",
+   "classification": "NO_MATCH",
+   "reyes": [],
+   "search": {
+    "terms": [
+     "Ginzburg"
+    ],
+    "n_sources_with_all_terms": 3,
+    "top_hits": {
+     "paper:Reyes - 2025 - Phase-Flux Field (PFF) Axiomatic Substrate for Wave Confinement Theory Zero": [
+      4
+     ],
+     "paper:Reyes - 2025 - Rest Energy from Density-Weighted Loop Curvature A Covariant Locking Princi": [
+      1
+     ],
+     "paper:Reyes - 2025 - Self-Emergent Fourier Cymatics Entropic Eigenmodes out of Chaos.txt": [
+      1
+     ]
+    },
+    "reyes_items_considered": [
+     "WCT:E14"
+    ],
+    "note": "PFF, RE and Cymatics mention Ginzburg–Landau amplitude equations, not a two-invariant biquadratic potential."
+   },
+   "generic_overlap": "Ginzburg–Landau quartic form (E14 band-pass Lyapunov functional is also quartic)."
+  },
+  {
+   "id": "arXiv:2608.19277#I09",
+   "kind": "equation",
+   "source_location": "eqs. (8)–(9), p.3",
+   "statement": "Stationarity −μ² + κ(I₀+I₈) ± κ′(I₀−I₈) = 0",
+   "classification": "NO_MATCH",
+   "reyes": [],
+   "search": {
+    "terms": [
+     "stationar",
+     "invariant"
+    ],
+    "n_sources_with_all_terms": 32,
+    "top_hits": {
+     "paper:Reyes - 2025 - The Geometry of Resonance Wave Confinement Theory and the Emergence of Mass": [
+      4,
+      26
+     ],
+     "paper:Reyes - 2025 - P vs NP in Curvature-Bounded Wave Computation A Model-Relative P_WCC ≠ NP_W": [
+      28,
+      1
+     ],
+     "paper:Reyes - 2025 - Emergence of Effective Mass Solenoidal Topology of Vibrational Energy.txt": [
+      10,
+      11
+     ],
+     "paper:Reyes - 2026 - Logarithmic Curvature Flow, Filament Localization, and the Geometric Origin": [
+      12,
+      6
+     ],
+     "paper:Reyes - 2025 - Phase-Flux Field (PFF) Axiomatic Substrate for Wave Confinement Theory Zero": [
+      9,
+      3
+     ],
+     "paper:Reyes - 2025 - Wave Confinement Theory Predicts the Koide Mass Relation A Curvature–Harmon": [
+      6,
+      6
+     ],
+     "repo:wct-lean/THEOREMS.md": [
+      3,
+      9
+     ],
+     "paper:Reyes - 2025 - Rest Energy from Density-Weighted Loop Curvature A Covariant Locking Princi": [
+      4,
+      6
+     ]
+    },
+    "reyes_items_considered": [
+     "WCT:E35"
+    ],
+    "note": "No invariant-coordinate stationarity system in the corpus."
+   },
+   "generic_overlap": "External formalisation: External.Adoption.KoideEquipartition.stationary_equipartition."
+  },
+  {
+   "id": "arXiv:2608.19277#I10",
+   "kind": "result",
+   "source_location": "eq. (10), p.3",
+   "statement": "Equipartition I₀ = I₈ = μ²/(2κ) = v_F²/4",
+   "classification": "PARTIAL_MATCH",
+   "reyes": [
+    "LCF:70",
+    "KO:29"
+   ],
+   "relation": "The equality I₀ = I₈ is, for the diagonal VEV, the LCF condition a² = b² (θ = π/4), which KO derives at s = 1/2 (θ_ℓ = 45°). The value μ²/(2κ) and the potential-minimisation mechanism have no Reyes counterpart.",
+   "assumptions": [
+    "diagonal ⟨Φ⟩",
+    "κ, κ′ ≠ 0"
+   ],
+   "lean": {
+    "external": "External.Adoption.KoideEquipartition.stationary_equipartition",
+    "bridge": [
+     "Bridges.Correspondence.KoideFlavon.octet_is_orthogonal_component",
+     "Bridges.CurveClosureLocking.koide_equipartition_is_wct_spin_half"
+    ]
+   }
+  },
+  {
+   "id": "arXiv:2608.19277#I11",
+   "kind": "result",
+   "source_location": "p.3, after eq. (10)",
+   "statement": "Hessian: the equipartition point is a stable global minimum for κ, κ′ > 0",
+   "classification": "NO_MATCH",
+   "reyes": [],
+   "search": {
+    "terms": [
+     "Hessian",
+     "equipartition"
+    ],
+    "n_sources_with_all_terms": 0,
+    "top_hits": {},
+    "reyes_items_considered": [],
+    "note": "Corpus Hessians concern S004/R16 ghost analyses, not this potential."
+   }
+  },
+  {
+   "id": "arXiv:2608.19277#I12",
+   "kind": "construction",
+   "source_location": "eq. (11), p.3",
+   "statement": "⟨Φ⟩ = (v_F/√2) diag(λ₁,λ₂,λ₃), λ_k > 0, Σλ_k² = 1 (spectral theorem, U(3) rotation)",
+   "classification": "NO_MATCH",
+   "reyes": [],
+   "search": {
+    "terms": [
+     "diag\\(",
+     "spectral theorem"
+    ],
+    "n_sources_with_all_terms": 0,
+    "top_hits": {},
+    "reyes_items_considered": [
+     "LCF:70"
+    ],
+    "note": "LCF works with an arbitrary square-root mass vector, not a normalised VEV spectrum."
+   }
+  },
+  {
+   "id": "arXiv:2608.19277#I13",
+   "kind": "result",
+   "source_location": "p.3",
+   "statement": "Breaking U(3)_F → U(1)³: 6 Goldstone bosons; radial masses m_hR = √κ v_F = √2 μ, m_hA = √κ′ v_F",
+   "classification": "NO_MATCH",
+   "reyes": [],
+   "search": {
+    "terms": [
+     "Goldstone"
+    ],
+    "n_sources_with_all_terms": 7,
+    "top_hits": {
+     "paper:Reyes - 2025 - The Geometry of Resonance Wave Confinement Theory and the Emergence of Mass": [
+      8
+     ],
+     "repo:geometry_of_resonance/docs/cross_domain/EMPIRICAL_TARGET_LEDGER.md": [
+      1
+     ],
+     "repo:geometry_of_resonance/docs/cross_paper/ACTIVE_LOG_DOMAIN_MAP.md": [
+      1
+     ],
+     "repo:geometry_of_resonance/docs/cross_paper/CORRECTED_ACTION_TO_PFF_REDUCTION.md": [
+      1
+     ],
+     "repo:geometry_of_resonance/docs/cross_paper/DECISION.md": [
+      1
+     ],
+     "repo:geometry_of_resonance/docs/cross_paper/QUADRATIC_ACTION_AND_DISPERSION.md": [
+      1
+     ],
+     "repo:geometry_of_resonance/docs/cross_paper/RADIAL_OPERATOR_AND_SHELL_SPECTRUM.md": [
+      1
+     ]
+    },
+    "reyes_items_considered": [],
+    "note": "GoR and cross-paper notes mention Goldstone modes generically, not this count or these masses."
+   }
+  },
+  {
+   "id": "arXiv:2608.19277#I14",
+   "kind": "construction",
+   "source_location": "eq. (12), p.3",
+   "statement": "λ_k = a₀ + 2a₈ cos(θ_F + 2kπ/3), claimed to parametrise any real triple with a₀ > 0, a₈ > 0",
+   "classification": "EXACT_MATCH",
+   "reyes": [
+    "LCF:57",
+    "LCF:70"
+   ],
+   "relation": "Same formula as the LCF sampled profile a + b cos(δ + 2πj/3) (eq. (60)) under a = a₀, b = 2a₈, δ = θ_F, k ≡ j (mod 3). Both papers assert completeness: LCF via the democratic-axis decomposition and polar angle (eqs. (70)–(77)). The completeness is proved here with a₀ ∈ ℝ and a₈ ≥ 0. External defect: completeness with strict positivity is false, refuted by (1,1,1) for a₈ > 0 and (−1,−1,−1) for a₀ > 0.",
+   "assumptions": [
+    "index k = 3 identified with j = 0"
+   ],
+   "lean": {
+    "reyes": "WCT.Registry.sampledProfile",
+    "bridge": [
+     "Bridges.Correspondence.KoideFlavon.flavonEigen_is_sampled_profile",
+     "Bridges.Correspondence.KoideFlavon.flavon_parametrization_complete"
+    ],
+    "obstruction": [
+     "Bridges.Correspondence.KoideFlavon.strict_a8_fails_degenerate",
+     "Bridges.Correspondence.KoideFlavon.positive_a0_fails_negative_sum"
+    ]
+   }
+  },
+  {
+   "id": "arXiv:2608.19277#I15",
+   "kind": "identity",
+   "source_location": "p.3–4, after eq. (12)",
+   "statement": "Normalisation Σλ_k² = 1 ⇔ 3a₀² + 6a₈² = 1",
+   "classification": "EQUIVALENT_MATCH",
+   "reyes": [
+    "LCF:70"
+   ],
+   "relation": "Σλ_k² = 3a₀² + 6a₈² = (√3 a₀)² + (√6 a₈)². This is the LCF norm split |y|² = a² + b² with a = √3 a₀, b = √6 a₈.",
+   "lean": {
+    "bridge": "Bridges.Correspondence.KoideFlavon.flavonEigen_norm"
+   }
+  },
+  {
+   "id": "arXiv:2608.19277#I16",
+   "kind": "result",
+   "source_location": "eq. (13), p.4",
+   "statement": "Equipartition ⇔ Tr⟨Φ⟩² = (2/3)(Tr⟨Φ⟩)² ⇔ Σλ² = (2/3)(Σλ)² ⇔ a₀ = √2 a₈",
+   "classification": "EQUIVALENT_MATCH",
+   "reyes": [
+    "LCF:70",
+    "KO:29",
+    "KO:2"
+   ],
+   "relation": "In LCF coordinates (a = √3a₀, b = √6a₈) the sum rule is a² = b², i.e. the LCF condition θ = π/4 ⇔ a = b (eqs. (72)–(73)). KO reaches this condition at s = 1/2 (θ = 45°, K² = 1/2). On nonnegative amplitudes a = b ⇔ a₀ = √2 a₈. Proved in both directions.",
+   "assumptions": [
+    "a₀, a₈ ≥ 0 for the last equivalence"
+   ],
+   "lean": {
+    "external": [
+     "External.Adoption.KoideEquipartition.equipartition_iff_sum_rule",
+     "External.Adoption.KoideEquipartition.equipartition_iff_cos_sq_half"
+    ],
+    "reyes": [
+     "ReleaseProofs.R14.koide_geometric_invariant",
+     "ReleaseProofs.R14.spin_harmonic_invariant"
+    ],
+    "bridge": [
+     "Bridges.Correspondence.KoideFlavon.sum_rule_iff_lcf_a_eq_b",
+     "Bridges.Correspondence.KoideFlavon.lcf_a_eq_b_iff_a0_eq"
+    ]
+   }
+  },
+  {
+   "id": "arXiv:2608.19277#I17",
+   "kind": "construction",
+   "source_location": "eq. (14), p.4",
+   "statement": "Breaking chain U(3)_F × SU(2)_L × U(1)_Y → U(1)³_F × SU(2)_L × U(1)_Y → U(1)³_F × U(1)_em",
+   "classification": "NO_MATCH",
+   "reyes": [],
+   "search": {
+    "terms": [
+     "U\\(1\\)\\s*em|U\\(1\\)_\\{?em"
+    ],
+    "n_sources_with_all_terms": 0,
+    "top_hits": {},
+    "reyes_items_considered": [],
+    "note": "No flavour-breaking chain in the corpus."
+   }
+  },
+  {
+   "id": "arXiv:2608.19277#I18",
+   "kind": "equation",
+   "source_location": "eqs. (15)–(16), p.4",
+   "statement": "Tree-level masses m_k = (v/√2)(c_F v_F²/(2Λ_F²)) λ_k², i.e. m_k ∝ λ_k²",
+   "classification": "EQUIVALENT_MATCH",
+   "reyes": [
+    "LCF:57"
+   ],
+   "relation": "LCF eqs. (57)–(59): m_j = μ σ_j with σ_j = (a + b cos ϕ_j)². Together with eq. (12), the external masses C λ_k² are the LCF masses under μ = C, a = a₀, b = 2a₈, δ = θ_F.",
+   "lean": {
+    "reyes": "WCT.Registry.sampledProfile",
+    "bridge": "Bridges.Correspondence.KoideFlavon.flavon_masses_are_lcf_masses"
+   }
+  },
+  {
+   "id": "arXiv:2608.19277#I19",
+   "kind": "equation",
+   "source_location": "eq. (17), p.4",
+   "statement": "M = (v/√2) Y_eff, Y_eff = (c_F/Λ_F²)⟨Φ⟩²",
+   "classification": "NO_MATCH",
+   "reyes": [],
+   "search": {
+    "terms": [
+     "Y_\\{?eff|effective Yukawa"
+    ],
+    "n_sources_with_all_terms": 0,
+    "top_hits": {},
+    "reyes_items_considered": [],
+    "note": "No effective Yukawa matrix in the corpus."
+   }
+  },
+  {
+   "id": "arXiv:2608.19277#I20",
+   "kind": "result",
+   "source_location": "eq. (18), p.4",
+   "statement": "m_k ∝ λ_k² and Σλ² = (2/3)(Σλ)² ⇒ Q = 2/3 (tree level)",
+   "classification": "EQUIVALENT_MATCH",
+   "reyes": [
+    "KO:29",
+    "LCF:62"
+   ],
+   "relation": "For C > 0 and λ_k ≥ 0, Q(Cλ²) = koideFromRoots(λ) (R14), so Q = 2/3 ⇔ the R14 condition ⇔ the sum rule. This is the KO/LCF statement that θ = π/4 gives Q = 2/3 (KO eq. (29) at s = 1/2, LCF Theorem 9.4). The sign condition λ_k ≥ 0 is necessary (external counterexample).",
+   "assumptions": [
+    "C > 0",
+    "λ_k ≥ 0",
+    "Σλ ≠ 0"
+   ],
+   "lean": {
+    "external": [
+     "External.Adoption.KoideEquipartition.sum_rule_gives_koide",
+     "External.Adoption.KoideEquipartition.sign_condition_needed"
+    ],
+    "reyes": "ReleaseProofs.R14.koideFromRoots",
+    "bridge": [
+     "Bridges.Correspondence.KoideFlavon.flavon_koide_is_r14",
+     "Bridges.KoideTriangle.cone_iff_r14_ratio"
+    ]
+   }
+  },
+  {
+   "id": "arXiv:2608.19277#I21",
+   "kind": "result",
+   "source_location": "p.4, \"Mass scale hierarchy\"",
+   "statement": "Overall suppression (v_F/Λ_F)² ≪ 1 separates electroweak and lepton scales",
+   "classification": "NO_MATCH",
+   "reyes": [],
+   "search": {
+    "terms": [
+     "suppress",
+     "Λ_?F|v_?F"
+    ],
+    "n_sources_with_all_terms": 1,
+    "top_hits": {
+     "paper:Reyes - 2025 - Self-Emergent Fourier Cymatics Entropic Eigenmodes out of Chaos.txt": [
+      1,
+      1
+     ]
+    },
+    "reyes_items_considered": [],
+    "note": "No two-scale suppression argument in the corpus."
+   }
+  },
+  {
+   "id": "arXiv:2608.19277#I22",
+   "kind": "result",
+   "source_location": "eq. (19), p.5",
+   "statement": "a₀ = 1/√6, a₈ = 1/√12; m_k = (v/√2) ε_F² (1 + √2 cos(θ_F + 2kπ/3))², ε_F = √(c_F) v_F/(√12 Λ_F); spectrum fixed by two parameters (ε_F, θ_F)",
+   "classification": "EXACT_MATCH",
+   "reyes": [
+    "LCF:78"
+   ],
+   "relation": "Identical to the LCF two-parameter Koide-saturated family m_j = μ(1 + √2 cos(δ + 2πj/3))² (eqs. (78)/(83)) under μ = (v/√2)ε_F² (= C/6) and δ = θ_F. Both papers state that the family has exactly two free parameters (scale and phase). Derived in Lean from a₀ = √2a₈ and 3a₀² + 6a₈² = 1.",
+   "assumptions": [
+    "a₀ = √2 a₈",
+    "3a₀² + 6a₈² = 1"
+   ],
+   "lean": {
+    "reyes": "WCT.Registry.koideCircleMass",
+    "bridge": "Bridges.Correspondence.KoideFlavon.flavon_spectrum_is_koide_circle"
+   }
+  },
+  {
+   "id": "arXiv:2608.19277#I23",
+   "kind": "result",
+   "source_location": "p.5",
+   "statement": "Fitted θ_F ≈ 0.22222 rad ≈ 2/9 from m_μ/m_e and m_τ/m_e; φ_e ≈ 132.73°, φ_μ ≈ −107.27°, φ_τ ≈ 12.73°; null mass at φ = ±135°; ε_F ≈ 0.0425",
+   "classification": "NO_MATCH",
+   "reyes": [],
+   "search": {
+    "terms": [
+     "0\\.2222|2/9"
+    ],
+    "n_sources_with_all_terms": 4,
+    "top_hits": {
+     "repo:geometry_of_resonance/lean/ReleaseProofs/S004ResonanceCertificate.lean": [
+      3
+     ],
+     "paper:Reyes - 2025 - The Geometry of Resonance Wave Confinement Theory and the Emergence of Mass": [
+      2
+     ],
+     "repo:geometry_of_resonance/docs/GEOMETRIC_SCALE_OPERATOR_AUDIT.md": [
+      1
+     ],
+     "repo:geometry_of_resonance/docs/s004_closure/S004_FOUNDATIONAL_CLOSURE_REPORT.md": [
+      1
+     ]
+    },
+    "reyes_items_considered": [
+     "LCF:78"
+    ],
+    "note": "LCF leaves δ undetermined. Corpus hits for \"2/9\" are a GoR table row and S004/scale-audit numerals, not a flavour phase."
+   }
+  },
+  {
+   "id": "arXiv:2608.19277#I24",
+   "kind": "result",
+   "source_location": "p.5, \"Koide relation for pole masses\"",
+   "statement": "Tree-level vs pole masses; MS-bar running Q(M_Z) ≈ 0.6679 ≠ 2/3 (radiative sensitivity)",
+   "classification": "NO_MATCH",
+   "reyes": [],
+   "search": {
+    "terms": [
+     "pole mass|running mass|M_Z"
+    ],
+    "n_sources_with_all_terms": 5,
+    "top_hits": {
+     "repo:wct-lean/WCTLean/Models/CurvatureLpLimit.lean": [
+      3
+     ],
+     "repo:geometry_of_resonance/lean/ReleaseProofs/S004NodalDiracClosure.lean": [
+      2
+     ],
+     "repo:wct-lean/THEOREMS.md": [
+      1
+     ],
+     "repo:wct-lean/WCTLean/Models/UnifiedOperator.lean": [
+      1
+     ],
+     "repo:wct-lean/scripts/curvature_lp_axioms.lean": [
+      1
+     ]
+    },
+    "reyes_items_considered": [
+     "KO:29"
+    ],
+    "note": "KO compares Q with experiment but does not discuss scheme dependence."
+   }
+  }
+ ]
+}

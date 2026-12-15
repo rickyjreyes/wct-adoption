@@ -6,6 +6,7 @@ Definitions: `Correspondence/README.md`. Citation, priority and attribution are 
 | Paper | DOI | Total mathematics | Checked | Exact | Equivalent | Partial | Coverage % | Exact/equivalent match % | Broader match % | Confirmed paper overlap % |
 |---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | #28 Santiago & Monroy, Mass Generation from Embedding Geometry in Surface Nematics (`arXiv:2605.19183`) | 10.48550/arXiv.2605.19183 | 26+ | 25 | 0 | 0 | 2 | ≤96.2 | 0.0 | 28.0 | 0.0 / ≤26.9 |
+| #23 Rousselle, Effective flavor interaction for the charged-lepton mass hierarchy and the Koide relation (`arXiv:2608.19277`) | 10.48550/arXiv.2608.19277 | 24 | 24 | 3 | 4 | 2 | 100.0 | 29.2 | 37.5 | 29.2 / 37.5 |
 
 "Confirmed paper overlap" shows exact+equivalent / broader (E+Q+S+G+P+T), both over N.
 
@@ -14,5 +15,6 @@ Definitions: `Correspondence/README.md`. Citation, priority and attribution are 
 | Paper | N | C | E | Q | S | G | P | T | NO | INC | UNR | NC | Coverage C/N | (E+Q)/C | (E+Q+S+G+P+T)/C | (E+Q)/N | (E+Q+S+G+P+T)/N |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---|---|---|---|---|
 | `arXiv:2605.19183` | 26+ | 25 | 0 | 0 | 1 | 0 | 2 | 4 | 18 | 0 | 1 | 0 | 25/26+ | 0/25 | 7/25 | 0/26+ | 7/26+ |
+| `arXiv:2608.19277` | 24 | 24 | 3 | 4 | 0 | 0 | 2 | 0 | 15 | 0 | 0 | 0 | 24/24 | 7/24 | 9/24 | 7/24 | 9/24 |
 
-Totals over 1 papers: N=26, C=25, E=0, Q=0, S=1, G=0, P=2, T=4, NO=18, INC=0, UNR=1, NC=0.
+Totals over 2 papers: N=50, C=49, E=3, Q=4, S=1, G=0, P=4, T=4, NO=33, INC=0, UNR=1, NC=0.

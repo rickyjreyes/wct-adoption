@@ -25,5 +25,32 @@
   "EQ": 0,
   "B": 7,
   "file": "Correspondence/papers/arXiv.2605.19183.json"
+ },
+ {
+  "pid": "arXiv:2608.19277",
+  "doi": "10.48550/arXiv.2608.19277",
+  "case": "#23",
+  "title": "Rousselle, Effective flavor interaction for the charged-lepton mass hierarchy and the Koide relation",
+  "N": 24,
+  "complete": true,
+  "C": 24,
+  "E": 3,
+  "Q": 4,
+  "S": 0,
+  "G": 0,
+  "P": 2,
+  "T": 0,
+  "NO": 15,
+  "INC": 0,
+  "UNR": 0,
+  "NC": 0,
+  "coverage": "100.0",
+  "eq_rate": "29.2",
+  "eq_overlap": "29.2",
+  "broad_rate": "37.5",
+  "broad_overlap": "37.5",
+  "EQ": 7,
+  "B": 9,
+  "file": "Correspondence/papers/arXiv.2608.19277.json"
  }
 ]

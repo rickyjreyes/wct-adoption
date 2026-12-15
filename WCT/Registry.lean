@@ -86,4 +86,15 @@ theorem e11_winding_integer (θ0 θ1 : ℝ) :
     have h' : θ1 = θ0 + 2 * Real.pi * n := by linarith
     rw [h']; push_cast; ring
 
+/-- LCF (Reyes, "Logarithmic Curvature Flow, Filament Localization, and the Geometric Origin of
+the Lepton Mass Spectrum", 2026-03-10), eqs. (55)–(56) and (59)–(60): the periodic profile
+`a + b cos(δ + 2πj/3)` sampled at three equally spaced phases. -/
+noncomputable def sampledProfile (a b δ : ℝ) (j : ℕ) : ℝ :=
+  a + b * Real.cos (δ + 2 * Real.pi * j / 3)
+
+/-- LCF eqs. (78)/(83): the two-parameter Koide-saturated family
+`m_j = μ (1 + √2 cos(δ + 2πj/3))²`. -/
+noncomputable def koideCircleMass (μ δ : ℝ) (j : ℕ) : ℝ :=
+  μ * (1 + Real.sqrt 2 * Real.cos (δ + 2 * Real.pi * j / 3)) ^ 2
+
 end WCT.Registry

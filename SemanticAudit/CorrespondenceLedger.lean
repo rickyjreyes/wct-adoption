@@ -8,6 +8,18 @@ import Counterexamples
 correspondence record is elaborated here and its axioms are printed; CI rejects any
 axiom outside `propext`, `Classical.choice`, `Quot.sound`. -/
 
+#print axioms Bridges.Correspondence.KoideFlavon.flavonEigen_is_sampled_profile
+#print axioms Bridges.Correspondence.KoideFlavon.flavonEigen_norm
+#print axioms Bridges.Correspondence.KoideFlavon.flavon_koide_is_r14
+#print axioms Bridges.Correspondence.KoideFlavon.flavon_masses_are_lcf_masses
+#print axioms Bridges.Correspondence.KoideFlavon.flavon_parametrization_complete
+#print axioms Bridges.Correspondence.KoideFlavon.flavon_spectrum_is_koide_circle
+#print axioms Bridges.Correspondence.KoideFlavon.koideQ_eq_r14
+#print axioms Bridges.Correspondence.KoideFlavon.lcf_a_eq_b_iff_a0_eq
+#print axioms Bridges.Correspondence.KoideFlavon.octet_is_orthogonal_component
+#print axioms Bridges.Correspondence.KoideFlavon.positive_a0_fails_negative_sum
+#print axioms Bridges.Correspondence.KoideFlavon.strict_a8_fails_degenerate
+#print axioms Bridges.Correspondence.KoideFlavon.sum_rule_iff_lcf_a_eq_b
 #print axioms Bridges.Correspondence.SurfaceNematic.covariant_current_constant
 #print axioms Bridges.Correspondence.SurfaceNematic.cylinder_mass_is_directrix_rate
 #print axioms Bridges.Correspondence.SurfaceNematic.director_closes_iff_integer_charge
@@ -18,11 +30,21 @@ axiom outside `propext`, `Classical.choice`, `Quot.sound`. -/
 #print axioms Bridges.Correspondence.SurfaceNematic.sphere_breaks_circle_matching
 #print axioms Bridges.Correspondence.SurfaceNematic.sphere_denominator_is_gap_law
 #print axioms Bridges.Correspondence.SurfaceNematic.sphere_e49_mass_is_external_mass
+#print axioms Bridges.CurveClosureLocking.koide_equipartition_is_wct_spin_half
+#print axioms Bridges.KoideTriangle.cone_iff_r14_ratio
+#print axioms External.Adoption.KoideEquipartition.equipartition_iff_cos_sq_half
+#print axioms External.Adoption.KoideEquipartition.equipartition_iff_sum_rule
+#print axioms External.Adoption.KoideEquipartition.sign_condition_needed
+#print axioms External.Adoption.KoideEquipartition.stationary_equipartition
+#print axioms External.Adoption.KoideEquipartition.sum_rule_gives_koide
 #print axioms External.Adoption.SurfaceNematicMass.cylinder_mass
 #print axioms External.Adoption.SurfaceNematicMass.mass_identity_fails_for_average
 #print axioms External.Adoption.SurfaceNematicMass.mass_identity_trace
 #print axioms External.Adoption.SurfaceNematicMass.sphere_mass
 #print axioms External.Adoption.SurfaceNematicMass.yukawa_solves
+#print axioms ReleaseProofs.R14.koideFromRoots
+#print axioms ReleaseProofs.R14.koide_geometric_invariant
+#print axioms ReleaseProofs.R14.spin_harmonic_invariant
 #print axioms WCT.Formalized.LoopLocking.locking_attained
 #print axioms WCT.Registry.covDensity
 #print axioms WCT.Registry.covDeriv
@@ -30,6 +52,8 @@ axiom outside `propext`, `Classical.choice`, `Quot.sound`. -/
 #print axioms WCT.Registry.e11_winding_integer
 #print axioms WCT.Registry.e49_mass_gap
 #print axioms WCT.Registry.kgOmegaSq
+#print axioms WCT.Registry.koideCircleMass
 #print axioms WCT.Registry.lockRadius
 #print axioms WCT.Registry.restMass
+#print axioms WCT.Registry.sampledProfile
 #print axioms WCT.Registry.sigma
