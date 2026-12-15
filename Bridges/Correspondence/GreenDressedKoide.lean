@@ -41,8 +41,7 @@ def footCosSq (x y z : ℝ) : ℝ := ((x + y + z) / Real.sqrt 3) ^ 2 / (x ^ 2 + 
 /-- I03: Foot's angle is the R14 `angleCosSquared` (KO eq. (2) normalisation). -/
 theorem footCosSq_eq_r14 (x y z : ℝ) : footCosSq x y z = angleCosSquared x y z := by
   unfold footCosSq angleCosSquared
-  rw [div_pow, Real.sq_sqrt (by norm_num)]
-  ring
+  rw [div_pow, Real.sq_sqrt (by norm_num), div_div]
 
 /-- I03 bridge (EQUIVALENT with KO eq. (2)): `Q = 2/3` iff Foot's angle is `π/4`
 (`cos² = 1/2`), via R14 `Q · cos²θ = 1/3`. -/
