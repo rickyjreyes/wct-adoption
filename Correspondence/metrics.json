@@ -52,5 +52,32 @@
   "EQ": 7,
   "B": 9,
   "file": "Correspondence/papers/arXiv.2608.19277.json"
+ },
+ {
+  "pid": "doi:10.1140/epjd/s10053-026-01252-6",
+  "doi": "10.1140/epjd/s10053-026-01252-6",
+  "case": "#20",
+  "title": "Pires, Phase-space origin of superfluid stability in ring Bose–Einstein condensates",
+  "N": 17,
+  "complete": false,
+  "C": 17,
+  "E": 0,
+  "Q": 0,
+  "S": 2,
+  "G": 0,
+  "P": 2,
+  "T": 0,
+  "NO": 13,
+  "INC": 0,
+  "UNR": 0,
+  "NC": 0,
+  "coverage": "≤100.0",
+  "eq_rate": "0.0",
+  "eq_overlap": "0.0",
+  "broad_rate": "23.5",
+  "broad_overlap": "≤23.5",
+  "EQ": 0,
+  "B": 4,
+  "file": "Correspondence/papers/doi.10.1140_epjd_s10053-026-01252-6.json"
  }
 ]

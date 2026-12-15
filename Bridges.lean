@@ -7,3 +7,4 @@ import Bridges.KoideTriangle
 import Bridges.CurveClosureLocking
 import Bridges.Correspondence.SurfaceNematic
 import Bridges.Correspondence.KoideFlavon
+import Bridges.Correspondence.RingSuperfluid

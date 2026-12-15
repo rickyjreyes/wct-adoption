@@ -136,6 +136,13 @@
    "loc": "eqs. (77)–(79), (83), (87)–(88)",
    "statement": "m_j = μ(1 + √2 cos(δ + 2πj/3))², j = 0,1,2: the complete two-parameter (μ, δ) family of Koide-saturated triplets",
    "lean": "WCT.Registry.koideCircleMass"
+  },
+  {
+   "rid": "RE:I.1",
+   "paper": "RE",
+   "loc": "App. H (variables), App. I eqs. (I.1)–(I.3)",
+   "statement": "ring of radius R, L_s = 2πR, holonomy index θ = ℓ + Φ/Φ0 + sΓ_s; k_eff = θ/R = ⟨σ⟩_w, P = ħk_eff, m = ħk_eff/c, E_rest = ħcθ/R; ΔE = ħc/R, L_z = ℓħ",
+   "lean": "WCT.Registry.reMomentum"
   }
  ]
 }

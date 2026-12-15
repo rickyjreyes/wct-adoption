@@ -97,4 +97,23 @@ noncomputable def sampledProfile (a b δ : ℝ) (j : ℕ) : ℝ :=
 noncomputable def koideCircleMass (μ δ : ℝ) (j : ℕ) : ℝ :=
   μ * (1 + Real.sqrt 2 * Real.cos (δ + 2 * Real.pi * j / 3)) ^ 2
 
+/-- M7, pointwise right-hand side. `lap`, `shOp` and `rterm` stand for the values of `Δψ`,
+`(Δ + k⋆²)²ψ` and `R^{−(2+n/p)}` at the point; `ncurv` is the value of `𝒩_curv[ψ]` and `ξ` the
+noise sample:
+`∂_tψ = 𝒩 + g|ψ|²ψ + c₁(Δ + σ²)ψ − c₂(Δ + k⋆²)²ψ + i c₃ m ψ + c₄ R^{−(2+n/p)} ψ + η ψ ξ`.
+The registry requires `c₂ > 0`. -/
+def m7Rhs (ncurv g c1 c2 c3 c4 σ m rterm η ξ ψ lap shOp : ℂ) : ℂ :=
+  ncurv + g * (Complex.normSq ψ : ℂ) * ψ + c1 * (lap + σ ^ 2 * ψ) - c2 * shOp +
+    Complex.I * c3 * m * ψ + c4 * rterm * ψ + η * ψ * ξ
+
+/-- RE App. H–I, eq. (I.1): holonomy index `θ = ℓ + Φ/Φ₀ + sΓ_s` and locked momentum
+`P = ħ k_eff = ħ θ/R` on a ring of radius `R`. -/
+noncomputable def holonomyIndex (l Φ Φ0 s Γ : ℝ) : ℝ := l + Φ / Φ0 + s * Γ
+
+noncomputable def reMomentum (hbar θ R : ℝ) : ℝ := hbar * (θ / R)
+
+/-- CM5, homogeneous Fourier symbol of `δ̈ + c_s²k²δ = −k²Φ` for `δ ∝ e^{−iωt}`:
+`−ω² + c_s²k²`. -/
+def cm5Symbol (cs k ω : ℝ) : ℝ := -ω ^ 2 + cs ^ 2 * k ^ 2
+
 end WCT.Registry

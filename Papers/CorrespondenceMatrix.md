@@ -7,6 +7,7 @@ Definitions: `Correspondence/README.md`. Citation, priority and attribution are 
 |---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | #28 Santiago & Monroy, Mass Generation from Embedding Geometry in Surface Nematics (`arXiv:2605.19183`) | 10.48550/arXiv.2605.19183 | 26+ | 25 | 0 | 0 | 2 | ≤96.2 | 0.0 | 28.0 | 0.0 / ≤26.9 |
 | #23 Rousselle, Effective flavor interaction for the charged-lepton mass hierarchy and the Koide relation (`arXiv:2608.19277`) | 10.48550/arXiv.2608.19277 | 24 | 24 | 3 | 4 | 2 | 100.0 | 29.2 | 37.5 | 29.2 / 37.5 |
+| #20 Pires, Phase-space origin of superfluid stability in ring Bose–Einstein condensates (`doi:10.1140/epjd/s10053-026-01252-6`) | 10.1140/epjd/s10053-026-01252-6 | 17+ | 17 | 0 | 0 | 2 | ≤100.0 | 0.0 | 23.5 | 0.0 / ≤23.5 |
 
 "Confirmed paper overlap" shows exact+equivalent / broader (E+Q+S+G+P+T), both over N.
 
@@ -16,5 +17,6 @@ Definitions: `Correspondence/README.md`. Citation, priority and attribution are 
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---|---|---|---|---|
 | `arXiv:2605.19183` | 26+ | 25 | 0 | 0 | 1 | 0 | 2 | 4 | 18 | 0 | 1 | 0 | 25/26+ | 0/25 | 7/25 | 0/26+ | 7/26+ |
 | `arXiv:2608.19277` | 24 | 24 | 3 | 4 | 0 | 0 | 2 | 0 | 15 | 0 | 0 | 0 | 24/24 | 7/24 | 9/24 | 7/24 | 9/24 |
+| `doi:10.1140/epjd/s10053-026-01252-6` | 17+ | 17 | 0 | 0 | 2 | 0 | 2 | 0 | 13 | 0 | 0 | 0 | 17/17+ | 0/17 | 4/17 | 0/17+ | 4/17+ |
 
-Totals over 2 papers: N=50, C=49, E=3, Q=4, S=1, G=0, P=4, T=4, NO=33, INC=0, UNR=1, NC=0.
+Totals over 3 papers: N=67, C=66, E=3, Q=4, S=3, G=0, P=6, T=4, NO=46, INC=0, UNR=1, NC=0.
