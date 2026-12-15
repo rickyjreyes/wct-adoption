@@ -7,7 +7,7 @@ Definitions: `Correspondence/README.md`. Citation, priority and attribution are 
 
 | Track | Inventory | Records | Completed | Partial | Not started | N | C | L | X | Q | K | G | S | U | (INC) | R |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| WCT | 286 | 7 | 4 | 3 | 279 | 153 | 152 | 70 | 6 | 6 | 0 | 5 | 26 | 109 | 0 | 1 |
+| WCT | 286 | 8 | 5 | 3 | 278 | 175 | 174 | 82 | 7 | 6 | 0 | 5 | 27 | 129 | 0 | 1 |
 | RCA | 81 | 1 | 1 | 0 | 80 | 18 | 18 | 8 | 0 | 0 | 0 | 1 | 1 | 16 | 0 | 0 |
 
 ## Per-paper metrics (second protocol)
@@ -23,6 +23,7 @@ X exact, Q equivalent, K conditional, G specialization+generalization, S partial
 | WCT | #247 (DIRECT ADOPTION label) Nguyen, Dinh, Nonradial finite-time blow-up for the mass-critical inhomogeneous biharmonic NLS | 10.48550/arXiv.2610.24244 | 21 | 21 | 21 | 14 | 0 | 0 | 0 | 0 | 3 | 18 | 0 | 100.0 | 100.0 | 66.7 | 0.0 (0/21) | 0.0 (0/21) |
 | WCT | #208 (DIRECT ADOPTION label) Kowalczyk, Mederski, Miranda, Global well-posedness and orbital stability of the Gross–Pitaevskii branch in a coupled defocusing Schrödinger system | 10.48550/arXiv.2610.24261 | 24 | 24 | 24 | 7 | 0 | 0 | 0 | 0 | 1 | 23 | 0 | 100.0 | 100.0 | 29.2 | 0.0 (0/24) | 0.0 (0/24) |
 | WCT | #100 (DIRECT ADOPTION label) Fleck, Seidel, Yelo-Sarrión, Javaloyes, Gurevich, Aberration stabilized light bullets in normal dispersion injected Kerr resonators | 10.48550/arXiv.2611.03459 | 13 | 13 | 13 | 7 | 0 | 0 | 0 | 0 | 2 | 11 | 0 | 100.0 | 100.0 | 53.8 | 0.0 (0/13) | 0.0 (0/13) |
+| WCT | #68 (inventory internal id 76; POST-DATE CONVERGENCE; related claim WCT-PFF-001) Decker, Demirkaya, de Sterke, Kevrekidis, Lustri, Runge, Silvestri, Tsolias, Soliton Interactions and Bound States in the Quartic Lugiato–Lefever Equation | 10.48550/arXiv.2612.12574 | 22 | 22 | 22 | 12 | 1 | 0 | 0 | 0 | 1 | 20 | 0 | 100.0 | 100.0 | 54.5 | 4.5 (1/22) | 4.5 (1/22) |
 | WCT | #20 Pires, Phase-space origin of superfluid stability in ring Bose–Einstein condensates | 10.1140/epjd/s10053-026-01252-6 | 17+ | 17+ | 17 | 4 | 0 | 0 | 0 | 2 | 2 | 13 | 0 | 100.0 (prov.) | 100.0 (prov.) | 23.5 (prov.) | 0.0 (0/17) | 0.0 (prov.) (0/17+) |
 
 ## First-protocol table
@@ -36,6 +37,7 @@ X exact, Q equivalent, K conditional, G specialization+generalization, S partial
 | #247 (DIRECT ADOPTION label) Nguyen, Dinh, Nonradial finite-time blow-up for the mass-critical inhomogeneous biharmonic NLS (`arXiv:2610.24244`) | 10.48550/arXiv.2610.24244 | 21 | 21 | 0 | 0 | 1 | 100.0 | 0.0 | 14.3 | 0.0 / 14.3 |
 | #208 (DIRECT ADOPTION label) Kowalczyk, Mederski, Miranda, Global well-posedness and orbital stability of the Gross–Pitaevskii branch in a coupled defocusing Schrödinger system (`arXiv:2610.24261`) | 10.48550/arXiv.2610.24261 | 24 | 24 | 0 | 0 | 1 | 100.0 | 0.0 | 4.2 | 0.0 / 4.2 |
 | #100 (DIRECT ADOPTION label) Fleck, Seidel, Yelo-Sarrión, Javaloyes, Gurevich, Aberration stabilized light bullets in normal dispersion injected Kerr resonators (`arXiv:2611.03459`) | 10.48550/arXiv.2611.03459 | 13 | 13 | 0 | 0 | 2 | 100.0 | 0.0 | 15.4 | 0.0 / 15.4 |
+| #68 (inventory internal id 76; POST-DATE CONVERGENCE; related claim WCT-PFF-001) Decker, Demirkaya, de Sterke, Kevrekidis, Lustri, Runge, Silvestri, Tsolias, Soliton Interactions and Bound States in the Quartic Lugiato–Lefever Equation (`arXiv:2612.12574`) | 10.48550/arXiv.2612.12574 | 22 | 22 | 1 | 0 | 1 | 100.0 | 4.5 | 9.1 | 4.5 / 9.1 |
 | #20 Pires, Phase-space origin of superfluid stability in ring Bose–Einstein condensates (`doi:10.1140/epjd/s10053-026-01252-6`) | 10.1140/epjd/s10053-026-01252-6 | 17+ | 17 | 0 | 0 | 2 | ≤100.0 | 0.0 | 23.5 | 0.0 / ≤23.5 |
 
 "Confirmed paper overlap" shows exact+equivalent / broader (all match classes), both over N.
@@ -51,6 +53,7 @@ X exact, Q equivalent, K conditional, G specialization+generalization, S partial
 | `arXiv:2610.24244` | 21 | 21 | 0 | 0 | 0 | 0 | 0 | 1 | 2 | 18 | 0 | 0 | 0 | 21/21 | 0/21 | 3/21 | 0/21 | 3/21 |
 | `arXiv:2610.24261` | 24 | 24 | 0 | 0 | 0 | 0 | 0 | 1 | 0 | 23 | 0 | 0 | 0 | 24/24 | 0/24 | 1/24 | 0/24 | 1/24 |
 | `arXiv:2611.03459` | 13 | 13 | 0 | 0 | 0 | 0 | 0 | 2 | 0 | 11 | 0 | 0 | 0 | 13/13 | 0/13 | 2/13 | 0/13 | 2/13 |
+| `arXiv:2612.12574` | 22 | 22 | 1 | 0 | 0 | 0 | 0 | 1 | 0 | 20 | 0 | 0 | 0 | 22/22 | 1/22 | 2/22 | 1/22 | 2/22 |
 | `doi:10.1140/epjd/s10053-026-01252-6` | 17+ | 17 | 0 | 0 | 0 | 2 | 0 | 2 | 0 | 13 | 0 | 0 | 0 | 17/17+ | 0/17 | 4/17 | 0/17+ | 4/17+ |
 
 ## Attribution evidence (separate from all figures)
@@ -64,6 +67,7 @@ X exact, Q equivalent, K conditional, G specialization+generalization, S partial
 | `arXiv:2610.24244` | All objects are established (biharmonic NLS: Karpman, Fibich–Ilan–Papanicolaou, Boulenger–Lenzmann; Derrick–Pohozaev scaling; Gagliardo–Nirenberg; localized virial identities). The Reyes overlaps (HUB:B Derrick count, D4 energy and dilation identity) are established mathematics, and the D4 comparison points lie outside both parameter domains. | HUB (release 2025-08-13, in-text 2025-09-08, first commit 2026-06-03) precedes v1 (2026-10-16). The D4 documents (2026-10-23/29) postdate v1. | Explicitly cited: Karpman [14], Karpman–Shagalov [15], Boulenger–Lenzmann [4], Cho–Ozawa–Wang [8], Dinh [9,10], Bai–Majdoub–Saanouni [1], Cardoso–Farah [6], Bonheure–Castéras–Gou–Jeanjean [3], Liu–Zhang [17], Nguyen–Dinh [18]. | No citation of Reyes or WCT (full text and references checked). | None found. | DIRECT ADOPTION label retained as inventory label; no mathematical evidence of adoption; attribution unresolved |
 | `arXiv:2610.24261` | All objects are established (Tsuzuki dark soliton; Gallo/Gérard Cauchy theory; Lin, Béthuel–Gravejat–Smets, Chiron, Gravejat–Smets stability). The only Reyes overlap is the GP linear–cubic sector inside M7 (c₂ = 0 boundary). | WCT-CORE-001 (2025-04-22) and M7 precede v1 (2026-10-16). The Reyes D4 orbital-stability documents (2026-10-23/29) postdate v1. | Explicitly cited: Gallo [5,6], Gérard [7], Lin [9], Béthuel–Gravejat–Smets [2,3], Chiron [4], Béthuel–Gravejat–Saut–Smets [1], Gravejat–Smets [8], López-Martínez [10]. | No citation of Reyes or WCT (full text and references checked). | None found. | DIRECT ADOPTION label retained as inventory label; no mathematical evidence of adoption; attribution unresolved |
 | `arXiv:2611.03459` | Every shared object is established: the complex Swift–Hohenberg/LLE operator with fourth-order term (Lugiato–Lefever 1987; Lega–Moloney–Newell 1994; Tlidi et al. for higher-order LLE) and the biharmonic diffraction (Karpman 1996). | PFF (WCT-PFF-001, 2025-09-08; verified copy 2025-11-14) precedes v1 (2026-11-02). | The aberration operator is the authors' own ref. [44]; LLE with TOD from refs. [28, 29, 47, 48, 54]. | No citation of Reyes, WCT or PFF (full text and references checked). | None found. The only shared mathematics is the E12/E13 polynomial structure with imaginary coefficients; the mechanism (dispersive confinement) differs and a growth obstruction is proved. | DIRECT ADOPTION label retained as inventory label; mathematical evidence does not establish adoption; attribution unresolved |
+| `arXiv:2612.12574` | All objects are established (Lugiato–Lefever model, pure-quartic dispersion, Manton-type force calculation, oscillatory-tail binding). The overlaps with Reyes objects are the E13 operator shape with complexified coefficients (PARTIAL, with proved obstructions) and the textbook current Im(ψ*∇ψ) (EXACT, not distinctive). | WCT-PFF-001 (2025-09-08) and RCA (2025-06-11/2025-11-26) precede v1 (2026-12-08). Precedence alone is not evidence of transmission. | Cited: Lugiato–Lefever, pure-quartic soliton literature (Runge, de Sterke, Blanco-Redondo, Taheri, Bao), Manton force method, Parra-Rivas et al. on tails and molecules. | No citation of Reyes, WCT or RCA (full text and references checked). | None found. | POST-DATE CONVERGENCE label retained as inventory label; matches are established mathematics; attribution unresolved |
 | `doi:10.1140/epjd/s10053-026-01252-6` |  |  |  |  |  |  |
 
-Totals over 8 papers: N=171, C=170, L=78, E=6, Q=6, K=0, S=5, G=1, P=19, T=8, NO=125, INC=0, UNR=1, NC=0.
+Totals over 9 papers: N=193, C=192, L=90, E=7, Q=6, K=0, S=5, G=1, P=20, T=8, NO=145, INC=0, UNR=1, NC=0.

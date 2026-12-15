@@ -39,4 +39,9 @@ theorem psklRun_absorbing {Ψ : Type*} [DecidableEq Ψ] (F : Ψ → Ψ) (viol : 
     rw [← add_assoc, psklRun, ih]
     simp [psklStep]
 
+/-- RCA §2 (continuity law, eq. (1) and the sentence after it): the one-dimensional component
+of the Schrödinger-type current `J = Im(ψ* ∇ψ)`; `dψ` is the value of `∂ₓψ` at the point.
+(Textbook probability current; recorded here because the RCA paper states it.) -/
+def rcaCurrent (ψ dψ : ℂ) : ℝ := (starRingEnd ℂ ψ * dψ).im
+
 end RCA.Registry

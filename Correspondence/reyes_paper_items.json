@@ -372,6 +372,13 @@
    "loc": "RCAAgentState.lean `View.authorizes`, `admissible (.execute k)`",
    "statement": "pre-action guard: an execute record is admissible iff the view is not locked and the action kind is not prohibited",
    "lean": "WaveLockProofs.RCA.View.authorizes"
+  },
+  {
+   "rid": "RCA:J",
+   "paper": "RCA",
+   "loc": "§9.1 (State, Normalization, and Assumptions), continuity law eq. (1) and the sentence after it",
+   "statement": "∂_tρ + ∇·J = 0 with current J induced by the field dynamics; for Schrödinger-type flows J = Im(ψ*∇ψ) (textbook probability current)",
+   "lean": "RCA.Registry.rcaCurrent"
   }
  ]
 }
