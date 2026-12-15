@@ -8,6 +8,24 @@
 - The screen was regenerated, keyed by permanent ID.
 - The corrected 15-case investigation: [Papers/AdoptionBatch1-Corrected.md](Papers/AdoptionBatch1-Corrected.md).
 
+**Corrected 15-case investigation (2026-12-15):** [6bbd1b0](https://github.com/rickyjreyes/wct-adoption/commit/6bbd1b0f21a2c3cd4f3a2fd6a650825a95931dbc), [CI run 49432109335](https://github.com/rickyjreyes/wct-adoption/actions/runs/49432109335). **1286 project declarations (930 theorems)**, standard axioms only (`propext`, `Classical.choice`, `Quot.sound`). Pinned Trojan scan: 80/80 files, 8,437 lines, 0 errors. E10 candidates: 126 (118 before this pass, plus 8 new).
+- The new candidates were adjudicated as follows:
+  - 9 premises were removed as unnecessary.
+  - 3 premises were weakened.
+  - The 8 remaining new candidates each have a necessity counterexample in `Counterexamples/CorrectedBatchPremises.lean`.
+- Dossier: [Papers/AdoptionBatch1-Corrected.md](Papers/AdoptionBatch1-Corrected.md).
+- Access: 11 cases have full text; 4 are blocked (#3, #4, #19, #35) and get no conclusion.
+- Citations: none of the 18 accessible texts (all versions) cites Reyes or WCT.
+- No accessible case shows direct, partial or potential adoption. The only mathematical equivalences found are generic and pre-WCT:
+  - #37: the constrained minimizer `σ + α/w`;
+  - #23: the Koide 45° condition, compared with KOIDE-001, which the inventory does not assign to this record.
+- The proposal for #100 is to replace DIRECT ADOPTION with structural overlap. Inventory labels are unchanged; proposals are in `References/inventory.json` under `audit_assessment`.
+- New source errors and gaps, each proved in Lean:
+  - #28: eq. (6) needs the trace convention for the mean curvature.
+  - #20: eq. (21) has a closed form that differs from (24) by `δ²`; eq. (8) has a units gap; the Landau threshold does not follow from eq. (28).
+  - #23: eq. (18) needs `λ_k ≥ 0`.
+  - #37: Prop. C.4 fails when `M ∣ m`.
+
 The fifth-pass summary below is kept for audit history. Its CI receipt (build, axioms, Trojan scan) remains valid; its case conclusions do not.
 
 <details><summary>Superseded fifth-pass summary</summary>

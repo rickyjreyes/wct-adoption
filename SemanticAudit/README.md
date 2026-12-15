@@ -94,3 +94,11 @@ Details: [Papers/AdoptionBatch2.md](../Papers/AdoptionBatch2.md#premise-audit).
 
 
 Identity note (2026-12-15): the fifth-pass receipt above certifies the Lean code only. The case numbering of the fifth pass was wrong; see `Papers/IdentityReconciliation.md`. Module headers were relabelled by permanent identifier. The changes are comments only.
+
+
+## Corrected fifteen-case receipt (2026-12-15)
+
+[6bbd1b0](https://github.com/rickyjreyes/wct-adoption/commit/6bbd1b0f21a2c3cd4f3a2fd6a650825a95931dbc), [CI run 49432109335](https://github.com/rickyjreyes/wct-adoption/actions/runs/49432109335): 1286 declarations (930 theorems), standard axioms only. Pinned Trojan scan: 80/80
+files, 0 errors, 126 E10 candidates. The 8 new candidates are backed by
+`Counterexamples/CorrectedBatchPremises.lean`. Unnecessary premises were removed and others
+weakened; the list is in `Papers/AdoptionBatch1-Corrected.md` §4.

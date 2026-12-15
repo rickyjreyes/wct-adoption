@@ -25,7 +25,7 @@ Results (all on the external side, checking the paper's own derivations):
   analogues; the sphere's constant term is `−1/4`, so the shift reverses sign.
 * `born_exponent`: eq. (16) from eq. (15).
 * `shell_radius_log_split`: eq. (47) from (46) is an exact logarithm identity.
-* `arsinh_bounds`: `ln(2z) ≤ arsinh z ≤ ln(2z + 1/(2z))` for `z > 0`, which justifies
+* `arsinh_bounds`: `ln(2z) ≤ arsinh z ≤ ln(2z + 1/(2z))` for `z ≥ 0` (Lean: `log 0 = 0`, `1/0 = 0`), which justifies
   eq. (46) with an explicit error.
 * `euclidean_radius_quadratic`: eq. (42) with `ξ_θ = (Aε²)⁻¹` quadruples when `ε` halves
   (`r* ∝ ε⁻²`), against the logarithmic law on the hyperbolic plane.
@@ -112,7 +112,7 @@ theorem shell_radius_log_split (a cQ A eps : ℝ) (hc : cQ ≠ 0) (hA : A ≠ 0)
   rw [h1, log_mul (div_ne_zero hc hp) (pow_ne_zero 2 (one_div_ne_zero he)), log_pow]
   push_cast; ring
 
-/-- Two-sided bound behind eq. (46): `ln(2z) ≤ arsinh z ≤ ln(2z + 1/(2z))` for `z > 0`. -/
+/-- Two-sided bound behind eq. (46): `ln(2z) ≤ arsinh z ≤ ln(2z + 1/(2z))` for `z ≥ 0`. -/
 theorem arsinh_bounds (z : ℝ) (hz0 : 0 ≤ z) :
     log (2 * z) ≤ arsinh z ∧ arsinh z ≤ log (2 * z + 1 / (2 * z)) := by
   rcases hz0.lt_or_eq with hz | hz

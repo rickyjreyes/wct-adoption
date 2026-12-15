@@ -443,5 +443,17 @@ For the four BLK cases nothing is concluded.
 
 ## 4. Verification
 
-Build, axiom audit, contracts and Trojan check: see `STATUS.md` (receipt for the commit that
-adds this file).
+- **Receipt.** [6bbd1b0](https://github.com/rickyjreyes/wct-adoption/commit/6bbd1b0f21a2c3cd4f3a2fd6a650825a95931dbc), [CI run 49432109335](https://github.com/rickyjreyes/wct-adoption/actions/runs/49432109335).
+- **Build and axioms.** Full `lake build` passed. The exhaustive audit covers 1286 project
+  declarations (930 theorems), with standard axioms only.
+- **Contracts.** Passing.
+- **Pinned Trojan scan.** 80/80 files, 8,437 lines, 0 errors.
+- **Premise adjudication.** There were 22 new E10 candidates at 02df8fc.
+  - 9 premises were removed as unnecessary: `two_arc_closure` (×2), the hyperbolic and
+    spherical `a ≠ 0`, the flat `r ≠ 0`, shell `a > 0`, `euclidean_radius_quadratic` (×2) and
+    `sin_sq_integral` `L ≠ 0`. `sphere_average_convention_negative` `R ≠ 0` was also dropped.
+  - 3 premises were weakened: `arsinh_bounds` to `z ≥ 0`, shell positivity to nonvanishing,
+    and `equipartition_iff_cos_sq_half` to `N ≠ 0`.
+  - The 8 remaining candidates each have a necessity counterexample in
+    `Counterexamples/CorrectedBatchPremises.lean`.
+  - After this pass the scan reports 126 E10 candidates: the 118 from before, plus these 8.

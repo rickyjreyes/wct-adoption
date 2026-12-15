@@ -1,6 +1,6 @@
-# All Lean source files (fifth pass, verified at d35940f, CI run 49422549680)
+# All Lean source files (corrected fifteen-case pass, 2026-12-15)
 
-## `Bridges.lean` (6 lines)
+## `Bridges.lean` (7 lines)
 
 ```lean
 import Bridges.KoideR14
@@ -9,6 +9,44 @@ import Bridges.ObservationRCA
 import Bridges.LatchRTW
 import Bridges.LockingWinding
 import Bridges.KoideTriangle
+import Bridges.CurveClosureLocking
+```
+
+## `Bridges/CurveClosureLocking.lean` (32 lines)
+
+```lean
+import External.Adoption.CurveCompositionClosure
+import External.Adoption.KoideEquipartition
+import WCT.Formalized.LoopLocking
+
+/-! # Rank #37 (10.1063/5.0331589) and rank #23 (arXiv 2608.19277) ↔ Reyes WCT
+
+* `closure_profile_is_wct_locking`: the external locked profile (Wang–Adhikari–Cates eq. (36)
+  in discretized form, constraint total `2πm`) is the WCT E4 locked gradient
+  `σ + α/w` with `α = (2πn − Σσ)/Σ(1/w)`, for the same weights, preferred profile and
+  integer winding. With unit weights and preferred profile `κ₀c` it is eq. (36) itself.
+* `koide_equipartition_is_wct_spin_half`: Rousselle's equipartition `I₀ = I₈` is the
+  condition `cos²θ = K(1/2)² = 1/2` of WCT-KOIDE-001.
+
+Classification: mathematical equivalence of the constrained-minimizer formulas and of the
+Koide scalar conditions. Both pieces of mathematics predate WCT: Lagrange multipliers for a
+linear constraint, Hopf's Umlaufsatz (1935), Foot (1994) and Koide's U(3) model. No adoption
+follows from either equivalence. -/
+
+namespace Bridges.CurveClosureLocking
+
+open WCT.Formalized.LoopLocking External.Adoption.CurveCompositionClosure
+
+theorem closure_profile_is_wct_locking {N : ℕ} (w σ : Fin N → ℝ) (n : ℤ) (i : Fin N) :
+    lockedProfile w σ (2 * Real.pi * n) i = lockedGradient w σ n i := by
+  rfl
+
+theorem koide_equipartition_is_wct_spin_half (S N : ℝ) (hN : N ≠ 0) :
+    S ^ 2 / 3 = N - S ^ 2 / 3 ↔ S ^ 2 / (3 * N) = 2 * (1 / 2 : ℝ) / (2 * (1 / 2) + 1) := by
+  rw [External.Adoption.KoideEquipartition.equipartition_iff_cos_sq_half S N hN]
+  norm_num
+
+end Bridges.CurveClosureLocking
 ```
 
 ## `Bridges/KoideR14.lean` (27 lines)
@@ -335,11 +373,12 @@ theorem slip_transport (omega : ℝ) (w d : ℤ) :
 end Bridges.WindingR25
 ```
 
-## `Counterexamples.lean` (2 lines)
+## `Counterexamples.lean` (3 lines)
 
 ```lean
 import Counterexamples.AssumptionNecessity
 import Counterexamples.AdoptionBatchPremises
+import Counterexamples.CorrectedBatchPremises
 ```
 
 ## `Counterexamples/AdoptionBatchPremises.lean` (38 lines)
@@ -419,7 +458,126 @@ theorem zero_threshold_cannot_hide :
 end Counterexamples.AssumptionNecessity
 ```
 
-## `External.lean` (30 lines)
+## `Counterexamples/CorrectedBatchPremises.lean` (114 lines)
+
+```lean
+import Mathlib
+import External.Adoption.CurveCompositionClosure
+
+/-! Necessity checks for the E10 ("unmentioned premise") candidates in the corrected
+fifteen-case modules. Each premise listed here is consumed by automation, and each
+counterexample shows that dropping it makes the statement false. Premises found unnecessary
+were removed instead:
+- `two_arc_closure` (`k₁, k₂ ≠ 0`);
+- `geometric_potential_hyperbolic` and `geometric_potential_spherical` (`a ≠ 0`, implied by
+  the `sinh`/`sin` hypothesis);
+- `geometric_potential_flat` (`r ≠ 0`);
+- `shell_radius_log_split` (`a > 0`);
+- `euclidean_radius_quadratic` (`A, ε ≠ 0`);
+- `sin_sq_integral` (`L ≠ 0`);
+- `sphere_average_convention_negative` (`R ≠ 0`).
+
+Some premises were weakened instead:
+- `arsinh_bounds` (`z > 0` to `z ≥ 0`);
+- `shell_radius_log_split` (positivity to nonvanishing);
+- `equipartition_iff_cos_sq_half` (`N > 0` to `N ≠ 0`). -/
+
+namespace Counterexamples.CorrectedBatchPremises
+
+open Real
+
+/-- `locked_profile_constraint` needs `Σ 1/w ≠ 0` (empty loop, `T = 1`). -/
+theorem locked_profile_needs_invweight :
+    ¬ (∑ i : Fin 0, External.Adoption.CurveCompositionClosure.lockedProfile
+        (fun _ => 1) (fun _ => 0) 1 i = 1) := by
+  simp
+
+/-- `polygon_fails_full_turn` needs `M ≥ 1`. -/
+theorem polygon_needs_M : ¬ (∑ j ∈ Finset.range 0, (1 : ℂ) ^ j * 1 ≠ 0) := by
+  simp
+
+/-- `metric_radius_derivs` needs `a ≠ 0`. -/
+theorem metric_radius_needs_a (r : ℝ) :
+    ¬ HasDerivAt (fun x : ℝ => 0 * sinh (x / 0)) (cosh (r / 0)) r := by
+  intro h
+  have h0 : HasDerivAt (fun x : ℝ => 0 * sinh (x / 0)) 0 r := by
+    simpa using hasDerivAt_const r (0 : ℝ)
+  have := h.unique h0
+  simp at this
+
+/-- `shell_radius_log_split` needs `c_Q ≠ 0`. -/
+theorem shell_needs_cQ :
+    ¬ ((1 : ℝ) * log (0 / (π * 1 * 1 * (1 / 2) ^ 2))
+        = 2 * 1 * log (1 / (1 / 2)) + 1 * log (0 / (π * 1 * 1))) := by
+  intro h
+  rw [zero_div, zero_div, log_zero] at h
+  have : 0 < log (1 / (1 / 2 : ℝ)) := log_pos (by norm_num)
+  linarith
+
+/-- `shell_radius_log_split` needs `A ≠ 0`. -/
+theorem shell_needs_A :
+    ¬ ((1 : ℝ) * log (1 / (π * 1 * 0 * (1 / 2) ^ 2))
+        = 2 * 1 * log (1 / (1 / 2)) + 1 * log (1 / (π * 1 * 0))) := by
+  intro h
+  have e1 : (1 : ℝ) / (π * 1 * 0 * (1 / 2) ^ 2) = 0 := by simp
+  have e2 : (1 : ℝ) / (π * 1 * 0) = 0 := by simp
+  rw [e1, e2, log_zero] at h
+  have : 0 < log (1 / (1 / 2 : ℝ)) := log_pos (by norm_num)
+  linarith
+
+/-- `shell_radius_log_split` needs `ε ≠ 0`. -/
+theorem shell_needs_eps :
+    ¬ ((1 : ℝ) * log (1 / (π * 1 * 1 * 0 ^ 2))
+        = 2 * 1 * log (1 / 0) + 1 * log (1 / (π * 1 * 1))) := by
+  intro h
+  have e1 : (1 : ℝ) / (π * 1 * 1 * 0 ^ 2) = 0 := by simp
+  have e2 : (1 : ℝ) / 0 = 0 := by simp
+  rw [e1, e2, log_zero] at h
+  have hp : (1 : ℝ) < π := by linarith [pi_gt_three]
+  have : log (1 / (π * 1 * 1)) < 0 :=
+    log_neg (by positivity) (by rw [div_lt_one (by positivity)]; linarith)
+  linarith
+
+/-- `arsinh_bounds` needs `z ≥ 0` (`z = −1`: `log(−2) = log 2 > 0 > arsinh(−1)`). -/
+theorem arsinh_needs_nonneg : ¬ (log (2 * (-1 : ℝ)) ≤ arsinh (-1)) := by
+  intro h
+  have e : log (2 * (-1 : ℝ)) = log 2 := by
+    rw [show (2 : ℝ) * (-1) = -2 by norm_num, log_neg_eq_log]
+  have h1 : arsinh (-1 : ℝ) < arsinh 0 := arsinh_lt_arsinh.mpr (by norm_num)
+  rw [arsinh_zero] at h1
+  have h2 : 0 < log (2 : ℝ) := log_pos (by norm_num)
+  linarith
+
+/-- `field_curvature_of_eigenmode` needs `u ≠ 0`. -/
+theorem field_curvature_needs_u :
+    ¬ (∀ u'' u U E : ℝ, u'' = (U - E) * u → -u'' / u = E - U) := by
+  intro h
+  have := h 0 0 0 1 (by ring)
+  norm_num at this
+
+/-- `equipartition_iff_cos_sq_half` needs `N ≠ 0`. -/
+theorem equipartition_needs_N :
+    ¬ ((0 : ℝ) ^ 2 / 3 = 0 - 0 ^ 2 / 3 ↔ (0 : ℝ) ^ 2 / (3 * 0) = 1 / 2) := by
+  norm_num
+
+/-- `positive_stiffness_no_band` needs `σ₄ ≥ 0`. -/
+theorem stiffness_needs_s4 : ¬ ((0 : ℝ) < 1 * 2 ^ 2 + (-1) * 2 ^ 4) := by norm_num
+
+/-- `positive_stiffness_no_band` needs `k ≠ 0`. -/
+theorem stiffness_needs_k : ¬ ((0 : ℝ) < 1 * 0 ^ 2 + 0 * 0 ^ 4) := by norm_num
+
+/-- `cylinder_propagator_prefactor` needs `R ≠ 0`. -/
+theorem propagator_needs_R : ¬ ((1 : ℝ) / (2 * (1 / 0) * (2 * π * 0)) = 1 / (4 * π)) := by
+  intro h
+  have e : (1 : ℝ) / (2 * (1 / 0) * (2 * π * 0)) = 0 := by simp
+  rw [e] at h
+  have : (0 : ℝ) < 1 / (4 * π) := by positivity
+  linarith
+
+end Counterexamples.CorrectedBatchPremises
+```
+
+## `External.lean` (38 lines)
 
 ```lean
 import External.Authentication.RawCurveFingerprints
@@ -452,16 +610,28 @@ import External.Adoption.ChirpMass
 import External.Adoption.LightBulletAberration
 import External.Adoption.GrossPitaevskiiBranch
 import External.Adoption.BiharmonicBlowupScaling
+import External.Adoption.SurfaceNematicMass
+import External.Adoption.HyperbolicAngularLocalization
+import External.Adoption.QuarticLugiatoLefever
+import External.Adoption.TorsionGaugeWaveguide
+import External.Adoption.StripeSolitonBending
+import External.Adoption.RingSuperfluidKinetic
+import External.Adoption.KoideEquipartition
+import External.Adoption.CurveCompositionClosure
 ```
 
-## `External/Adoption/BiharmonicBlowupScaling.lean` (52 lines)
+## `External/Adoption/BiharmonicBlowupScaling.lean` (56 lines)
 
 ```lean
 import Mathlib
 
-/-! # Inventory #261 (inventory label: DIRECT ADOPTION): N. U. C. Nguyen, V. D. Dinh,
+/-! # (inventory label: DIRECT ADOPTION) N. U. C. Nguyen, V. D. Dinh,
 "Nonradial Finite-Time Blow-up for the Mass-Critical Inhomogeneous Biharmonic NLS",
 arXiv 2610.24244 v1 (16 Oct 2026)
+
+Identity (reconciled 2026-12-15): permanent identifier `10.48550/arXiv.2610.24244`;
+inventory internal id 261; displayed physics ledger rank 247. The mathematics below is valid
+for this paper; no adoption conclusion is drawn in this module.
 
 Source equations (full v1 text read): (1.1)
 `i∂ₜu = Δ²u − |x|^{−b}|u|^{(8−2b)/N}u`, `0 < b < min{4, N/2}`; scaling
@@ -511,14 +681,20 @@ theorem linear_flow_unitary (k t : ℝ) :
 end External.Adoption.BiharmonicBlowupScaling
 ```
 
-## `External/Adoption/CarrierDriftHyperbolic.lean` (65 lines)
+## `External/Adoption/CarrierDriftHyperbolic.lean` (71 lines)
 
 ```lean
 import Mathlib
 
-/-! # Inventory #16: E. E. Narimanov, D. Shapiro, "Carrier drift modulation and hyperbolic
+/-! # E. E. Narimanov, D. Shapiro, "Carrier drift modulation and hyperbolic
 time crystals", npj Metamaterials (2026), doi 10.1038/s44455-026-00043-8;
 arXiv 2601.00547 v1 (2 Jan 2026)
+
+Identity (reconciled 2026-12-15): permanent identifier `10.1038/s44455-026-00043-8`;
+inventory internal id 16; displayed physics ledger rank 15. The fifth pass filed this paper
+as requested case #16; that was an identity error (requested #16 is a different paper; see
+`Papers/IdentityReconciliation.md`). The mathematics below is valid for this paper; no
+adoption conclusion is drawn in this module.
 
 Source equations (full v1 text read): eq. (45)
 `ε_{∥,⊥} = ε_∞ (1 − (ω_p² − Ω²_{∥,⊥}) / ω²)`; eq. (46) hyperbolic band
@@ -581,14 +757,20 @@ theorem band_nonempty_ratio_three (ωp Ωpar Ωperp : ℝ) (hr : Ωpar ^ 2 = 3 *
 end External.Adoption.CarrierDriftHyperbolic
 ```
 
-## `External/Adoption/ChirpMass.lean` (68 lines)
+## `External/Adoption/ChirpMass.lean` (74 lines)
 
 ```lean
 import Mathlib
 
-/-! # Inventory #37: R. Willcox, F. R. N. Schneider, E. Laplace, Ph. Podsiadlowski, K. Maltsev,
+/-! # R. Willcox, F. R. N. Schneider, E. Laplace, Ph. Podsiadlowski, K. Maltsev,
 I. Mandel et al., "New gravitational-wave data support a bimodal black-hole mass
 distribution", arXiv 2508.20787 v1 (28 Aug 2025)
+
+Identity (reconciled 2026-12-15): permanent identifier `10.48550/arXiv.2508.20787`;
+inventory internal id 37; not shown in the ledger (label ALTERNATIVE EXPLANATION). The fifth
+pass filed this paper as requested case #37; that was an identity error (requested #37 is a
+different paper; see `Papers/IdentityReconciliation.md`). The mathematics below is valid for
+this paper; no adoption conclusion is drawn in this module.
 
 Source equation (full v1 text read): chirp mass `𝓜 = M₁^{3/5} M₂^{3/5} (M₁ + M₂)^{−1/5}`;
 empirical result: a peak near `10 M⊙` compared with COMPAS population synthesis.
@@ -654,13 +836,139 @@ theorem mixed_between (a b : ℝ) (ha : 0 < a) (hab : a < b) :
 end External.Adoption.ChirpMass
 ```
 
-## `External/Adoption/CurvedMagnonProfile.lean` (69 lines)
+## `External/Adoption/CurveCompositionClosure.lean` (115 lines)
 
 ```lean
 import Mathlib
 
-/-! # Inventory #23: H. Zhao, Q. Zheng, P. Yan, "Curvature-Induced Magnon Frequency Combs",
+/-! # H. Wang, R. Adhikari, M. E. Cates, "Coupling between Phase Separation and Geometry on a
+Closed Elastic Curve: Free Energy Minimization and Dynamics", arXiv 2602.22977 v1
+(26 Feb 2026), v2 (18 Jun 2026); J. Chem. Phys. 164, 234902, doi 10.1063/5.0331589
+
+Identity: permanent identifier `10.1063/5.0331589` (preprint `10.48550/arXiv.2602.22977`;
+matched by title, authors and Crossref); inventory internal id 41; displayed physics ledger
+rank 37 (requested case #37 of the original fifteen; anchor confirmed by the user). Inventory
+related claim: WCT-CORE-001. No adoption conclusion is drawn in this module.
+
+Source equations (v1 and v2 read in full): eq. (7) turning number `∮κ ds = 2πm`; eq. (29)
+energy `½∫(κ − κ₀c)² h dσ + …`; eq. (35) Lagrangian with multiplier `λ` for the turning
+constraint; eq. (36) `κ*(s) = κ̄ + κ₀(c(s) − c̄)`, `λ = κ̄ − κ₀c̄`, `κ̄ = 2πm/L`;
+eq. (38) `E_sharp = (L/2)λ² + γN`; App. C, Prop. C.3 (two arcs: closure ⇔
+`(1/κ₁ − 1/κ₂)(e^{iΔθ₁} − 1) = 0`) and Prop. C.4 (equal split, `N = 2M ≥ 4`: displacement
+vectors form a regular `M`-gon, step `2πm/M`, hence sum to zero).
+
+Results:
+* `locked_profile_constraint`, `locked_profile_minimizes` (generic, discretized): the minimizer
+  of `Σ wᵢ(xᵢ − pᵢ)²` subject to `Σ xᵢ = T` is `xᵢ = pᵢ + α/wᵢ`,
+  `α = (T − Σpᵢ)/Σ(1/wᵢ)`. With `w ≡ 1`, `p = κ₀c`, `T = 2πm` this is eq. (36). With `w` the
+  WCT weight, `p = σ`, `T = 2πn` it is WCT MASS-002 eqs. (3.2)–(3.3)
+  (`∂_sφ = σ + α/w`, `α = (2πn − ∮σ)/∮ds/w`). Both are the same quadratic program with one
+  linear constraint, a Lagrange-multiplier computation that predates both papers.
+* `sharp_energy`: with `κ − κ₀c ≡ λ` the bending energy is `(L/2)λ²` (eq. (38)).
+* `two_arc_closure`: the algebra of Prop. C.3 is correct.
+* `polygon_closes`: Prop. C.4 holds when the step `z = e^{2πim/M} ≠ 1`.
+* `polygon_fails_full_turn` (gap in Prop. C.4): when `M ∣ m` (e.g. `m = M = 2`, `N = 4`), the
+  step is `e^{2πi} = 1`. The `M` displacement vectors are then equal and sum to `M v ≠ 0`, so the
+  construction does not close. The proposition needs `M ∤ m`. It holds for the simple loops
+  (`m = 1`) used in the paper's simulations.
+
+Comparison with WCT CORE-001 / MASS-002: the shared structure is the multiplier formula above
+together with the integer winding constraint. For a planar curve, `∮κ ds = 2πm` is Hopf's
+Umlaufsatz (1935). The external paper's distinctive content (Cahn–Hilliard coupling, closure
+frustration, multi-domain metastability) has no WCT counterpart in the dated corpus.
+-/
+
+namespace External.Adoption.CurveCompositionClosure
+
+open BigOperators Finset
+
+/-- The multiplier `α = (T − Σp)/Σ(1/w)`. -/
+noncomputable def lockShift {n : ℕ} (w p : Fin n → ℝ) (T : ℝ) : ℝ :=
+  (T - ∑ i, p i) / ∑ i, 1 / w i
+
+/-- The locked profile `xᵢ = pᵢ + α/wᵢ`. -/
+noncomputable def lockedProfile {n : ℕ} (w p : Fin n → ℝ) (T : ℝ) (i : Fin n) : ℝ :=
+  p i + lockShift w p T / w i
+
+theorem locked_profile_constraint {n : ℕ} (w p : Fin n → ℝ) (T : ℝ)
+    (hS : ∑ i, 1 / w i ≠ 0) : ∑ i, lockedProfile w p T i = T := by
+  unfold lockedProfile
+  have h : ∑ i, (p i + lockShift w p T / w i)
+      = ∑ i, p i + lockShift w p T * ∑ i, 1 / w i := by
+    rw [sum_add_distrib, mul_sum]
+    congr 1
+    apply sum_congr rfl
+    intro i _
+    ring
+  rw [h]
+  unfold lockShift
+  field_simp
+
+theorem locked_profile_minimizes {n : ℕ} (w p : Fin n → ℝ) (T : ℝ)
+    (hw : ∀ i, 0 < w i) (hS : ∑ i, 1 / w i ≠ 0) (y : Fin n → ℝ) (hy : ∑ i, y i = T) :
+    ∑ i, w i * (lockedProfile w p T i - p i) ^ 2 ≤ ∑ i, w i * (y i - p i) ^ 2 := by
+  set x := lockedProfile w p T with hx
+  set α := lockShift w p T with hα
+  have hpt : ∀ i, w i * (y i - p i) ^ 2
+      = w i * (x i - p i) ^ 2 + w i * (y i - x i) ^ 2 + 2 * α * (y i - x i) := by
+    intro i
+    have hwi : w i ≠ 0 := (hw i).ne'
+    simp only [hx, lockedProfile]
+    field_simp
+    ring
+  have hsum : ∑ i, w i * (y i - p i) ^ 2
+      = ∑ i, w i * (x i - p i) ^ 2 + ∑ i, w i * (y i - x i) ^ 2
+        + 2 * α * (∑ i, y i - ∑ i, x i) := by
+    rw [sum_congr rfl (fun i _ => hpt i), sum_add_distrib, sum_add_distrib, ← mul_sum,
+      sum_sub_distrib]
+  have hxT : ∑ i, x i = T := locked_profile_constraint w p T hS
+  have hnn : 0 ≤ ∑ i, w i * (y i - x i) ^ 2 :=
+    sum_nonneg (fun i _ => mul_nonneg (hw i).le (sq_nonneg _))
+  rw [hsum, hy, hxT, sub_self, mul_zero, add_zero]
+  linarith
+
+/-- Eq. (38): if `κ − κ₀c ≡ λ` on a loop of length `L`, the bending energy is `(L/2)λ²`. -/
+theorem sharp_energy (L lam : ℝ) : (1 / 2) * (lam ^ 2 * L) = L / 2 * lam ^ 2 := by ring
+
+/-- Prop. C.3: with `e^{2πim} = 1`, two-arc closure is `(1/κ₁ − 1/κ₂)(e^{iΔθ₁} − 1) = 0`. -/
+theorem two_arc_closure (k1 k2 : ℂ) (z : ℂ) :
+    (z - 1) / (Complex.I * k1) + (1 - z) / (Complex.I * k2)
+      = (1 / k1 - 1 / k2) * (z - 1) / Complex.I := by
+  ring
+
+/-- Prop. C.4 with step `z ≠ 1`, `z^M = 1`: the regular `M`-gon of displacements closes. -/
+theorem polygon_closes (z v : ℂ) (M : ℕ) (hz : z ≠ 1) (hM : z ^ M = 1) :
+    ∑ j ∈ range M, z ^ j * v = 0 := by
+  rw [← sum_mul, geom_sum_eq hz M, hM, sub_self, zero_div, zero_mul]
+
+/-- Gap in Prop. C.4: for `m = M` the step is `e^{2πi} = 1` and the `M ≥ 1` equal
+displacements `v ≠ 0` do not close. -/
+theorem polygon_fails_full_turn (v : ℂ) (M : ℕ) (hM : 1 ≤ M) (hv : v ≠ 0) :
+    Complex.exp (2 * Real.pi * Complex.I * ((M : ℂ) / M)) = 1 ∧
+    ∑ j ∈ range M, (1 : ℂ) ^ j * v ≠ 0 := by
+  have hM0 : (M : ℂ) ≠ 0 := by exact_mod_cast (by omega : M ≠ 0)
+  constructor
+  · rw [div_self hM0, mul_one]
+    exact Complex.exp_two_pi_mul_I
+  · simp only [one_pow, one_mul, sum_const, card_range, nsmul_eq_mul]
+    exact mul_ne_zero hM0 hv
+
+end External.Adoption.CurveCompositionClosure
+```
+
+## `External/Adoption/CurvedMagnonProfile.lean` (75 lines)
+
+```lean
+import Mathlib
+
+/-! # H. Zhao, Q. Zheng, P. Yan, "Curvature-Induced Magnon Frequency Combs",
 Phys. Rev. Lett. (2026), doi 10.1103/v6pf-rgv8; arXiv 2512.14283 (v1 16 Dec, v2 17 Dec 2025)
+
+Identity (reconciled 2026-12-15): permanent identifier `10.1103/v6pf-rgv8`; inventory
+internal id 23; displayed physics ledger rank 22. The fifth pass filed this paper as
+requested case #23; that was an identity error (requested #23 is a different paper; see
+`Papers/IdentityReconciliation.md`). The mathematics below is valid for this paper; no
+adoption conclusion is drawn in this module.
 
 Source equations (full v1/v2 text read): eq. (3) membrane profile
 `z(r) = 2R` (`r ≤ r₁`), `R(1 + cos(π(r − r₁)/r₂))` (`r₁ < r ≤ r₁ + r₂`), `0` (`r > r₁ + r₂`),
@@ -728,13 +1036,19 @@ theorem second_derivative_jump (R r1 r2 : ℝ) (h : r2 ≠ 0) (hR : R ≠ 0) :
 end External.Adoption.CurvedMagnonProfile
 ```
 
-## `External/Adoption/DissipativeBondSelection.lean` (125 lines)
+## `External/Adoption/DissipativeBondSelection.lean` (131 lines)
 
 ```lean
 import Mathlib
 
-/-! # Inventory #49: Tao, Wang, Li, Hou, Jiang, Pan, "Dissipation-tunable extended and
+/-! # Tao, Wang, Li, Hou, Jiang, Pan, "Dissipation-tunable extended and
 localized steady states in a non-disordered lattice", arXiv 2608.19694 v1 (20 Aug 2026)
+
+Identity (reconciled 2026-12-15): permanent identifier `10.48550/arXiv.2608.19694`;
+inventory internal id 49; displayed physics ledger rank 43. The fifth pass filed this paper
+as requested case #49; that was an identity error (requested #49 is a different paper; see
+`Papers/IdentityReconciliation.md`). The mathematics below is valid for this paper; no
+adoption conclusion is drawn in this module.
 
 Source equations (full v1 text read):
 * eq. (2) hopping `t_j = t` (`j ≠ κN`), `t_{κN} = ((κ+1)/κ)^β t`; eq. (3)
@@ -858,14 +1172,18 @@ theorem bic_block_matching (t β κ k x : ℝ) (hκ : 0 < κ) (hx : Real.sin x =
 end External.Adoption.DissipativeBondSelection
 ```
 
-## `External/Adoption/GrossPitaevskiiBranch.lean` (88 lines)
+## `External/Adoption/GrossPitaevskiiBranch.lean` (92 lines)
 
 ```lean
 import Mathlib
 
-/-! # Inventory #220 (inventory label: DIRECT ADOPTION): M. Kowalczyk, J. Mederski,
+/-! # (inventory label: DIRECT ADOPTION) M. Kowalczyk, J. Mederski,
 I. Miranda, "Global well-posedness and orbital stability of the Gross–Pitaevskii branch in a
 coupled defocusing Schrödinger system", arXiv 2610.24261 v1 (16 Oct 2026)
+
+Identity (reconciled 2026-12-15): permanent identifier `10.48550/arXiv.2610.24261`;
+inventory internal id 220; displayed physics ledger rank 208. The mathematics below is valid
+for this paper; no adoption conclusion is drawn in this module.
 
 Source equations (full v1 text read): (1.1)
 `iψₜ = ψₓₓ + ψ(1 − |ψ|² − α|ϕ|²)`, `iϕₜ = ϕₓₓ + ϕ(1 − α|ψ|² − β|ϕ|²)`; the branch
@@ -951,14 +1269,282 @@ theorem branch_parameters_exist (c : ℝ) (hc : c ^ 2 < 2) :
 end External.Adoption.GrossPitaevskiiBranch
 ```
 
-## `External/Adoption/LightBulletAberration.lean` (75 lines)
+## `External/Adoption/HyperbolicAngularLocalization.lean` (149 lines)
 
 ```lean
 import Mathlib
 
-/-! # Inventory #109 (inventory label: DIRECT ADOPTION): Y. Fleck, T. G. Seidel,
+/-! # H. Shima, "Curvature-Amplified Angular Localization of Radially Localized States",
+arXiv 2607.29174 v1 (31 Jul 2026)
+
+Identity: permanent identifier `10.48550/arXiv.2607.29174`; inventory internal id 63;
+displayed physics ledger rank 56 (requested case #56 of the original fifteen; anchor
+confirmed by the user). Inventory related claim: WCT-CORE-001. No adoption conclusion is
+drawn in this module.
+
+Source equations (full v1 text read; eq. (12) checked on the rendered page):
+eq. (1)–(2) `ds² = dr² + S_K(r)² dθ²`, `S_K = a sinh(r/a), r, a sin(r/a)` for
+`K = −a⁻², 0, +a⁻²`; eq. (5) `H = −(ħ²/2M)Δ_K + V_r + εV_⊥`; eq. (11)
+`U_{m,K} = (ħ²/2M)[m²/S² + S''/(2S) − S'²/(4S²)]`; eq. (12)
+`U_{m,−} = (ħ²/2Ma²)[1/4 + (m² − 1/4)/sinh²(r/a)]`, "shifted by the curvature energy
+ħ²/(8Ma²)"; eq. (15)–(16) Born exponent `C̃_r(2k)/(8k²) = W²ℓ sinc²(kℓ)/(96k²)`;
+eqs. (41), (44), (46), (47) the shell-breaking radius `r* = a arsinh z`, `z = c_Q ξ_θ/(2πa)`,
+`r* ≃ a ln(2z)` for `z ≫ 1`, and with `ξ_θ = (Aε²)⁻¹`,
+`r* = 2a ln(1/ε) + a ln(c_Q/(πaA)) + O(ε²)`.
+
+Results (all on the external side, checking the paper's own derivations):
+* `geometric_potential_hyperbolic`: eq. (11) with `S = a sinh(r/a)` gives eq. (12) exactly,
+  using the actual derivatives `S' = cosh(r/a)`, `S'' = sinh(r/a)/a`.
+* `geometric_potential_flat`, `geometric_potential_spherical`: the `K = 0` and `K = +a⁻²`
+  analogues; the sphere's constant term is `−1/4`, so the shift reverses sign.
+* `born_exponent`: eq. (16) from eq. (15).
+* `shell_radius_log_split`: eq. (47) from (46) is an exact logarithm identity.
+* `arsinh_bounds`: `ln(2z) ≤ arsinh z ≤ ln(2z + 1/(2z))` for `z ≥ 0` (Lean: `log 0 = 0`, `1/0 = 0`), which justifies
+  eq. (46) with an explicit error.
+* `euclidean_radius_quadratic`: eq. (42) with `ξ_θ = (Aε²)⁻¹` quadruples when `ε` halves
+  (`r* ∝ ε⁻²`), against the logarithmic law on the hyperbolic plane.
+
+Comparison with WCT CORE-001 (The Geometry of Resonance, 2025-04-23 commit 2551290):
+GoR defines the field curvature `W_ψ = −∇²ψ/ψ` (with `W_ψ = k²` for Helmholtz modes). The
+external paper uses the Gaussian curvature of the base surface, not a field curvature.
+* `field_curvature_of_eigenmode`: on any channel eigenfunction of eq. (10)
+  (`u'' = (U − E)u` in units `ħ²/2M = 1`), the GoR ratio `−u''/u` equals `E − U` wherever
+  `u ≠ 0`. GoR's scalar therefore carries no information about the base curvature beyond what
+  the Schrödinger equation already supplies; the identification is generic, not specific to
+  this paper.
+-/
+
+namespace External.Adoption.HyperbolicAngularLocalization
+
+open Real
+
+/-- Derivatives of the hyperbolic metric radius `S(r) = a sinh(r/a)`. -/
+theorem metric_radius_derivs (a r : ℝ) (ha : a ≠ 0) :
+    HasDerivAt (fun x => a * sinh (x / a)) (cosh (r / a)) r ∧
+    HasDerivAt (fun x => cosh (x / a)) (sinh (r / a) / a) r := by
+  have hd : HasDerivAt (fun x : ℝ => x / a) (1 / a) r := by
+    simpa using (hasDerivAt_id r).div_const a
+  refine ⟨?_, ?_⟩
+  · have := (hd.sinh).const_mul a
+    convert this using 1; field_simp
+  · have := hd.cosh
+    convert this using 1; ring
+
+/-- Eq. (11) ⇒ eq. (12) for `K = −a⁻²` (`ħ²/2M` factored out). -/
+theorem geometric_potential_hyperbolic (a r m : ℝ) (hs : sinh (r / a) ≠ 0) :
+    m ^ 2 / (a * sinh (r / a)) ^ 2 + (sinh (r / a) / a) / (2 * (a * sinh (r / a)))
+      - cosh (r / a) ^ 2 / (4 * (a * sinh (r / a)) ^ 2)
+      = (1 / a ^ 2) * (1 / 4 + (m ^ 2 - 1 / 4) / sinh (r / a) ^ 2) := by
+  have ha : a ≠ 0 := by
+    rintro rfl; simp at hs
+  have hc : cosh (r / a) ^ 2 = 1 + sinh (r / a) ^ 2 := by
+    have := cosh_sq (r / a); linarith
+  rw [hc]
+  field_simp
+  ring
+
+/-- Flat case `S = r` (`S' = 1`, `S'' = 0`): `U = (m² − 1/4)/r²`, no constant shift. -/
+theorem geometric_potential_flat (r m : ℝ) :
+    m ^ 2 / r ^ 2 + 0 / (2 * r) - 1 ^ 2 / (4 * r ^ 2) = (m ^ 2 - 1 / 4) / r ^ 2 := by
+  ring
+
+/-- Spherical case `S = a sin(r/a)` (`S' = cos`, `S'' = −sin/a`): the constant term is
+`−1/(4a²)`, the opposite sign of the hyperbolic shift. -/
+theorem geometric_potential_spherical (a r m : ℝ) (hs : sin (r / a) ≠ 0) :
+    m ^ 2 / (a * sin (r / a)) ^ 2 + (-sin (r / a) / a) / (2 * (a * sin (r / a)))
+      - cos (r / a) ^ 2 / (4 * (a * sin (r / a)) ^ 2)
+      = (1 / a ^ 2) * (-(1 / 4) + (m ^ 2 - 1 / 4) / sin (r / a) ^ 2) := by
+  have ha : a ≠ 0 := by
+    rintro rfl; simp at hs
+  have hc : cos (r / a) ^ 2 = 1 - sin (r / a) ^ 2 := by
+    have := sin_sq_add_cos_sq (r / a); linarith
+  rw [hc]
+  field_simp
+  ring
+
+/-- The constant part of eq. (12), restored to units, is `ħ²/(8Ma²)`. -/
+theorem curvature_energy (hbar M a : ℝ) :
+    hbar ^ 2 / (2 * M) * (1 / a ^ 2 * (1 / 4)) = hbar ^ 2 / (8 * M * a ^ 2) := by
+  ring
+
+/-- Eq. (16) from eq. (15): `C̃_r(2k)/(8k²) = W²ℓ sinc²(kℓ)/(96k²)`. -/
+theorem born_exponent (W l k s : ℝ) :
+    (W ^ 2 * l / 12 * s) / (8 * k ^ 2) = W ^ 2 * l * s / (96 * k ^ 2) := by
+  ring
+
+/-- Eq. (47) from eq. (46): with `2z = c_Q/(π a A ε²)`,
+`a ln(2z) = 2a ln(1/ε) + a ln(c_Q/(πaA))`. -/
+theorem shell_radius_log_split (a cQ A eps : ℝ) (hc : cQ ≠ 0) (hA : A ≠ 0)
+    (he : eps ≠ 0) :
+    a * log (cQ / (π * a * A * eps ^ 2))
+      = 2 * a * log (1 / eps) + a * log (cQ / (π * a * A)) := by
+  by_cases ha : a = 0
+  · subst ha; simp
+  have hp : π * a * A ≠ 0 := mul_ne_zero (mul_ne_zero pi_ne_zero ha) hA
+  have h1 : cQ / (π * a * A * eps ^ 2) = cQ / (π * a * A) * (1 / eps) ^ 2 := by
+    field_simp
+  rw [h1, log_mul (div_ne_zero hc hp) (pow_ne_zero 2 (one_div_ne_zero he)), log_pow]
+  push_cast; ring
+
+/-- Two-sided bound behind eq. (46): `ln(2z) ≤ arsinh z ≤ ln(2z + 1/(2z))` for `z ≥ 0`. -/
+theorem arsinh_bounds (z : ℝ) (hz0 : 0 ≤ z) :
+    log (2 * z) ≤ arsinh z ∧ arsinh z ≤ log (2 * z + 1 / (2 * z)) := by
+  rcases hz0.lt_or_eq with hz | hz
+  swap
+  · subst hz; simp
+  have hlow : z ≤ √(1 + z ^ 2) := by
+    calc z = √(z ^ 2) := (sqrt_sq hz.le).symm
+      _ ≤ √(1 + z ^ 2) := sqrt_le_sqrt (by linarith)
+  have hup : √(1 + z ^ 2) ≤ z + 1 / (2 * z) := by
+    have hpos : 0 ≤ z + 1 / (2 * z) := by positivity
+    calc √(1 + z ^ 2) ≤ √((z + 1 / (2 * z)) ^ 2) := by
+          apply sqrt_le_sqrt
+          have : (z + 1 / (2 * z)) ^ 2 = 1 + z ^ 2 + 1 / (4 * z ^ 2) := by
+            field_simp; ring
+          rw [this]
+          have : 0 ≤ 1 / (4 * z ^ 2) := by positivity
+          linarith
+      _ = z + 1 / (2 * z) := sqrt_sq hpos
+  unfold arsinh
+  constructor
+  · apply log_le_log (by positivity); linarith
+  · apply log_le_log (by positivity); linarith
+
+/-- Eq. (42) with `ξ_θ = (Aε²)⁻¹`: halving `ε` multiplies the Euclidean radius by four. -/
+theorem euclidean_radius_quadratic (cQ A eps : ℝ) :
+    cQ * (1 / (A * (eps / 2) ^ 2)) / (2 * π) = 4 * (cQ * (1 / (A * eps ^ 2)) / (2 * π)) := by
+  ring
+
+/-- GoR's field curvature `−u''/u` on a channel eigenfunction of eq. (10) equals `E − U`. -/
+theorem field_curvature_of_eigenmode (u'' u U E : ℝ) (hu : u ≠ 0) (heq : u'' = (U - E) * u) :
+    -u'' / u = E - U := by
+  rw [heq]; field_simp; ring
+
+end External.Adoption.HyperbolicAngularLocalization
+```
+
+## `External/Adoption/KoideEquipartition.lean` (104 lines)
+
+```lean
+import Mathlib
+
+/-! # O. Rousselle, "Effective flavor interaction for the charged-lepton mass hierarchy and the
+Koide relation", arXiv 2608.19277 v1 (18 Aug 2026, titled "On the Flavor Yukawa coupling for
+the Lepton Mass Hierarchy and the Koide Relation"), v2 (10 Sep 2026), v3 (26 Oct 2026)
+
+Identity: permanent identifier `10.48550/arXiv.2608.19277`; inventory internal id 24;
+displayed physics ledger rank 23 (requested case #23 of the original fifteen). The inventory
+record has **no related WCT claim** (`related_claim: null`). The comparison below uses
+WCT-KOIDE-001 (Reyes, "Wave Confinement Theory Predicts the Koide Mass Relation", dated
+2025-12-10, zenodo 10.5281/zenodo.17887562; text read from `geometry_of_resonance` commit
+f925c77). That claim is the one the inventory attaches to other Koide records. Its use here is
+an inference of this audit, not an inventory assignment. No adoption conclusion is drawn.
+
+Source equations (v3 read in full; v1, v2 read for the history): eq. (6)
+`I₍₀₎ = Tr Φ₍₀₎²`, `I₍₈₎ = Tr Φ₍₈₎²`; eqs. (8)–(10) stationarity
+`−μ² + κ(I₀ + I₈) ± κ'(I₀ − I₈) = 0` ⇒ `I₀ = I₈ = μ²/(2κ)`; eq. (13)
+`Σλ_k² = (2/3)(Σλ_k)²`; eq. (16) `m_k ∝ λ_k²`; eq. (18) `Q = Σm_k/(Σ√m_k)² = 2/3`.
+v1 additionally fixed `θ_F = −2/9` by a "topological action phase". v3 calls `θ_F ≈ 2/9`
+phenomenological and drops the claim to derive it.
+
+Results:
+* `stationary_equipartition`: eqs. (8)–(9) ⇒ eq. (10).
+* `equipartition_iff_sum_rule`: `I₀ = I₈` (for the diagonal VEV, `I₀ = (Σλ)²/3`,
+  `I₈ = Σλ² − (Σλ)²/3`) ⇔ eq. (13).
+* `sum_rule_gives_koide`: eq. (13) with `λ_k ≥ 0` and `√m_k = λ_k` gives `Q = 2/3`.
+* `sign_condition_needed` (gap in eq. (18)): eq. (13) does **not** give `Q = 2/3` when some
+  `λ_k < 0`, because `√m_k = |λ_k|`. The paper's parametrization (12) admits negative `λ_k`
+  (`1 + √2 cos φ < 0` for `cos φ < −1/√2`). The fitted lepton phases happen to give positive
+  values, but "automatically leads to the Koide relation" needs the sign condition.
+
+Comparison with WCT-KOIDE-001: WCT eq. (2) `Q = 1/(3cos²θ)` (θ the angle between
+`(√m_k)` and `(1,1,1)`), curvature harmonic `K(s)² = 2s/(2s+1)`, identification
+`cos θ = K(s)`, `Q(s) = (2s+1)/(6s)`.
+* `wct_spin_half`: `K(1/2)² = 1/2` and `Q(1/2) = 2/3`.
+* `equipartition_iff_cos_sq_half`: with `cos²θ = (Σλ)²/(3Σλ²)`, the external equipartition
+  `I₀ = I₈` is equivalent to `cos²θ = 1/2 = K(1/2)²`. The two papers' final conditions are
+  mathematically the same statement. The statement predates both: the 45° form is
+  R. Foot (1994), and singlet–octet equality from a U(3) family potential is Y. Koide's own
+  model (cited by the paper as ref. [4]).
+-/
+
+namespace External.Adoption.KoideEquipartition
+
+/-- Eqs. (8)–(9) ⇒ eq. (10). -/
+theorem stationary_equipartition (μ2 κ κ' I0 I8 : ℝ) (hκ : κ ≠ 0) (hκ' : κ' ≠ 0)
+    (h8 : -μ2 + κ * (I0 + I8) + κ' * (I0 - I8) = 0)
+    (h9 : -μ2 + κ * (I0 + I8) - κ' * (I0 - I8) = 0) :
+    I0 = I8 ∧ I0 = μ2 / (2 * κ) := by
+  have hd : κ' * (I0 - I8) = 0 := by linarith
+  have he : I0 = I8 := by
+    have := (mul_eq_zero.mp hd).resolve_left hκ'
+    linarith
+  refine ⟨he, ?_⟩
+  subst he
+  rw [eq_div_iff (mul_ne_zero two_ne_zero hκ)]
+  linear_combination h8
+
+/-- `I₀ = I₈` ⇔ eq. (13), with `S = Σλ`, `N = Σλ²`. -/
+theorem equipartition_iff_sum_rule (S N : ℝ) :
+    S ^ 2 / 3 = N - S ^ 2 / 3 ↔ N = 2 / 3 * S ^ 2 := by
+  constructor <;> intro h <;> linarith
+
+/-- Eq. (13) with nonnegative `λ_k = √m_k` gives `Q = 2/3`. -/
+theorem sum_rule_gives_koide (a b c : ℝ) (ha : 0 ≤ a) (hb : 0 ≤ b) (hc : 0 ≤ c)
+    (hS : a + b + c ≠ 0) (h : a ^ 2 + b ^ 2 + c ^ 2 = 2 / 3 * (a + b + c) ^ 2) :
+    (a ^ 2 + b ^ 2 + c ^ 2) / (|a| + |b| + |c|) ^ 2 = 2 / 3 := by
+  rw [abs_of_nonneg ha, abs_of_nonneg hb, abs_of_nonneg hc, h]
+  have : (a + b + c) ^ 2 ≠ 0 := pow_ne_zero 2 hS
+  field_simp
+  ring
+
+/-- Eq. (13) holds for `λ = (1 − √2, 1 + √2/2, 1 + √2/2)` but `Q ≠ 2/3`. -/
+theorem sign_condition_needed :
+    ∃ a b c : ℝ, a < 0 ∧ a ^ 2 + b ^ 2 + c ^ 2 = 2 / 3 * (a + b + c) ^ 2 ∧
+      (a ^ 2 + b ^ 2 + c ^ 2) / (|a| + |b| + |c|) ^ 2 ≠ 2 / 3 := by
+  set s := Real.sqrt 2 with hsdef
+  have hs : s ^ 2 = 2 := Real.sq_sqrt (by norm_num)
+  have hs0 : 0 ≤ s := Real.sqrt_nonneg 2
+  have hs1 : 1 < s := by nlinarith
+  refine ⟨1 - s, 1 + s / 2, 1 + s / 2, by linarith, ?_, ?_⟩
+  · linear_combination (3 / 2 : ℝ) * hs
+  · rw [abs_of_neg (by linarith : 1 - s < 0), abs_of_pos (by linarith : 0 < 1 + s / 2)]
+    have hden : (-(1 - s) + (1 + s / 2) + (1 + s / 2)) ^ 2 ≠ 0 := by
+      have : 0 < -(1 - s) + (1 + s / 2) + (1 + s / 2) := by linarith
+      positivity
+    intro h
+    rw [div_eq_iff hden] at h
+    nlinarith
+
+/-- WCT-KOIDE-001 at `s = 1/2`: `K² = 2s/(2s+1) = 1/2` and `Q(s) = (2s+1)/(6s) = 2/3`. -/
+theorem wct_spin_half :
+    2 * (1 / 2 : ℝ) / (2 * (1 / 2) + 1) = 1 / 2 ∧
+    (2 * (1 / 2 : ℝ) + 1) / (6 * (1 / 2)) = 2 / 3 := by
+  constructor <;> norm_num
+
+/-- With `cos²θ = S²/(3N)`, `I₀ = I₈` ⇔ `cos²θ = 1/2` (`N ≠ 0`). -/
+theorem equipartition_iff_cos_sq_half (S N : ℝ) (hN : N ≠ 0) :
+    S ^ 2 / 3 = N - S ^ 2 / 3 ↔ S ^ 2 / (3 * N) = 1 / 2 := by
+  have h3N : 3 * N ≠ 0 := mul_ne_zero three_ne_zero hN
+  rw [div_eq_iff h3N]
+  constructor <;> intro h <;> linarith
+
+end External.Adoption.KoideEquipartition
+```
+
+## `External/Adoption/LightBulletAberration.lean` (80 lines)
+
+```lean
+import Mathlib
+
+/-! # (inventory label: DIRECT ADOPTION) Y. Fleck, T. G. Seidel,
 J. Yelo-Sarrión, J. Javaloyes, S. V. Gurevich, "Aberration stabilized light bullets in normal
 dispersion injected Kerr resonators", arXiv 2611.03459 v1 (2 Nov 2026)
+
+Identity (reconciled 2026-12-15): permanent identifier `10.48550/arXiv.2611.03459`;
+inventory internal id 109; displayed physics ledger rank 100. This paper is the correct
+record for requested rank #100. The mathematics below is valid for this paper; no adoption
+conclusion is drawn in this module.
 
 Source equation (full v1 text read): eq. (1), generalized Lugiato–Lefever equation
 `∂ₜE = Y − (1 + iθ)E + iE|E|² + i d₂∂²_z E + d₃∂³_z E + iBΔ⊥E + iSΔ⊥²E`, with the stated
@@ -1031,13 +1617,19 @@ theorem cw_intensity (Y E : ℂ) (θ : ℝ)
 end External.Adoption.LightBulletAberration
 ```
 
-## `External/Adoption/MergerCoagulation.lean` (64 lines)
+## `External/Adoption/MergerCoagulation.lean` (70 lines)
 
 ```lean
 import Mathlib
 
-/-! # Inventory #35: L. Blum, S. Profumo, R. Schantz, Q. H. Tran, "Self-Similar Mass Spectra of
+/-! # L. Blum, S. Profumo, R. Schantz, Q. H. Tran, "Self-Similar Mass Spectra of
 Hierarchical Black Hole Mergers", arXiv 2609.21033 v1 (17 Sep 2026)
+
+Identity (reconciled 2026-12-15): permanent identifier `10.48550/arXiv.2609.21033`;
+inventory internal id 35; not shown in the ledger (label ALTERNATIVE EXPLANATION). The fifth
+pass filed this paper as requested case #35; that was an identity error (requested #35 is a
+different paper; see `Papers/IdentityReconciliation.md`). The mathematics below is valid for
+this paper; no adoption conclusion is drawn in this module.
 
 Source equations (full v1 text read): (2.4) `K(m,m′,t) = (m + m′)^{−α}(mm′)^{−β}t^{−δ}`;
 (2.5) `λ ≡ −(α + 2β)`; (2.6) `M_final = L(m₁ + m₂)`; (2.8)
@@ -1100,15 +1692,21 @@ theorem mass_loss_identity {n : ℕ} (Kij : Fin n → Fin n → ℝ) (m c : Fin 
 end External.Adoption.MergerCoagulation
 ```
 
-## `External/Adoption/ParametricLimitCycle.lean` (115 lines)
+## `External/Adoption/ParametricLimitCycle.lean` (121 lines)
 
 ```lean
 import Mathlib
 
-/-! # Inventory #68: S. Chen, A. A. Clerk, "Quantum limit cycles with continuous symmetries
+/-! # S. Chen, A. A. Clerk, "Quantum limit cycles with continuous symmetries
 from coherent parametric driving: exact solutions and many-body extensions",
 Phys. Rev. Research (2026), doi 10.1103/xb4r-9wxk; arXiv 2604.25864 v1 (28 Apr 2026), v2
 (16 Oct 2026)
+
+Identity (reconciled 2026-12-15): permanent identifier `10.1103/xb4r-9wxk`; inventory
+internal id 68; displayed physics ledger rank 60. The fifth pass filed this paper as
+requested case #68; that was an identity error (requested #68 is a different paper; see
+`Papers/IdentityReconciliation.md`). The mathematics below is valid for this paper; no
+adoption conclusion is drawn in this module.
 
 Source equations (full v1/v2 text read): eq. (6) mean field
 `∂ₜaᵢ = −2iun aᵢ + 2iD aᵢ* − (κ/2) aᵢ + h Σⱼ Jᵢⱼ aⱼ`, `n = |a₁|² + |a₂|²`, `J = −iσ_y`;
@@ -1220,13 +1818,20 @@ theorem real_rotation_equivariant (u D κ φ : ℝ) (a : Fin 2 → ℂ) (i : Fin
 end External.Adoption.ParametricLimitCycle
 ```
 
-## `External/Adoption/PhaseRigidity.lean` (52 lines)
+## `External/Adoption/PhaseRigidity.lean` (59 lines)
 
 ```lean
 import Mathlib
 
-/-! # Inventory #56: R. Castagna, "Local Sources of Phase Curvature and Rigidity in Finite
+/-! # R. Castagna, "Local Sources of Phase Curvature and Rigidity in Finite
 Quantum Matter", arXiv 2512.21940 v1 (26 Dec 2025)
+
+Identity (reconciled 2026-12-15): permanent identifier `10.48550/arXiv.2512.21940`;
+inventory internal id 56; displayed physics ledger rank 49. The fifth pass filed this paper
+as requested case #56; that was an identity error (requested #56 is a different paper; see
+`Papers/IdentityReconciliation.md`). This paper is the correct record for requested rank
+#49. The mathematics below is valid for this paper; no adoption conclusion is drawn in this
+module.
 
 Source equations (full v1 text read): eq. (4) `ΔE ≃ ½ Σ δ_i K_ij δ_j`; eq. (5)
 `K_ij = K δ_ij − α²t₀² χ_ij`; eq. (7) `R ≡ K_jj = K − α²t₀² χ_loc`; eq. (8)
@@ -1277,14 +1882,129 @@ theorem min_le_diagonal {n : ℕ} (K : Fin n → Fin n → ℝ) (j : Fin n) :
 end External.Adoption.PhaseRigidity
 ```
 
-## `External/Adoption/RingSolitonNegativeMass.lean` (28 lines)
+## `External/Adoption/QuarticLugiatoLefever.lean` (103 lines)
 
 ```lean
 import Mathlib
 
-/-! # Inventory #17: H.-X. Sun, L.-Y. Cheng, S.-G. Peng, Y.-Q. Li, P. Zou, "Finding the stable
+/-! # R. J. Decker, A. Demirkaya, C. M. de Sterke, P. G. Kevrekidis, C. J. Lustri,
+A. F. J. Runge, C. Silvestri, G. A. Tsolias, "Soliton Interactions and Bound States in the
+Quartic Lugiato–Lefever Equation", arXiv 2612.12574 v1 (8 Dec 2026)
+
+Identity: permanent identifier `10.48550/arXiv.2612.12574`; inventory internal id 76;
+displayed physics ledger rank 68 (requested case #68 of the original fifteen). Inventory
+related claim: WCT-PFF-001. No adoption conclusion is drawn in this module.
+
+Source equations (full v1 text read): eq. (1) `u_t = −(1+iΔ)u + i|u|²u + σ i ∂ₓ⁴u + S`,
+`σ = −1`; eq. (3) homogeneous state `0 = −(1+iΔ)u₀ + i|u₀|²u₀ + S`; eq. (4) tail
+linearization `σ η'''' + (i − Δ + 2|u₀|²)η + u₀² η* = 0`; eq. (6) the 2×2 system;
+eq. (7) `λ⁴ = [(Δ − 2|u₀|²) ± i√(1 − |u₀|⁴)]/σ`; the amplitudes `A = i u₀² C`,
+`B = (1 ± √(1 − |u₀|⁴)) C` before eq. (8).
+
+Results:
+* `homogeneous_intensity`: eq. (3) gives `|S|² = I(1 + (Δ − I)²)` with `I = |u₀|²`;
+  `fig1_condition` recovers the Fig. 1 statement `|u₀| = 1 ⇔ |S|² = 1 + (Δ − 1)²`.
+* `tail_determinant_zero`: with `X = σλ⁴ − Δ + 2|u₀|² = ± i s`, `s² = 1 − |u₀|⁴`, the
+  determinant of system (6) vanishes, which is eq. (7).
+* `tail_amplitudes_solve`: `A = i u₀² C`, `B = (1 + s) C` solve both rows of (6).
+* `intensity_value`: the quoted `|u₀|² ≈ 0.0906` at `Δ = 20, S = 6` satisfies (3) to
+  within `0.01` in `|S|²`.
+The decay rates `r = 1.51104`, `k = 1.47357` quoted after eq. (10) were reproduced
+numerically from eq. (7) (see `Papers/AdoptionBatch1-Corrected.md`); they are not a Lean
+statement here.
+
+Comparison with WCT PFF-001 (PFF eq. (8), symbol `σ_PFF(k) = r + a k² − b k⁴`):
+* `lle_linear_damping_uniform`: the linear part of eq. (1) about `u = 0` has real part `−1`
+  for every wavenumber; the quartic term is dispersive (imaginary), not a growth term.
+* `pff_symbol_not_uniform`: the PFF growth symbol equals the constant `−1` for all `k²`
+  only if `a = b = 0`, `r = −1`. A PFF rail with a finite-k band (`b ≠ 0`) therefore does not
+  have the LLE's linear operator: the shared feature is a fourth-order spatial derivative, with
+  the opposite role (dissipative band selection versus dispersion).
+-/
+
+namespace External.Adoption.QuarticLugiatoLefever
+
+open Complex
+
+/-- Eq. (3) ⇒ `|S|² = I(1 + (Δ − I)²)`, `I = |u₀|²`. -/
+theorem homogeneous_intensity (Δ : ℝ) (u0 S : ℂ)
+    (h : -(1 + I * Δ) * u0 + I * (normSq u0 : ℂ) * u0 + S = 0) :
+    normSq S = normSq u0 * (1 + (Δ - normSq u0) ^ 2) := by
+  have hS : S = (1 + I * ((Δ - normSq u0 : ℝ) : ℂ)) * u0 := by
+    push_cast; linear_combination h
+  rw [hS, normSq_mul]
+  have : normSq (1 + I * ((Δ - normSq u0 : ℝ) : ℂ)) = 1 + (Δ - normSq u0) ^ 2 := by
+    rw [normSq_apply]
+    simp only [add_re, one_re, mul_re, I_re, I_im, ofReal_re, ofReal_im, add_im, one_im,
+      mul_im]
+    ring
+  rw [this]; ring
+
+/-- Fig. 1 (forward direction): on a solution of eq. (3) with `|u₀| = 1`,
+`|S|² = 1 + (Δ − 1)²`. -/
+theorem fig1_condition (Δ : ℝ) (u0 S : ℂ)
+    (h : -(1 + I * Δ) * u0 + I * (normSq u0 : ℂ) * u0 + S = 0) (hu : normSq u0 = 1) :
+    normSq S = 1 + (Δ - 1) ^ 2 := by
+  rw [homogeneous_intensity Δ u0 S h, hu]; ring
+
+/-- Eq. (7): the determinant of system (6) vanishes for `X = I s`, `s² = 1 − |u₀|⁴`. -/
+theorem tail_determinant_zero (u0 : ℂ) (s : ℝ) (hs : s ^ 2 = 1 - normSq u0 ^ 2) :
+    (I * s + I) * (I * s - I) - u0 ^ 2 * (starRingEnd ℂ u0) ^ 2 = 0 := by
+  have hm : u0 ^ 2 * (starRingEnd ℂ u0) ^ 2 = ((normSq u0 : ℝ) : ℂ) ^ 2 := by
+    rw [← mul_pow, mul_conj]
+  rw [hm]
+  have hs' : ((s : ℂ)) ^ 2 = 1 - ((normSq u0 : ℝ) : ℂ) ^ 2 := by exact_mod_cast hs
+  linear_combination ((s : ℂ) ^ 2 - 1) * I_sq - hs'
+
+/-- The amplitudes `A = i u₀² C`, `B = (1 + s) C` solve both rows of system (6). -/
+theorem tail_amplitudes_solve (u0 C : ℂ) (s : ℝ) (hs : s ^ 2 = 1 - normSq u0 ^ 2) :
+    (I * s + I) * (I * u0 ^ 2 * C) + u0 ^ 2 * ((1 + s) * C) = 0 ∧
+    (starRingEnd ℂ u0) ^ 2 * (I * u0 ^ 2 * C) + (I * s - I) * ((1 + s) * C) = 0 := by
+  have hs' : ((s : ℂ)) ^ 2 = 1 - ((normSq u0 : ℝ) : ℂ) ^ 2 := by exact_mod_cast hs
+  have hm : (starRingEnd ℂ u0) ^ 2 * u0 ^ 2 = ((normSq u0 : ℝ) : ℂ) ^ 2 := by
+    rw [← mul_pow, mul_comm, mul_conj]
+  constructor
+  · linear_combination (u0 ^ 2 * C * (1 + (s : ℂ))) * I_sq
+  · linear_combination (I * C) * hm + (I * C) * hs'
+
+/-- `|u₀|² = 0.0906` satisfies eq. (3)'s intensity relation at `Δ = 20`, `|S|² = 36`
+to within `0.01`. -/
+theorem intensity_value :
+    |(0.0906 : ℝ) * (1 + (20 - 0.0906) ^ 2) - 36| < 0.01 := by
+  norm_num [abs_lt]
+
+/-- The linear part of eq. (1) about `u = 0`, on `e^{ikx}`, has real part `−1` for all `k`
+(`y = k⁴`, any real `y`). -/
+theorem lle_linear_damping_uniform (Δ y : ℝ) (σ : ℝ) :
+    (-(1 + I * Δ) + σ * I * (y : ℂ)).re = -1 := by
+  simp
+
+/-- The PFF growth symbol `r + a y − b y²` (`y = k²`) is the constant `−1` only for
+`a = b = 0`, `r = −1`. -/
+theorem pff_symbol_not_uniform (r a b : ℝ) (h : ∀ y : ℝ, r + a * y - b * y ^ 2 = -1) :
+    a = 0 ∧ b = 0 ∧ r = -1 := by
+  have h0 := h 0; have h1 := h 1; have h2 := h 2
+  norm_num at h0 h1 h2
+  refine ⟨by linarith, by linarith, by linarith⟩
+
+end External.Adoption.QuarticLugiatoLefever
+```
+
+## `External/Adoption/RingSolitonNegativeMass.lean` (35 lines)
+
+```lean
+import Mathlib
+
+/-! # H.-X. Sun, L.-Y. Cheng, S.-G. Peng, Y.-Q. Li, P. Zou, "Finding the stable
 mechanism of ring solitons in two-dimensional Fermi superfluids", arXiv 2511.03208
 (v1 Nov 2025, v2 13 Jan 2026)
+
+Identity (reconciled 2026-12-15): permanent identifier `10.48550/arXiv.2511.03208`;
+inventory internal id 17; displayed physics ledger rank 16. The fifth pass filed this paper
+as requested case #17; that was an identity error (requested #17 is a different paper; see
+`Papers/IdentityReconciliation.md`). This paper is the correct record for requested rank
+#16. The mathematics below is valid for this paper; no adoption conclusion is drawn in this
+module.
 
 The source is numerical (Bogoliubov–de Gennes spectra and time evolution); its analytic
 content used here is the effective-particle statement that a ring of negative effective mass
@@ -1310,14 +2030,122 @@ theorem positive_mass_at_maximum_unstable (M F2 : ℝ) (hM : 0 < M) (hF : F2 < 0
 end External.Adoption.RingSolitonNegativeMass
 ```
 
-## `External/Adoption/SpacetimeEvents.lean` (66 lines)
+## `External/Adoption/RingSuperfluidKinetic.lean` (97 lines)
+
+```lean
+import Mathlib
+
+/-! # M. O. C. Pires, "Phase-space origin of superfluid stability in ring Bose–Einstein
+condensates", arXiv 2604.12030 v1 (13 Apr 2026); published Eur. Phys. J. D (online
+2026-09-18), doi 10.1140/epjd/s10053-026-01252-6
+
+Identity: the inventory record's permanent identifier is the journal DOI
+`10.1140/epjd/s10053-026-01252-6` (inventory internal id 21; displayed physics ledger rank 20;
+requested case #20 of the original fifteen). The journal text is not reachable from this
+environment; the arXiv preprint 2604.12030 v1 (same author and title, matched via Crossref) was
+read in full. Statements below are about the preprint. Inventory related claim:
+WCT-CORE-001. No adoption conclusion is drawn in this module.
+
+Source equations (preprint v1): eq. (1) ring GP equation; eq. (4) `v_ℓ = ħℓ/(mR)`;
+eq. (8) Vlasov form `∂_t W + v_ℓ ∂_θ W − (∂_θ V) Δ_ℓ W = 0`; eq. (10)
+`Δ_ℓ W = [W(ℓ+1) − W(ℓ−1)]/2`; eq. (21)
+`1 − (gqn₀/2)[1/(ω − qv_{ℓ₀+1}) − 1/(ω − qv_{ℓ₀−1})] = 0`; eqs. (22)–(25) smooth limit
+`(ω − qv_{ℓ₀})² = c_s²q²`, `c_s² = gn₀/m`; eq. (28) resonance `v_ℓ = v_{ℓ₀} ± c_s`.
+
+Results (write `Ω = ω − qv_{ℓ₀}`, `δ = qΔv`, `Δv = ħ/(mR)`, `G = gqn₀`):
+* `discrete_dispersion_closed_form`: eq. (21) is equivalent to `Ω² = δ² + Gδ`. It is solvable
+  in closed form, and the paper does not solve it.
+* `discrete_modes_real`: for `δ > 0`, `G ≥ 0` both roots are real; no complex (damped) root
+  exists in the discrete ring. This is a sharper form of the paper's suppression claim.
+* `smooth_limit_drops_free_term`: the closed form differs from the smooth-limit result
+  `Ω² = Gδ` by the term `δ²`, which vanishes only for `δ = 0`. In units `ħ = m = R = 1`,
+  `Gδ = gn₀q² = c_s²q²`. Outside those units, eq. (8) is dimensionally inconsistent, since
+  `v_ℓ ∂_θ` has units of velocity, not frequency. The paper states `c_s² = gn₀/m` with
+  dimensions but does not state the units in which (8) and (24) hold.
+* `resonance_independent_of_flow`: if `c_s = NΔv` for an integer `N`, eq. (28) has the integer
+  solution `ℓ = ℓ₀ + N` for every flow `ℓ₀`. The threshold `v_{ℓ₀} < c_s` is therefore not a
+  consequence of (28) alone; it needs the support of `W₀`, as the paper says in words
+  ("physically accessible region").
+
+Comparison with WCT CORE-001 (GoR 2025-04-23, "Confinement and Quantization": box modes
+`k_n = nπ/L`). Both quantizations are textbook boundary-condition statements:
+* `ring_winding_quantized`: single-valuedness on a ring, `e^{2πiℓ} = 1 ⇔ ℓ ∈ ℤ`.
+* `box_quantization`: Dirichlet box, `sin(kL) = 0 ⇔ kL ∈ πℤ`.
+Neither is specific to WCT or to the external paper.
+-/
+
+namespace External.Adoption.RingSuperfluidKinetic
+
+/-- Eq. (21) ⇔ `Ω² = δ² + Gδ` (away from the poles `Ω = ±δ`). -/
+theorem discrete_dispersion_closed_form (G Ω δ : ℝ) (h1 : Ω - δ ≠ 0) (h2 : Ω + δ ≠ 0) :
+    1 - G / 2 * (1 / (Ω - δ) - 1 / (Ω + δ)) = 0 ↔ Ω ^ 2 = δ ^ 2 + G * δ := by
+  have key : 1 - G / 2 * (1 / (Ω - δ) - 1 / (Ω + δ))
+      = (Ω ^ 2 - (δ ^ 2 + G * δ)) / ((Ω - δ) * (Ω + δ)) := by
+    field_simp; ring
+  rw [key, div_eq_zero_iff, sub_eq_zero]
+  constructor
+  · rintro (h | h)
+    · exact h
+    · exact absurd h (mul_ne_zero h1 h2)
+  · intro h; exact Or.inl h
+
+/-- For `δ > 0`, `G ≥ 0`, `Ω² = δ² + Gδ > 0`: both roots are real and nonzero. -/
+theorem discrete_modes_real (G δ : ℝ) (hδ : 0 < δ) (hG : 0 ≤ G) : 0 < δ ^ 2 + G * δ := by
+  have : 0 ≤ G * δ := mul_nonneg hG hδ.le
+  nlinarith [sq_pos_of_pos hδ]
+
+/-- The discrete and smooth-limit dispersions agree only for `δ = 0`. -/
+theorem smooth_limit_drops_free_term (G δ : ℝ) : δ ^ 2 + G * δ = G * δ ↔ δ = 0 := by
+  constructor
+  · intro h
+    have : δ ^ 2 = 0 := by linarith
+    exact pow_eq_zero_iff two_ne_zero |>.mp this
+  · rintro rfl; ring
+
+/-- If `c_s = N Δv`, eq. (28) (`+` branch) has the integer solution `ℓ = ℓ₀ + N` for every
+flow `ℓ₀`. -/
+theorem resonance_independent_of_flow (dv : ℝ) (N : ℤ) (ℓ0 : ℤ) :
+    ∃ ℓ : ℤ, (ℓ : ℝ) * dv = (ℓ0 : ℝ) * dv + (N : ℝ) * dv :=
+  ⟨ℓ0 + N, by push_cast; ring⟩
+
+/-- Single-valuedness on the ring: `e^{2πiℓ} = 1 ⇔ ℓ ∈ ℤ`. -/
+theorem ring_winding_quantized (ℓ : ℝ) :
+    Complex.exp (2 * Real.pi * Complex.I * ℓ) = 1 ↔ ∃ n : ℤ, ℓ = n := by
+  rw [Complex.exp_eq_one_iff]
+  have hne : (2 * Real.pi * Complex.I : ℂ) ≠ 0 := by
+    simp [Real.pi_ne_zero, Complex.I_ne_zero]
+  constructor
+  · rintro ⟨n, hn⟩
+    refine ⟨n, ?_⟩
+    have : (ℓ : ℂ) = (n : ℂ) := by
+      apply mul_left_cancel₀ hne
+      rw [hn]; ring
+    exact_mod_cast this
+  · rintro ⟨n, rfl⟩
+    exact ⟨n, by push_cast; ring⟩
+
+/-- Dirichlet box (GoR "Confinement and Quantization"): `sin(kL) = 0 ⇔ kL ∈ πℤ`. -/
+theorem box_quantization (k L : ℝ) :
+    Real.sin (k * L) = 0 ↔ ∃ n : ℤ, (n : ℝ) * Real.pi = k * L :=
+  Real.sin_eq_zero_iff
+
+end External.Adoption.RingSuperfluidKinetic
+```
+
+## `External/Adoption/SpacetimeEvents.lean` (72 lines)
 
 ```lean
 import Mathlib
 import WCT.Formalized.PhaseFluxField
 
-/-! # Inventory #19: Y. Pan, G. Chen, "Generation and manipulation of multipole and vortex
+/-! # Y. Pan, G. Chen, "Generation and manipulation of multipole and vortex
 events in (1+1)-dimensional spacetime", arXiv 2608.00618 v1 (Aug 2026)
+
+Identity (reconciled 2026-12-15): permanent identifier `10.48550/arXiv.2608.00618`;
+inventory internal id 19; displayed physics ledger rank 18. The fifth pass filed this paper
+as requested case #19; that was an identity error (requested #19 is a different paper; see
+`Papers/IdentityReconciliation.md`). The mathematics below is valid for this paper; no
+adoption conclusion is drawn in this module.
 
 Source equations (full v1 text read): eq. (1) `(1 − ∂ₜₜ)(1 − ∂ₓₓ)ψ − 4|ψ|²ψ = 0`;
 eq. (2) `λ(kₓ,kₜ) = (1 + kₓ²)(1 + kₜ²) ≥ 1`; eq. (3)
@@ -1379,6 +2207,260 @@ theorem not_swift_hohenberg_symbol :
   linarith
 
 end External.Adoption.SpacetimeEvents
+```
+
+## `External/Adoption/StripeSolitonBending.lean` (67 lines)
+
+```lean
+import Mathlib
+
+/-! # K. Mukherjee and H. Saito, "Self-Organized Stabilization of Straight Dark Solitons in
+Stripe Supersolids", arXiv 2606.25687 v1 (24 Jun 2026)
+
+Identity: permanent identifier `10.48550/arXiv.2606.25687`; inventory internal id 18;
+displayed physics ledger rank 17 (requested case #17 of the original fifteen). Inventory
+related claim: WCT-PFF-001. No adoption conclusion is drawn in this module.
+
+Source equations (full v1 text read, including the Supplemental Material appended to it):
+eq. (1) bending energy `ΔE = A² L_x Γ(k)` for the displacement `u(x) = A sin(kx)`;
+eq. (2) `Γ(k) = σ₂k² + σ₄k⁴ + O(k⁶)`; SM eq. (12) `δn = −u ∂_y n₀ + (u²/2) ∂²_y n₀`;
+SM eq. (14) `∫_{−L/2}^{L/2} u² dx = (A²L/2)(1 − sin(kL)/(kL))`; SM eqs. (26)–(29) contact
+bending cost `ΔE_c = 0`; SM eqs. (30)–(34) LHY bending cost `ΔE_LHY = 0`.
+
+Results:
+* `sin_sq_integral`: SM eq. (14) is correct.
+* `local_energy_shift_invariant`: for any local energy density `F(n)`, the `y`-integral of a
+  rigidly shifted profile `n₀(y − u)` equals that of `n₀`. The contact and LHY bending costs
+  therefore vanish exactly at every order in `u` (for a rigid local shift on the whole line),
+  which confirms SM eqs. (29) and (34) and shows that the second-order cancellations found
+  there are consequences of translation invariance.
+* `positive_stiffness_no_band`: with `σ₂ > 0` and `σ₄ ≥ 0`, `Γ(k) > 0` for every `k ≠ 0`.
+
+Comparison with WCT PFF-001 (PFF eq. (8), growth symbol `r + a k² − b k⁴`): writing
+`−Γ(k) = −σ₂k² − σ₄k⁴` as a PFF symbol gives `r = 0`, `a = −σ₂ < 0`, `b = σ₄`. PFF's band
+requires `a > 0` (`WCT.Formalized.PhaseFluxField.pff_unstable_iff`). The paper's stability
+result is the absence of any positive-growth band, the opposite regime to the PFF band design.
+The finite-k stripe order of dipolar condensates (roton softening, Santos, Shlyapnikov,
+Lewenstein 2003) predates WCT and is cited by the paper's references [34–38].
+-/
+
+namespace External.Adoption.StripeSolitonBending
+
+open Real
+
+/-- SM eq. (14): `∫_{−L/2}^{L/2} (A sin(kx))² dx = (A²L/2)(1 − sin(kL)/(kL))`. -/
+theorem sin_sq_integral (A k L : ℝ) (hk : k ≠ 0) :
+    ∫ x in (-L / 2)..(L / 2), (A * sin (k * x)) ^ 2
+      = A ^ 2 * L / 2 * (1 - sin (k * L) / (k * L)) := by
+  by_cases hL : L = 0
+  · subst hL; simp
+  have h1 := intervalIntegral.integral_comp_mul_left (f := fun x => sin x ^ 2)
+    (a := -L / 2) (b := L / 2) hk
+  beta_reduce at h1
+  have hm : k * (-L / 2) = -(k * (L / 2)) := by ring
+  have hs : sin (k * L) = 2 * sin (k * (L / 2)) * cos (k * (L / 2)) := by
+    rw [← sin_two_mul]; ring_nf
+  simp_rw [mul_pow]
+  rw [intervalIntegral.integral_const_mul, h1, smul_eq_mul, integral_sin_sq, hm, sin_neg,
+    cos_neg, hs]
+  field_simp
+  ring
+
+/-- Any local energy `∫ F(n(y)) dy` is unchanged by a rigid shift `n₀(y) ↦ n₀(y − u)`. -/
+theorem local_energy_shift_invariant (F n0 : ℝ → ℝ) (u : ℝ) :
+    ∫ y, F (n0 (y - u)) = ∫ y, F (n0 y) :=
+  MeasureTheory.integral_sub_right_eq_self (fun y => F (n0 y)) u
+
+/-- Eq. (2) with `σ₂ > 0`, `σ₄ ≥ 0`: the bending cost is positive for every `k ≠ 0`. -/
+theorem positive_stiffness_no_band (s2 s4 k : ℝ) (h2 : 0 < s2) (h4 : 0 ≤ s4) (hk : k ≠ 0) :
+    0 < s2 * k ^ 2 + s4 * k ^ 4 := by
+  have hk2 : 0 < k ^ 2 := by positivity
+  have : 0 ≤ s4 * k ^ 4 := by positivity
+  nlinarith [mul_pos h2 hk2]
+
+end External.Adoption.StripeSolitonBending
+```
+
+## `External/Adoption/SurfaceNematicMass.lean` (93 lines)
+
+```lean
+import Mathlib
+
+/-! # J. A. Santiago and F. Monroy, "Mass Generation from Embedding Geometry in Surface
+Nematics", arXiv 2605.19183 v1 (18 May 2026)
+
+Identity: permanent identifier `10.48550/arXiv.2605.19183`; inventory internal id 29;
+displayed physics ledger rank 28 (requested case #28 of the original fifteen). Inventory
+related claim: MASS-002. No adoption conclusion is drawn in this module.
+
+Source equations (full v1 text read): eq. (5) `(−∇² + m²(x)) χₙ = ρ`; eq. (6)
+`m² = K² − 2K_G = K_ab K^ab` "where K and K_G are the local mean and Gaussian curvatures";
+eq. (7) `ρ = 2π Σ qᵢ δ_S − K_G`; eq. (18) cylinder `m² = 1/R²`; eq. (19) cylinder propagator
+`G ∼ e^{−|s−s′|/R}/(4π)`; eq. (20) sphere `K_G = 1/R²`, `m² = 2/R²`.
+
+Results:
+* `mass_identity_trace`: with `K = k₁ + k₂` (trace of the shape operator) eq. (6) holds:
+  `K² − 2K_G = k₁² + k₂²`.
+* `mass_identity_fails_for_average` (convention error): with the averaged mean curvature
+  `H = (k₁ + k₂)/2` the identity is false (cylinder `R = 1`). Eq. (6) therefore needs the trace
+  convention; the paper's words "mean curvature" are inconsistent with (6), (18) and (20) unless
+  "mean" means trace. The sphere under the average convention would give `m² = −1/R² < 0`
+  (`sphere_average_convention_negative`).
+* `cylinder_mass`, `sphere_mass`: eqs. (18) and (20).
+* `yukawa_solves`: `e^{−m s}` solves `f'' = m² f`, the homogeneous 1-D form of (5).
+* `cylinder_propagator_prefactor`: the zero-angular-mode Green function on a cylinder of
+  circumference `2πR` is `e^{−m|s|}/(2m · 2πR)`; with `m = 1/R` its prefactor is `1/(4π)`,
+  confirming eq. (19).
+
+Comparison with WCT (MASS-002, Reyes 2025-11-14, eqs. (3.2)–(3.3), (11.2)): the WCT
+geometric scalar of a curve is `σ = √(κ² + τ²)` (Frenet curvature and torsion) and the rest
+energy is `E = ħc⟨σ⟩_w`, linear in `σ`. The external mass is `m = √(k₁² + k₂²)` built from
+the two principal curvatures of a surface.
+Both are root sums of squares of two geometric invariants; that is a shared algebraic form,
+nothing more (not stated as a theorem because it carries no content beyond the definitions).
+* `no_universal_constant_relating_sigma_and_mass`: the matching that sends a circle of radius
+  `R` (`κ = 1/R, τ = 0`) to the cylinder of the same radius gives `m² = σ²`, but the sphere
+  (`m² = 2/R²`) has no curve counterpart with the same ratio. No single constant `c` satisfies
+  `m² = c σ²` on both benchmark geometries under the matching circle ↦ cylinder, circle ↦ sphere.
+-/
+
+namespace External.Adoption.SurfaceNematicMass
+
+/-- Eq. (6) with the trace convention `K = k₁ + k₂`, `K_G = k₁ k₂`. -/
+theorem mass_identity_trace (k1 k2 : ℝ) :
+    (k1 + k2) ^ 2 - 2 * (k1 * k2) = k1 ^ 2 + k2 ^ 2 := by ring
+
+/-- With the averaged mean curvature `(k₁ + k₂)/2`, eq. (6) fails (cylinder, `R = 1`). -/
+theorem mass_identity_fails_for_average :
+    ∃ k1 k2 : ℝ, ((k1 + k2) / 2) ^ 2 - 2 * (k1 * k2) ≠ k1 ^ 2 + k2 ^ 2 :=
+  ⟨1, 0, by norm_num⟩
+
+/-- Under the averaged convention the sphere's "mass squared" is negative. -/
+theorem sphere_average_convention_negative (R : ℝ) :
+    ((1 / R + 1 / R) / 2) ^ 2 - 2 * (1 / R * (1 / R)) = -(1 / R ^ 2) := by
+  ring
+
+/-- Eq. (18): cylinder, principal curvatures `1/R` and `0`. -/
+theorem cylinder_mass (R : ℝ) : (1 / R) ^ 2 + 0 ^ 2 = 1 / R ^ 2 := by ring
+
+/-- Eq. (20): sphere, principal curvatures `1/R`, `1/R`. -/
+theorem sphere_mass (R : ℝ) :
+    (1 / R) * (1 / R) = 1 / R ^ 2 ∧ (1 / R) ^ 2 + (1 / R) ^ 2 = 2 / R ^ 2 := by
+  constructor <;> ring
+
+/-- `e^{−m s}` solves the homogeneous one-dimensional form of eq. (5). -/
+theorem yukawa_solves (m s : ℝ) :
+    HasDerivAt (fun x => -m * Real.exp (-m * x)) (m ^ 2 * Real.exp (-m * s)) s ∧
+    HasDerivAt (fun x => Real.exp (-m * x)) (-m * Real.exp (-m * s)) s := by
+  have h1 : HasDerivAt (fun x => -m * x) (-m) s := by
+    simpa using (hasDerivAt_id s).const_mul (-m)
+  have h2 := h1.exp
+  refine ⟨?_, ?_⟩
+  · have h3 := h2.const_mul (-m)
+    convert h3 using 1; ring
+  · convert h2 using 1; ring
+
+/-- Eq. (19): the zero-mode Green function prefactor `1/(2m · 2πR)` at `m = 1/R` is `1/(4π)`. -/
+theorem cylinder_propagator_prefactor (R : ℝ) (hR : R ≠ 0) :
+    1 / (2 * (1 / R) * (2 * Real.pi * R)) = 1 / (4 * Real.pi) := by
+  have hp : Real.pi ≠ 0 := Real.pi_ne_zero
+  field_simp; ring
+
+/-- No constant `c` makes `m² = c σ²` hold for both the cylinder and the sphere of radius
+`R ≠ 0`, when each is matched with the circle of radius `R` (`σ² = 1/R²`). -/
+theorem no_universal_constant_relating_sigma_and_mass (R : ℝ) (hR : R ≠ 0) :
+    ¬ ∃ c : ℝ, 1 / R ^ 2 = c * (1 / R ^ 2) ∧ 2 / R ^ 2 = c * (1 / R ^ 2) := by
+  rintro ⟨c, h1, h2⟩
+  have hR2 : (0 : ℝ) < R ^ 2 := lt_of_le_of_ne (sq_nonneg R) (Ne.symm (pow_ne_zero 2 hR))
+  have hpos : (0 : ℝ) < 1 / R ^ 2 := one_div_pos.mpr hR2
+  have h3 : (2 : ℝ) / R ^ 2 = 2 * (1 / R ^ 2) := by ring
+  linarith
+
+end External.Adoption.SurfaceNematicMass
+```
+
+## `External/Adoption/TorsionGaugeWaveguide.lean` (79 lines)
+
+```lean
+import Mathlib
+
+/-! # X.-Y. Hou, X. Gao, H. Guo, "Torsion-induced gauge structure in curved quantum
+waveguides", arXiv 2606.03725 v1 (2 Jun 2026), v2 (2 Sep 2026); Phys. Rev. A 114, 022216,
+doi 10.1103/sr2d-dlh6
+
+Identity: permanent identifier `10.48550/arXiv.2606.03725` (journal version
+`10.1103/sr2d-dlh6`); inventory internal id 12; displayed physics ledger rank 11 (requested case
+#11 of the original fifteen). Inventory related claim: WCT-MASS-002. No adoption conclusion is
+drawn in this module.
+
+Source equations (full v1 and v2 text read; the equations below are the same in both):
+eq. (1) Frenet–Serret; eq. (7) normal-bundle connection `ω = −iτσ_y ds`; eq. (16) scalar
+thin-layer Hamiltonian `−(ħ²/2m)∂²_s − ħ²κ²/(8m)` (da Costa); eq. (28) `A_s = ħτσ_y`;
+eq. (31) `H_eff = (1/2m)(−iħ∂_s − A_s)² − ħ²κ²/(8m)`; eqs. (33)–(34) the helix
+`r(s) = (R cos(s/ρ), R sin(s/ρ), Ps/(2πρ))`, `ρ = √(R² + (P/2π)²)`, `κ = R/ρ²`,
+`τ = (P/2π)/ρ²`; eq. (37) `E_±(k) = (ħ²/2m)(k ∓ τ)² − ħ²κ²/(8m)`.
+
+Results (units `ħ²/2m = 1`, so `ħ²κ²/8m = κ²/4`):
+* `helix_unit_speed`, `helix_sigma`: the helix (33) is unit speed, and
+  `κ² + τ² = 1/ρ²`.
+* `branch_minimum`: `E_+(k) = (k − τ)² − κ²/4` is minimized at `k = τ`, with value `−κ²/4`.
+
+Comparison with WCT MASS-002 (Reyes, "Rest Energy from Density-Weighted Loop Curvature",
+2025-11-14, eqs. (3.2)–(3.3), (11.2)): the WCT scalar of a curve is `σ = √(κ² + τ²)` and under
+lock the phase gradient is `∂_sφ = σ + α/w`, giving `k_eff = ⟨σ⟩_w`. For the helix, `σ = 1/ρ`.
+* `ground_energy_not_function_of_sigma`: the minimal branch energy `−κ²/4` is not a function of
+  `σ`; two curves with equal `σ` (`(κ,τ) = (1,0)` and `(0,1)`) have different minima.
+* `locked_wavenumber_is_torsion`: the external minimizing wavenumber is `τ`; it equals WCT's
+  `σ = √(κ²+τ²)` (for `τ ≥ 0`) iff `κ = 0`. The two frameworks assign different geometric
+  wavenumbers to the same curve whenever it bends.
+Both papers build on the Frenet pair `(κ, τ)`, which is pre-WCT differential geometry
+(Frenet 1847, Serret 1851); the thin-layer potential is da Costa (1981), cited by the paper.
+-/
+
+namespace External.Adoption.TorsionGaugeWaveguide
+
+/-- Eq. (33) is unit speed: `(R/ρ)² + (c/ρ)² = 1` with `c = P/2π`, `ρ² = R² + c²`. -/
+theorem helix_unit_speed (R c ρ : ℝ) (hρ : ρ ≠ 0) (h : ρ ^ 2 = R ^ 2 + c ^ 2) :
+    (R / ρ) ^ 2 + (c / ρ) ^ 2 = 1 := by
+  rw [div_pow, div_pow, ← add_div, ← h]
+  exact div_self (pow_ne_zero 2 hρ)
+
+/-- Eq. (34): `κ² + τ² = 1/ρ²` for the helix. -/
+theorem helix_sigma (R c ρ : ℝ) (hρ : ρ ≠ 0) (h : ρ ^ 2 = R ^ 2 + c ^ 2) :
+    (R / ρ ^ 2) ^ 2 + (c / ρ ^ 2) ^ 2 = 1 / ρ ^ 2 := by
+  have h2 : ρ ^ 2 ≠ 0 := pow_ne_zero 2 hρ
+  rw [div_pow, div_pow, ← add_div, ← h]
+  field_simp
+  ring
+
+/-- Eq. (37), upper branch: `(k − τ)² − κ²/4 ≥ −κ²/4`, with equality at `k = τ`. -/
+theorem branch_minimum (κ τ k : ℝ) :
+    (τ - τ) ^ 2 - κ ^ 2 / 4 = -(κ ^ 2 / 4) ∧ -(κ ^ 2 / 4) ≤ (k - τ) ^ 2 - κ ^ 2 / 4 := by
+  constructor
+  · ring
+  · nlinarith [sq_nonneg (k - τ)]
+
+/-- The minimal branch energy is not a function of `σ² = κ² + τ²`. -/
+theorem ground_energy_not_function_of_sigma :
+    ∃ κ₁ τ₁ κ₂ τ₂ : ℝ, κ₁ ^ 2 + τ₁ ^ 2 = κ₂ ^ 2 + τ₂ ^ 2 ∧
+      -(κ₁ ^ 2 / 4) ≠ -(κ₂ ^ 2 / 4) :=
+  ⟨1, 0, 0, 1, by norm_num, by norm_num⟩
+
+/-- The external locked wavenumber `τ` equals WCT's `σ = √(κ² + τ²)` iff `κ = 0`
+(for `τ ≥ 0`). -/
+theorem locked_wavenumber_is_torsion (κ τ : ℝ) (hτ : 0 ≤ τ) :
+    τ = Real.sqrt (κ ^ 2 + τ ^ 2) ↔ κ = 0 := by
+  constructor
+  · intro h
+    have h2 : τ ^ 2 = κ ^ 2 + τ ^ 2 := by
+      conv_lhs => rw [h]
+      exact Real.sq_sqrt (by positivity)
+    have : κ ^ 2 = 0 := by linarith
+    exact pow_eq_zero_iff (two_ne_zero) |>.mp this
+  · rintro rfl
+    simp [Real.sqrt_sq hτ, abs_of_nonneg hτ]
+
+end External.Adoption.TorsionGaugeWaveguide
 ```
 
 ## `External/Authentication/RawCurveFingerprints.lean` (126 lines)
@@ -5089,14 +6171,18 @@ import RCA.External.Dynamics.CollectiveConformitySource
 import RCA.External.Adoption.ShadowMemoryClip
 ```
 
-## `RCA/External/Adoption/ShadowMemoryClip.lean` (44 lines)
+## `RCA/External/Adoption/ShadowMemoryClip.lean` (48 lines)
 
 ```lean
 import Mathlib
 
-/-! # Inventory #325 (inventory label: DIRECT ADOPTION): Y. Wang, T. Jiang, J. Liang,
+/-! # (inventory label: DIRECT ADOPTION) Y. Wang, T. Jiang, J. Liang,
 C. Fleming, T. Wang, "MAGE: Safeguarding LLM Agents against Long-Horizon Threats via Shadow
 Memory", arXiv 2605.03228 v1 (4 May 2026)
+
+Identity (reconciled 2026-12-15): permanent identifier `10.48550/arXiv.2605.03228`;
+inventory internal id 325; displayed AI/RCA ledger rank 25. The mathematics below is valid
+for this paper; no adoption conclusion is drawn in this module.
 
 Source equations (full v1 text read): eq. (1) decision `d_t, e_t = J(a_t | τ_{t−1})`,
 `d_t ∈ {approve, reject}`; eq. (6) clipped surrogate

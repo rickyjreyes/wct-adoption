@@ -6,7 +6,14 @@ WCT starting reference: https://doi.org/10.5281/zenodo.15644222. Pin the exact r
 
 ## Adoption investigation
 
-**Identity reconciliation (2026-12-15):** the fifth-pass batch used the wrong papers for 13 of the 15 requested cases. Inventory numbers are displayed ledger ranks, not internal ids. See the [reconciliation and crosswalk](Papers/IdentityReconciliation.md), the [corrected 15-case investigation](Papers/AdoptionBatch1-Corrected.md), the [DIRECT ADOPTION label review](Papers/AdoptionBatch2.md) (identities correct; proposals suspended), and the [citation and chronology screen](Papers/InventoryScreen.md) keyed by permanent identifier.
+**Identity reconciliation (2026-12-15):** the fifth-pass batch used the wrong papers for 13 of the 15 requested cases. Inventory numbers are displayed ledger ranks, not internal ids. See the [reconciliation and crosswalk](Papers/IdentityReconciliation.md).
+
+**Corrected 15-case investigation:** [Papers/AdoptionBatch1-Corrected.md](Papers/AdoptionBatch1-Corrected.md), keyed by permanent identifier.
+- 11 cases accessible (full arXiv text), 4 blocked (#3, #4, #19, #35); no conclusion is drawn for blocked cases.
+- New Lean modules: `External/Adoption/{SurfaceNematicMass, HyperbolicAngularLocalization, QuarticLugiatoLefever, TorsionGaugeWaveguide, StripeSolitonBending, RingSuperfluidKinetic, KoideEquipartition, CurveCompositionClosure}.lean`, bridge `Bridges/CurveClosureLocking.lean`, necessity counterexamples `Counterexamples/CorrectedBatchPremises.lean`.
+- No accessible case cites Reyes/WCT, and none shows direct, partial or potential adoption. Inventory labels are unchanged; proposals are recorded separately as `audit_assessment` in `References/inventory.json`.
+
+Also: the [DIRECT ADOPTION label review](Papers/AdoptionBatch2.md) (identities correct; proposals suspended) and the [citation and chronology screen](Papers/InventoryScreen.md) keyed by permanent identifier.
 
 ## First 20 cases
 
