@@ -193,5 +193,16 @@ theorem d4_potential_square (β γ r : ℝ) (hγ : γ ≠ 0) :
 /-- D4:dilation, the scalar energy polynomial under mass-preserving dilation, `z = λ²`. -/
 def d4DilationPoly (P B k M z : ℝ) : ℝ := P * z ^ 2 - B * z + k ^ 4 * M
 
+/-- D4:dilation, eq. (3): the stationarity of the dilation polynomial at its minimizer,
+`D − k²K − βQ/4 + γS/3 = 0` (written as the left-hand side). -/
+def d4Stationarity (k β γ D K Q S : ℝ) : ℝ := D - k ^ 2 * K - β * Q / 4 + γ * S / 3
+
+/-! ### HUB App. B (Hard Upper Bound on Spatial Dimensionality, in-text 2025-09-08; original
+release 2025-08-13; first commit 2026-06-03 f925c77) -/
+
+/-- HUB:B, the scaling exponents exactly as printed for `A_λ(x) = λ^η A(λx)`:
+gradient `d − 2 + 2η`, bilaplacian `d − 4 + 2η`, nonlinear `d − (p+2)η`. -/
+def hubStatedExponents (d p η : ℝ) : ℝ × ℝ × ℝ := (d - 2 + 2 * η, d - 4 + 2 * η, d - (p + 2) * η)
+
 end WCT.Registry
 
