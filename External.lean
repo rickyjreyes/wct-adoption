@@ -28,3 +28,6 @@ import External.Adoption.ChirpMass
 import External.Adoption.LightBulletAberration
 import External.Adoption.GrossPitaevskiiBranch
 import External.Adoption.BiharmonicBlowupScaling
+import External.Adoption.SurfaceNematicMass
+import External.Adoption.HyperbolicAngularLocalization
+import External.Adoption.QuarticLugiatoLefever
