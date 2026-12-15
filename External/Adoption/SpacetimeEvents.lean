@@ -1,8 +1,14 @@
 import Mathlib
 import WCT.Formalized.PhaseFluxField
 
-/-! # Inventory #19: Y. Pan, G. Chen, "Generation and manipulation of multipole and vortex
+/-! # Y. Pan, G. Chen, "Generation and manipulation of multipole and vortex
 events in (1+1)-dimensional spacetime", arXiv 2608.00618 v1 (Aug 2026)
+
+Identity (reconciled 2026-12-15): permanent identifier `10.48550/arXiv.2608.00618`;
+inventory internal id 19; displayed physics ledger rank 18. The fifth pass filed this paper
+as requested case #19; that was an identity error (requested #19 is a different paper; see
+`Papers/IdentityReconciliation.md`). The mathematics below is valid for this paper; no
+adoption conclusion is drawn in this module.
 
 Source equations (full v1 text read): eq. (1) `(1 − ∂ₜₜ)(1 − ∂ₓₓ)ψ − 4|ψ|²ψ = 0`;
 eq. (2) `λ(kₓ,kₜ) = (1 + kₓ²)(1 + kₜ²) ≥ 1`; eq. (3)

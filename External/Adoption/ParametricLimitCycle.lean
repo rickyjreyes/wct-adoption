@@ -1,9 +1,15 @@
 import Mathlib
 
-/-! # Inventory #68: S. Chen, A. A. Clerk, "Quantum limit cycles with continuous symmetries
+/-! # S. Chen, A. A. Clerk, "Quantum limit cycles with continuous symmetries
 from coherent parametric driving: exact solutions and many-body extensions",
 Phys. Rev. Research (2026), doi 10.1103/xb4r-9wxk; arXiv 2604.25864 v1 (28 Apr 2026), v2
 (16 Oct 2026)
+
+Identity (reconciled 2026-12-15): permanent identifier `10.1103/xb4r-9wxk`; inventory
+internal id 68; displayed physics ledger rank 60. The fifth pass filed this paper as
+requested case #68; that was an identity error (requested #68 is a different paper; see
+`Papers/IdentityReconciliation.md`). The mathematics below is valid for this paper; no
+adoption conclusion is drawn in this module.
 
 Source equations (full v1/v2 text read): eq. (6) mean field
 `∂ₜaᵢ = −2iun aᵢ + 2iD aᵢ* − (κ/2) aᵢ + h Σⱼ Jᵢⱼ aⱼ`, `n = |a₁|² + |a₂|²`, `J = −iσ_y`;

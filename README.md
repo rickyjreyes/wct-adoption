@@ -4,9 +4,9 @@ Research program of Richard J. Reyes. Tests whether independent research results
 
 WCT starting reference: https://doi.org/10.5281/zenodo.15644222. Pin the exact relevant Reyes and external versions for every comparison.
 
-## Adoption investigation (fifth pass)
+## Adoption investigation
 
-[Ranked batch 1](Papers/AdoptionBatch1.md), the [four DIRECT ADOPTION labels](Papers/AdoptionBatch2.md), and the [inventory-wide citation and chronology screen](Papers/InventoryScreen.md) of the remaining 355 records. No record examined so far shows direct, partial or potential adoption. Receipt: [d35940f](https://github.com/rickyjreyes/wct-adoption/commit/d35940fda51014b3e84a3f865d292823b77b99e6), [CI run 49422549680](https://github.com/rickyjreyes/wct-adoption/actions/runs/49422549680) (1214 declarations, 860 theorems, standard axioms only).
+**Identity reconciliation (2026-12-15):** the fifth-pass batch used the wrong papers for 13 of the 15 requested cases. Inventory numbers are displayed ledger ranks, not internal ids. See the [reconciliation and crosswalk](Papers/IdentityReconciliation.md), the [corrected 15-case investigation](Papers/AdoptionBatch1-Corrected.md), the [DIRECT ADOPTION label review](Papers/AdoptionBatch2.md) (identities correct; proposals suspended), and the [citation and chronology screen](Papers/InventoryScreen.md) keyed by permanent identifier.
 
 ## First 20 cases
 

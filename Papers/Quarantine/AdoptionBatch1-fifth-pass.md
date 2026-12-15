@@ -1,3 +1,17 @@
+> **QUARANTINED (2026-12-15). Identity error.** This dossier treated the requested numbers
+> (#100, #28, #49, …) as the internal `id` field of `overlap/*.js`. The user's numbers are
+> the **displayed ledger ranks**: the page hides PRIOR ART / CONTROL and ALTERNATIVE
+> EXPLANATION rows before numbering. As a result, **13 of the 15 sections describe the
+> wrong paper**. Only #3 and #4 match.
+>
+> - Every chronology comparison, relationship classification and attribution statement
+>   below is **withdrawn** as a statement about the requested case.
+> - The Lean results remain valid for the paper each module actually names. They are
+>   preserved and relabelled by permanent identifier.
+> - The crosswalk is in `Papers/IdentityReconciliation.md`. The corrected investigation is
+>   in `Papers/AdoptionBatch1-Corrected.md`.
+> - Kept unchanged below for audit history only.
+
 # Adoption investigation, ranked batch 1 (fifth pass, 2026-12-14)
 
 This batch covers fifteen physics-track inventory records, in the order requested:

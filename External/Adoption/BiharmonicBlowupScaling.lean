@@ -1,8 +1,12 @@
 import Mathlib
 
-/-! # Inventory #261 (inventory label: DIRECT ADOPTION): N. U. C. Nguyen, V. D. Dinh,
+/-! # (inventory label: DIRECT ADOPTION) N. U. C. Nguyen, V. D. Dinh,
 "Nonradial Finite-Time Blow-up for the Mass-Critical Inhomogeneous Biharmonic NLS",
 arXiv 2610.24244 v1 (16 Oct 2026)
+
+Identity (reconciled 2026-12-15): permanent identifier `10.48550/arXiv.2610.24244`;
+inventory internal id 261; displayed physics ledger rank 247. The mathematics below is valid
+for this paper; no adoption conclusion is drawn in this module.
 
 Source equations (full v1 text read): (1.1)
 `i∂ₜu = Δ²u − |x|^{−b}|u|^{(8−2b)/N}u`, `0 < b < min{4, N/2}`; scaling

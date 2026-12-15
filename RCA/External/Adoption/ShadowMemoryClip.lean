@@ -1,8 +1,12 @@
 import Mathlib
 
-/-! # Inventory #325 (inventory label: DIRECT ADOPTION): Y. Wang, T. Jiang, J. Liang,
+/-! # (inventory label: DIRECT ADOPTION) Y. Wang, T. Jiang, J. Liang,
 C. Fleming, T. Wang, "MAGE: Safeguarding LLM Agents against Long-Horizon Threats via Shadow
 Memory", arXiv 2605.03228 v1 (4 May 2026)
+
+Identity (reconciled 2026-12-15): permanent identifier `10.48550/arXiv.2605.03228`;
+inventory internal id 325; displayed AI/RCA ledger rank 25. The mathematics below is valid
+for this paper; no adoption conclusion is drawn in this module.
 
 Source equations (full v1 text read): eq. (1) decision `d_t, e_t = J(a_t | τ_{t−1})`,
 `d_t ∈ {approve, reject}`; eq. (6) clipped surrogate

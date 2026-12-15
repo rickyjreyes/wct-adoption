@@ -1,5 +1,17 @@
 # Status
 
+**Identity reconciliation (2026-12-15).** The fifth pass mapped the requested case numbers to the internal `id` field of the inventory records. The numbers are actually displayed ledger ranks, so **13 of the 15 requested cases were investigated with the wrong paper**; only #3 and #4 matched. See [Papers/IdentityReconciliation.md](Papers/IdentityReconciliation.md).
+- The complete crosswalk is in [References/identity_crosswalk.json](References/identity_crosswalk.json).
+- The batch-1 dossier is quarantined in [Papers/Quarantine/](Papers/Quarantine/AdoptionBatch1-fifth-pass.md), and its classifications and chronology conclusions are withdrawn.
+- The Lean results are preserved and relabelled by permanent identifier.
+- The batch-2 reclassification proposals are suspended.
+- The screen was regenerated, keyed by permanent ID.
+- The corrected 15-case investigation: [Papers/AdoptionBatch1-Corrected.md](Papers/AdoptionBatch1-Corrected.md).
+
+The fifth-pass summary below is kept for audit history. Its CI receipt (build, axioms, Trojan scan) remains valid; its case conclusions do not.
+
+<details><summary>Superseded fifth-pass summary</summary>
+
 Fifth pass, adoption investigation (2026-12-14): [d35940f](https://github.com/rickyjreyes/wct-adoption/commit/d35940fda51014b3e84a3f865d292823b77b99e6), [CI run 49422549680](https://github.com/rickyjreyes/wct-adoption/actions/runs/49422549680). **1214 project declarations (860 theorems)**, standard axioms only. Trojan scan: 70/70 files, 7,401 lines, 0 errors, independent replay passing. E10 candidates: 118. The 22 new candidates are adjudicated in [Papers/AdoptionBatch2.md](Papers/AdoptionBatch2.md#premise-audit): two premises removed as unnecessary, one weakened, five necessity counterexamples added (`Counterexamples/AdoptionBatchPremises.lean`).
 
 - **Ranked batch 1** (#100, #28, #49, #56, #68, #3, #4, #11, #16, #17, #19, #20, #23, #35, #37): [Papers/AdoptionBatch1.md](Papers/AdoptionBatch1.md). Full texts were read for 9 external works. #100, #28, #3, #4 and #20 are blocked. Lean modules: `External/Adoption/*` and `WCT/Formalized/PhaseFluxField.lean`.
@@ -20,6 +32,9 @@ Fifth pass, adoption investigation (2026-12-14): [d35940f](https://github.com/ri
   - the symbol is the Swift–Hohenberg operator (1977);
   - PFF plane waves cannot rotate (ω = 0), which bars PFF from the limit-cycle and time-crystal mechanisms of #68, #16, #19 and #11.
 - **Next:** ranked batch 3 (physics #5, #12–#15, #18, #21, #22, #24–#27, #29–#31).
+
+</details>
+
 
 Fourth pass, source verification (2026-12-14): [f76dd27](https://github.com/rickyjreyes/wct-adoption/commit/f76dd27117ae7607591da6518d8cc3094d5fb0c1), [CI run 49380914450](https://github.com/rickyjreyes/wct-adoption/actions/runs/49380914450). **1094 project declarations (758 theorems)**, standard axioms only. Trojan scan: 55/55 files, 6,277 lines, 0 errors, replay passing. All 98 E10 candidates are adjudicated in [SemanticAudit/README](SemanticAudit/README.md#fourth-pass-receipt-source-verification); four premises in three theorems were weakened. Manuscript and completion matrix: [Papers/SourceVerification.md](Papers/SourceVerification.md).
 

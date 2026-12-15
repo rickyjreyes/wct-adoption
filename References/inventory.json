@@ -131,8 +131,7 @@
    "source_layer_module": null,
    "status": "not source-verified (reduced model or blocked)",
    "manuscript": "Papers/SourceVerification.md"
-  },
-  "inventory_rank": 3
+  }
  },
  {
   "key": "WCT-04",
@@ -165,8 +164,7 @@
    "source_layer_module": null,
    "status": "not source-verified (reduced model or blocked)",
    "manuscript": "Papers/SourceVerification.md"
-  },
-  "inventory_rank": 4
+  }
  },
  {
   "key": "WCT-05",
@@ -424,8 +422,7 @@
    "source_layer_module": "External/Photonics/KGapSolitonsSource.lean",
    "status": "source-verified with corrections/counterexamples",
    "manuscript": "Papers/SourceVerification.md"
-  },
-  "inventory_rank": 11
+  }
  },
  {
   "key": "RCA-01",
@@ -839,10 +836,8 @@
   }
  },
  {
-  "key": "INV-100",
+  "key": "PID:10.1038/s41598-025-96385-w",
   "track": "WCT",
-  "category": "Adoption batch 1",
-  "inventory_rank": 100,
   "title": "Deep learning for simultaneous phase and amplitude identification in coherent beam combination",
   "authors": [
    "Fedor Chernikov",
@@ -861,21 +856,28 @@
    "date": "2025-05-07",
    "doi": "10.5281/zenodo.17743607"
   },
-  "relationship": "Methodological resource (no mathematical overlap identified)",
-  "potential_adoption": "not supported",
-  "attribution": "excluded by chronology (external published 2025-04-06 < claim 2025-05-07)",
   "source_status": "BLK",
   "module": null,
-  "dossier": "Papers/AdoptionBatch1.md",
+  "dossier": "Papers/Quarantine/AdoptionBatch1-fifth-pass.md",
   "proof_status": "no formalisation: source blocked",
   "formalized_results": [],
-  "remaining_obligations": "full text blocked; publication date at publisher"
+  "remaining_obligations": "full text blocked; publication date at publisher",
+  "internal_id": 100,
+  "display_rank": 92,
+  "hidden_from_ledger": false,
+  "relationship": "METHODOLOGICAL RESOURCE",
+  "potential_adoption": "unresolved",
+  "quarantined_fifth_pass_assessment": {
+   "relationship": "Methodological resource (no mathematical overlap identified)",
+   "potential_adoption": "not supported",
+   "attribution": "excluded by chronology (external published 2025-04-06 < claim 2025-05-07)",
+   "category": "Adoption batch 1",
+   "status": "identity error: studied under the wrong requested number; conclusions withdrawn"
+  }
  },
  {
-  "key": "INV-028",
+  "key": "PID:10.1016/j.physleta.2026.131477",
   "track": "WCT",
-  "category": "Adoption batch 1",
-  "inventory_rank": 28,
   "title": "Gravitational buckling of the complex ray: A geometric origin of the Schrödinger–Newton Soliton",
   "authors": [
    "Kenneth A. Menard"
@@ -889,21 +891,28 @@
    "date": "2025-11-11",
    "doi": "10.5281/zenodo.20533537"
   },
-  "relationship": "Structural overlap, analogy only (provisional)",
-  "potential_adoption": "not supported",
-  "attribution": "unresolved (no text)",
   "source_status": "BLK",
   "module": null,
-  "dossier": "Papers/AdoptionBatch1.md",
+  "dossier": "Papers/Quarantine/AdoptionBatch1-fifth-pass.md",
   "proof_status": "no formalisation: source blocked",
   "formalized_results": [],
-  "remaining_obligations": "full text and reference list blocked"
+  "remaining_obligations": "full text and reference list blocked",
+  "internal_id": 28,
+  "display_rank": 27,
+  "hidden_from_ledger": false,
+  "relationship": "STRUCTURAL OVERLAP",
+  "potential_adoption": "unresolved",
+  "quarantined_fifth_pass_assessment": {
+   "relationship": "Structural overlap, analogy only (provisional)",
+   "potential_adoption": "not supported",
+   "attribution": "unresolved (no text)",
+   "category": "Adoption batch 1",
+   "status": "identity error: studied under the wrong requested number; conclusions withdrawn"
+  }
  },
  {
-  "key": "INV-049",
+  "key": "PID:10.48550/arXiv.2608.19694",
   "track": "WCT",
-  "category": "Adoption batch 1",
-  "inventory_rank": 49,
   "title": "Dissipation-tunable extended and localized steady states in a non-disordered lattice",
   "authors": [
    "Ming-Jie Tao",
@@ -922,12 +931,9 @@
    "date": "2025-09-08",
    "doi": "10.5281/zenodo.17578766"
   },
-  "relationship": "Structural overlap with a pre-WCT mechanism (dark-state dissipative engineering, Diehl et al. 2008)",
-  "potential_adoption": "not supported",
-  "attribution": "no evidence of adoption; no citation",
   "source_status": "arXiv v1 full text",
   "module": "External/Adoption/DissipativeBondSelection.lean",
-  "dossier": "Papers/AdoptionBatch1.md",
+  "dossier": "Papers/Quarantine/AdoptionBatch1-fifth-pass.md",
   "proof_status": "kernel-verified on CI (see STATUS.md)",
   "formalized_results": [
    "External.Adoption.DissipativeBondSelection.jump_eq_zero_iff",
@@ -942,13 +948,23 @@
    "External.Adoption.DissipativeBondSelection.printed_energy_sign_counterexample",
    "External.Adoption.DissipativeBondSelection.bic_block_matching"
   ],
-  "remaining_obligations": "many-site Lindblad steady-state uniqueness (numerical in source)"
+  "remaining_obligations": "many-site Lindblad steady-state uniqueness (numerical in source)",
+  "internal_id": 49,
+  "display_rank": 43,
+  "hidden_from_ledger": false,
+  "relationship": "POST-DATE CONVERGENCE",
+  "potential_adoption": "unresolved",
+  "quarantined_fifth_pass_assessment": {
+   "relationship": "Structural overlap with a pre-WCT mechanism (dark-state dissipative engineering, Diehl et al. 2008)",
+   "potential_adoption": "not supported",
+   "attribution": "no evidence of adoption; no citation",
+   "category": "Adoption batch 1",
+   "status": "identity error: studied under the wrong requested number; conclusions withdrawn"
+  }
  },
  {
-  "key": "INV-056",
+  "key": "PID:10.48550/arXiv.2512.21940",
   "track": "WCT",
-  "category": "Adoption batch 1",
-  "inventory_rank": 56,
   "title": "Local Sources of Phase Curvature and Rigidity in Finite Quantum Matter",
   "authors": [
    "Riccardo Castagna"
@@ -962,25 +978,32 @@
    "date": "2025-11-11",
    "doi": "10.5281/zenodo.20533537"
   },
-  "relationship": "Terminological coincidence / independent",
-  "potential_adoption": "not supported",
-  "attribution": "no evidence of adoption; no citation",
   "source_status": "arXiv v1 full text",
   "module": "External/Adoption/PhaseRigidity.lean",
-  "dossier": "Papers/AdoptionBatch1.md",
+  "dossier": "Papers/Quarantine/AdoptionBatch1-fifth-pass.md",
   "proof_status": "kernel-verified on CI (see STATUS.md)",
   "formalized_results": [
    "External.Adoption.PhaseRigidity.second_difference_exact",
    "External.Adoption.PhaseRigidity.diagonal_rigidity_not_stability",
    "External.Adoption.PhaseRigidity.min_le_diagonal"
   ],
-  "remaining_obligations": "tight-binding Lehmann sums (numerical)"
+  "remaining_obligations": "tight-binding Lehmann sums (numerical)",
+  "internal_id": 56,
+  "display_rank": 49,
+  "hidden_from_ledger": false,
+  "relationship": "POST-DATE CONVERGENCE",
+  "potential_adoption": "unresolved",
+  "quarantined_fifth_pass_assessment": {
+   "relationship": "Terminological coincidence / independent",
+   "potential_adoption": "not supported",
+   "attribution": "no evidence of adoption; no citation",
+   "category": "Adoption batch 1",
+   "status": "identity error: studied under the wrong requested number; conclusions withdrawn"
+  }
  },
  {
-  "key": "INV-068",
+  "key": "PID:10.1103/xb4r-9wxk",
   "track": "WCT",
-  "category": "Adoption batch 1",
-  "inventory_rank": 68,
   "title": "Quantum limit cycles with continuous symmetries from coherent parametric driving: Exact solutions and many-body extensions",
   "authors": [
    "Sihan Chen",
@@ -995,12 +1018,9 @@
    "date": "2025-09-08",
    "doi": "10.5281/zenodo.17578766"
   },
-  "relationship": "Independent (PFF provably cannot express the mechanism)",
-  "potential_adoption": "not supported",
-  "attribution": "no evidence of adoption; no citation",
   "source_status": "arXiv v1, v2 full text",
   "module": "External/Adoption/ParametricLimitCycle.lean",
-  "dossier": "Papers/AdoptionBatch1.md",
+  "dossier": "Papers/Quarantine/AdoptionBatch1-fifth-pass.md",
   "proof_status": "kernel-verified on CI (see STATUS.md)",
   "formalized_results": [
    "External.Adoption.ParametricLimitCycle.mode_field",
@@ -1012,13 +1032,23 @@
    "External.Adoption.ParametricLimitCycle.rot_equivariant_one",
    "External.Adoption.ParametricLimitCycle.real_rotation_equivariant"
   ],
-  "remaining_obligations": "quantum exact-solution layer"
+  "remaining_obligations": "quantum exact-solution layer",
+  "internal_id": 68,
+  "display_rank": 60,
+  "hidden_from_ledger": false,
+  "relationship": "POST-DATE CONVERGENCE",
+  "potential_adoption": "unresolved",
+  "quarantined_fifth_pass_assessment": {
+   "relationship": "Independent (PFF provably cannot express the mechanism)",
+   "potential_adoption": "not supported",
+   "attribution": "no evidence of adoption; no citation",
+   "category": "Adoption batch 1",
+   "status": "identity error: studied under the wrong requested number; conclusions withdrawn"
+  }
  },
  {
-  "key": "INV-016",
+  "key": "PID:10.1038/s44455-026-00043-8",
   "track": "WCT",
-  "category": "Adoption batch 1",
-  "inventory_rank": 16,
   "title": "Carrier drift modulation and hyperbolic time crystals",
   "authors": [
    "Evgenii Narimanov",
@@ -1033,12 +1063,9 @@
    "date": "2025-09-08",
    "doi": "10.5281/zenodo.17578766"
   },
-  "relationship": "Independent",
-  "potential_adoption": "not supported",
-  "attribution": "no evidence of adoption; no citation",
   "source_status": "arXiv v1 full text",
   "module": "External/Adoption/CarrierDriftHyperbolic.lean",
-  "dossier": "Papers/AdoptionBatch1.md",
+  "dossier": "Papers/Quarantine/AdoptionBatch1-fifth-pass.md",
   "proof_status": "kernel-verified on CI (see STATUS.md)",
   "formalized_results": [
    "External.Adoption.CarrierDriftHyperbolic.eps_pos_iff",
@@ -1047,13 +1074,23 @@
    "External.Adoption.CarrierDriftHyperbolic.band_nonempty_iff",
    "External.Adoption.CarrierDriftHyperbolic.band_nonempty_ratio_three"
   ],
-  "remaining_obligations": "transfer forms in eq. (17)"
+  "remaining_obligations": "transfer forms in eq. (17)",
+  "internal_id": 16,
+  "display_rank": 15,
+  "hidden_from_ledger": false,
+  "relationship": "POST-DATE CONVERGENCE",
+  "potential_adoption": "unresolved",
+  "quarantined_fifth_pass_assessment": {
+   "relationship": "Independent",
+   "potential_adoption": "not supported",
+   "attribution": "no evidence of adoption; no citation",
+   "category": "Adoption batch 1",
+   "status": "identity error: studied under the wrong requested number; conclusions withdrawn"
+  }
  },
  {
-  "key": "INV-017",
+  "key": "PID:10.48550/arXiv.2511.03208",
   "track": "WCT",
-  "category": "Adoption batch 1",
-  "inventory_rank": 17,
   "title": "Finding the stable mechanism of ring solitons in two-dimensional Fermi superfluids",
   "authors": [
    "Hao-Xuan Sun",
@@ -1071,24 +1108,31 @@
    "date": "2025-04-22",
    "doi": "10.5281/zenodo.15644222"
   },
-  "relationship": "Limiting counterexample (stable at an energy maximum)",
-  "potential_adoption": "not supported",
-  "attribution": "not applicable",
   "source_status": "arXiv v1, v2 full text",
   "module": "External/Adoption/RingSolitonNegativeMass.lean",
-  "dossier": "Papers/AdoptionBatch1.md",
+  "dossier": "Papers/Quarantine/AdoptionBatch1-fifth-pass.md",
   "proof_status": "kernel-verified on CI (see STATUS.md)",
   "formalized_results": [
    "External.Adoption.RingSolitonNegativeMass.negative_mass_at_maximum_oscillates",
    "External.Adoption.RingSolitonNegativeMass.positive_mass_at_maximum_unstable"
   ],
-  "remaining_obligations": "BdG numerics"
+  "remaining_obligations": "BdG numerics",
+  "internal_id": 17,
+  "display_rank": 16,
+  "hidden_from_ledger": false,
+  "relationship": "POST-DATE CONVERGENCE",
+  "potential_adoption": "unresolved",
+  "quarantined_fifth_pass_assessment": {
+   "relationship": "Limiting counterexample (stable at an energy maximum)",
+   "potential_adoption": "not supported",
+   "attribution": "not applicable",
+   "category": "Adoption batch 1",
+   "status": "identity error: studied under the wrong requested number; conclusions withdrawn"
+  }
  },
  {
-  "key": "INV-019",
+  "key": "PID:10.48550/arXiv.2608.00618",
   "track": "WCT",
-  "category": "Adoption batch 1",
-  "inventory_rank": 19,
   "title": "Generation and manipulation of multipole and vortex events in (1+1)-dimensional spacetime",
   "authors": [
    "Yiming Pan",
@@ -1103,12 +1147,9 @@
    "date": "2025-09-08",
    "doi": "10.5281/zenodo.17578766"
   },
-  "relationship": "Independent (operator provably not a PFF/Swift-Hohenberg symbol)",
-  "potential_adoption": "not supported",
-  "attribution": "no evidence of adoption; no citation",
   "source_status": "arXiv v1 full text",
   "module": "External/Adoption/SpacetimeEvents.lean",
-  "dossier": "Papers/AdoptionBatch1.md",
+  "dossier": "Papers/Quarantine/AdoptionBatch1-fifth-pass.md",
   "proof_status": "kernel-verified on CI (see STATUS.md)",
   "formalized_results": [
    "External.Adoption.SpacetimeEvents.one_minus_dxx_sech",
@@ -1117,13 +1158,23 @@
    "External.Adoption.SpacetimeEvents.reduced_action",
    "External.Adoption.SpacetimeEvents.not_swift_hohenberg_symbol"
   ],
-  "remaining_obligations": "event molecules and vortex events (numerical)"
+  "remaining_obligations": "event molecules and vortex events (numerical)",
+  "internal_id": 19,
+  "display_rank": 18,
+  "hidden_from_ledger": false,
+  "relationship": "POST-DATE CONVERGENCE",
+  "potential_adoption": "unresolved",
+  "quarantined_fifth_pass_assessment": {
+   "relationship": "Independent (operator provably not a PFF/Swift-Hohenberg symbol)",
+   "potential_adoption": "not supported",
+   "attribution": "no evidence of adoption; no citation",
+   "category": "Adoption batch 1",
+   "status": "identity error: studied under the wrong requested number; conclusions withdrawn"
+  }
  },
  {
-  "key": "INV-020",
+  "key": "PID:10.1063/5.0331446",
   "track": "WCT",
-  "category": "Adoption batch 1",
-  "inventory_rank": 20,
   "title": "Localized dynamic patterns in the complex cubic-quintic Swift-Hohenberg equation in one and two dimensions",
   "authors": [
    "Hannes Uecker",
@@ -1139,21 +1190,28 @@
    "date": "2025-09-08",
    "doi": "10.5281/zenodo.17578766"
   },
-  "relationship": "Structural overlap through common pre-WCT ancestor (Swift-Hohenberg 1977)",
-  "potential_adoption": "not supported",
-  "attribution": "overlap explained by prior literature",
   "source_status": "BLK",
   "module": null,
-  "dossier": "Papers/AdoptionBatch1.md",
+  "dossier": "Papers/Quarantine/AdoptionBatch1-fifth-pass.md",
   "proof_status": "no formalisation: source blocked",
   "formalized_results": [],
-  "remaining_obligations": "full text blocked"
+  "remaining_obligations": "full text blocked",
+  "internal_id": 20,
+  "display_rank": 19,
+  "hidden_from_ledger": false,
+  "relationship": "POST-DATE CONVERGENCE",
+  "potential_adoption": "unresolved",
+  "quarantined_fifth_pass_assessment": {
+   "relationship": "Structural overlap through common pre-WCT ancestor (Swift-Hohenberg 1977)",
+   "potential_adoption": "not supported",
+   "attribution": "overlap explained by prior literature",
+   "category": "Adoption batch 1",
+   "status": "identity error: studied under the wrong requested number; conclusions withdrawn"
+  }
  },
  {
-  "key": "INV-023",
+  "key": "PID:10.1103/v6pf-rgv8",
   "track": "WCT",
-  "category": "Adoption batch 1",
-  "inventory_rank": 23,
   "title": "Curvature-Induced Magnon Frequency Combs",
   "authors": [
    "Hao Zhao",
@@ -1169,12 +1227,9 @@
    "date": "2025-04-22",
    "doi": "10.5281/zenodo.15644222"
   },
-  "relationship": "Independent (curvilinear-magnetism lineage, cited)",
-  "potential_adoption": "not supported",
-  "attribution": "no evidence of adoption; no citation",
   "source_status": "arXiv v1, v2 full text",
   "module": "External/Adoption/CurvedMagnonProfile.lean",
-  "dossier": "Papers/AdoptionBatch1.md",
+  "dossier": "Papers/Quarantine/AdoptionBatch1-fifth-pass.md",
   "proof_status": "kernel-verified on CI (see STATUS.md)",
   "formalized_results": [
    "External.Adoption.CurvedMagnonProfile.zc_left",
@@ -1185,13 +1240,23 @@
    "External.Adoption.CurvedMagnonProfile.first_derivative_matches",
    "External.Adoption.CurvedMagnonProfile.second_derivative_jump"
   ],
-  "remaining_obligations": "magnon comb spectra (numerical)"
+  "remaining_obligations": "magnon comb spectra (numerical)",
+  "internal_id": 23,
+  "display_rank": 22,
+  "hidden_from_ledger": false,
+  "relationship": "POST-DATE CONVERGENCE",
+  "potential_adoption": "unresolved",
+  "quarantined_fifth_pass_assessment": {
+   "relationship": "Independent (curvilinear-magnetism lineage, cited)",
+   "potential_adoption": "not supported",
+   "attribution": "no evidence of adoption; no citation",
+   "category": "Adoption batch 1",
+   "status": "identity error: studied under the wrong requested number; conclusions withdrawn"
+  }
  },
  {
-  "key": "INV-035",
+  "key": "PID:10.48550/arXiv.2609.21033",
   "track": "WCT",
-  "category": "Adoption batch 1",
-  "inventory_rank": 35,
   "title": "Self-Similar Mass Spectra of Hierarchical Black Hole Mergers",
   "authors": [
    "Liam Blum",
@@ -1208,12 +1273,9 @@
    "date": "2025-09-16",
    "doi": "10.5281/zenodo.17732648"
   },
-  "relationship": "Alternative explanation (retained)",
-  "potential_adoption": "not supported",
-  "attribution": "not applicable",
   "source_status": "arXiv v1 full text",
   "module": "External/Adoption/MergerCoagulation.lean",
-  "dossier": "Papers/AdoptionBatch1.md",
+  "dossier": "Papers/Quarantine/AdoptionBatch1-fifth-pass.md",
   "proof_status": "kernel-verified on CI (see STATUS.md)",
   "formalized_results": [
    "External.Adoption.MergerCoagulation.kernel_homogeneous",
@@ -1221,13 +1283,23 @@
    "External.Adoption.MergerCoagulation.loss_symmetrization",
    "External.Adoption.MergerCoagulation.mass_loss_identity"
   ],
-  "remaining_obligations": "similarity profiles (numerical)"
+  "remaining_obligations": "similarity profiles (numerical)",
+  "internal_id": 35,
+  "display_rank": null,
+  "hidden_from_ledger": true,
+  "relationship": "ALTERNATIVE EXPLANATION",
+  "potential_adoption": "unresolved",
+  "quarantined_fifth_pass_assessment": {
+   "relationship": "Alternative explanation (retained)",
+   "potential_adoption": "not supported",
+   "attribution": "not applicable",
+   "category": "Adoption batch 1",
+   "status": "identity error: studied under the wrong requested number; conclusions withdrawn"
+  }
  },
  {
-  "key": "INV-037",
+  "key": "PID:10.48550/arXiv.2508.20787",
   "track": "WCT",
-  "category": "Adoption batch 1",
-  "inventory_rank": 37,
   "title": "New gravitational-wave data support a bimodal black-hole mass distribution",
   "authors": [
    "R. Willcox",
@@ -1250,12 +1322,9 @@
    "date": "2025-09-16",
    "doi": "10.5281/zenodo.17732648"
   },
-  "relationship": "Alternative explanation, empirical (retained)",
-  "potential_adoption": "not supported",
-  "attribution": "excluded by chronology (v1 2025-08-28 < claim 2025-09-16)",
   "source_status": "arXiv v1 full text",
   "module": "External/Adoption/ChirpMass.lean",
-  "dossier": "Papers/AdoptionBatch1.md",
+  "dossier": "Papers/Quarantine/AdoptionBatch1-fifth-pass.md",
   "proof_status": "kernel-verified on CI (see STATUS.md)",
   "formalized_results": [
    "External.Adoption.ChirpMass.chirp_pow_five",
@@ -1263,13 +1332,23 @@
    "External.Adoption.ChirpMass.ten_solar_equal_mass",
    "External.Adoption.ChirpMass.mixed_between"
   ],
-  "remaining_obligations": "population-synthesis comparison (empirical)"
+  "remaining_obligations": "population-synthesis comparison (empirical)",
+  "internal_id": 37,
+  "display_rank": null,
+  "hidden_from_ledger": true,
+  "relationship": "ALTERNATIVE EXPLANATION",
+  "potential_adoption": "unresolved",
+  "quarantined_fifth_pass_assessment": {
+   "relationship": "Alternative explanation, empirical (retained)",
+   "potential_adoption": "not supported",
+   "attribution": "excluded by chronology (v1 2025-08-28 < claim 2025-09-16)",
+   "category": "Adoption batch 1",
+   "status": "identity error: studied under the wrong requested number; conclusions withdrawn"
+  }
  },
  {
-  "key": "INV-109",
+  "key": "PID:10.48550/arXiv.2611.03459",
   "track": "WCT",
-  "category": "Adoption batch 2 (DIRECT ADOPTION label review)",
-  "inventory_rank": 109,
   "title": "Aberration stabilized light bullets in normal dispersion injected Kerr resonators",
   "authors": [
    "Yannick Fleck",
@@ -1287,9 +1366,6 @@
    "date": "2025-09-08",
    "doi": "10.5281/zenodo.17578766"
   },
-  "relationship": "Structural overlap through pre-WCT operator (biharmonic); inventory label DIRECT ADOPTION unsupported",
-  "potential_adoption": "not supported",
-  "attribution": "no citation; no Reyes-specific construction",
   "source_status": "arXiv v1 full text",
   "module": "External/Adoption/LightBulletAberration.lean",
   "dossier": "Papers/AdoptionBatch2.md",
@@ -1302,13 +1378,23 @@
    "External.Adoption.LightBulletAberration.aberration_phase_positive",
    "External.Adoption.LightBulletAberration.cw_intensity"
   ],
-  "remaining_obligations": "numerical bifurcation results"
+  "remaining_obligations": "numerical bifurcation results",
+  "internal_id": 109,
+  "display_rank": 100,
+  "hidden_from_ledger": false,
+  "relationship": "DIRECT ADOPTION",
+  "potential_adoption": "unresolved",
+  "quarantined_fifth_pass_assessment": {
+   "relationship": "Structural overlap through pre-WCT operator (biharmonic); inventory label DIRECT ADOPTION unsupported",
+   "potential_adoption": "not supported",
+   "attribution": "no citation; no Reyes-specific construction",
+   "category": "Adoption batch 2 (DIRECT ADOPTION label review)",
+   "status": "identity correct; reclassification proposal suspended pending verification"
+  }
  },
  {
-  "key": "INV-220",
+  "key": "PID:10.48550/arXiv.2610.24261",
   "track": "WCT",
-  "category": "Adoption batch 2 (DIRECT ADOPTION label review)",
-  "inventory_rank": 220,
   "title": "Global well-posedness and orbital stability of the Gross--Pitaevskii branch in a coupled defocusing Schrödinger system",
   "authors": [
    "Michał Kowalczyk et al."
@@ -1322,9 +1408,6 @@
    "date": "2025-04-22",
    "doi": "10.5281/zenodo.15644222"
   },
-  "relationship": "Independent; inventory label DIRECT ADOPTION unsupported",
-  "potential_adoption": "not supported",
-  "attribution": "no citation; no Reyes-specific construction",
   "source_status": "arXiv v1 full text",
   "module": "External/Adoption/GrossPitaevskiiBranch.lean",
   "dossier": "Papers/AdoptionBatch2.md",
@@ -1340,13 +1423,23 @@
    "External.Adoption.GrossPitaevskiiBranch.gp_branch_imag",
    "External.Adoption.GrossPitaevskiiBranch.branch_parameters_exist"
   ],
-  "remaining_obligations": "well-posedness and orbital stability proofs"
+  "remaining_obligations": "well-posedness and orbital stability proofs",
+  "internal_id": 220,
+  "display_rank": 208,
+  "hidden_from_ledger": false,
+  "relationship": "DIRECT ADOPTION",
+  "potential_adoption": "unresolved",
+  "quarantined_fifth_pass_assessment": {
+   "relationship": "Independent; inventory label DIRECT ADOPTION unsupported",
+   "potential_adoption": "not supported",
+   "attribution": "no citation; no Reyes-specific construction",
+   "category": "Adoption batch 2 (DIRECT ADOPTION label review)",
+   "status": "identity correct; reclassification proposal suspended pending verification"
+  }
  },
  {
-  "key": "INV-261",
+  "key": "PID:10.48550/arXiv.2610.24244",
   "track": "WCT",
-  "category": "Adoption batch 2 (DIRECT ADOPTION label review)",
-  "inventory_rank": 261,
   "title": "Nonradial Finite-Time Blow-up for the Mass-Critical Inhomogeneous Biharmonic NLS",
   "authors": [
    "Ngoc Uyen Cong Nguyen",
@@ -1361,9 +1454,6 @@
    "date": "2025-09-08",
    "doi": "10.5281/zenodo.17578766"
   },
-  "relationship": "Structural overlap through pre-WCT operator, limiting; inventory label DIRECT ADOPTION unsupported",
-  "potential_adoption": "not supported",
-  "attribution": "no citation; no Reyes-specific construction",
   "source_status": "arXiv v1 full text",
   "module": "External/Adoption/BiharmonicBlowupScaling.lean",
   "dossier": "Papers/AdoptionBatch2.md",
@@ -1375,13 +1465,23 @@
    "External.Adoption.BiharmonicBlowupScaling.mass_invariant",
    "External.Adoption.BiharmonicBlowupScaling.linear_flow_unitary"
   ],
-  "remaining_obligations": "localized virial blow-up argument"
+  "remaining_obligations": "localized virial blow-up argument",
+  "internal_id": 261,
+  "display_rank": 247,
+  "hidden_from_ledger": false,
+  "relationship": "DIRECT ADOPTION",
+  "potential_adoption": "unresolved",
+  "quarantined_fifth_pass_assessment": {
+   "relationship": "Structural overlap through pre-WCT operator, limiting; inventory label DIRECT ADOPTION unsupported",
+   "potential_adoption": "not supported",
+   "attribution": "no citation; no Reyes-specific construction",
+   "category": "Adoption batch 2 (DIRECT ADOPTION label review)",
+   "status": "identity correct; reclassification proposal suspended pending verification"
+  }
  },
  {
-  "key": "INV-325",
+  "key": "PID:10.48550/arXiv.2605.03228",
   "track": "RCA",
-  "category": "Adoption batch 2 (DIRECT ADOPTION label review)",
-  "inventory_rank": 325,
   "title": "MAGE: Safeguarding LLM Agents against Long-Horizon Threats via Shadow Memory",
   "authors": [
    "Yuhui Wang",
@@ -1399,9 +1499,6 @@
    "date": "2025-06-11",
    "doi": "10.5281/zenodo.17732661"
   },
-  "relationship": "Functional analogy; inventory label DIRECT ADOPTION unsupported",
-  "potential_adoption": "not supported",
-  "attribution": "no citation; RCA priority rests on unverified Zenodo date (earliest commit copy 2026-06-03)",
   "source_status": "arXiv v1 full text",
   "module": "RCA/External/Adoption/ShadowMemoryClip.lean",
   "dossier": "Papers/AdoptionBatch2.md",
@@ -1411,6 +1508,18 @@
    "RCA.External.Adoption.ShadowMemoryClip.clip_inactive",
    "RCA.External.Adoption.ShadowMemoryClip.clip_gain_bounded"
   ],
-  "remaining_obligations": "empirical evaluation"
+  "remaining_obligations": "empirical evaluation",
+  "internal_id": 325,
+  "display_rank": 25,
+  "hidden_from_ledger": false,
+  "relationship": "DIRECT ADOPTION",
+  "potential_adoption": "unresolved",
+  "quarantined_fifth_pass_assessment": {
+   "relationship": "Functional analogy; inventory label DIRECT ADOPTION unsupported",
+   "potential_adoption": "not supported",
+   "attribution": "no citation; RCA priority rests on unverified Zenodo date (earliest commit copy 2026-06-03)",
+   "category": "Adoption batch 2 (DIRECT ADOPTION label review)",
+   "status": "identity correct; reclassification proposal suspended pending verification"
+  }
  }
 ]

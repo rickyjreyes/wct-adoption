@@ -1,7 +1,13 @@
 import Mathlib
 
-/-! # Inventory #49: Tao, Wang, Li, Hou, Jiang, Pan, "Dissipation-tunable extended and
+/-! # Tao, Wang, Li, Hou, Jiang, Pan, "Dissipation-tunable extended and
 localized steady states in a non-disordered lattice", arXiv 2608.19694 v1 (20 Aug 2026)
+
+Identity (reconciled 2026-12-15): permanent identifier `10.48550/arXiv.2608.19694`;
+inventory internal id 49; displayed physics ledger rank 43. The fifth pass filed this paper
+as requested case #49; that was an identity error (requested #49 is a different paper; see
+`Papers/IdentityReconciliation.md`). The mathematics below is valid for this paper; no
+adoption conclusion is drawn in this module.
 
 Source equations (full v1 text read):
 * eq. (2) hopping `t_j = t` (`j ≠ κN`), `t_{κN} = ((κ+1)/κ)^β t`; eq. (3)

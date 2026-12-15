@@ -1,7 +1,14 @@
 import Mathlib
 
-/-! # Inventory #56: R. Castagna, "Local Sources of Phase Curvature and Rigidity in Finite
+/-! # R. Castagna, "Local Sources of Phase Curvature and Rigidity in Finite
 Quantum Matter", arXiv 2512.21940 v1 (26 Dec 2025)
+
+Identity (reconciled 2026-12-15): permanent identifier `10.48550/arXiv.2512.21940`;
+inventory internal id 56; displayed physics ledger rank 49. The fifth pass filed this paper
+as requested case #56; that was an identity error (requested #56 is a different paper; see
+`Papers/IdentityReconciliation.md`). This paper is the correct record for requested rank
+#49. The mathematics below is valid for this paper; no adoption conclusion is drawn in this
+module.
 
 Source equations (full v1 text read): eq. (4) `ΔE ≃ ½ Σ δ_i K_ij δ_j`; eq. (5)
 `K_ij = K δ_ij − α²t₀² χ_ij`; eq. (7) `R ≡ K_jj = K − α²t₀² χ_loc`; eq. (8)

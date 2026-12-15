@@ -1,7 +1,13 @@
 import Mathlib
 
-/-! # Inventory #35: L. Blum, S. Profumo, R. Schantz, Q. H. Tran, "Self-Similar Mass Spectra of
+/-! # L. Blum, S. Profumo, R. Schantz, Q. H. Tran, "Self-Similar Mass Spectra of
 Hierarchical Black Hole Mergers", arXiv 2609.21033 v1 (17 Sep 2026)
+
+Identity (reconciled 2026-12-15): permanent identifier `10.48550/arXiv.2609.21033`;
+inventory internal id 35; not shown in the ledger (label ALTERNATIVE EXPLANATION). The fifth
+pass filed this paper as requested case #35; that was an identity error (requested #35 is a
+different paper; see `Papers/IdentityReconciliation.md`). The mathematics below is valid for
+this paper; no adoption conclusion is drawn in this module.
 
 Source equations (full v1 text read): (2.4) `K(m,m′,t) = (m + m′)^{−α}(mm′)^{−β}t^{−δ}`;
 (2.5) `λ ≡ −(α + 2β)`; (2.6) `M_final = L(m₁ + m₂)`; (2.8)

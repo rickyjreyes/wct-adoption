@@ -1,8 +1,13 @@
 import Mathlib
 
-/-! # Inventory #109 (inventory label: DIRECT ADOPTION): Y. Fleck, T. G. Seidel,
+/-! # (inventory label: DIRECT ADOPTION) Y. Fleck, T. G. Seidel,
 J. Yelo-Sarrión, J. Javaloyes, S. V. Gurevich, "Aberration stabilized light bullets in normal
 dispersion injected Kerr resonators", arXiv 2611.03459 v1 (2 Nov 2026)
+
+Identity (reconciled 2026-12-15): permanent identifier `10.48550/arXiv.2611.03459`;
+inventory internal id 109; displayed physics ledger rank 100. This paper is the correct
+record for requested rank #100. The mathematics below is valid for this paper; no adoption
+conclusion is drawn in this module.
 
 Source equation (full v1 text read): eq. (1), generalized Lugiato–Lefever equation
 `∂ₜE = Y − (1 + iθ)E + iE|E|² + i d₂∂²_z E + d₃∂³_z E + iBΔ⊥E + iSΔ⊥²E`, with the stated

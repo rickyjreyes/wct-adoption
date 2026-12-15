@@ -1,8 +1,14 @@
 import Mathlib
 
-/-! # Inventory #37: R. Willcox, F. R. N. Schneider, E. Laplace, Ph. Podsiadlowski, K. Maltsev,
+/-! # R. Willcox, F. R. N. Schneider, E. Laplace, Ph. Podsiadlowski, K. Maltsev,
 I. Mandel et al., "New gravitational-wave data support a bimodal black-hole mass
 distribution", arXiv 2508.20787 v1 (28 Aug 2025)
+
+Identity (reconciled 2026-12-15): permanent identifier `10.48550/arXiv.2508.20787`;
+inventory internal id 37; not shown in the ledger (label ALTERNATIVE EXPLANATION). The fifth
+pass filed this paper as requested case #37; that was an identity error (requested #37 is a
+different paper; see `Papers/IdentityReconciliation.md`). The mathematics below is valid for
+this paper; no adoption conclusion is drawn in this module.
 
 Source equation (full v1 text read): chirp mass `𝓜 = M₁^{3/5} M₂^{3/5} (M₁ + M₂)^{−1/5}`;
 empirical result: a peak near `10 M⊙` compared with COMPAS population synthesis.

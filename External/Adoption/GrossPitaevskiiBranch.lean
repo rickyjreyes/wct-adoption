@@ -1,8 +1,12 @@
 import Mathlib
 
-/-! # Inventory #220 (inventory label: DIRECT ADOPTION): M. Kowalczyk, J. Mederski,
+/-! # (inventory label: DIRECT ADOPTION) M. Kowalczyk, J. Mederski,
 I. Miranda, "Global well-posedness and orbital stability of the Gross–Pitaevskii branch in a
 coupled defocusing Schrödinger system", arXiv 2610.24261 v1 (16 Oct 2026)
+
+Identity (reconciled 2026-12-15): permanent identifier `10.48550/arXiv.2610.24261`;
+inventory internal id 220; displayed physics ledger rank 208. The mathematics below is valid
+for this paper; no adoption conclusion is drawn in this module.
 
 Source equations (full v1 text read): (1.1)
 `iψₜ = ψₓₓ + ψ(1 − |ψ|² − α|ϕ|²)`, `iϕₜ = ϕₓₓ + ϕ(1 − α|ψ|² − β|ϕ|²)`; the branch

@@ -1,7 +1,13 @@
 import Mathlib
 
-/-! # Inventory #23: H. Zhao, Q. Zheng, P. Yan, "Curvature-Induced Magnon Frequency Combs",
+/-! # H. Zhao, Q. Zheng, P. Yan, "Curvature-Induced Magnon Frequency Combs",
 Phys. Rev. Lett. (2026), doi 10.1103/v6pf-rgv8; arXiv 2512.14283 (v1 16 Dec, v2 17 Dec 2025)
+
+Identity (reconciled 2026-12-15): permanent identifier `10.1103/v6pf-rgv8`; inventory
+internal id 23; displayed physics ledger rank 22. The fifth pass filed this paper as
+requested case #23; that was an identity error (requested #23 is a different paper; see
+`Papers/IdentityReconciliation.md`). The mathematics below is valid for this paper; no
+adoption conclusion is drawn in this module.
 
 Source equations (full v1/v2 text read): eq. (3) membrane profile
 `z(r) = 2R` (`r ≤ r₁`), `R(1 + cos(π(r − r₁)/r₂))` (`r₁ < r ≤ r₁ + r₂`), `0` (`r > r₁ + r₂`),

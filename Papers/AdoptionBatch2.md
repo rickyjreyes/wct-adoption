@@ -1,3 +1,18 @@
+> **Identity note (2026-12-15).** These four records were selected by inventory label and
+> permanent identifier, so the papers are correctly identified. The numbers below are
+> internal `id`s, not displayed ranks:
+>
+> | Internal id | Displayed rank |
+> |---|---|
+> | #109 | physics 100 (also requested case #100) |
+> | #220 | physics 208 |
+> | #261 | physics 247 |
+> | #325 | AI/RCA 25 |
+>
+> Under the reconciliation rule, the reclassification proposals below ("label unsupported",
+> "independent", …) are **suspended**, and the inventory labels are left unchanged. The
+> mathematics and the citation checks stand.
+
 # Adoption investigation, batch 2: the four records labelled DIRECT ADOPTION (2026-12-14)
 
 The inventory (`overlapRelationshipByUrl`) gives the label **DIRECT ADOPTION** to four records

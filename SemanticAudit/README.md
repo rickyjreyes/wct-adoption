@@ -91,3 +91,6 @@ E10 rose from 98 to 118. The pinned scan flagged 22 premises in the new modules.
 - The rest guard divisions or select the source's physical branch.
 
 Details: [Papers/AdoptionBatch2.md](../Papers/AdoptionBatch2.md#premise-audit).
+
+
+Identity note (2026-12-15): the fifth-pass receipt above certifies the Lean code only. The case numbering of the fifth pass was wrong; see `Papers/IdentityReconciliation.md`. Module headers were relabelled by permanent identifier. The changes are comments only.

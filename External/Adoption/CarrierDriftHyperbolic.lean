@@ -1,8 +1,14 @@
 import Mathlib
 
-/-! # Inventory #16: E. E. Narimanov, D. Shapiro, "Carrier drift modulation and hyperbolic
+/-! # E. E. Narimanov, D. Shapiro, "Carrier drift modulation and hyperbolic
 time crystals", npj Metamaterials (2026), doi 10.1038/s44455-026-00043-8;
 arXiv 2601.00547 v1 (2 Jan 2026)
+
+Identity (reconciled 2026-12-15): permanent identifier `10.1038/s44455-026-00043-8`;
+inventory internal id 16; displayed physics ledger rank 15. The fifth pass filed this paper
+as requested case #16; that was an identity error (requested #16 is a different paper; see
+`Papers/IdentityReconciliation.md`). The mathematics below is valid for this paper; no
+adoption conclusion is drawn in this module.
 
 Source equations (full v1 text read): eq. (45)
 `ε_{∥,⊥} = ε_∞ (1 − (ω_p² − Ω²_{∥,⊥}) / ω²)`; eq. (46) hyperbolic band

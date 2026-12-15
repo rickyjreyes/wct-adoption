@@ -1,8 +1,15 @@
 import Mathlib
 
-/-! # Inventory #17: H.-X. Sun, L.-Y. Cheng, S.-G. Peng, Y.-Q. Li, P. Zou, "Finding the stable
+/-! # H.-X. Sun, L.-Y. Cheng, S.-G. Peng, Y.-Q. Li, P. Zou, "Finding the stable
 mechanism of ring solitons in two-dimensional Fermi superfluids", arXiv 2511.03208
 (v1 Nov 2025, v2 13 Jan 2026)
+
+Identity (reconciled 2026-12-15): permanent identifier `10.48550/arXiv.2511.03208`;
+inventory internal id 17; displayed physics ledger rank 16. The fifth pass filed this paper
+as requested case #17; that was an identity error (requested #17 is a different paper; see
+`Papers/IdentityReconciliation.md`). This paper is the correct record for requested rank
+#16. The mathematics below is valid for this paper; no adoption conclusion is drawn in this
+module.
 
 The source is numerical (Bogoliubov–de Gennes spectra and time evolution); its analytic
 content used here is the effective-particle statement that a ring of negative effective mass
