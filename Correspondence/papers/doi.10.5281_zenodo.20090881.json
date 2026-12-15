@@ -1,0 +1,59 @@
+{
+ "pid": "doi:10.5281/zenodo.20090881",
+ "permanent_id": "10.5281/zenodo.20090881",
+ "doi": "10.5281/zenodo.20090881",
+ "requested_case": "#54 (inventory physics rank 54; POST-DATE CONVERGENCE; no related claim recorded)",
+ "track": "WCT",
+ "title": "The Clankers, Koide Common Reducts and Proper Extensions: Kocik Circle Geometry, Diagonal Jordan Peirce Data, and Support-Completed C3 Spectral Sectors",
+ "versions_read": [
+  "inventory title only; Zenodo record unreachable (proxy refusal)"
+ ],
+ "extraction_complete": false,
+ "extraction_note": "PROVISIONAL. Only the title could be read; the four title components are recorded as unresolved items. N is a lower bound; ratios are provisional or unknown.",
+ "attribution": {
+  "distinctiveness": "Undetermined (text inaccessible).",
+  "precedence": "Unknown (record not reachable).",
+  "antecedents": "Title cites Kocik's circle geometry.",
+  "citation": "Unknown (text inaccessible).",
+  "transmission": "Unknown.",
+  "status": "POST-DATE CONVERGENCE label retained as inventory label; source inaccessible; attribution unresolved"
+ },
+ "items": [
+  {
+   "id": "doi:10.5281/zenodo.20090881#I01",
+   "kind": "construction",
+   "source_location": "Title (the only accessible text)",
+   "statement": "Kocik circle geometry for the Koide relation",
+   "classification": "UNRESOLVED",
+   "reyes": [],
+   "rationale": "Zenodo is unreachable from this environment and no other copy was found. The object cannot be transcribed, so no classification is possible. Candidate Reyes items for a later comparison: KO:14, KO:29 (Koide circle parametrisation)."
+  },
+  {
+   "id": "doi:10.5281/zenodo.20090881#I02",
+   "kind": "construction",
+   "source_location": "Title",
+   "statement": "Diagonal Jordan Peirce data",
+   "classification": "UNRESOLVED",
+   "reyes": [],
+   "rationale": "Zenodo is unreachable from this environment and no other copy was found. The object cannot be transcribed, so no classification is possible. No Jordan-algebra object exists in the Reyes registry."
+  },
+  {
+   "id": "doi:10.5281/zenodo.20090881#I03",
+   "kind": "construction",
+   "source_location": "Title",
+   "statement": "Support-completed C₃ spectral sectors",
+   "classification": "UNRESOLVED",
+   "reyes": [],
+   "rationale": "Zenodo is unreachable from this environment and no other copy was found. The object cannot be transcribed, so no classification is possible. Candidate Reyes items: KO:42, LCF:62 (C₃ / circulant spectra)."
+  },
+  {
+   "id": "doi:10.5281/zenodo.20090881#I04",
+   "kind": "result",
+   "source_location": "Title",
+   "statement": "Common reducts and proper extensions of Koide structures",
+   "classification": "UNRESOLVED",
+   "reyes": [],
+   "rationale": "Zenodo is unreachable from this environment and no other copy was found. The object cannot be transcribed, so no classification is possible."
+  }
+ ]
+}
