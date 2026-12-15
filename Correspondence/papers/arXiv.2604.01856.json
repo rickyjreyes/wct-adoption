@@ -1,0 +1,555 @@
+{
+ "pid": "arXiv:2604.01856",
+ "permanent_id": "10.1103/rt1z-yf5j",
+ "doi": "10.1103/rt1z-yf5j",
+ "preprint": "arXiv:2604.01856v1",
+ "requested_case": "#8 (inventory physics rank 8; supplied label \"Post-date convergence; potential adoption (unverified)\"; related claim WCT-CORE-001)",
+ "track": "WCT",
+ "title": "Bergmann, Schwager, Berakdar, Curvature-induced bound states in quantum wires",
+ "versions_read": [
+  "arXiv v1 TeX source (main.tex, 971 lines) and bibliography"
+ ],
+ "version_note": "The published Phys. Rev. version (doi:10.1103/rt1z-yf5j) could not be retrieved; it was not compared.",
+ "extraction_complete": true,
+ "extraction_note": "Complete v1 enumerated at statement level: 18 items covering both definitions, every labelled equation, the three appendix theorems, the admissibility definition, and the numerics.",
+ "attribution": {
+  "distinctiveness": "The only overlaps are textbook: plane Frenet–Serret (a special case of SOL) and the integer quantisation of an accumulated angle (E11 shape). The paper's substance (CPA geometric potential, singular Sturm–Liouville theory, admissible regularisations) has no Reyes counterpart; SOL's curvature energy has the opposite sign and a different scaling.",
+  "precedence": "SOL (original release 2025-10-27) and WCT E11 precede v1 (April 2026). Precedence is not evidence of transmission.",
+  "antecedents": "Cited: Jensen–Koppe, da Costa, Maraner, Schuster–Jaffe, Exner–Šeba, Goldstone–Jaffe, Savchuk–Shkalikov, Alexandrov.",
+  "citation": "No citation of Reyes, WCT or SOL (TeX source and bibliography, 10 entries, checked).",
+  "transmission": "None found.",
+  "status": "Supplied \"potential adoption (unverified)\" label retained as inventory label; matches are established mathematics; attribution unresolved"
+ },
+ "items": [
+  {
+   "id": "arXiv:2604.01856#I01",
+   "kind": "definition",
+   "source_location": "§II, Definition (Parametrized differentiable submanifold of Euclidean space)",
+   "statement": "M ⊂ ℝⁿ is a C^r m-manifold if every point has a C^r chart X: Q ⊂ ℝ^m → U ∩ M that is a homeomorphism onto its image with injective differential",
+   "classification": "NO_MATCH",
+   "reyes": [],
+   "search": {
+    "terms": [
+     "submanifold",
+     "embedd"
+    ],
+    "n_sources_with_all_terms": 0,
+    "top_hits": {},
+    "reyes_items_considered": [
+     "SOL:FS"
+    ],
+    "note": "SOL treats smooth space curves only; no general submanifold definition."
+   },
+   "generic_overlap": "Textbook definition.",
+   "distinctiveness": "established"
+  },
+  {
+   "id": "arXiv:2604.01856#I02",
+   "kind": "definition",
+   "source_location": "§II, Definition (Degenerate submanifold, CPA) and degeneracy classes (i)–(iii)",
+   "statement": "Degenerate locus Ξ_{r,k}(M): points where the chart fails to be C^r or the differential loses rank; classes by type of failure (divergent curvature, kinks, rank loss)",
+   "classification": "NO_MATCH",
+   "reyes": [],
+   "search": {
+    "terms": [
+     "degenerate (curve|submanifold)",
+     "singular curvature"
+    ],
+    "n_sources_with_all_terms": 0,
+    "top_hits": {},
+    "reyes_items_considered": [],
+    "note": "Not in the corpus."
+   },
+   "distinctiveness": "established"
+  },
+  {
+   "id": "arXiv:2604.01856#I03",
+   "kind": "equation",
+   "source_location": "§III.A, arc length s(q) = s₀ + ∫‖t‖ and eq. (Frenet-Serret)",
+   "statement": "Plane Frenet–Serret system d/ds(t, n) = [[0, κ], [−κ, 0]](t, n) in arc-length parametrisation; fundamental theorem: κ ∈ C⁰ determines the curve up to rigid motion",
+   "classification": "SPECIALIZATION",
+   "reyes": [
+    "SOL:FS"
+   ],
+   "relation": "Proved: the plane system is exactly the SOL Frenet–Serret system with τ ≡ 0 and a constant binormal (plane_frenet_is_sol, an iff).",
+   "lean": {
+    "external": "Bridges.Correspondence.CurvedWire.planeFrenet",
+    "reyes": "WCT.Registry.frenetSerret",
+    "bridge": "Bridges.Correspondence.CurvedWire.plane_frenet_is_sol"
+   },
+   "generic_overlap": "Textbook differential geometry (Frenet 1847, Serret 1851).",
+   "distinctiveness": "established"
+  },
+  {
+   "id": "arXiv:2604.01856#I04",
+   "kind": "equation",
+   "source_location": "§III.A, γ(s) = γ₀ + ∫κ and eq. (turn_of_curve)",
+   "statement": "Tangent angle as integral curvature; turn of the curve γ(M) = ∫_J κ ds (Alexandrov)",
+   "classification": "STRUCTURAL_MATCH",
+   "reyes": [
+    "WCT:E11"
+   ],
+   "relation": "Proved: the tangent direction e^{iγ} returns to its initial value over [a, b] iff ∫κ ∈ 2πℤ (turning_closure, from E11 via the fundamental theorem of calculus). Shared structure: integer quantisation of an accumulated angle. The paper never imposes closure; its example has turn π − π/8, which is not in 2πℤ (example_turn_not_closed).",
+   "assumptions": [
+    "γ differentiable with γ' = κ on [a, b]",
+    "κ interval integrable"
+   ],
+   "lean": {
+    "external": "Bridges.Correspondence.CurvedWire.example_turn_not_closed",
+    "reyes": "WCT.Registry.e11_winding_integer",
+    "bridge": "Bridges.Correspondence.CurvedWire.turning_closure"
+   },
+   "generic_overlap": "Hopf Umlaufsatz / rotation index of plane curves (textbook).",
+   "distinctiveness": "established"
+  },
+  {
+   "id": "arXiv:2604.01856#I05",
+   "kind": "equation",
+   "source_location": "§III.A, normal neighbourhood Y(s, y) = X(s) + y n(s) and eq. (TangentialGleichung)",
+   "statement": "CPA reduction: iħ∂ₜχ = −(ħ²/2m)[∂ₛ² + κ²/4]χ; geometric potential V_geo = −ħ²κ²/(8m)",
+   "classification": "NO_MATCH",
+   "reyes": [],
+   "lean": {
+    "external": "External.Curvature.QuantumWiresSource.eq15_units"
+   },
+   "search": {
+    "terms": [
+     "da Costa",
+     "geometric potential",
+     "confinement potential"
+    ],
+    "n_sources_with_all_terms": 0,
+    "top_hits": {},
+    "reyes_items_considered": [
+     "SOL:helix",
+     "RE:I.1"
+    ],
+    "note": "No da Costa potential in the corpus. SOL assigns a positive rest energy ħc⟨√(κ²+τ²)⟩, of opposite sign and different scaling (1/R versus −1/R²)."
+   },
+   "generic_overlap": "Jensen–Koppe (1971), da Costa (1981).",
+   "distinctiveness": "established"
+  },
+  {
+   "id": "arXiv:2604.01856#I06",
+   "kind": "construction",
+   "source_location": "§III.B, eqs. (singularCurve)–(SingularTangent)",
+   "statement": "Curve regular except at q₀ = 0; κ ∈ L¹(J), |κ(s)| → ∞ as s → 0; V_geo ∈ H⁻¹(J) with primitive U_geo ∈ L²(J), U' = V in the distributional sense",
+   "classification": "NO_MATCH",
+   "reyes": [],
+   "search": {
+    "terms": [
+     "H\\^\\{?-1",
+     "distributional potential"
+    ],
+    "n_sources_with_all_terms": 0,
+    "top_hits": {},
+    "reyes_items_considered": [],
+    "note": "Not in the corpus."
+   },
+   "distinctiveness": "established"
+  },
+  {
+   "id": "arXiv:2604.01856#I07",
+   "kind": "definition",
+   "source_location": "§III.B (i)–(ii) and Appendix Definition (Admissible Regularization)",
+   "statement": "Pre-admissible: X_ε → X and κ_ε → κ pointwise off the degenerate locus; admissible: additionally the classical antiderivatives u_ε of v_ε = −κ_ε²/4 converge to u in L²(J)",
+   "classification": "NO_MATCH",
+   "reyes": [],
+   "search": {
+    "terms": [
+     "regulari[sz]ation",
+     "L\\^?2"
+    ],
+    "n_sources_with_all_terms": 9,
+    "top_hits": {
+     "paper:Reyes - 2025 - The Geometry of Resonance Wave Confinement Theory and the Emergence of Mass": [
+      45,
+      5
+     ],
+     "paper:Reyes - 2025 - Resonance-Confinement Architecture A Physically Bounded Substrate for Safe ": [
+      1,
+      29
+     ],
+     "paper:Reyes - 2025 - Self-Emergent Fourier Cymatics Entropic Eigenmodes out of Chaos.txt": [
+      1,
+      27
+     ],
+     "repo:wct-lean/WCTLean/Models/CurvatureLpLimit.lean": [
+      14,
+      1
+     ],
+     "paper:Reyes - 2025 - Structure and Derivation of Physical Constants through Wave Confinement.txt": [
+      6,
+      4
+     ],
+     "repo:geometry_of_resonance/WCT_FULL_EQUATION_LIST_CORRECTED.md": [
+      1,
+      8
+     ],
+     "repo:geometry_of_resonance/docs/foundational_recovery/INDEPENDENT_HAMILTONIAN_STATUS.md": [
+      1,
+      4
+     ],
+     "repo:geometry_of_resonance/WCT_MASTER_EQUATIONS_UPDATED.md": [
+      1,
+      3
+     ]
+    },
+    "reyes_items_considered": [
+     "D4:compact"
+    ],
+    "note": "Corpus regularisations (D4 compactness, mollified fields) concern different functionals."
+   },
+   "distinctiveness": "established"
+  },
+  {
+   "id": "arXiv:2604.01856#I08",
+   "kind": "result",
+   "source_location": "§III.B, sufficient condition",
+   "statement": "Bounded continuous κ_ε with ‖κ_ε − κ‖_{L¹} → 0 give a pre-admissible regularization (proved in Appendix A.1)",
+   "classification": "NO_MATCH",
+   "reyes": [],
+   "search": {
+    "terms": [
+     "L\\^?1",
+     "curvature"
+    ],
+    "n_sources_with_all_terms": 17,
+    "top_hits": {
+     "paper:Reyes - 2025 - The Geometry of Resonance Wave Confinement Theory and the Emergence of Mass": [
+      2,
+      769
+     ],
+     "paper:Reyes - 2025 - P vs NP in Curvature-Bounded Wave Computation A Model-Relative P_WCC ≠ NP_W": [
+      5,
+      359
+     ],
+     "repo:geometry_of_resonance/MASTER_EQUATIONS.md": [
+      15,
+      49
+     ],
+     "repo:wct-lean/MASTER_EQUATIONS.md": [
+      15,
+      49
+     ],
+     "paper:Reyes - 2025 - Emergence of Effective Mass Solenoidal Topology of Vibrational Energy.txt": [
+      2,
+      42
+     ],
+     "repo:geometry_of_resonance/WCT_MASTER_EQUATIONS_UPDATED.md": [
+      2,
+      29
+     ],
+     "repo:wct-lean/WCTLean/Models/S004TemporalEuler.lean": [
+      14,
+      2
+     ],
+     "paper:Reyes - 2025 - Phase-Flux Field (PFF) Axiomatic Substrate for Wave Confinement Theory Zero": [
+      2,
+      8
+     ]
+    },
+    "reyes_items_considered": [
+     "SOL:FS"
+    ],
+    "note": "SOL has no convergence-of-curves statement."
+   },
+   "distinctiveness": "established"
+  },
+  {
+   "id": "arXiv:2604.01856#I09",
+   "kind": "result",
+   "source_location": "§III.B, eq. (DesingularizedTangent) and domains",
+   "statement": "For each ε: self-adjoint H_ε on {φ ∈ H²(J): U₁φ = U₂φ = 0}, discrete spectrum, inf E_ε > −(ħ²/8m) sup κ_ε²",
+   "classification": "NO_MATCH",
+   "reyes": [],
+   "search": {
+    "terms": [
+     "self-adjoint",
+     "Sturm"
+    ],
+    "n_sources_with_all_terms": 0,
+    "top_hits": {},
+    "reyes_items_considered": [
+     "D4:lower"
+    ],
+    "note": "D4:lower is a lower bound for a different (nonlinear) functional."
+   },
+   "distinctiveness": "established"
+  },
+  {
+   "id": "arXiv:2604.01856#I10",
+   "kind": "result",
+   "source_location": "§III.B, quasi-derivative and operator L̂",
+   "statement": "χ^{[1]} = χ' − u_geo χ, u_geo = (2m/ħ²)U_geo; L̂ = −(χ^{[1]})' − u χ^{[1]} − u²χ = (2m/ħ²)Ĥ; singular self-adjoint domain with φ, φ^{[1]} ∈ W^{1,1} (Savchuk–Shkalikov)",
+   "classification": "NO_MATCH",
+   "reyes": [],
+   "lean": {
+    "external": [
+     "Bridges.Correspondence.CurvedWire.quasi_derivative_form",
+     "Bridges.Correspondence.CurvedWire.quasi_potential_units"
+    ]
+   },
+   "search": {
+    "terms": [
+     "quasi-derivative"
+    ],
+    "n_sources_with_all_terms": 0,
+    "top_hits": {},
+    "reyes_items_considered": [],
+    "note": "Not in the corpus."
+   },
+   "rationale": "Proved pointwise for twice differentiable χ and differentiable u: L̂χ = −χ'' + u'χ, and u' = −κ²/4 in the stated units, so L̂ is the operator of eq. (TangentialGleichung).",
+   "distinctiveness": "established"
+  },
+  {
+   "id": "arXiv:2604.01856#I11",
+   "kind": "result",
+   "source_location": "§III.B, spectral convergence; Appendix Theorem (ConvergenceEigenfunctions)",
+   "statement": "If ‖u_ε − u‖_{L²} → 0: norm-resolvent convergence, |λ_ε^{l_n} − λ^n| ≤ C(n)‖u_ε − u‖_{L²}, eigenspace inclusion; at most two-fold degeneracy splitting",
+   "classification": "NO_MATCH",
+   "reyes": [],
+   "search": {
+    "terms": [
+     "resolvent"
+    ],
+    "n_sources_with_all_terms": 2,
+    "top_hits": {
+     "repo:geometry_of_resonance/docs/FOUNDATIONAL_STAGE2_2026-10-14.md": [
+      1
+     ],
+     "repo:wct-lean/docs/D4_PHASE_VII_ANALYSIS.md": [
+      1
+     ]
+    },
+    "reyes_items_considered": [],
+    "note": "Not in the corpus."
+   },
+   "distinctiveness": "established"
+  },
+  {
+   "id": "arXiv:2604.01856#I12",
+   "kind": "result",
+   "source_location": "Appendix A.1, Theorem (convergence of curves)",
+   "statement": "L¹ convergence of κ_ε with matched initial data at s = a gives pointwise convergence of the curves (Grönwall on the Frenet system)",
+   "classification": "NO_MATCH",
+   "reyes": [],
+   "search": {
+    "terms": [
+     "Gr[oö]nwall"
+    ],
+    "n_sources_with_all_terms": 1,
+    "top_hits": {
+     "paper:Reyes - 2025 - Phase-Flux Field (PFF) Axiomatic Substrate for Wave Confinement Theory Zero": [
+      1
+     ]
+    },
+    "reyes_items_considered": [],
+    "note": "Not in the corpus."
+   },
+   "distinctiveness": "established"
+  },
+  {
+   "id": "arXiv:2604.01856#I13",
+   "kind": "result",
+   "source_location": "Appendix A.3, Theorem (pre-admissible but not admissible)",
+   "statement": "For a pre-admissible family, u_ε ↛ u in L² iff κ_ε² = κ̃_ε² + Δ_ε with κ̃ admissible and Δ_ε → 0 pointwise but ‖∫Δ_ε‖_{L²} ↛ 0",
+   "classification": "NO_MATCH",
+   "reyes": [],
+   "search": {
+    "terms": [
+     "admissible"
+    ],
+    "n_sources_with_all_terms": 78,
+    "top_hits": {
+     "paper:Reyes - 2025 - P vs NP in Curvature-Bounded Wave Computation A Model-Relative P_WCC ≠ NP_W": [
+      37
+     ],
+     "repo:geometry_of_resonance/lean/ReleaseProofs/S004CharacteristicCone.lean": [
+      29
+     ],
+     "repo:geometry_of_resonance/lean/ReleaseProofs/S004CoefficientFamily.lean": [
+      18
+     ],
+     "repo:geometry_of_resonance/docs/s004_closure/S004_FOUNDATIONAL_CLOSURE_REPORT.md": [
+      15
+     ],
+     "repo:wct-lean/MyProject/LeanTests/DimensionFailure.lean": [
+      12
+     ],
+     "repo:wct-lean/WCTLean/Models/M6BAdmissibleClass.lean": [
+      12
+     ],
+     "repo:wct-lean/THEOREMS.md": [
+      9
+     ],
+     "repo:geometry_of_resonance/lean/ReleaseProofs/S004ScopedNoGo.lean": [
+      8
+     ]
+    },
+    "reyes_items_considered": [],
+    "note": "Not in the corpus."
+   },
+   "distinctiveness": "established"
+  },
+  {
+   "id": "arXiv:2604.01856#I14",
+   "kind": "construction",
+   "source_location": "§IV, example κ = K|s|^{−α}, α ∈ (0, 3/4), and eq. (25)",
+   "statement": "Arc length measured from the singular point in both directions; K = (1−α)(π−θ)/(|a|^{1−α} + |b|^{1−α}) fixed by the turn γ(M) = π − θ",
+   "classification": "NO_MATCH",
+   "reyes": [],
+   "lean": {
+    "external": [
+     "External.Curvature.QuantumWiresSource.totalTurning_eq",
+     "External.Curvature.QuantumWiresSource.eq25_iff_total_turning",
+     "Bridges.Correspondence.CurvedWire.primitive_sq_exponent",
+     "Bridges.Correspondence.CurvedWire.example_turn_not_closed"
+    ]
+   },
+   "search": {
+    "terms": [
+     "opening angle"
+    ],
+    "n_sources_with_all_terms": 0,
+    "top_hits": {},
+    "reyes_items_considered": [
+     "WCT:E11"
+    ],
+    "note": "The turn π − θ is not quantised; no Reyes analogue of the power-law curvature."
+   },
+   "rationale": "Proved: eq. (25) is equivalent to ∫κ = π − θ (eq25_iff_total_turning). The upper bound 3/4 is exactly square integrability of the primitive |s|^{1−2α} (primitive_sq_exponent).",
+   "distinctiveness": "established"
+  },
+  {
+   "id": "arXiv:2604.01856#I15",
+   "kind": "result",
+   "source_location": "§IV, eq. (26), α = 1/2",
+   "statement": "V_geo = −(ħ²K²/8m)|s|^{−1} (attractive 1D Coulomb-like), U_geo = −(ħ²K²/8m) sgn(s) ln|s| + C; V_geo ∉ L¹(J)",
+   "classification": "NO_MATCH",
+   "reyes": [],
+   "lean": {
+    "external": [
+     "External.Curvature.QuantumWiresSource.Ugeo",
+     "External.Curvature.QuantumWiresSource.Ugeo_odd_part",
+     "Bridges.Correspondence.CurvedWire.Vgeo_not_integrable"
+    ]
+   },
+   "search": {
+    "terms": [
+     "Coulomb",
+     "ln"
+    ],
+    "n_sources_with_all_terms": 1,
+    "top_hits": {
+     "paper:Reyes - 2025 - Emergence of Effective Mass Solenoidal Topology of Vibrational Energy.txt": [
+      1,
+      2
+     ]
+    },
+    "reyes_items_considered": [],
+    "note": "Corpus Coulomb terms are 3D electrostatics, not a curvature-induced 1D potential."
+   },
+   "rationale": "Proved: c|s|^{−1} with c ≠ 0 is not interval integrable on (0, 5) (Vgeo_not_integrable). The printed U_geo has an h² where the potential has ħ² (typographical; the units of eq. (26) require ħ).",
+   "distinctiveness": "established"
+  },
+  {
+   "id": "arXiv:2604.01856#I16",
+   "kind": "result",
+   "source_location": "§IV, eqs. (27)–(28) and the admissibility claim",
+   "statement": "κ_ε = K(|s| + ε)^{−α}; for α = 1/2, V_ε = −(ħ²K²/8m)(|s| + ε)^{−1}, U_ε = −(ħ²K²/8m) sgn(s) ln(|s| + ε) + C_ε; \"It is easily verified that this is an admissible regularization\"",
+   "classification": "NO_MATCH",
+   "reyes": [],
+   "lean": {
+    "external": [
+     "External.Curvature.QuantumWiresSource.printedU",
+     "External.Curvature.QuantumWiresSource.printed_Ueps_not_continuous",
+     "External.Curvature.QuantumWiresSource.antiderivative_odd_part",
+     "External.Curvature.QuantumWiresSource.odd_part_gap_diverges"
+    ]
+   },
+   "search": {
+    "terms": [
+     "regulari[sz]ation"
+    ],
+    "n_sources_with_all_terms": 23,
+    "top_hits": {
+     "paper:Reyes - 2025 - The Geometry of Resonance Wave Confinement Theory and the Emergence of Mass": [
+      45
+     ],
+     "repo:wct-lean/WCTLean/Models/CurvatureLpLimit.lean": [
+      14
+     ],
+     "repo:wct-lean/scripts/curvature_lp_axioms.lean": [
+      7
+     ],
+     "paper:Reyes - 2025 - Structure and Derivation of Physical Constants through Wave Confinement.txt": [
+      6
+     ],
+     "paper:Reyes - 2026 - Logarithmic Curvature Flow, Filament Localization, and the Geometric Origin": [
+      2
+     ],
+     "repo:geometry_of_resonance/DERIVATION_CLOSURE.md": [
+      2
+     ],
+     "repo:wct-lean/WCTLean/Models/CurvatureQuantitativeLimit.lean": [
+      2
+     ],
+     "registry:WCT:E50": [
+      1
+     ]
+    },
+    "reyes_items_considered": [],
+    "note": "Not in the corpus."
+   },
+   "rationale": "Counterexample to the claim as stated: the printed U_ε is discontinuous at 0 for ε ≠ 1, so it is not a classical antiderivative (printed_Ueps_not_continuous); every classical antiderivative of V_ε has an odd part whose gap to the odd part of U_geo diverges at every s > 0 as ε → 0 (odd_part_gap_diverges), which rules out L² convergence (via a.e.-convergent subsequences; that measure-theoretic step is not formalised). Recorded as an observation about the source, not as evidence about any Reyes object.",
+   "distinctiveness": "established"
+  },
+  {
+   "id": "arXiv:2604.01856#I17",
+   "kind": "result",
+   "source_location": "§IV, Figs. 1–5 (numerics)",
+   "statement": "m = m_e, J = (−5, 5) nm, θ = π/8, Dirichlet conditions: only the ground state becomes negative, extrapolated E₀ ≈ −4.59 meV; ground-state energy increases with opening angle and becomes positive",
+   "classification": "NO_MATCH",
+   "reyes": [],
+   "search": {
+    "terms": [
+     "bound state",
+     "bend"
+    ],
+    "n_sources_with_all_terms": 1,
+    "top_hits": {
+     "paper:Reyes - 2025 - The Geometry of Resonance Wave Confinement Theory and the Emergence of Mass": [
+      2,
+      3
+     ]
+    },
+    "reyes_items_considered": [
+     "D4:binding"
+    ],
+    "note": "D4:binding concerns a nonlinear soliton binding energy, not a bend-induced linear bound state."
+   },
+   "distinctiveness": "established"
+  },
+  {
+   "id": "arXiv:2604.01856#I18",
+   "kind": "remark",
+   "source_location": "§IV and §V, interpretation",
+   "statement": "For J = ℝ the negative state is a geometrically induced bound state (Exner–Šeba, Goldstone–Jaffe for regular bends); scattering continuum for E > 0; extension to correlated 1D systems left open",
+   "classification": "NO_MATCH",
+   "reyes": [],
+   "search": {
+    "terms": [
+     "bound state",
+     "quantum wire"
+    ],
+    "n_sources_with_all_terms": 0,
+    "top_hits": {},
+    "reyes_items_considered": [],
+    "note": "Not in the corpus."
+   },
+   "generic_overlap": "Exner–Šeba (1989), Goldstone–Jaffe (1992).",
+   "distinctiveness": "established"
+  }
+ ]
+}

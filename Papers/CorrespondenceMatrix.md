@@ -7,7 +7,7 @@ Definitions: `Correspondence/README.md`. Citation, priority and attribution are 
 
 | Track | Inventory | Records | Completed | Partial | Not started | N | C | L | X | Q | K | G | S | U | (INC) | R |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| WCT | 286 | 10 | 7 | 3 | 276 | 210 | 209 | 105 | 12 | 11 | 0 | 5 | 29 | 152 | 0 | 1 |
+| WCT | 286 | 11 | 8 | 3 | 275 | 228 | 227 | 112 | 12 | 11 | 0 | 6 | 30 | 168 | 0 | 1 |
 | RCA | 81 | 1 | 1 | 0 | 80 | 18 | 18 | 8 | 0 | 0 | 0 | 1 | 1 | 16 | 0 | 0 |
 
 ## Per-paper metrics (second protocol)
@@ -16,6 +16,7 @@ X exact, Q equivalent, K conditional, G specialization+generalization, S partial
 
 | Track | Paper | Permanent id | N | E_x | C | L | X | Q | K | G | S | U | R | E_x/N | C/N | L/N | (X+Q)/C | (X+Q)/N |
 |---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---|---|---|---|---|
+| WCT | #8 (inventory physics rank 8; supplied label "Post-date convergence; potential adoption (unverified)"; related claim WCT-CORE-001) Bergmann, Schwager, Berakdar, Curvature-induced bound states in quantum wires | 10.1103/rt1z-yf5j | 18 | 18 | 18 | 7 | 0 | 0 | 0 | 1 | 1 | 16 | 0 | 100.0 | 100.0 | 38.9 | 0.0 (0/18) | 0.0 (0/18) |
 | RCA | RCA #25 (DIRECT ADOPTION label) Wang, Jiang, Liang, Fleming, Wang, Safeguarding LLM Agents against Long-Horizon Threats via Shadow Memory (v1: MAGE: Safeguarding LLM Agents against Long-Horizon Threats via Shadow Memory) | 10.48550/arXiv.2605.03228 | 18 | 18 | 18 | 8 | 0 | 0 | 0 | 1 | 1 | 16 | 0 | 100.0 | 100.0 | 44.4 | 0.0 (0/18) | 0.0 (0/18) |
 | WCT | #7 (WCT; supplied relationship: post-date convergence, potential adoption unverified) K. Shulga, Charged-Lepton Koide Geometry from a Green-Dressed Compact Family Cycle (J. Phys. G 53, 105001 (2026)) | 10.48550/arXiv.2605.10245 | 21 | 21 | 21 | 14 | 2 | 5 | 0 | 0 | 2 | 12 | 0 | 100.0 | 100.0 | 66.7 | 33.3 (7/21) | 33.3 (7/21) |
 | WCT | #28 Santiago & Monroy, Mass Generation from Embedding Geometry in Surface Nematics | 10.48550/arXiv.2605.19183 | 26+ | 26+ | 25 | 7 | 0 | 0 | 0 | 1 | 6 | 18 | 1 | 100.0 (prov.) | 96.2 (prov.) | 26.9 (prov.) | 0.0 (0/25) | 0.0 (prov.) (0/26+) |
@@ -32,6 +33,7 @@ X exact, Q equivalent, K conditional, G specialization+generalization, S partial
 
 | Paper | DOI | Total mathematics | Checked | Exact | Equivalent | Partial | Coverage % | Exact/equivalent match % | Broader match % | Confirmed paper overlap % |
 |---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| #8 (inventory physics rank 8; supplied label "Post-date convergence; potential adoption (unverified)"; related claim WCT-CORE-001) Bergmann, Schwager, Berakdar, Curvature-induced bound states in quantum wires (`arXiv:2604.01856`) | 10.1103/rt1z-yf5j | 18 | 18 | 0 | 0 | 0 | 100.0 | 0.0 | 11.1 | 0.0 / 11.1 |
 | RCA #25 (DIRECT ADOPTION label) Wang, Jiang, Liang, Fleming, Wang, Safeguarding LLM Agents against Long-Horizon Threats via Shadow Memory (v1: MAGE: Safeguarding LLM Agents against Long-Horizon Threats via Shadow Memory) (`arXiv:2605.03228`) | 10.48550/arXiv.2605.03228 | 18 | 18 | 0 | 0 | 0 | 100.0 | 0.0 | 11.1 | 0.0 / 11.1 |
 | #7 (WCT; supplied relationship: post-date convergence, potential adoption unverified) K. Shulga, Charged-Lepton Koide Geometry from a Green-Dressed Compact Family Cycle (J. Phys. G 53, 105001 (2026)) (`arXiv:2605.10245`) | 10.48550/arXiv.2605.10245 | 21 | 21 | 2 | 5 | 1 | 100.0 | 33.3 | 42.9 | 33.3 / 42.9 |
 | #28 Santiago & Monroy, Mass Generation from Embedding Geometry in Surface Nematics (`arXiv:2605.19183`) | 10.48550/arXiv.2605.19183 | 26+ | 25 | 0 | 0 | 2 | ≤96.2 | 0.0 | 28.0 | 0.0 / ≤26.9 |
@@ -50,6 +52,7 @@ X exact, Q equivalent, K conditional, G specialization+generalization, S partial
 
 | Paper | N | C | E | Q | K | S | G | P | T | NO | INC | UNR | NC | Coverage C/N | (E+Q)/C | match/C | (E+Q)/N | match/N |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---|---|---|---|---|
+| `arXiv:2604.01856` | 18 | 18 | 0 | 0 | 0 | 1 | 0 | 0 | 1 | 16 | 0 | 0 | 0 | 18/18 | 0/18 | 2/18 | 0/18 | 2/18 |
 | `arXiv:2605.03228` | 18 | 18 | 0 | 0 | 0 | 0 | 1 | 0 | 1 | 16 | 0 | 0 | 0 | 18/18 | 0/18 | 2/18 | 0/18 | 2/18 |
 | `arXiv:2605.10245` | 21 | 21 | 2 | 5 | 0 | 0 | 0 | 1 | 1 | 12 | 0 | 0 | 0 | 21/21 | 7/21 | 9/21 | 7/21 | 9/21 |
 | `arXiv:2605.19183` | 26+ | 25 | 0 | 0 | 0 | 1 | 0 | 2 | 4 | 18 | 0 | 1 | 0 | 25/26+ | 0/25 | 7/25 | 0/26+ | 7/26+ |
@@ -66,6 +69,7 @@ X exact, Q equivalent, K conditional, G specialization+generalization, S partial
 
 | Paper | Distinctiveness | Reyes precedence | Earlier antecedents | Citation of Reyes | Transmission evidence | Attribution status |
 |---|---|---|---|---|---|---|
+| `arXiv:2604.01856` | The only overlaps are textbook: plane Frenet–Serret (a special case of SOL) and the integer quantisation of an accumulated angle (E11 shape). The paper's substance (CPA geometric potential, singular Sturm–Liouville theory, admissible regularisations) has no Reyes counterpart; SOL's curvature energy has the opposite sign and a different scaling. | SOL (original release 2025-10-27) and WCT E11 precede v1 (April 2026). Precedence is not evidence of transmission. | Cited: Jensen–Koppe, da Costa, Maraner, Schuster–Jaffe, Exner–Šeba, Goldstone–Jaffe, Savchuk–Shkalikov, Alexandrov. | No citation of Reyes, WCT or SOL (TeX source and bibliography, 10 entries, checked). | None found. | Supplied "potential adoption (unverified)" label retained as inventory label; matches are established mathematics; attribution unresolved |
 | `arXiv:2605.03228` | All objects are established (agent loop; reference monitor and execution monitoring; shadow stack, cited; PPO/GRPO; discounted return). The two Reyes correspondences are generic: halting-on-violation (RCA eq. (71)) and memory-plus-guard (Wavelock kernel). | RCA (original release 2025-06-11; version read 2025-11-26) precedes v1 (2026-05-04) for eq. (71). The Wavelock safety-memory kernel (2026-12-10) postdates both versions, so for the memory-plus-guard correspondence the external paper is earlier. | Explicitly cited: shadow stack, ReAct, Toolformer, AgentDojo, GRPO, MELON, DataSentinel, STAC tool-chain attacks. | No citation of Reyes, WCT or RCA (v2 bibliography and full text checked). | None found. | DIRECT ADOPTION label retained as inventory label; no mathematical evidence of adoption; attribution unresolved |
 | `arXiv:2605.10245` | The Koide-side matches (Koide ratio, Foot angle, sampled profile, Koide-circle spectrum, deformed ratio 1/3 + β²/6) are established Koide–Foot–Brannen–Żenczykowski mathematics. The one structural parallel with a Reyes-characteristic flavour, linking the 45° cone to spin-½ (KO s = ½ versus the antiperiodic doublet), has different mechanisms and is recorded as undetermined. | KO (2025-12-10) and LCF (2026-03-10, in-text) precede v1 (2026-05-11); LCF has no DOI and its first public commit is 2026-06-03. Precedence is not evidence of transmission. | Explicitly cited: Koide (1981–1990), Foot (1994), Rivero–Sponer, Sumino, Koide (2010), Rodejohann–Zhang, Kartavtsev, Cao, Żenczykowski (2012, 2014), Gérard et al., Berry, Wilczek–Zee. | No citation of Reyes, WCT, KO or LCF (full text and bibliography checked). | None found. | Inventory label retained; matches are established mathematics; attribution unresolved |
 | `arXiv:2605.19183` |  |  |  |  |  |  |
@@ -78,4 +82,4 @@ X exact, Q equivalent, K conditional, G specialization+generalization, S partial
 | `arXiv:2612.12574` | All objects are established (Lugiato–Lefever model, pure-quartic dispersion, Manton-type force calculation, oscillatory-tail binding). The overlaps with Reyes objects are the E13 operator shape with complexified coefficients (PARTIAL, with proved obstructions) and the textbook current Im(ψ*∇ψ) (EXACT, not distinctive). | WCT-PFF-001 (2025-09-08) and RCA (2025-06-11/2025-11-26) precede v1 (2026-12-08). Precedence alone is not evidence of transmission. | Cited: Lugiato–Lefever, pure-quartic soliton literature (Runge, de Sterke, Blanco-Redondo, Taheri, Bao), Manton force method, Parra-Rivas et al. on tails and molecules. | No citation of Reyes, WCT or RCA (full text and references checked). | None found. | POST-DATE CONVERGENCE label retained as inventory label; matches are established mathematics; attribution unresolved |
 | `doi:10.1140/epjd/s10053-026-01252-6` |  |  |  |  |  |  |
 
-Totals over 11 papers: N=228, C=227, L=113, E=12, Q=11, K=0, S=5, G=1, P=21, T=9, NO=168, INC=0, UNR=1, NC=0.
+Totals over 12 papers: N=246, C=245, L=120, E=12, Q=11, K=0, S=6, G=1, P=21, T=10, NO=184, INC=0, UNR=1, NC=0.

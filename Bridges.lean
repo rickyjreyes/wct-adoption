@@ -16,3 +16,4 @@ import Bridges.Correspondence.ShadowMemory
 import Bridges.Correspondence.QuarticLLE
 import Bridges.Correspondence.GreenDressedKoide
 import Bridges.Correspondence.HelicalRibbon
+import Bridges.Correspondence.CurvedWire
