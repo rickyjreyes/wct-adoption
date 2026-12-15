@@ -195,7 +195,7 @@ def d4DilationPoly (P B k M z : ℝ) : ℝ := P * z ^ 2 - B * z + k ^ 4 * M
 
 /-- D4:dilation, eq. (3): the stationarity of the dilation polynomial at its minimizer,
 `D − k²K − βQ/4 + γS/3 = 0` (written as the left-hand side). -/
-def d4Stationarity (k β γ D K Q S : ℝ) : ℝ := D - k ^ 2 * K - β * Q / 4 + γ * S / 3
+noncomputable def d4Stationarity (k β γ D K Q S : ℝ) : ℝ := D - k ^ 2 * K - β * Q / 4 + γ * S / 3
 
 /-! ### HUB App. B (Hard Upper Bound on Spatial Dimensionality, in-text 2025-09-08; original
 release 2025-08-13; first commit 2026-06-03 f925c77) -/

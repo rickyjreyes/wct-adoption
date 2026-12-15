@@ -1,0 +1,741 @@
+{
+ "pid": "arXiv:2610.24244",
+ "doi": "10.48550/arXiv.2610.24244",
+ "requested_case": "#247 (DIRECT ADOPTION label)",
+ "track": "WCT",
+ "title": "Nguyen, Dinh, Nonradial finite-time blow-up for the mass-critical inhomogeneous biharmonic NLS",
+ "versions_read": [
+  "arXiv v1 (2026-10-16; manuscript date 2026-09-19), the only version (arXiv API checked 2026-12-15)"
+ ],
+ "extraction_complete": true,
+ "extraction_note": "Complete v1 enumerated at statement level: 21 items (every theorem, proposition, lemma, corollary, remark with mathematical content, definition and displayed construction). Proof-internal estimates (3.3)–(3.10) and the Step computations are merged into the statement they serve. Remarks 1.6 and 7.2 are folded into I20, Remark 1.7 into I21, Remark 4.2 into I17.",
+ "reyes_side_findings": [
+  "HUB:B printed scaling exponents: the gradient and bilaplacian exponents fit A_λ(x) = λ^η A(x/λ), but the nonlinear exponent d − (p+2)η matches no convention λ^η A(λ^s x) unless η = 0 (Lean: hub_stated_exponents_inconsistent with weighted_nonlinear_scaling). The correct nonlinear exponent for the x/λ convention is d + (p+2)η."
+ ],
+ "attribution": {
+  "distinctiveness": "All objects are established (biharmonic NLS: Karpman, Fibich–Ilan–Papanicolaou, Boulenger–Lenzmann; Derrick–Pohozaev scaling; Gagliardo–Nirenberg; localized virial identities). The Reyes overlaps (HUB:B Derrick count, D4 energy and dilation identity) are established mathematics, and the D4 comparison points lie outside both parameter domains.",
+  "precedence": "HUB (release 2025-08-13, in-text 2025-09-08, first commit 2026-06-03) precedes v1 (2026-10-16). The D4 documents (2026-10-23/29) postdate v1.",
+  "antecedents": "Explicitly cited: Karpman [14], Karpman–Shagalov [15], Boulenger–Lenzmann [4], Cho–Ozawa–Wang [8], Dinh [9,10], Bai–Majdoub–Saanouni [1], Cardoso–Farah [6], Bonheure–Castéras–Gou–Jeanjean [3], Liu–Zhang [17], Nguyen–Dinh [18].",
+  "citation": "No citation of Reyes or WCT (full text and references checked).",
+  "transmission": "None found.",
+  "status": "DIRECT ADOPTION label retained as inventory label; no mathematical evidence of adoption; attribution unresolved"
+ },
+ "items": [
+  {
+   "id": "arXiv:2610.24244#I01",
+   "kind": "equation",
+   "source_location": "eq. (1.1), Abstract",
+   "statement": "Focusing mass-critical inhomogeneous biharmonic NLS i∂_t u = Δ²u − |x|^{−b}|u|^{(8−2b)/N}u, 0 < b < min{4, N/2}, u(0) = u₀ ∈ H²(ℝ^N)",
+   "classification": "NO_MATCH",
+   "reyes": [],
+   "lean": {
+    "external": "External.Adoption.BiharmonicBlowupScaling.linear_flow_unitary",
+    "bridge": [
+     "Bridges.Correspondence.BiharmonicBlowup.negative_energy_needs_focusing",
+     "Bridges.Correspondence.BiharmonicBlowup.d4_dilation_positive",
+     "Bridges.Correspondence.BiharmonicBlowup.dilation_unbounded_below"
+    ]
+   },
+   "search": {
+    "terms": [
+     "biharmonic|fourth.order Schr"
+    ],
+    "n_sources_with_all_terms": 4,
+    "top_hits": {
+     "repo:wct-lean/WCTLean/Contracts/Analytic.lean": [
+      6
+     ],
+     "paper:Reyes - 2025 - Resonance-Confinement Architecture A Physically Bounded Substrate for Safe ": [
+      1
+     ],
+     "paper:Reyes - 2025 - The Geometry of Resonance Wave Confinement Theory and the Emergence of Mass": [
+      1
+     ],
+     "repo:wct-lean/THEOREMS.md": [
+      1
+     ]
+    },
+    "reyes_items_considered": [
+     "D4:eq",
+     "WCT:E13",
+     "WCT:E14"
+    ],
+    "note": "D4:eq is i u_t = (Δ+k²)²u − β|u|²u + γ|u|⁴u on ℝ², k > 0, γ > 0 (defocusing quintic). At N = 2, b = 0 the external equation would be D4 with k = 0, β = 0, γ < 0, outside both domains (b > 0 here; k, γ > 0 in D4). Proved: a negative dilation coefficient forces γ < 0 (negative_energy_needs_focusing); with γ ≥ 0 the D4 dilation energy is positive (d4_dilation_positive); with P < 0 it is unbounded below (dilation_unbounded_below). E13/E14 are real gradient flows with −bΔ² damping, not Hamiltonian Δ² dispersion (linear_flow_unitary)."
+   },
+   "generic_overlap": "Karpman (1996), Karpman–Shagalov (2000), Boulenger–Lenzmann (2017); inhomogeneous form Guzmán–Pastor (2020), Liu–Zhang.",
+   "distinctiveness": "established"
+  },
+  {
+   "id": "arXiv:2610.24244#I02",
+   "kind": "functional",
+   "source_location": "§1, display after (1.1); eq. (1.3) form",
+   "statement": "Mass M(u) = ‖u‖²_{L²} and energy E(u) = ½‖Δu‖² − (N/(2N+8−2b))∫|x|^{−b}|u|^{(2N+8−2b)/N} = ½‖Δu‖² − (1/q)∫|x|^{−b}|u|^q, conserved",
+   "classification": "STRUCTURAL_MATCH",
+   "reyes": [
+    "D4:H"
+   ],
+   "relation": "At N = 2, b = 0 (q = 6), E = ½D − C/6 = ½·H_D4(k = 0, β = 0, γ = −1) (proved). No common admissible instance: the paper requires b > 0, D4 requires k > 0 and γ > 0.",
+   "assumptions": [
+    "N = 2",
+    "b = 0 (excluded by the paper)",
+    "k = 0, β = 0, γ = −1 (excluded by D4)"
+   ],
+   "lean": {
+    "external": "External.Adoption.BiharmonicBlowupScaling.energy_power_matches",
+    "reyes": "WCT.Registry.d4Energy",
+    "bridge": "Bridges.Correspondence.BiharmonicBlowup.energy_at_N2_b0_is_d4"
+   },
+   "generic_overlap": "Standard biharmonic NLS energy (Fibich–Ilan–Papanicolaou 2002; Boulenger–Lenzmann 2017).",
+   "distinctiveness": "established"
+  },
+  {
+   "id": "arXiv:2610.24244#I03",
+   "kind": "construction",
+   "source_location": "§1, display after (1.1)",
+   "statement": "Mass-critical scaling u_λ(t,x) = λ^{N/2}u(λ⁴t, λx): (1.1) is invariant and the L² norm is preserved",
+   "classification": "PARTIAL_MATCH",
+   "reyes": [
+    "HUB:B",
+    "D4:dilation"
+   ],
+   "relation": "The spatial part λ^{N/2}u(λx) is the Derrick–Pohozaev dilation of HUB:B with η = N/2, s = 1, and at N = 2 it is the D4 mass-preserving dilation λu(λx). Proved from the integral on ℝ^d: the weighted potential term scales by λ^{sb+ηq−ds} (weighted_nonlinear_scaling). It scales like the bilaplacian term iff Np + 2b = 8 (mass_critical_iff_equal_scaling), giving E(u_λ) = λ⁴E(u); D4 at k = 0, B = 0 has the same λ⁴ homogeneity (d4_dilation_homogeneous). Partial: HUB:B has α > 0 (a gradient term absent here) and no weight |x|^{−b}; D4 has k > 0. Reyes-side defect: the printed HUB:B nonlinear exponent d − (p+2)η is inconsistent with the printed gradient exponent for every η ≠ 0 (hub_stated_exponents_inconsistent).",
+   "assumptions": [
+    "η = N/2, s = 1",
+    "α = 0 (HUB requires α > 0)",
+    "b = 0 for the HUB:B comparison"
+   ],
+   "lean": {
+    "external": [
+     "External.Adoption.BiharmonicBlowupScaling.critical_exponent_equation",
+     "External.Adoption.BiharmonicBlowupScaling.critical_exponent_energy",
+     "External.Adoption.BiharmonicBlowupScaling.mass_invariant"
+    ],
+    "reyes": "WCT.Registry.hubStatedExponents",
+    "bridge": [
+     "Bridges.Correspondence.BiharmonicBlowup.weighted_nonlinear_scaling",
+     "Bridges.Correspondence.BiharmonicBlowup.mass_critical_iff_equal_scaling",
+     "Bridges.Correspondence.BiharmonicBlowup.d4_dilation_homogeneous",
+     "Bridges.Correspondence.BiharmonicBlowup.hub_stated_exponents_inconsistent",
+     "Bridges.Correspondence.BiharmonicBlowup.hub_quadratic_exponents_are_s_neg_one"
+    ]
+   },
+   "generic_overlap": "Derrick (1964), Pohozaev (1965) scaling; both cited by Reyes (HUB, PFF).",
+   "distinctiveness": "established"
+  },
+  {
+   "id": "arXiv:2610.24244#I04",
+   "kind": "definition",
+   "source_location": "eq. (1.3)",
+   "statement": "p := (8−2b)/N, q := p + 2 = (2N+8−2b)/N; mass-critical relation Np + 2b = 8; m := M(u₀)",
+   "classification": "NO_MATCH",
+   "reyes": [],
+   "lean": {
+    "external": [
+     "External.Adoption.BiharmonicBlowupScaling.energy_power_matches",
+     "Bridges.Correspondence.BiharmonicBlowup.mass_critical_relation"
+    ]
+   },
+   "search": {
+    "terms": [
+     "mass.critical"
+    ],
+    "n_sources_with_all_terms": 0,
+    "top_hits": {},
+    "reyes_items_considered": [
+     "HUB:B"
+    ],
+    "note": "No mass-critical exponent in the corpus; HUB:B keeps p free."
+   },
+   "distinctiveness": "established"
+  },
+  {
+   "id": "arXiv:2610.24244#I05",
+   "kind": "result",
+   "source_location": "§1, local theory paragraph",
+   "statement": "Liu–Zhang local theory: unique maximal solution u ∈ C((−T₋,T₊); H²), conservation of M and E, blow-up alternative T₊ < ∞ ⇒ ‖u(t)‖_{H²} → ∞",
+   "classification": "NO_MATCH",
+   "reyes": [],
+   "search": {
+    "terms": [
+     "well.posed",
+     "blow.?up alternative"
+    ],
+    "n_sources_with_all_terms": 2,
+    "top_hits": {
+     "repo:wct-lean/docs/D4_PHASE_VII_ANALYSIS.md": [
+      1,
+      2
+     ],
+     "repo:geometry_of_resonance/docs/foundational_recovery/INDEPENDENT_HAMILTONIAN_STATUS.md": [
+      1,
+      1
+     ]
+    },
+    "reyes_items_considered": [
+     "D4:GWP"
+    ],
+    "note": "D4:GWP (after this v1) proves global H² well-posedness for the defocusing-quintic D4 equation via the coercivity bound; same Duhamel/blow-up-alternative framework, different equation and conclusion."
+   },
+   "generic_overlap": "Cazenave (2003) local theory; Pausader; Liu–Zhang.",
+   "distinctiveness": "established"
+  },
+  {
+   "id": "arXiv:2610.24244#I06",
+   "kind": "result",
+   "source_location": "Theorem 1.1",
+   "statement": "Nonradial finite-time blow-up: N ≥ 1, 0 < b < min{4, N/2}, E(u₀) < 0 ⇒ T₊ < ∞ and T₋ < ∞, ‖u(t)‖_{H²} → ∞ at both ends",
+   "classification": "NO_MATCH",
+   "reyes": [],
+   "search": {
+    "terms": [
+     "blow.?up",
+     "negative energy"
+    ],
+    "n_sources_with_all_terms": 3,
+    "top_hits": {
+     "repo:geometry_of_resonance/docs/s004_closure/S004_FOUNDATIONAL_CLOSURE_REPORT.md": [
+      2,
+      1
+     ],
+     "repo:geometry_of_resonance/docs/foundational/LOCALIZED_STATE_EXISTENCE.md": [
+      1,
+      1
+     ],
+     "repo:geometry_of_resonance/docs/foundational_recovery/HEALTHY_COMPLETION_FEASIBILITY.md": [
+      1,
+      1
+     ]
+    },
+    "reyes_items_considered": [
+     "HUB:B",
+     "D4:GWP"
+    ],
+    "note": "HUB:B uses \"blow-up\" for the scaling limit E[A_λ] → −∞ (a static energy statement, not finite-time dynamics). D4:GWP excludes blow-up for γ > 0, consistent with the sign obstruction of I01."
+   },
+   "generic_overlap": "Glassey-type virial blow-up; Boulenger–Lenzmann; Bai–Majdoub–Saanouni; Cardoso–Farah.",
+   "distinctiveness": "established"
+  },
+  {
+   "id": "arXiv:2610.24244#I07",
+   "kind": "remark",
+   "source_location": "Remark 1.2",
+   "statement": "Range of b: θ = 1 − b/4 ∈ (0,1) needs 0 < b < 4; b < N/2 comes only from the H² local theory",
+   "classification": "NO_MATCH",
+   "reyes": [],
+   "lean": {
+    "external": "Bridges.Correspondence.BiharmonicBlowup.gn_exponents"
+   },
+   "search": {
+    "terms": [
+     "1 . b/4"
+    ],
+    "n_sources_with_all_terms": 0,
+    "top_hits": {},
+    "reyes_items_considered": [],
+    "note": "Not in the corpus."
+   },
+   "distinctiveness": "established"
+  },
+  {
+   "id": "arXiv:2610.24244#I08",
+   "kind": "remark",
+   "source_location": "Remark 1.3",
+   "statement": "Homogeneous limit b = 0: the gain 1 − b/4 < 1 degenerates, the absorption fails; complementary radial b = 0 result of L. Dinh [16]",
+   "classification": "NO_MATCH",
+   "reyes": [],
+   "search": {
+    "terms": [
+     "homogeneous limit"
+    ],
+    "n_sources_with_all_terms": 0,
+    "top_hits": {},
+    "reyes_items_considered": [],
+    "note": "Not in the corpus."
+   },
+   "distinctiveness": "established"
+  },
+  {
+   "id": "arXiv:2610.24244#I09",
+   "kind": "remark",
+   "source_location": "Remark 1.4",
+   "statement": "E(u₀) < 0 is sufficient, not necessary; threshold dynamics would need ground state and Pohozaev functional",
+   "classification": "NO_MATCH",
+   "reyes": [],
+   "search": {
+    "terms": [
+     "threshold",
+     "ground state"
+    ],
+    "n_sources_with_all_terms": 2,
+    "top_hits": {
+     "paper:Reyes - 2025 - P vs NP in Curvature-Bounded Wave Computation A Model-Relative P_WCC ≠ NP_W": [
+      12,
+      1
+     ],
+     "repo:geometry_of_resonance/docs/PHYSICAL_ACTIVE_DOMAIN_DERIVATION.md": [
+      3,
+      1
+     ]
+    },
+    "reyes_items_considered": [
+     "D4:binding"
+    ],
+    "note": "D4 threshold statements concern binding masses, not blow-up thresholds."
+   },
+   "distinctiveness": "established"
+  },
+  {
+   "id": "arXiv:2610.24244#I10",
+   "kind": "construction",
+   "source_location": "§2, definitions and eq. (2.1)",
+   "statement": "Exponential multiplier h(s) = e^{−s⁴}, ∇ϕ_R = x h(|x|/R), defect ω_R = 1 − e^{−|x|⁴/R⁴} with c min(|x|⁴/R⁴, 1) ≤ ω_R ≤ min(|x|⁴/R⁴, 1), D_R(u) = ∫ω_R|D²u|²_F, Plancherel ∫|D²u|²_F = ‖Δu‖²",
+   "classification": "NO_MATCH",
+   "reyes": [],
+   "lean": {
+    "external": [
+     "Bridges.Correspondence.BiharmonicBlowup.h_pos",
+     "Bridges.Correspondence.BiharmonicBlowup.h_le_one",
+     "Bridges.Correspondence.BiharmonicBlowup.h_hasDerivAt",
+     "Bridges.Correspondence.BiharmonicBlowup.defect_lower",
+     "Bridges.Correspondence.BiharmonicBlowup.defect_upper"
+    ]
+   },
+   "search": {
+    "terms": [
+     "e\\^\\{?−s",
+     "localiz"
+    ],
+    "n_sources_with_all_terms": 0,
+    "top_hits": {},
+    "reyes_items_considered": [
+     "WCT:E10"
+    ],
+    "note": "No exponential virial weight in the corpus."
+   },
+   "distinctiveness": "established"
+  },
+  {
+   "id": "arXiv:2610.24244#I11",
+   "kind": "result",
+   "source_location": "Lemma 2.1",
+   "statement": "Eigenvalues of D²ϕ_R: λ_tan = h(s), λ_rad = h(s)(1 − 4s⁴); I − D²ϕ_R ≥ ω_R I; Δϕ_R = h(s)(N − 4s⁴)",
+   "classification": "NO_MATCH",
+   "reyes": [],
+   "lean": {
+    "external": [
+     "Bridges.Correspondence.BiharmonicBlowup.radial_eigenvalue",
+     "Bridges.Correspondence.BiharmonicBlowup.eigen_defect",
+     "Bridges.Correspondence.BiharmonicBlowup.multiplier_laplacian"
+    ]
+   },
+   "search": {
+    "terms": [
+     "radial eigenvalue|tangential"
+    ],
+    "n_sources_with_all_terms": 6,
+    "top_hits": {
+     "paper:Reyes - 2025 - Rest Energy from Density-Weighted Loop Curvature A Covariant Locking Princi": [
+      3
+     ],
+     "repo:geometry_of_resonance/docs/cross_domain/CROSS_DOMAIN_SINGLE_MECHANISM_AUDIT.md": [
+      1
+     ],
+     "repo:geometry_of_resonance/docs/cross_domain/EMPIRICAL_TARGET_LEDGER.md": [
+      1
+     ],
+     "repo:geometry_of_resonance/docs/cross_paper/ACTIVE_LOG_DOMAIN_MAP.md": [
+      1
+     ],
+     "repo:geometry_of_resonance/docs/cross_paper/DECISION.md": [
+      1
+     ],
+     "repo:geometry_of_resonance/docs/cross_paper/RADIAL_OPERATOR_AND_SHELL_SPECTRUM.md": [
+      1
+     ]
+    },
+    "reyes_items_considered": [],
+    "note": "Not in the corpus."
+   },
+   "distinctiveness": "established"
+  },
+  {
+   "id": "arXiv:2610.24244#I12",
+   "kind": "result",
+   "source_location": "Lemma 2.2",
+   "statement": "Derivative bounds |∇²Δϕ_R| + |Δ²ϕ_R| ≤ C R^{−2}ω_R^{1/2}, |Δ³ϕ_R| ≤ C R^{−4} (scaling ϕ_R = R²ϕ₁(x/R), Taylor expansion at 0)",
+   "classification": "NO_MATCH",
+   "reyes": [],
+   "search": {
+    "terms": [
+     "ϕ_R|phi_R"
+    ],
+    "n_sources_with_all_terms": 0,
+    "top_hits": {},
+    "reyes_items_considered": [],
+    "note": "Not in the corpus."
+   },
+   "distinctiveness": "established"
+  },
+  {
+   "id": "arXiv:2610.24244#I13",
+   "kind": "result",
+   "source_location": "Proposition 3.1, eqs. (3.1)–(3.6)",
+   "statement": "Weighted Gagliardo–Nirenberg: ∫ω_R|x|^{−b}|u|^q ≤ εD_R(u) + C R^{−4}(‖u‖^{2+4p/b} + ‖u‖^q); proof by dyadic annuli A_j, cutoffs η_j, d_j = min((ρ_j/R)⁴,1), local estimate (3.3)–(3.4), θ = 1 − b/4, γ = p/2 + b/4, coefficient bounds ρ_j^{−b}d_j^{1−θ} ≤ R^{−b}, d_jρ_j^{−b−4θ} ≤ R^{−4}, Hölder with γ/(1−θ) = 1 + 2p/b, Young with b/(1−θ) = 4",
+   "classification": "NO_MATCH",
+   "reyes": [],
+   "lean": {
+    "external": [
+     "Bridges.Correspondence.BiharmonicBlowup.gn_exponents",
+     "Bridges.Correspondence.BiharmonicBlowup.young_exponents",
+     "Bridges.Correspondence.BiharmonicBlowup.inner_coefficient",
+     "Bridges.Correspondence.BiharmonicBlowup.inner_coefficient'"
+    ]
+   },
+   "search": {
+    "terms": [
+     "Gagliardo"
+    ],
+    "n_sources_with_all_terms": 7,
+    "top_hits": {
+     "repo:wct-lean/WCTLean/Contracts/Analytic.lean": [
+      2
+     ],
+     "registry:WCT:E66": [
+      1
+     ],
+     "paper:Reyes - 2025 - Resonance-Confinement Architecture A Physically Bounded Substrate for Safe ": [
+      1
+     ],
+     "repo:geometry_of_resonance/EQUATIONS.md": [
+      1
+     ],
+     "repo:geometry_of_resonance/WCT_FULL_EQUATION_LIST_CORRECTED.md": [
+      1
+     ],
+     "repo:wct-lean/EQUATIONS.md": [
+      1
+     ],
+     "repo:wct-lean/THEOREMS.md": [
+      1
+     ]
+    },
+    "reyes_items_considered": [
+     "WCT:E66"
+    ],
+    "note": "E66 (geometry_of_resonance EQUATIONS.md, 2025-12-29) is the H¹ inequality ‖u‖_p ≤ C‖∇u‖^θ‖u‖^{1−θ}, carried as an analytic hypothesis in wct-lean; here a weighted, localized H² inequality is proved."
+   },
+   "distinctiveness": "established"
+  },
+  {
+   "id": "arXiv:2610.24244#I14",
+   "kind": "result",
+   "source_location": "§3 Step 2 (cited [19])",
+   "statement": "H² Gagliardo–Nirenberg inequality ‖u‖_q^q ≲ ‖D²u‖^{N(q−2)/4}‖u‖^{q−N(q−2)/4} = ‖D²u‖^{2θ}‖u‖^{2γ}",
+   "classification": "NO_MATCH",
+   "reyes": [],
+   "lean": {
+    "external": "Bridges.Correspondence.BiharmonicBlowup.gn_exponents"
+   },
+   "search": {
+    "terms": [
+     "Gagliardo"
+    ],
+    "n_sources_with_all_terms": 7,
+    "top_hits": {
+     "repo:wct-lean/WCTLean/Contracts/Analytic.lean": [
+      2
+     ],
+     "registry:WCT:E66": [
+      1
+     ],
+     "paper:Reyes - 2025 - Resonance-Confinement Architecture A Physically Bounded Substrate for Safe ": [
+      1
+     ],
+     "repo:geometry_of_resonance/EQUATIONS.md": [
+      1
+     ],
+     "repo:geometry_of_resonance/WCT_FULL_EQUATION_LIST_CORRECTED.md": [
+      1
+     ],
+     "repo:wct-lean/EQUATIONS.md": [
+      1
+     ],
+     "repo:wct-lean/THEOREMS.md": [
+      1
+     ]
+    },
+    "reyes_items_considered": [
+     "WCT:E66"
+    ],
+    "note": "E66 is the first-order (∇u) member of the Gagliardo–Nirenberg family; this is the second-order member. Neither is an instance of the other."
+   },
+   "generic_overlap": "Gagliardo (1959), Nirenberg (1959).",
+   "distinctiveness": "established"
+  },
+  {
+   "id": "arXiv:2610.24244#I15",
+   "kind": "result",
+   "source_location": "Lemma 3.2, eqs. (3.7)–(3.10)",
+   "statement": "Weighted gradient estimate R^{−2}∫ω_R^{1/2}|∇u|² ≤ εD_R(u) + C R^{−4}‖u‖²",
+   "classification": "NO_MATCH",
+   "reyes": [],
+   "search": {
+    "terms": [
+     "weighted gradient"
+    ],
+    "n_sources_with_all_terms": 0,
+    "top_hits": {},
+    "reyes_items_considered": [],
+    "note": "Not in the corpus."
+   },
+   "distinctiveness": "established"
+  },
+  {
+   "id": "arXiv:2610.24244#I16",
+   "kind": "result",
+   "source_location": "§4, localized virial identity",
+   "statement": "M_ϕ(u) = 2 Im∫ū∇ϕ·∇u; d/dt M_ϕ = 8 Re∑∂_{jk}ϕ ∂_{ik}ū ∂_{ij}u − 4 Re∑∂_{jk}Δϕ ∂_jū ∂_ku − 2∫Δ²ϕ|∇u|² + ∫Δ³ϕ|u|² − (2p/q)∫Δϕ|x|^{−b}|u|^q + (4/q)∫∇ϕ·∇|x|^{−b}|u|^q",
+   "classification": "NO_MATCH",
+   "reyes": [],
+   "search": {
+    "terms": [
+     "virial"
+    ],
+    "n_sources_with_all_terms": 11,
+    "top_hits": {
+     "paper:Reyes - 2025 - Phase-Flux Field (PFF) Axiomatic Substrate for Wave Confinement Theory Zero": [
+      4
+     ],
+     "repo:wct-lean/FORMAL_COVERAGE_INDEX.md": [
+      2
+     ],
+     "repo:wct-lean/THEOREMS.md": [
+      2
+     ],
+     "repo:geometry_of_resonance/docs/DYNAMICS_AND_SOURCE_INVENTORY.md": [
+      1
+     ],
+     "repo:geometry_of_resonance/docs/d4_binding/D4_ADVERSARIAL_SPLITTING_TESTS.md": [
+      1
+     ],
+     "repo:geometry_of_resonance/docs/d4_binding/D4_PROOF_DEPENDENCY_GRAPH.md": [
+      1
+     ],
+     "repo:geometry_of_resonance/docs/d4_binding/D4_STRICT_BINDING_DECISION.md": [
+      1
+     ],
+     "repo:geometry_of_resonance/docs/foundational/LOCALIZED_STATE_EXISTENCE.md": [
+      1
+     ]
+    },
+    "reyes_items_considered": [
+     "PFF:26",
+     "D4:dilation"
+    ],
+    "note": "PFF:26 is a stationary Pohozaev-type identity (x·∇φ̄ test) with a gradient term; D4:dilation eq. (3) is a scalar stationarity identity. Neither is a time-dependent localized Morawetz/virial identity."
+   },
+   "generic_overlap": "Boulenger–Lenzmann Lemma 3.1; Dinh (2021) Lemma 4.3; Liu–Zhang Lemma 3.3.",
+   "distinctiveness": "established"
+  },
+  {
+   "id": "arXiv:2610.24244#I17",
+   "kind": "result",
+   "source_location": "Proposition 4.1; Remark 4.2",
+   "statement": "Coercive virial estimate M′_R ≤ 16E(u₀) − c D_R(u) + C R^{−4}F_{b,p}(m), F = m + m^{q/2} + m^{1+2p/b}; Steps: Hessian bound, lower-order terms via Lemma 3.2, nonlinear term rewritten with Np + 2b = 8 as −(16/q)∫ + (2/q)∫Θ_R, Θ_R = 8ω_R + 4ps⁴h, 0 ≤ Θ_R ≤ (8+4p)ω_R, energy recovery 8‖Δu‖² − (16/q)∫ = 16E; the retained defect is essential (Remark 4.2)",
+   "classification": "NO_MATCH",
+   "reyes": [],
+   "lean": {
+    "external": [
+     "Bridges.Correspondence.BiharmonicBlowup.nonlinear_virial_rewrite",
+     "Bridges.Correspondence.BiharmonicBlowup.theta_bounds",
+     "Bridges.Correspondence.BiharmonicBlowup.xexp_le_defect",
+     "Bridges.Correspondence.BiharmonicBlowup.energy_recovery",
+     "Bridges.Correspondence.BiharmonicBlowup.coercive_virial_assembly"
+    ]
+   },
+   "search": {
+    "terms": [
+     "coerciv",
+     "virial"
+    ],
+    "n_sources_with_all_terms": 6,
+    "top_hits": {
+     "paper:Reyes - 2025 - Phase-Flux Field (PFF) Axiomatic Substrate for Wave Confinement Theory Zero": [
+      5,
+      4
+     ],
+     "repo:geometry_of_resonance/docs/d4_binding/D4_PROOF_DEPENDENCY_GRAPH.md": [
+      4,
+      1
+     ],
+     "repo:geometry_of_resonance/docs/foundational/LOCALIZED_STATE_EXISTENCE.md": [
+      3,
+      1
+     ],
+     "repo:wct-lean/FORMAL_COVERAGE_INDEX.md": [
+      2,
+      2
+     ],
+     "repo:geometry_of_resonance/docs/DYNAMICS_AND_SOURCE_INVENTORY.md": [
+      1,
+      1
+     ],
+     "repo:geometry_of_resonance/docs/strict_binding/SUBADDITIVITY_PROOF_OR_COUNTEREXAMPLE.md": [
+      1,
+      1
+     ]
+    },
+    "reyes_items_considered": [
+     "D4:lower"
+    ],
+    "note": "D4:lower is the static bound H ≥ T − CM, not a virial derivative estimate."
+   },
+   "distinctiveness": "established"
+  },
+  {
+   "id": "arXiv:2610.24244#I18",
+   "kind": "result",
+   "source_location": "Proposition 5.1",
+   "statement": "Virial–defect estimate |M_R| ≤ C m + C R m^{3/4}D_R(u)^{1/4}: a = x h, ∂_j(a_ja_k) = h(N+1−8s⁴)a_k, |a|⁴ ≲ R⁴ω_R, X² ≤ Cm^{1/2}X + CR²m^{1/2}D_R^{1/2} solved as a quadratic",
+   "classification": "NO_MATCH",
+   "reyes": [],
+   "lean": {
+    "external": [
+     "Bridges.Correspondence.BiharmonicBlowup.transport_factor",
+     "Bridges.Correspondence.BiharmonicBlowup.multiplier_fourth_power",
+     "Bridges.Correspondence.BiharmonicBlowup.quadratic_bound"
+    ]
+   },
+   "search": {
+    "terms": [
+     "virial",
+     "defect"
+    ],
+    "n_sources_with_all_terms": 6,
+    "top_hits": {
+     "paper:Reyes - 2025 - Phase-Flux Field (PFF) Axiomatic Substrate for Wave Confinement Theory Zero": [
+      4,
+      1
+     ],
+     "repo:geometry_of_resonance/docs/d4_binding/D4_ADVERSARIAL_SPLITTING_TESTS.md": [
+      1,
+      2
+     ],
+     "repo:wct-lean/THEOREMS.md": [
+      2,
+      1
+     ],
+     "repo:geometry_of_resonance/docs/d4_binding/D4_PROOF_DEPENDENCY_GRAPH.md": [
+      1,
+      1
+     ],
+     "repo:geometry_of_resonance/docs/d4_binding/D4_STRICT_BINDING_DECISION.md": [
+      1,
+      1
+     ],
+     "repo:geometry_of_resonance/docs/strict_binding/SUBADDITIVITY_PROOF_OR_COUNTEREXAMPLE.md": [
+      1,
+      1
+     ]
+    },
+    "reyes_items_considered": [],
+    "note": "Not in the corpus."
+   },
+   "distinctiveness": "established"
+  },
+  {
+   "id": "arXiv:2610.24244#I19",
+   "kind": "result",
+   "source_location": "§6, proof of Theorem 1.1",
+   "statement": "Riccati argument: choose R with C R^{−4}F ≤ 8e; M′_R ≤ −8e − cD_R; y = −M_R ≥ 2Cm eventually; D_R ≥ cR^{−4}m^{−3}y⁴; y′ ≥ c R^{−4}m^{−3}y⁴ forces y^{−3} ≤ 0 in finite time; backward statement by time reversal ũ(t,x) = u(−t,x) as printed (extracted text; a complex conjugation, needed for NLS time reversal, may be lost in extraction)",
+   "classification": "NO_MATCH",
+   "reyes": [],
+   "lean": {
+    "external": "Bridges.Correspondence.BiharmonicBlowup.riccati_no_global"
+   },
+   "search": {
+    "terms": [
+     "Riccati"
+    ],
+    "n_sources_with_all_terms": 0,
+    "top_hits": {},
+    "reyes_items_considered": [],
+    "note": "No Riccati inequality in the corpus."
+   },
+   "distinctiveness": "established"
+  },
+  {
+   "id": "arXiv:2610.24244#I20",
+   "kind": "result",
+   "source_location": "Corollary 1.5; eq. (1.2); Remarks 1.6, 7.2",
+   "statement": "Strong instability of every nontrivial standing wave e^{iωt}Q, Δ²Q + ωQ − |x|^{−b}|Q|^pQ = 0: Q_c = cQ has E(Q_c) = ½‖ΔQ‖²(c² − c^q) < 0 for c > 1, ‖Q_c − Q‖_{H²} = (c−1)‖Q‖ → 0; no ground-state, radial or minimizing assumption",
+   "classification": "NO_MATCH",
+   "reyes": [],
+   "lean": {
+    "external": [
+     "Bridges.Correspondence.BiharmonicBlowup.scaled_energy_negative",
+     "Bridges.Correspondence.BiharmonicBlowup.scaled_distance"
+    ]
+   },
+   "search": {
+    "terms": [
+     "standing wave",
+     "unstab"
+    ],
+    "n_sources_with_all_terms": 5,
+    "top_hits": {
+     "paper:Reyes - 2025 - The Geometry of Resonance Wave Confinement Theory and the Emergence of Mass": [
+      33,
+      2
+     ],
+     "paper:Reyes - 2025 - Phase-Flux Field (PFF) Axiomatic Substrate for Wave Confinement Theory Zero": [
+      3,
+      2
+     ],
+     "repo:geometry_of_resonance/docs/foundational/GHOST_AND_CONSTRAINT_ANALYSIS.md": [
+      1,
+      1
+     ],
+     "repo:geometry_of_resonance/docs/foundational_recovery/NONLINEAR_MODEL_BRIDGE.md": [
+      1,
+      1
+     ],
+     "repo:wct-lean/docs/D4_PHASE_VII_ANALYSIS.md": [
+      1,
+      1
+     ]
+    },
+    "reyes_items_considered": [
+     "D4:orbital",
+     "D4:EL"
+    ],
+    "note": "Corpus \"standing wave\" hits (GoR, PFF) are linear confined modes or stable minimizers; D4:orbital (after this v1) proves stability of the defocusing D4 minimizing set. No strong-instability statement."
+   },
+   "generic_overlap": "Bonheure–Castéras–Gou–Jeanjean (2019); Saanouni–Ghanmi.",
+   "distinctiveness": "established"
+  },
+  {
+   "id": "arXiv:2610.24244#I21",
+   "kind": "result",
+   "source_location": "Lemma 7.1; Remark 1.7",
+   "statement": "Pohozaev identities ‖ΔQ‖² + ω‖Q‖² − ∫|x|^{−b}|Q|^q = 0 and ((N−4)/2)‖ΔQ‖² + (N/2)ω‖Q‖² − ((N−b)/q)∫|x|^{−b}|Q|^q = 0; hence E(Q) = 0, ω‖Q‖² = ((4−b)/N)‖ΔQ‖², ω > 0",
+   "classification": "STRUCTURAL_MATCH",
+   "reyes": [
+    "D4:dilation"
+   ],
+   "relation": "At N = 2, b = 0 (q = 6) the zero-energy relation ½D − C/6 = 0 is half of the D4 dilation-stationarity identity (3) evaluated at k = 0, β = 0, γ = −1 (d4_stationarity_is_pohozaev). As in I02 there is no common admissible instance. PFF:26 is a Pohozaev-type identity with a mandatory gradient term (d−2)∫|∇φ|² and a different normalization; not compared further.",
+   "assumptions": [
+    "N = 2",
+    "b = 0 (excluded by the paper)",
+    "k = 0, β = 0, γ = −1 (excluded by D4)"
+   ],
+   "lean": {
+    "external": "Bridges.Correspondence.BiharmonicBlowup.pohozaev_consequences",
+    "reyes": "WCT.Registry.d4Stationarity",
+    "bridge": "Bridges.Correspondence.BiharmonicBlowup.d4_stationarity_is_pohozaev"
+   },
+   "generic_overlap": "Pohozaev (1965); biharmonic version Bonheure–Castéras–Gou–Jeanjean Lemma 2.1.",
+   "distinctiveness": "established"
+  }
+ ]
+}

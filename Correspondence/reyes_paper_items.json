@@ -58,6 +58,16 @@
     "2026-10-29"
    ],
    "first_commit": "2026-10-23 (31f322c); 2026-10-29 (7f50044)"
+  },
+  "HUB": {
+   "title": "Hard Upper Bound on Spatial Dimensionality in Wave Confinement Theory",
+   "file": "Papers/Reyes - 2025 - Hard Upper Bound on Spatial Dimensionality in Wave Confinement Theory.pdf",
+   "doi": "",
+   "in_text_dates": [
+    "2025-08-13 (original release)",
+    "2025-09-08"
+   ],
+   "first_commit": "2026-06-03 (geometry_of_resonance f925c77)"
   }
  },
  "items": [
@@ -284,6 +294,19 @@
    "paper": "D4",
    "loc": "D4_ORBITAL_STABILITY_STATUS.md §O1",
    "statement": "Euler–Lagrange regularity: u = (A²+1)⁻¹[(ω+1)u + β|u|²u − γ|u|⁴u], bootstrap to smoothness, decay at infinity; ωm < I(m) < 0"
+  },
+  {
+   "rid": "HUB:B",
+   "paper": "HUB",
+   "loc": "App. B (Dimensional Upper Bound via Derrick–Pohozaev with k⁴ Regularization)",
+   "statement": "E[A] = ∫(α|∇A|² + β|ΔA|² − γA^{p+2}), α,β,γ,p > 0; under A_λ(x) = λ^η A(λx), printed E[A_λ] = λ^{d−2+2η}α∫|∇A|² + λ^{d−4+2η}β∫|ΔA|² − λ^{d−(p+2)η}γ∫A^{p+2}; stationarity at λ = 1 gives a Pohozaev identity; claim: finite-band stability with k⁴ selects d ≤ 3",
+   "lean": "WCT.Registry.hubStatedExponents"
+  },
+  {
+   "rid": "PFF:26",
+   "paper": "PFF",
+   "loc": "App. C, eq. (26)",
+   "statement": "virial identity (testing (25) against x·∇φ̄): (d−2)∫|∇_gφ|² + (d−4)∫|Δ_gφ|²/g(φ) + d∫V(|φ|) = dω²∫|φ|², d ≤ 3; d − 4 < 0 circumvents Derrick/Pohozaev"
   }
  ]
 }

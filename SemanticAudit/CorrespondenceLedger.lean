@@ -8,6 +8,41 @@ import Counterexamples
 correspondence record is elaborated here and its axioms are printed; CI rejects any
 axiom outside `propext`, `Classical.choice`, `Quot.sound`. -/
 
+#print axioms Bridges.Correspondence.BiharmonicBlowup.coercive_virial_assembly
+#print axioms Bridges.Correspondence.BiharmonicBlowup.d4_dilation_homogeneous
+#print axioms Bridges.Correspondence.BiharmonicBlowup.d4_dilation_positive
+#print axioms Bridges.Correspondence.BiharmonicBlowup.d4_stationarity_is_pohozaev
+#print axioms Bridges.Correspondence.BiharmonicBlowup.defect_lower
+#print axioms Bridges.Correspondence.BiharmonicBlowup.defect_upper
+#print axioms Bridges.Correspondence.BiharmonicBlowup.dilation_unbounded_below
+#print axioms Bridges.Correspondence.BiharmonicBlowup.eigen_defect
+#print axioms Bridges.Correspondence.BiharmonicBlowup.energy_at_N2_b0_is_d4
+#print axioms Bridges.Correspondence.BiharmonicBlowup.energy_recovery
+#print axioms Bridges.Correspondence.BiharmonicBlowup.gn_exponents
+#print axioms Bridges.Correspondence.BiharmonicBlowup.h_hasDerivAt
+#print axioms Bridges.Correspondence.BiharmonicBlowup.h_le_one
+#print axioms Bridges.Correspondence.BiharmonicBlowup.h_pos
+#print axioms Bridges.Correspondence.BiharmonicBlowup.hub_quadratic_exponents_are_s_neg_one
+#print axioms Bridges.Correspondence.BiharmonicBlowup.hub_stated_exponents_inconsistent
+#print axioms Bridges.Correspondence.BiharmonicBlowup.inner_coefficient
+#print axioms Bridges.Correspondence.BiharmonicBlowup.inner_coefficient'
+#print axioms Bridges.Correspondence.BiharmonicBlowup.mass_critical_iff_equal_scaling
+#print axioms Bridges.Correspondence.BiharmonicBlowup.mass_critical_relation
+#print axioms Bridges.Correspondence.BiharmonicBlowup.multiplier_fourth_power
+#print axioms Bridges.Correspondence.BiharmonicBlowup.multiplier_laplacian
+#print axioms Bridges.Correspondence.BiharmonicBlowup.negative_energy_needs_focusing
+#print axioms Bridges.Correspondence.BiharmonicBlowup.nonlinear_virial_rewrite
+#print axioms Bridges.Correspondence.BiharmonicBlowup.pohozaev_consequences
+#print axioms Bridges.Correspondence.BiharmonicBlowup.quadratic_bound
+#print axioms Bridges.Correspondence.BiharmonicBlowup.radial_eigenvalue
+#print axioms Bridges.Correspondence.BiharmonicBlowup.riccati_no_global
+#print axioms Bridges.Correspondence.BiharmonicBlowup.scaled_distance
+#print axioms Bridges.Correspondence.BiharmonicBlowup.scaled_energy_negative
+#print axioms Bridges.Correspondence.BiharmonicBlowup.theta_bounds
+#print axioms Bridges.Correspondence.BiharmonicBlowup.transport_factor
+#print axioms Bridges.Correspondence.BiharmonicBlowup.weighted_nonlinear_scaling
+#print axioms Bridges.Correspondence.BiharmonicBlowup.xexp_le_defect
+#print axioms Bridges.Correspondence.BiharmonicBlowup.young_exponents
 #print axioms Bridges.Correspondence.GPBranch.dark_bright_amplitudes
 #print axioms Bridges.Correspondence.GPBranch.dark_bright_background
 #print axioms Bridges.Correspondence.GPBranch.gp_component_is_m7_sector
@@ -87,6 +122,11 @@ axiom outside `propext`, `Classical.choice`, `Quot.sound`. -/
 #print axioms Bridges.Correspondence.TorsionWaveguide.wz_external_eq_hbar_pff
 #print axioms Bridges.CurveClosureLocking.koide_equipartition_is_wct_spin_half
 #print axioms Bridges.KoideTriangle.cone_iff_r14_ratio
+#print axioms External.Adoption.BiharmonicBlowupScaling.critical_exponent_energy
+#print axioms External.Adoption.BiharmonicBlowupScaling.critical_exponent_equation
+#print axioms External.Adoption.BiharmonicBlowupScaling.energy_power_matches
+#print axioms External.Adoption.BiharmonicBlowupScaling.linear_flow_unitary
+#print axioms External.Adoption.BiharmonicBlowupScaling.mass_invariant
 #print axioms External.Adoption.GrossPitaevskiiBranch.branch_parameters_exist
 #print axioms External.Adoption.GrossPitaevskiiBranch.gp_branch_imag
 #print axioms External.Adoption.GrossPitaevskiiBranch.gp_branch_real
@@ -119,6 +159,8 @@ axiom outside `propext`, `Classical.choice`, `Quot.sound`. -/
 #print axioms WCT.Registry.covDensity
 #print axioms WCT.Registry.covDeriv
 #print axioms WCT.Registry.covLockedGradient
+#print axioms WCT.Registry.d4Energy
+#print axioms WCT.Registry.d4Stationarity
 #print axioms WCT.Registry.e11_winding_integer
 #print axioms WCT.Registry.e12Rate
 #print axioms WCT.Registry.e13Rhs
@@ -129,6 +171,7 @@ axiom outside `propext`, `Classical.choice`, `Quot.sound`. -/
 #print axioms WCT.Registry.helixTau
 #print axioms WCT.Registry.helixTurnLength
 #print axioms WCT.Registry.holonomyIndex
+#print axioms WCT.Registry.hubStatedExponents
 #print axioms WCT.Registry.kgOmegaSq
 #print axioms WCT.Registry.koideCircleMass
 #print axioms WCT.Registry.lockRadius
