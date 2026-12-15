@@ -1,0 +1,744 @@
+{
+ "pid": "arXiv:2606.03725",
+ "doi": "10.1103/sr2d-dlh6 (journal); 10.48550/arXiv.2606.03725",
+ "requested_case": "#11",
+ "permanent_id": "10.48550/arXiv.2606.03725",
+ "title": "Hou, Gao, Guo, Torsion-induced gauge structure in curved quantum waveguides",
+ "versions_read": [
+  "arXiv v1 (2026-06-02)",
+  "arXiv v2 (2026-09-02)"
+ ],
+ "extraction_complete": false,
+ "inaccessible_components": [
+  {
+   "component": "Phys. Rev. A 114, 022216 version of record",
+   "reason": "publisher site not reachable"
+  }
+ ],
+ "extraction_note": "v2 fully enumerated: 28 items. Restatements are merged: (45) into I01; (46)–(48) into I03; (51)–(52) into I05; Appendix C into I22. The classical point-particle remark (L = mṡ²/2) and the qualitative §V.E/§VI discussion are excluded as non-mathematical.",
+ "attribution": {
+  "distinctiveness": "Every matched object is established differential geometry or quantum mechanics (Frenet 1847/Serret 1851; Wilczek–Zee 1984; da Costa 1981; Călugăreanu 1959). Two items (I12, I18) match a combination of Reyes items (WZ connection with Frenet twist; RE holonomy shift with Frenet twist).",
+  "precedence": "SOL 2025-10-27 (first commit 2025-05-05), PFF 2025-09-08/11-11 and RE 2025-11-11 precede v1 (2026-06-02).",
+  "antecedents": "Takagi–Tanzawa (1992) and Clark–Bracken (1996) torsion-induced phases in twisted waveguides; Wilczek–Zee (1984); the paper cites da Costa and WZ.",
+  "citation": "No citation of Reyes or WCT in v1 or v2 (full-text search).",
+  "transmission": "None found.",
+  "status": "attribution unresolved; no evidence of adoption beyond postdating"
+ },
+ "items": [
+  {
+   "id": "arXiv:2606.03725#I01",
+   "kind": "equation",
+   "source_location": "eq. (1), §II; repeated as eq. (45), §V.B",
+   "statement": "Frenet–Serret equations d/ds(T,N,B) = [[0,κ,0],[−κ,0,τ],[0,−τ,0]](T,N,B)",
+   "classification": "EXACT_MATCH",
+   "reyes": [
+    "SOL:FS"
+   ],
+   "relation": "SOL App. B eqs. (5)–(7) state the same three equations in component form. Proved: the matrix form is equivalent to the component form for any frame of vector functions.",
+   "lean": {
+    "external": "Bridges.Correspondence.TorsionWaveguide.frenetMatrixForm",
+    "reyes": "WCT.Registry.frenetSerret",
+    "bridge": "Bridges.Correspondence.TorsionWaveguide.frenet_matrix_iff"
+   },
+   "distinctiveness": "established"
+  },
+  {
+   "id": "arXiv:2606.03725#I02",
+   "kind": "definition",
+   "source_location": "§II, after eq. (1)",
+   "statement": "Torsion τ = (ṙ×r̈)·r⃛/|ṙ×r̈|²",
+   "classification": "NO_MATCH",
+   "reyes": [],
+   "lean": {
+    "external": "Bridges.Correspondence.TorsionWaveguide.torsion_formula_on_helix"
+   },
+   "search": {
+    "terms": [
+     "r̈|triple product"
+    ],
+    "n_sources_with_all_terms": 0,
+    "top_hits": {},
+    "reyes_items_considered": [
+     "SOL:helix",
+     "SOL:FS"
+    ],
+    "note": "SOL states the helix torsion and the FS frame but not the triple-product formula."
+   },
+   "generic_overlap": "Textbook. Formalised: the formula applied to the helix yields SOL's τ = b/(r²+b²) (Bridges.Correspondence.TorsionWaveguide.torsion_formula_on_helix).",
+   "distinctiveness": "established"
+  },
+  {
+   "id": "arXiv:2606.03725#I03",
+   "kind": "construction",
+   "source_location": "eqs. (2)–(7), §II; eqs. (46)–(48), §V.B",
+   "statement": "Normal-bundle connection ∇⊥ξ = (ξ₁′ − τξ₂)N + (ξ₂′ + τξ₁)B; matrix −iτσ_y; ω = −iτσ_y ds; rod covariant derivative D_s = ∂_s + Γ_s, Γ_s = −τiσ_y",
+   "classification": "PARTIAL_MATCH",
+   "reyes": [
+    "RE:3.8"
+   ],
+   "relation": "On unit sections ξ = (cos φ, sin φ), ∇⊥ξ = (D_sφ)(−sin φ, cos φ), where D_sφ = ∂_sφ − sΩ·t is the RE covariant phase derivative with q = 0, s = 1 and Ω·t = −τ. Parallel ⇔ D_sφ = 0, the RE locking condition. The match covers the phase sector; RE does not state the vector-bundle connection or the identification of its spin connection with the Frenet twist.",
+   "assumptions": [
+    "RE spin connection pulled back to Γ identified with −τ",
+    "unit-modulus sections"
+   ],
+   "lean": {
+    "external": "Bridges.Correspondence.TorsionWaveguide.normalConn",
+    "reyes": "WCT.Registry.covDeriv",
+    "bridge": [
+     "Bridges.Correspondence.TorsionWaveguide.normal_connection_unit_section",
+     "Bridges.Correspondence.TorsionWaveguide.unit_section_parallel_iff"
+    ]
+   },
+   "distinctiveness": "established"
+  },
+  {
+   "id": "arXiv:2606.03725#I04",
+   "kind": "result",
+   "source_location": "eq. (8)",
+   "statement": "Curvature two-form of ω vanishes on a curve (flat connection)",
+   "classification": "NO_MATCH",
+   "reyes": [],
+   "search": {
+    "terms": [
+     "flat connection|curvature two-form"
+    ],
+    "n_sources_with_all_terms": 1,
+    "top_hits": {
+     "repo:geometry_of_resonance/docs/FOUNDATIONAL_STAGE2_2026-10-14.md": [
+      1
+     ]
+    },
+    "reyes_items_considered": [
+     "PFF:WZ"
+    ],
+    "note": "PFF defines F = dA + A∧A for its WZ connection but never states the 1-D flatness."
+   },
+   "generic_overlap": "Any connection on a 1-dimensional base is flat.",
+   "distinctiveness": "established"
+  },
+  {
+   "id": "arXiv:2606.03725#I05",
+   "kind": "result",
+   "source_location": "eq. (9); eqs. (51)–(52), §V.C",
+   "statement": "Holonomy U⊥ = exp(−iσ_y∮τ ds); polarization rotation Δθ = ∮τ ds",
+   "classification": "EQUIVALENT_MATCH",
+   "reyes": [
+    "SOL:12"
+   ],
+   "relation": "Proved: solutions of ∇⊥ξ = 0 are ξ(s) = R(−Θ(s))ξ(0) with Θ′ = τ, and for continuous τ, Θ is SOL's twist angle Θ(s) = ∫₀ˢ τ (SOL eq. (12)). The rotation angle of parallel transport relative to the Frenet frame equals SOL's Frenet twist angle. Orientation: the components rotate by −Θ; the paper's eqs. (9) and (40) use opposite sign conventions.",
+   "assumptions": [
+    "τ continuous (for Θ = ∫τ)"
+   ],
+   "lean": {
+    "external": "Bridges.Correspondence.TorsionWaveguide.parallel_transport_rotates_by_twist",
+    "reyes": [
+     "WCT.Registry.twistAngle",
+     "WCT.Registry.twistAngle_hasDerivAt"
+    ],
+    "bridge": "Bridges.Correspondence.TorsionWaveguide.parallel_transport_rotates_by_reyes_twist"
+   },
+   "distinctiveness": "established"
+  },
+  {
+   "id": "arXiv:2606.03725#I06",
+   "kind": "equation",
+   "source_location": "eq. (10), §III.A",
+   "statement": "H = −(ħ²/2m)∇² + V⊥(u,v), V⊥ = ½mω²(u²+v²); thin-layer conditions κℓ⊥, τℓ⊥ ≪ 1, ħ²k²/2m ≪ ħω",
+   "classification": "NO_MATCH",
+   "reyes": [],
+   "search": {
+    "terms": [
+     "thin-layer|confining potential"
+    ],
+    "n_sources_with_all_terms": 0,
+    "top_hits": {},
+    "reyes_items_considered": [
+     "WCT:M7"
+    ],
+    "note": "No constrained-quantum-particle Hamiltonian in the corpus."
+   },
+   "distinctiveness": "established"
+  },
+  {
+   "id": "arXiv:2606.03725#I07",
+   "kind": "construction",
+   "source_location": "eqs. (11)–(14)",
+   "statement": "Tube coordinates r = r₀ + uN + vB; ∂_s r = (1−κu)T + τuB − τvN; metric g_ij (13); √g = 1 − κu + O(u²,v²)",
+   "classification": "NO_MATCH",
+   "reyes": [],
+   "lean": {
+    "external": "Bridges.Correspondence.TorsionWaveguide.tube_metric_det"
+   },
+   "search": {
+    "terms": [
+     "tub(e|ular) coordinates"
+    ],
+    "n_sources_with_all_terms": 0,
+    "top_hits": {},
+    "reyes_items_considered": [
+     "SOL:FS"
+    ],
+    "note": "Not in the corpus."
+   },
+   "generic_overlap": "Formalised: det g = (1 − κu)² exactly (Bridges.Correspondence.TorsionWaveguide.tube_metric_det), sharpening eq. (14).",
+   "distinctiveness": "established"
+  },
+  {
+   "id": "arXiv:2606.03725#I08",
+   "kind": "result",
+   "source_location": "eqs. (15)–(16); App. A (A1)–(A14)",
+   "statement": "Scalar thin-layer reduction H_eff = −(ħ²/2m)d²/ds² − ħ²κ²/8m; torsion absent",
+   "classification": "NO_MATCH",
+   "reyes": [],
+   "lean": {
+    "external": "External.Adoption.TorsionGaugeWaveguide.branch_minimum"
+   },
+   "search": {
+    "terms": [
+     "kappa\\^2 ?/ ?8|κ2 ?/ ?8|κ\\^2/8|curvature-induced potential"
+    ],
+    "n_sources_with_all_terms": 0,
+    "top_hits": {},
+    "reyes_items_considered": [
+     "SOL:helix",
+     "WCT:E1B"
+    ],
+    "note": "The corpus has no thin-layer geometric potential. SOL/RE assign the scalar loop wavenumber √(κ²+τ²), which includes τ; the external scalar ground state carries no τ. The relation is recorded in External.Adoption.TorsionGaugeWaveguide.locked_wavenumber_is_torsion."
+   },
+   "generic_overlap": "da Costa (1981).",
+   "distinctiveness": "established"
+  },
+  {
+   "id": "arXiv:2606.03725#I09",
+   "kind": "construction",
+   "source_location": "eqs. (17)–(19)",
+   "statement": "Degenerate transverse doublet χ₁₀ ∝ u e^{−mω(u²+v²)/2ħ}, χ₀₁ ∝ v e^{…}, co-rotating with (N,B); expansion Ψ = Σ_a ψ_a(s,t)χ_a(u,v;s)",
+   "classification": "PARTIAL_MATCH",
+   "reyes": [
+    "PFF:WZ"
+   ],
+   "relation": "The expansion Ψ = Σψ_aχ_a over a degenerate mode family with slowly varying amplitudes is PFF App. N's ψ = Σ a_a(X)u_a(x) with X = s. The harmonic-oscillator doublet and its parity are not in PFF. Bridge: the projection theorem applies to exactly this expansion.",
+   "assumptions": [
+    "orthonormal modes"
+   ],
+   "lean": {
+    "bridge": "Bridges.Correspondence.TorsionWaveguide.projection_gives_covariant_derivative"
+   },
+   "distinctiveness": "established"
+  },
+  {
+   "id": "arXiv:2606.03725#I10",
+   "kind": "derivation",
+   "source_location": "eqs. (20)–(24)",
+   "statement": "Projected matrix elements (H_eff)_ab = ⟨χ_a|H|χ_b⟩; ⟨χ_a|Δ_∥|χ_b⟩ = δ_ab∂² + 2⟨χ_a|∂χ_b⟩∂ + ⟨χ_a|∂²χ_b⟩",
+   "classification": "NO_MATCH",
+   "reyes": [],
+   "search": {
+    "terms": [
+     "projected|projection",
+     "degenera"
+    ],
+    "n_sources_with_all_terms": 22,
+    "top_hits": {
+     "repo:geometry_of_resonance/docs/foundational/ISSUE16_AUXILIARY_GHOST_LEDGER_2026_10_28.md": [
+      1,
+      13
+     ],
+     "paper:Reyes - 2026 - Recursive AI Drift A 2025 Prediction Timeline External Validation Audit and": [
+      11,
+      2
+     ],
+     "paper:Reyes - 2025 - Emergence of Effective Mass Solenoidal Topology of Vibrational Energy.txt": [
+      7,
+      2
+     ],
+     "paper:Reyes - 2025 - Phase-Flux Field (PFF) Axiomatic Substrate for Wave Confinement Theory Zero": [
+      1,
+      7
+     ],
+     "paper:Reyes - 2025 - The Geometry of Resonance Wave Confinement Theory and the Emergence of Mass": [
+      3,
+      5
+     ],
+     "repo:geometry_of_resonance/docs/cross_paper/CROSS_PAPER_DERIVATION_LEDGER.md": [
+      3,
+      5
+     ],
+     "paper:Reyes - 2025 - P vs NP in Curvature-Bounded Wave Computation A Model-Relative P_WCC ≠ NP_W": [
+      3,
+      3
+     ],
+     "paper:Reyes - 2025 - Resonance-Confinement Architecture A Physically Bounded Substrate for Safe ": [
+      3,
+      2
+     ]
+    },
+    "reyes_items_considered": [
+     "PFF:WZ",
+     "PFF:35"
+    ],
+    "note": "PFF states the result of the projection (eq. (35)) without these intermediate matrix elements; I28 records the shared mechanism."
+   },
+   "generic_overlap": "Product rule.",
+   "distinctiveness": "established"
+  },
+  {
+   "id": "arXiv:2606.03725#I11",
+   "kind": "definition",
+   "source_location": "eq. (25); eq. (B5)",
+   "statement": "Wilczek–Zee connection (A_s)_ab = iħ⟨χ_a|∂_sχ_b⟩_⊥",
+   "classification": "EQUIVALENT_MATCH",
+   "reyes": [
+    "PFF:WZ"
+   ],
+   "relation": "PFF App. N defines A_ab(X) = i∫ū_a∂_X u_b dx. The external connection is ħ times PFF's with X = s and the transverse inner product. Proved for any inner product and mode family.",
+   "lean": {
+    "external": "Bridges.Correspondence.TorsionWaveguide.wzExternal",
+    "reyes": "WCT.Registry.wzConnection",
+    "bridge": "Bridges.Correspondence.TorsionWaveguide.wz_external_eq_hbar_pff"
+   },
+   "distinctiveness": "established"
+  },
+  {
+   "id": "arXiv:2606.03725#I12",
+   "kind": "result",
+   "source_location": "eqs. (26)–(28)",
+   "statement": "Co-rotating doublet ∂_s(χ₁,χ₂) = τ[[0,1],[−1,0]](χ₁,χ₂) ⇒ ⟨χ₁|∂χ₂⟩ = −τ, ⟨χ₂|∂χ₁⟩ = τ ⇒ A_s = ħτσ_y; Abelian ([A_s(s),A_s(s′)] = 0)",
+   "classification": "PARTIAL_MATCH",
+   "reyes": [
+    "PFF:WZ",
+    "SOL:FS"
+   ],
+   "relation": "Combination of two Reyes items: the PFF Wilczek–Zee definition evaluated on a doublet rotating by the Frenet normal-plane rate τ (SOL eq. (6), N′ = −κT + τB, projected to the normal plane). Proved: the entries are (0, −τ; τ, 0) and iħ times them is ħτσ_y. Reyes never evaluates this connection for a waveguide doublet.",
+   "assumptions": [
+    "orthonormal doublet",
+    "adiabatic projection (Q_ab neglected)"
+   ],
+   "lean": {
+    "external": "Bridges.Correspondence.TorsionWaveguide.corotating_entries",
+    "bridge": [
+     "Bridges.Correspondence.TorsionWaveguide.corotating_entries",
+     "Bridges.Correspondence.TorsionWaveguide.corotating_connection_is_sigmaY"
+    ]
+   },
+   "distinctiveness": "reyes_combination"
+  },
+  {
+   "id": "arXiv:2606.03725#I13",
+   "kind": "equation",
+   "source_location": "eqs. (29)–(32); (B10), (B18), (B20)",
+   "statement": "H_eff = (1/2m)(−iħ∂_s − A_s)² − ħ²κ²/8m and its expansion (32)",
+   "classification": "PARTIAL_MATCH",
+   "reyes": [
+    "PFF:35"
+   ],
+   "relation": "The kinetic operator is the quantisation of PFF eq. (35)'s covariant gradient |(∇_X − iA)a|². Proved at symbol level: with A = τσ_y, the PFF covariant symbol acts on the σ_y eigenchannels as i(k ∓ τ). The curvature potential −ħ²κ²/8m is absent from PFF, and PFF's Yang–Mills term is absent here.",
+   "assumptions": [
+    "plane-wave (symbol) level",
+    "constant τ"
+   ],
+   "lean": {
+    "external": "Bridges.Correspondence.TorsionWaveguide.sigmaY",
+    "reyes": "WCT.Registry.pffCovSymbol",
+    "bridge": [
+     "Bridges.Correspondence.TorsionWaveguide.pff_symbol_helicity_channels",
+     "Bridges.Correspondence.TorsionWaveguide.sigmaY_vPlus",
+     "Bridges.Correspondence.TorsionWaveguide.sigmaY_vMinus"
+    ]
+   },
+   "distinctiveness": "established"
+  },
+  {
+   "id": "arXiv:2606.03725#I14",
+   "kind": "construction",
+   "source_location": "eqs. (33)–(34); §V.D",
+   "statement": "Helix r(s) = (R cos(s/ρ), R sin(s/ρ), Ps/(2πρ)), ρ = √(R²+(P/2π)²), κ = R/ρ², τ = (P/2π)/ρ²",
+   "classification": "EXACT_MATCH",
+   "reyes": [
+    "SOL:helix"
+   ],
+   "relation": "SOL App. A.1: κ = r/(r²+b²), τ = b/(r²+b²) with b = p/2π. Identical under R = r, P/2π = b. Proved, using ρ² = R²+(P/2π)². SOL also derives √(κ²+τ²) = 1/ρ (External External.Adoption.TorsionGaugeWaveguide.helix_sigma).",
+   "lean": {
+    "external": [
+     "External.Adoption.TorsionGaugeWaveguide.helix_unit_speed",
+     "External.Adoption.TorsionGaugeWaveguide.helix_sigma"
+    ],
+    "reyes": [
+     "WCT.Registry.helixKappa",
+     "WCT.Registry.helixTau"
+    ],
+    "bridge": [
+     "Bridges.Correspondence.TorsionWaveguide.helix_curvature_torsion_match",
+     "Bridges.Correspondence.TorsionWaveguide.torsion_formula_on_helix"
+    ]
+   },
+   "distinctiveness": "established"
+  },
+  {
+   "id": "arXiv:2606.03725#I15",
+   "kind": "result",
+   "source_location": "eqs. (35)–(37)",
+   "statement": "Helix spectrum H(k) = (ħ²/2m)(k − τσ_y)² − ħ²κ²/8m, E_±(k) = (ħ²/2m)(k ∓ τ)² − ħ²κ²/8m",
+   "classification": "PARTIAL_MATCH",
+   "reyes": [
+    "RE:F.1",
+    "RE:I.1"
+   ],
+   "relation": "The kinetic part is P²/2m with RE's locked momentum P = ħk_eff (I.1) and k_eff = k − sτ, the RE covariant wavenumber with q = 0, spin s = ±1 and Ω·t = τ (F.1: σ ↦ σ + sω_s). Obstruction: RE's locked value adds the intrinsic σ = √(κ²+τ²), giving σ + sτ, while the external band minimum is at k = sτ. These agree only when κ = 0 (and σ is dropped): External External.Adoption.TorsionGaugeWaveguide.locked_wavenumber_is_torsion. The curvature offset is not in RE.",
+   "assumptions": [
+    "RE spin connection along Γ identified with τ",
+    "σ term of RE F.1 omitted"
+   ],
+   "lean": {
+    "external": [
+     "Bridges.Correspondence.TorsionWaveguide.helixBand",
+     "External.Adoption.TorsionGaugeWaveguide.branch_minimum"
+    ],
+    "reyes": [
+     "WCT.Registry.reMomentum",
+     "WCT.Registry.covDeriv"
+    ],
+    "bridge": "Bridges.Correspondence.TorsionWaveguide.helix_band_is_re_momentum",
+    "obstruction": "External.Adoption.TorsionGaugeWaveguide.locked_wavenumber_is_torsion"
+   },
+   "distinctiveness": "established"
+  },
+  {
+   "id": "arXiv:2606.03725#I16",
+   "kind": "result",
+   "source_location": "eq. (38) and text",
+   "statement": "Group velocity v_± = (ħ/m)(k ∓ τ); v_±(0) = ∓ħτ/m; zero crossings at k = ±τ; helicity–direction correlation",
+   "classification": "PARTIAL_MATCH",
+   "reyes": [
+    "RE:I.1"
+   ],
+   "relation": "Proved: v = (1/ħ)dE/dk = P/m with RE's P = ħk_eff. RE does not state group velocities.",
+   "assumptions": [
+    "m ≠ 0 for the physical reading (the identity holds with Lean division conventions)"
+   ],
+   "lean": {
+    "external": "Bridges.Correspondence.TorsionWaveguide.helix_group_velocity",
+    "bridge": "Bridges.Correspondence.TorsionWaveguide.helix_group_velocity"
+   },
+   "distinctiveness": "established"
+  },
+  {
+   "id": "arXiv:2606.03725#I17",
+   "kind": "result",
+   "source_location": "eq. (39)",
+   "statement": "Numerical estimates for R = 20 nm, P = 125 nm: ρ ≈ 28.2 nm, τ ≈ 2.5×10⁻² nm⁻¹, ħ²τ²/2m_e ≈ 2.4×10⁻⁵ eV ≈ 0.28 K, L_2π ≈ 0.25 µm, γ = τL ≈ 25 at L = 1 µm",
+   "classification": "NO_MATCH",
+   "reyes": [],
+   "search": {
+    "terms": [
+     "nanowire"
+    ],
+    "n_sources_with_all_terms": 0,
+    "top_hits": {},
+    "reyes_items_considered": [
+     "SOL:helix"
+    ],
+    "note": "SOL's numerical examples concern loop masses, not nanowire torsion scales."
+   },
+   "distinctiveness": "established"
+  },
+  {
+   "id": "arXiv:2606.03725#I18",
+   "kind": "result",
+   "source_location": "eqs. (40)–(41)",
+   "statement": "Closed-curve holonomy U(L) = P exp((i/ħ)∮A_s) = exp(iτLσ_y) = cos(τL)I + i sin(τL)σ_y; |+⟩_y acquires e^{iτL}",
+   "classification": "SPECIALIZATION",
+   "reyes": [
+    "RE:3.9",
+    "SOL:12"
+   ],
+   "relation": "Proved: U multiplies |±⟩_y by e^{±iτL}. The channel phase sτL equals RE's holonomy shift 2π·sΓ_s (eq. (3.9)) with Γ_s = SOL's twist number τL/2π, i.e. the holonomy index with ℓ = 0 and Φ = 0. RE leaves the spin connection unspecified; here it is the Frenet twist.",
+   "assumptions": [
+    "constant τ",
+    "q = 0",
+    "spin labels s = ±1"
+   ],
+   "lean": {
+    "external": [
+     "Bridges.Correspondence.TorsionWaveguide.holonomyU",
+     "Bridges.Correspondence.TorsionWaveguide.holonomy_on_channels"
+    ],
+    "reyes": [
+     "WCT.Registry.holonomyIndex",
+     "WCT.Registry.twistNumber"
+    ],
+    "bridge": [
+     "Bridges.Correspondence.TorsionWaveguide.channel_phase_is_re_holonomy",
+     "Bridges.Correspondence.TorsionWaveguide.twistNumber_const"
+    ]
+   },
+   "distinctiveness": "reyes_combination"
+  },
+  {
+   "id": "arXiv:2606.03725#I19",
+   "kind": "definition",
+   "source_location": "eq. (42) and Fig. 3 discussion",
+   "statement": "Geometric winding number ν = τL/2π; U = I for integer ν; constructive interference at integer ν, destructive at half-integer ν",
+   "classification": "EXACT_MATCH",
+   "reyes": [
+    "SOL:E.Tw"
+   ],
+   "relation": "For constant τ, SOL's ribbon twist Tw = (1/2π)∫τ ds equals τL/2π = ν (proved). Also proved: U = I ⇔ ν ∈ ℤ. Under SOL's half-twist closure (eq. (13)), ν ∈ ℤ + 1/2 and U = −I, which is the external destructive-interference point.",
+   "lean": {
+    "external": "Bridges.Correspondence.TorsionWaveguide.holonomy_trivial_iff",
+    "reyes": "WCT.Registry.twistNumber",
+    "bridge": [
+     "Bridges.Correspondence.TorsionWaveguide.twistNumber_const",
+     "Bridges.Correspondence.TorsionWaveguide.holonomy_trivial_iff",
+     "Bridges.Correspondence.TorsionWaveguide.half_twist_holonomy"
+    ]
+   },
+   "distinctiveness": "established"
+  },
+  {
+   "id": "arXiv:2606.03725#I20",
+   "kind": "result",
+   "source_location": "eqs. (43)–(44), §V.A",
+   "statement": "Acoustic duct: (∂_s² + κ²/4)φ = c⁻²∂_t²φ; ∂_s²φ + (ω²/c² + κ²/4)φ = 0; torsion absent",
+   "classification": "PARTIAL_MATCH",
+   "reyes": [
+    "WCT:E49"
+   ],
+   "relation": "For φ ∝ e^{iks}, ω² = c²k² − c²κ²/4, the E49 gap law ω² = c²λ + Δ with λ = k² and Δ = −c²κ²/4 (proved). Obstruction: Δ < 0 for κ ≠ 0, so E49 assigns no real effective mass (proved). The form matches; the sign of the gap does not.",
+   "assumptions": [
+    "κ constant (plane-wave level)"
+   ],
+   "lean": {
+    "reyes": [
+     "WCT.Registry.gapOmegaSq",
+     "WCT.Registry.e49_mass_gap"
+    ],
+    "bridge": "Bridges.Correspondence.TorsionWaveguide.acoustic_duct_is_gap_law",
+    "obstruction": "Bridges.Correspondence.TorsionWaveguide.acoustic_gap_has_no_e49_mass"
+   },
+   "distinctiveness": "established"
+  },
+  {
+   "id": "arXiv:2606.03725#I21",
+   "kind": "equation",
+   "source_location": "eq. (49); eq. (C1)",
+   "statement": "Proposed covariant Euler–Bernoulli equation ρA∂_t²ψ + EI D_s⁴ψ = 0",
+   "classification": "NO_MATCH",
+   "reyes": [],
+   "lean": {
+    "external": "Bridges.Correspondence.TorsionWaveguide.rod_channel_symbol"
+   },
+   "search": {
+    "terms": [
+     "Euler.Bernoulli"
+    ],
+    "n_sources_with_all_terms": 0,
+    "top_hits": {},
+    "reyes_items_considered": [
+     "WCT:E12",
+     "WCT:M6A"
+    ],
+    "note": "The corpus fourth-order operators are Swift–Hohenberg band-pass terms (real growth, first order in time), not elastic bending dynamics."
+   },
+   "generic_overlap": "Fourth-order spatial operator (shared with SH, generic).",
+   "distinctiveness": "established"
+  },
+  {
+   "id": "arXiv:2606.03725#I22",
+   "kind": "result",
+   "source_location": "eq. (50); App. C (C2)–(C9)",
+   "statement": "WKB: D_s acts as i(k ∓ τ) on e_± = (N ± iB)/√2; ω_±(k) = √(EI/ρA)(k ∓ τ)²",
+   "classification": "PARTIAL_MATCH",
+   "reyes": [
+    "RE:F.1"
+   ],
+   "relation": "The momentum shift k → k − sτ is the RE covariant wavenumber (F.1 with q = 0, ω_s = τ). Proved: [i(k − sτ)]⁴ = (k − sτ)⁴, and ω = √(EI/ρA)(k − sτ)² for ω ≥ 0. The Euler–Bernoulli dispersion law is not in RE.",
+   "assumptions": [
+    "locally constant τ (WKB principal symbol)"
+   ],
+   "lean": {
+    "external": "Bridges.Correspondence.TorsionWaveguide.rod_dispersion",
+    "reyes": "WCT.Registry.covDeriv",
+    "bridge": [
+     "Bridges.Correspondence.TorsionWaveguide.rod_channel_symbol",
+     "Bridges.Correspondence.TorsionWaveguide.rod_dispersion"
+    ]
+   },
+   "distinctiveness": "established"
+  },
+  {
+   "id": "arXiv:2606.03725#I23",
+   "kind": "result",
+   "source_location": "§V.C, after eq. (52)",
+   "statement": "∮τ ds is a real number, not a topological invariant, even with ribbon framing and Călugăreanu Lk = Tw + Wr",
+   "classification": "PARTIAL_MATCH",
+   "reyes": [
+    "SOL:E.Tw"
+   ],
+   "relation": "Both texts use Călugăreanu–White–Fuller with Tw = (1/2π)∫τ. SOL asserts integrality only for Sl = Tw + Wr, consistent with the external claim. Proved: the one-turn helix r = √3, b = 1 has Tw = 1/2 ∉ ℤ. SOL Cor. D.3 adds a dynamical selection of discrete twist classes, which the external paper does not consider.",
+   "lean": {
+    "reyes": "WCT.Registry.twistNumber",
+    "bridge": [
+     "Bridges.Correspondence.TorsionWaveguide.helix_twist_half",
+     "Bridges.Correspondence.TorsionWaveguide.half_not_integer"
+    ]
+   },
+   "distinctiveness": "established"
+  },
+  {
+   "id": "arXiv:2606.03725#I24",
+   "kind": "result",
+   "source_location": "eqs. (53)–(54), §V.D",
+   "statement": "Helix rotation per turn Δθ_turn = τs_turn = 2πp/√(R²+p²) = 2π cos α; N turns: 2πN cos α",
+   "classification": "SPECIALIZATION",
+   "reyes": [
+    "SOL:12",
+    "SOL:helix"
+   ],
+   "relation": "SOL eq. (12), Θ = ∫τ, evaluated over one turn of SOL's helix (τ = b/(r²+b²), L_turn = 2π√(r²+b²)) gives 2πb/√(r²+b²) (proved).",
+   "lean": {
+    "reyes": [
+     "WCT.Registry.helixTau",
+     "WCT.Registry.helixTurnLength"
+    ],
+    "bridge": "Bridges.Correspondence.TorsionWaveguide.helix_turn_twist"
+   },
+   "distinctiveness": "established"
+  },
+  {
+   "id": "arXiv:2606.03725#I25",
+   "kind": "result",
+   "source_location": "eq. (55)",
+   "statement": "Resolvability criterion ε ≲ O(τ/k₀) against elliptic splitting δω/ω = O(ε)",
+   "classification": "NO_MATCH",
+   "reyes": [],
+   "search": {
+    "terms": [
+     "ellipticity"
+    ],
+    "n_sources_with_all_terms": 11,
+    "top_hits": {
+     "repo:geometry_of_resonance/lean/ReleaseProofs/S004CharacteristicCone.lean": [
+      3
+     ],
+     "paper:Reyes - 2025 - Phase-Flux Field (PFF) Axiomatic Substrate for Wave Confinement Theory Zero": [
+      2
+     ],
+     "repo:geometry_of_resonance/docs/s004_closure/S004_FOUNDATIONAL_CLOSURE_REPORT.md": [
+      2
+     ],
+     "repo:geometry_of_resonance/docs/s004_closure/VARIABLE_COEFFICIENT_ILLPOSEDNESS.md": [
+      2
+     ],
+     "repo:geometry_of_resonance/lean/ReleaseProofs/S004ScopedNoGo.lean": [
+      2
+     ],
+     "repo:wct-lean/WCTLean/Models/S004PrincipalDegeneracy.lean": [
+      2
+     ],
+     "repo:geometry_of_resonance/docs/cross_paper/CROSS_PAPER_DERIVATION_LEDGER.md": [
+      1
+     ],
+     "repo:geometry_of_resonance/docs/cross_paper/RADIAL_OPERATOR_AND_SHELL_SPECTRUM.md": [
+      1
+     ]
+    },
+    "reyes_items_considered": [],
+    "note": "Not in the corpus."
+   },
+   "distinctiveness": "established"
+  },
+  {
+   "id": "arXiv:2606.03725#I26",
+   "kind": "result",
+   "source_location": "eq. (56)",
+   "statement": "Euler–Bernoulli group velocity v_g = 2√(EI/ρA)k; steel estimate v_g ∼ 10 m/s; damping length vs Q",
+   "classification": "NO_MATCH",
+   "reyes": [],
+   "lean": {
+    "external": "Bridges.Correspondence.TorsionWaveguide.rod_group_velocity"
+   },
+   "search": {
+    "terms": [
+     "group velocity",
+     "bending"
+    ],
+    "n_sources_with_all_terms": 1,
+    "top_hits": {
+     "paper:Reyes - 2025 - Rest Energy from Density-Weighted Loop Curvature A Covariant Locking Princi": [
+      1,
+      2
+     ]
+    },
+    "reyes_items_considered": [],
+    "note": "Not in the corpus."
+   },
+   "distinctiveness": "established"
+  },
+  {
+   "id": "arXiv:2606.03725#I27",
+   "kind": "derivation",
+   "source_location": "App. A (A1)–(A14), incl. (A8) Φ = (1−κu)^{1/2}Ψ",
+   "statement": "Scalar thin-layer derivation: rescaling, transverse integration, why torsion drops out",
+   "classification": "NO_MATCH",
+   "reyes": [],
+   "search": {
+    "terms": [
+     "rescal",
+     "thin"
+    ],
+    "n_sources_with_all_terms": 6,
+    "top_hits": {
+     "paper:Reyes - 2025 - The Geometry of Resonance Wave Confinement Theory and the Emergence of Mass": [
+      1,
+      40
+     ],
+     "paper:Reyes - 2025 - Wave Confinement Theory Predicts the Koide Mass Relation A Curvature–Harmon": [
+      2,
+      5
+     ],
+     "paper:Reyes - 2026 - Bin-Stable Log-Periodic Structure in Public NIST Atomic Line List.txt": [
+      1,
+      3
+     ],
+     "repo:geometry_of_resonance/docs/s004_closure/VARIABLE_COEFFICIENT_ILLPOSEDNESS.md": [
+      1,
+      3
+     ],
+     "repo:geometry_of_resonance/docs/cross_paper/FINITE_SCALE_SELECTION.md": [
+      1,
+      2
+     ],
+     "repo:geometry_of_resonance/docs/cross_domain/NULL_MODEL_AND_TRIALS_AUDIT.md": [
+      1,
+      1
+     ]
+    },
+    "reyes_items_considered": [],
+    "note": "Not in the corpus."
+   },
+   "generic_overlap": "da Costa (1981).",
+   "distinctiveness": "established"
+  },
+  {
+   "id": "arXiv:2606.03725#I28",
+   "kind": "derivation",
+   "source_location": "App. B (B6)–(B10), (B19)",
+   "statement": "Projection ⟨χ_a|∂_sΨ⟩ = ∂_sψ_a + Γ_abψ_b gives D_s = ∂_s + Γ_s = ∂_s − (i/ħ)A_s and −ħ²D_s² = (−iħ∂_s − A_s)²; nonadiabatic Q_ab = ⟨∂χ_a|(1−P)|∂χ_b⟩ neglected",
+   "classification": "STRUCTURAL_MATCH",
+   "reyes": [
+    "PFF:35",
+    "PFF:WZ"
+   ],
+   "relation": "Same mechanism as PFF App. N: projecting the gradient of a degenerate-mode expansion onto the modes produces a covariant derivative whose connection is the Wilczek–Zee connection, (∇ − iA)a with A = iΓ. Proved: the projection identity ⟨χ₁, ∂Ψ⟩ = ∂ψ₁ + ψ₁Γ₁₁ + ψ₂Γ₁₂ for orthonormal χ. PFF does not state the Q_ab correction.",
+   "assumptions": [
+    "orthonormal modes at s"
+   ],
+   "lean": {
+    "external": "Bridges.Correspondence.TorsionWaveguide.projection_gives_covariant_derivative",
+    "bridge": "Bridges.Correspondence.TorsionWaveguide.projection_gives_covariant_derivative"
+   },
+   "distinctiveness": "established"
+  }
+ ]
+}

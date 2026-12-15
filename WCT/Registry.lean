@@ -116,4 +116,48 @@ noncomputable def reMomentum (hbar θ R : ℝ) : ℝ := hbar * (θ / R)
 `−ω² + c_s²k²`. -/
 def cm5Symbol (cs k ω : ℝ) : ℝ := -ω ^ 2 + cs ^ 2 * k ^ 2
 
+/-! ### Solenoidal paper (SOL): Reyes, "Emergence of Effective Mass: Solenoidal Topology of
+Vibrational Energy", in-text date 2025-10-27, first commit 2025-05-05 (geometry_of_resonance
+2aef070). -/
+
+/-- SOL App. B, eqs. (4)–(7): the Frenet–Serret equations `T' = κN`, `N' = −κT + τB`,
+`B' = −τN`, stated for a frame of vector functions of arc length. -/
+def frenetSerret {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    (T N B : ℝ → E) (κ τ : ℝ → ℝ) : Prop :=
+  ∀ s, HasDerivAt T (κ s • N s) s ∧ HasDerivAt N ((-κ s) • T s + τ s • B s) s ∧
+    HasDerivAt B ((-τ s) • N s) s
+
+/-- SOL App. A.1, Step 2: helix `γ(φ) = (r cos φ, r sin φ, bφ)`, `b = p/2π`:
+`κ = r/(r² + b²)`, `τ = b/(r² + b²)`, `L_turn = 2π√(r² + b²)`. -/
+noncomputable def helixKappa (r b : ℝ) : ℝ := r / (r ^ 2 + b ^ 2)
+noncomputable def helixTau (r b : ℝ) : ℝ := b / (r ^ 2 + b ^ 2)
+noncomputable def helixTurnLength (r b : ℝ) : ℝ := 2 * Real.pi * Real.sqrt (r ^ 2 + b ^ 2)
+
+/-- SOL App. B.2, eq. (12): the Frenet frame twist angle `Θ(s) = ∫₀ˢ τ(σ) dσ`. -/
+noncomputable def twistAngle (τ : ℝ → ℝ) (s : ℝ) : ℝ := ∫ σ in (0 : ℝ)..s, τ σ
+
+/-- SOL eq. (12) differentiated: for continuous torsion, `Θ' = τ`. -/
+theorem twistAngle_hasDerivAt (τ : ℝ → ℝ) (hτ : Continuous τ) (s : ℝ) :
+    HasDerivAt (twistAngle τ) (τ s) s :=
+  (hτ.integral_hasStrictDerivAt 0 s).hasDerivAt
+
+/-- SOL App. E: twist number of the Frenet ribbon, `Tw = (1/2π)∫₀ᴸ τ ds`, the twist term in
+`Sl = Tw + Wr ∈ ℤ` (Călugăreanu–White–Fuller). -/
+noncomputable def twistNumber (τ : ℝ → ℝ) (L : ℝ) : ℝ := (1 / (2 * Real.pi)) * twistAngle τ L
+
+/-! ### PFF: Reyes, "Phase-Flux Field (PFF): Axiomatic Substrate for Wave Confinement Theory",
+in-text 2025-11-11 (original release 2025-09-08), first commit 2025-11-14. -/
+
+/-- PFF App. N: Wilczek–Zee connection of `N` near-degenerate confined modes `u_a`,
+`A_ab(X) = i ∫ ū_a ∂_X u_b dx`. The mode inner product is passed as `ip`, and `du b X` is the
+value of `∂_X u_b` at `X`. -/
+def wzConnection {V : Type*} {n : ℕ} (ip : V → V → ℂ) (u du : Fin n → ℝ → V)
+    (a b : Fin n) (X : ℝ) : ℂ :=
+  Complex.I * ip (u a X) (du b X)
+
+/-- PFF App. N, eq. (35): Fourier symbol of the covariant gradient `(∇_X − iA)a` on the
+amplitude `a = e^{ikX} v`: `i(k v − A v)`. -/
+def pffCovSymbol {n : ℕ} (A : Matrix (Fin n) (Fin n) ℂ) (k : ℂ) (v : Fin n → ℂ) : Fin n → ℂ :=
+  fun i => Complex.I * (k * v i - A.mulVec v i)
+
 end WCT.Registry

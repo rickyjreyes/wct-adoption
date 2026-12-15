@@ -29,6 +29,25 @@
     "2026-03-10"
    ],
    "first_commit": "2026-06-03"
+  },
+  "SOL": {
+   "title": "Emergence of Effective Mass: Solenoidal Topology of Vibrational Energy",
+   "file": "Papers/Reyes - 2025 - Emergence of Effective Mass Solenoidal Topology of Vibrational Energy.pdf",
+   "doi": "",
+   "in_text_dates": [
+    "2025-10-27 (original release)"
+   ],
+   "first_commit": "2025-05-05 (geometry_of_resonance 2aef070, git log --follow)"
+  },
+  "PFF": {
+   "title": "Phase-Flux Field (PFF): Axiomatic Substrate for Wave Confinement Theory",
+   "file": "Papers/Reyes - 2025 - Phase-Flux Field (PFF) Axiomatic Substrate for Wave Confinement Theory Zero-Wave Invariance, Finite.pdf",
+   "doi": "10.5281/zenodo.17578766",
+   "in_text_dates": [
+    "2025-09-08 (original release)",
+    "2025-11-11"
+   ],
+   "first_commit": "2025-11-14 (geometry_of_resonance d707295)"
   }
  },
  "items": [
@@ -143,6 +162,54 @@
    "loc": "App. H (variables), App. I eqs. (I.1)–(I.3)",
    "statement": "ring of radius R, L_s = 2πR, holonomy index θ = ℓ + Φ/Φ0 + sΓ_s; k_eff = θ/R = ⟨σ⟩_w, P = ħk_eff, m = ħk_eff/c, E_rest = ħcθ/R; ΔE = ħc/R, L_z = ℓħ",
    "lean": "WCT.Registry.reMomentum"
+  },
+  {
+   "rid": "SOL:FS",
+   "paper": "SOL",
+   "loc": "App. B, eqs. (4)–(7)",
+   "statement": "T = ∂_s r/|∂_s r|, T' = κN, N' = −κT + τB, B' = −τN",
+   "lean": "WCT.Registry.frenetSerret"
+  },
+  {
+   "rid": "SOL:helix",
+   "paper": "SOL",
+   "loc": "§2 worked examples; App. A.1 Step 2",
+   "statement": "helix γ(φ) = (r cos φ, r sin φ, bφ), b = p/2π: κ = r/(r²+b²), τ = b/(r²+b²), L_turn = 2π√(r²+b²), √(κ²+τ²) = 2π/L_turn",
+   "lean": "WCT.Registry.helixKappa"
+  },
+  {
+   "rid": "SOL:12",
+   "paper": "SOL",
+   "loc": "App. B.2, eqs. (12)–(13)",
+   "statement": "Frenet frame twist angle Θ(s) = ∫₀ˢ τ(σ)dσ; half-twist closure ∫₀ᴸ τ ds = π (mod 2π) (frame returns after 4π)",
+   "lean": "WCT.Registry.twistAngle"
+  },
+  {
+   "rid": "SOL:E.Tw",
+   "paper": "SOL",
+   "loc": "App. E",
+   "statement": "Sl(R) = Tw(R) + Wr(Γ) ∈ ℤ, Tw = (1/2π)∫ τ_f ds (Călugăreanu–White–Fuller)",
+   "lean": "WCT.Registry.twistNumber"
+  },
+  {
+   "rid": "SOL:D3",
+   "paper": "SOL",
+   "loc": "App. D.1, Cor. D.3; D.2",
+   "statement": "nonzero torsion induces a geometric phase (holonomy) of the polarization frame along Γ; chiral helices with τ ≠ 0 show a CW/CCW split"
+  },
+  {
+   "rid": "PFF:WZ",
+   "paper": "PFF",
+   "loc": "App. N; also §14 (line 744)",
+   "statement": "ψ = Σ_a a_a(X) u_a(x) over N near-degenerate confined modes; Wilczek–Zee connection A_ab(X) = i∫ ū_a ∂_X u_b dx, F = dA + A∧A",
+   "lean": "WCT.Registry.wzConnection"
+  },
+  {
+   "rid": "PFF:35",
+   "paper": "PFF",
+   "loc": "App. N, eq. (35)",
+   "statement": "E_eff[a] = ∫ |(∇_X − iA)a|² + (1/g²) tr(F F) dX + O(ε²), gauge covariant under U(N)",
+   "lean": "WCT.Registry.pffCovSymbol"
   }
  ]
 }

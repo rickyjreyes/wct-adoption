@@ -14,7 +14,7 @@ def search(*terms, considered=(), note=''):
     return {'terms': list(terms), 'n_sources_with_all_terms': len(hits), 'top_hits': top,
             'reyes_items_considered': list(considered), 'note': note}
 def item(pid, n, kind, loc, statement, cls, reyes=(), relation='', assumptions=(), lean=None,
-         search=None, rationale='', generic_overlap=''):
+         search=None, rationale='', generic_overlap='', distinctiveness=''):
     d = {'id': f'{pid}#I{n:02d}', 'kind': kind, 'source_location': loc, 'statement': statement,
          'classification': cls, 'reyes': list(reyes)}
     if relation: d['relation'] = relation
@@ -23,6 +23,7 @@ def item(pid, n, kind, loc, statement, cls, reyes=(), relation='', assumptions=(
     if search: d['search'] = search
     if rationale: d['rationale'] = rationale
     if generic_overlap: d['generic_overlap'] = generic_overlap
+    if distinctiveness: d['distinctiveness'] = distinctiveness
     return d
 def write(meta, items):
     meta = dict(meta); meta['items'] = items
