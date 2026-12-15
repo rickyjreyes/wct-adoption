@@ -20,6 +20,13 @@ axiom outside `propext`, `Classical.choice`, `Quot.sound`. -/
 #print axioms Bridges.Correspondence.KoideFlavon.positive_a0_fails_negative_sum
 #print axioms Bridges.Correspondence.KoideFlavon.strict_a8_fails_degenerate
 #print axioms Bridges.Correspondence.KoideFlavon.sum_rule_iff_lcf_a_eq_b
+#print axioms Bridges.Correspondence.LightBullet.confinement_regime_violates_e12_sign
+#print axioms Bridges.Correspondence.LightBullet.e12_band_growth_absent
+#print axioms Bridges.Correspondence.LightBullet.hopf_amplitude
+#print axioms Bridges.Correspondence.LightBullet.lleRhs
+#print axioms Bridges.Correspondence.LightBullet.lle_is_complex_e13
+#print axioms Bridges.Correspondence.LightBullet.transverse_symbol_is_e12
+#print axioms Bridges.Correspondence.LightBullet.transverse_symbol_rotation_invariant
 #print axioms Bridges.Correspondence.RingSuperfluid.bogoliubov_at_rest_is_cm5
 #print axioms Bridges.Correspondence.RingSuperfluid.flow_momentum_is_re_momentum
 #print axioms Bridges.Correspondence.RingSuperfluid.gp_is_m7_linear_cubic_sector
@@ -77,6 +84,11 @@ axiom outside `propext`, `Classical.choice`, `Quot.sound`. -/
 #print axioms External.Adoption.KoideEquipartition.sign_condition_needed
 #print axioms External.Adoption.KoideEquipartition.stationary_equipartition
 #print axioms External.Adoption.KoideEquipartition.sum_rule_gives_koide
+#print axioms External.Adoption.LightBulletAberration.aberration_phase_positive
+#print axioms External.Adoption.LightBulletAberration.cw_intensity
+#print axioms External.Adoption.LightBulletAberration.no_transverse_band_growth
+#print axioms External.Adoption.LightBulletAberration.transverse_flow_unitary
+#print axioms External.Adoption.LightBulletAberration.transverse_symbol
 #print axioms External.Adoption.RingSuperfluidKinetic.ring_winding_quantized
 #print axioms External.Adoption.RingSuperfluidKinetic.smooth_limit_drops_free_term
 #print axioms External.Adoption.SurfaceNematicMass.cylinder_mass
@@ -97,6 +109,8 @@ axiom outside `propext`, `Classical.choice`, `Quot.sound`. -/
 #print axioms WCT.Registry.covDeriv
 #print axioms WCT.Registry.covLockedGradient
 #print axioms WCT.Registry.e11_winding_integer
+#print axioms WCT.Registry.e12Rate
+#print axioms WCT.Registry.e13Rhs
 #print axioms WCT.Registry.e49_mass_gap
 #print axioms WCT.Registry.frenetSerret
 #print axioms WCT.Registry.gapOmegaSq

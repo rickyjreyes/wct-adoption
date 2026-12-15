@@ -1,0 +1,334 @@
+{
+ "pid": "arXiv:2611.03459",
+ "doi": "10.48550/arXiv.2611.03459",
+ "requested_case": "#100 (DIRECT ADOPTION label)",
+ "track": "WCT",
+ "title": "Fleck, Seidel, Yelo-Sarrión, Javaloyes, Gurevich, Aberration stabilized light bullets in normal dispersion injected Kerr resonators",
+ "versions_read": [
+  "arXiv v1 (2026-11-02), the only version (arXiv API checked 2026-12-15)"
+ ],
+ "extraction_complete": true,
+ "extraction_note": "Complete v1 text enumerated: 13 items. The paper is mainly numerical; numerical findings are recorded as result items. The ABCD/Huygens–Fresnel derivation of the aberration operator is in ref. [44] and not in this paper. Supplementary videos contain no mathematics.",
+ "attribution": {
+  "distinctiveness": "Every shared object is established: the complex Swift–Hohenberg/LLE operator with fourth-order term (Lugiato–Lefever 1987; Lega–Moloney–Newell 1994; Tlidi et al. for higher-order LLE) and the biharmonic diffraction (Karpman 1996).",
+  "precedence": "PFF (WCT-PFF-001, 2025-09-08; verified copy 2025-11-14) precedes v1 (2026-11-02).",
+  "antecedents": "The aberration operator is the authors' own ref. [44]; LLE with TOD from refs. [28, 29, 47, 48, 54].",
+  "citation": "No citation of Reyes, WCT or PFF (full text and references checked).",
+  "transmission": "None found. The only shared mathematics is the E12/E13 polynomial structure with imaginary coefficients; the mechanism (dispersive confinement) differs and a growth obstruction is proved.",
+  "status": "DIRECT ADOPTION label retained as inventory label; mathematical evidence does not establish adoption; attribution unresolved"
+ },
+ "items": [
+  {
+   "id": "arXiv:2611.03459#I01",
+   "kind": "equation",
+   "source_location": "eq. (1), §II",
+   "statement": "Generalized LLE ∂_tE = Y − (1+iθ)E + iE|E|² + i d₂∂_z²E + d₃∂_z³E + iBΔ⊥E + iSΔ⊥²E (self-focusing, normalized)",
+   "classification": "PARTIAL_MATCH",
+   "reyes": [
+    "WCT:E13",
+    "WCT:M7"
+   ],
+   "relation": "Proved: eq. (1) = Y + i d₂∂_z²E + d₃∂_z³E + E13(r = −(1+iθ), a = −iB, b = −iS, β = −i). The shared part is the E13/M7 complex Ginzburg–Landau–Swift–Hohenberg operator with Kerr cubic term. Differences: E13 has real coefficients with a, b > 0 (via E12), while those of (1) are imaginary. The injection Y and the anisotropic longitudinal dispersion (including the third-order d₃∂_z³) have no E13 or M7 counterpart. M7 likewise requires c₂ > 0, so (1) is not an admissible M7 instance.",
+   "assumptions": [
+    "complexified E13 coefficients",
+    "pointwise values of the derivatives"
+   ],
+   "lean": {
+    "external": "Bridges.Correspondence.LightBullet.lleRhs",
+    "reyes": "WCT.Registry.e13Rhs",
+    "bridge": "Bridges.Correspondence.LightBullet.lle_is_complex_e13"
+   },
+   "distinctiveness": "established"
+  },
+  {
+   "id": "arXiv:2611.03459#I02",
+   "kind": "result",
+   "source_location": "§II, after eq. (1)",
+   "statement": "Transverse plane wave: phase rate −i(Bk² − Sk⁴)",
+   "classification": "PARTIAL_MATCH",
+   "reyes": [
+    "WCT:E12"
+   ],
+   "relation": "Proved: the symbol equals −i·λ_E12(k) with r = 0, a = B, b = S. The polynomial is E12's. Its role is not: E12 is a real growth rate (band-pass), here the rate is a pure phase. Obstruction proved: no transverse mode of (1) grows, while E12 band modes do.",
+   "assumptions": [
+    "r = 0",
+    "a = B, b = S"
+   ],
+   "lean": {
+    "external": "External.Adoption.LightBulletAberration.transverse_symbol",
+    "reyes": "WCT.Registry.e12Rate",
+    "bridge": "Bridges.Correspondence.LightBullet.transverse_symbol_is_e12",
+    "obstruction": [
+     "Bridges.Correspondence.LightBullet.e12_band_growth_absent",
+     "External.Adoption.LightBulletAberration.no_transverse_band_growth"
+    ]
+   },
+   "distinctiveness": "established"
+  },
+  {
+   "id": "arXiv:2611.03459#I03",
+   "kind": "result",
+   "source_location": "§II and §III (B < 0 discussion)",
+   "statement": "For S < 0 the aberration raises the effective diffraction at large k and arrests collapse; for B < 0, S < 0 the phase rate is positive when k² > B/S, so confinement is due to the fourth-order term",
+   "classification": "NO_MATCH",
+   "reyes": [],
+   "lean": {
+    "external": [
+     "External.Adoption.LightBulletAberration.aberration_phase_positive",
+     "Bridges.Correspondence.LightBullet.confinement_regime_violates_e12_sign"
+    ]
+   },
+   "search": {
+    "terms": [
+     "aberration"
+    ],
+    "n_sources_with_all_terms": 0,
+    "top_hits": {},
+    "reyes_items_considered": [
+     "WCT:E12",
+     "WCT:M3"
+    ],
+    "note": "Under a = B, b = S the confinement regime S < 0 violates E12's b > 0, where the quartic term damps. Here it disperses with the opposite sign."
+   },
+   "generic_overlap": "Fourth-order regularisation of collapse (Karpman 1996; Fibich–Ilan–Papanicolaou 2002).",
+   "distinctiveness": "established"
+  },
+  {
+   "id": "arXiv:2611.03459#I04",
+   "kind": "result",
+   "source_location": "§II (1D background, cited)",
+   "statement": "Normal GVD (d₂ < 0): dark LSs from locked fronts between bistable CW states, collapsed snaking to the Maxwell point; TOD d₃ ≠ 0 gives moving bright LSs",
+   "classification": "NO_MATCH",
+   "reyes": [],
+   "search": {
+    "terms": [
+     "snaking"
+    ],
+    "n_sources_with_all_terms": 0,
+    "top_hits": {},
+    "reyes_items_considered": [
+     "WCT:E3",
+     "WCT:E4"
+    ],
+    "note": "Corpus \"locking\" is phase/curvature locking, not front interlocking."
+   },
+   "distinctiveness": "established"
+  },
+  {
+   "id": "arXiv:2611.03459#I05",
+   "kind": "equation",
+   "source_location": "§III, \"analytically calculated CW branch\"",
+   "statement": "Homogeneous stationary states: |Y|² = I(1 + (θ − I)²), I = |E|²",
+   "classification": "NO_MATCH",
+   "reyes": [],
+   "lean": {
+    "external": "External.Adoption.LightBulletAberration.cw_intensity"
+   },
+   "search": {
+    "terms": [
+     "Lugiato"
+    ],
+    "n_sources_with_all_terms": 0,
+    "top_hits": {},
+    "reyes_items_considered": [],
+    "note": "No LLE in the corpus."
+   },
+   "generic_overlap": "Lugiato–Lefever (1987).",
+   "distinctiveness": "established"
+  },
+  {
+   "id": "arXiv:2611.03459#I06",
+   "kind": "construction",
+   "source_location": "§III and §IV (numerical method)",
+   "statement": "Periodic BCs on Ω = [−30,30]×[−50,50] (2D), [−30,30]²×[−50,50] (3D); split-step Fourier on 256² grid with small noise",
+   "classification": "NO_MATCH",
+   "reyes": [],
+   "lean": {
+    "external": "External.Adoption.LightBulletAberration.transverse_flow_unitary"
+   },
+   "search": {
+    "terms": [
+     "split-step"
+    ],
+    "n_sources_with_all_terms": 0,
+    "top_hits": {},
+    "reyes_items_considered": [
+     "PFF:WZ"
+    ],
+    "note": "PFF App. O evolves SH on a torus from noise, but not with a split-step scheme for an LLE."
+   },
+   "generic_overlap": "The exactness of the linear transverse step (unitary multiplier) is External.Adoption.LightBulletAberration.transverse_flow_unitary.",
+   "distinctiveness": "established"
+  },
+  {
+   "id": "arXiv:2611.03459#I07",
+   "kind": "result",
+   "source_location": "§III, Figs. 2–3 (numerical)",
+   "statement": "S = 0, 2D: only tilted two- and three-peak LSs are stable, drifting longitudinally and transversely; saddle-node ends suggested",
+   "classification": "NO_MATCH",
+   "reyes": [],
+   "search": {
+    "terms": [
+     "tilted"
+    ],
+    "n_sources_with_all_terms": 0,
+    "top_hits": {},
+    "reyes_items_considered": [],
+    "note": "No multidimensional LS numerics in the corpus."
+   },
+   "distinctiveness": "established"
+  },
+  {
+   "id": "arXiv:2611.03459#I08",
+   "kind": "result",
+   "source_location": "§III, Figs. 4–5 (numerical)",
+   "statement": "S = −0.5, 2D: multistable straight, tilted, oscillating multi-peak LSs and a seven-LS bound state, stable over wide Y and B including B < 0",
+   "classification": "NO_MATCH",
+   "reyes": [],
+   "search": {
+    "terms": [
+     "multistab"
+    ],
+    "n_sources_with_all_terms": 0,
+    "top_hits": {},
+    "reyes_items_considered": [],
+    "note": "Not in the corpus."
+   },
+   "distinctiveness": "established"
+  },
+  {
+   "id": "arXiv:2611.03459#I09",
+   "kind": "result",
+   "source_location": "§III, Fig. 6",
+   "statement": "Supercritical Andronov–Hopf at B_H ≃ −0.9 with amplitude O(√(B − B_H))",
+   "classification": "NO_MATCH",
+   "reyes": [],
+   "lean": {
+    "external": "Bridges.Correspondence.LightBullet.hopf_amplitude"
+   },
+   "search": {
+    "terms": [
+     "Hopf"
+    ],
+    "n_sources_with_all_terms": 13,
+    "top_hits": {
+     "paper:Reyes - 2025 - Emergence of Effective Mass Solenoidal Topology of Vibrational Energy.txt": [
+      14
+     ],
+     "paper:Reyes - 2026 - Logarithmic Curvature Flow, Filament Localization, and the Geometric Origin": [
+      10
+     ],
+     "repo:wct-lean/SYMPY_MAP.md": [
+      3
+     ],
+     "repo:wct-lean/WCTLean/Models/LogFlow.lean": [
+      3
+     ],
+     "paper:Reyes - 2025 - The Geometry of Resonance Wave Confinement Theory and the Emergence of Mass": [
+      2
+     ],
+     "repo:geometry_of_resonance/EQUATIONS.md": [
+      2
+     ],
+     "registry:WCT:EZ": [
+      1
+     ],
+     "repo:geometry_of_resonance/PAPER_EQUATION_COVERAGE_MAP.md": [
+      1
+     ]
+    },
+    "reyes_items_considered": [
+     "WCT:E13",
+     "WCT:M3"
+    ],
+    "note": "Corpus amplitude equations are not used for Hopf bifurcations of localized states."
+   },
+   "generic_overlap": "Landau/Hopf normal form; formalised as Bridges.Correspondence.LightBullet.hopf_amplitude.",
+   "distinctiveness": "established"
+  },
+  {
+   "id": "arXiv:2611.03459#I10",
+   "kind": "result",
+   "source_location": "§III, Fig. 6",
+   "statement": "Homoclinic transition at B_c ≃ −0.22: period scales logarithmically in |B − B_c|; hysteresis down to B_h ≃ −0.415",
+   "classification": "NO_MATCH",
+   "reyes": [],
+   "search": {
+    "terms": [
+     "homoclinic"
+    ],
+    "n_sources_with_all_terms": 0,
+    "top_hits": {},
+    "reyes_items_considered": [],
+    "note": "Not in the corpus."
+   },
+   "distinctiveness": "established"
+  },
+  {
+   "id": "arXiv:2611.03459#I11",
+   "kind": "result",
+   "source_location": "§III, Fig. 7",
+   "statement": "As |S| → 0: transverse velocity → 0, excess intensity scales as |S|^{1/4}; transverse scale set by fourth-order diffraction",
+   "classification": "NO_MATCH",
+   "reyes": [],
+   "search": {
+    "terms": [
+     "fourth.order diffraction"
+    ],
+    "n_sources_with_all_terms": 0,
+    "top_hits": {},
+    "reyes_items_considered": [
+     "WCT:E12"
+    ],
+    "note": "E12 sets k⋆ = √(a/2b); no |S|^{1/4} intensity law."
+   },
+   "distinctiveness": "established"
+  },
+  {
+   "id": "arXiv:2611.03459#I12",
+   "kind": "result",
+   "source_location": "§IV, Figs. 8–10 (numerical)",
+   "statement": "3D: stable straight two-/three-peak, tilted three-peak and oscillating three-peak LBs, narrower stability in B; none at S = 0",
+   "classification": "NO_MATCH",
+   "reyes": [],
+   "search": {
+    "terms": [
+     "light bullet"
+    ],
+    "n_sources_with_all_terms": 0,
+    "top_hits": {},
+    "reyes_items_considered": [],
+    "note": "Not in the corpus."
+   },
+   "distinctiveness": "established"
+  },
+  {
+   "id": "arXiv:2611.03459#I13",
+   "kind": "result",
+   "source_location": "§IV",
+   "statement": "Tilted 3D LBs form a continuous family parametrized by the tilt direction in the (x,y) plane",
+   "classification": "NO_MATCH",
+   "reyes": [],
+   "lean": {
+    "external": "Bridges.Correspondence.LightBullet.transverse_symbol_rotation_invariant"
+   },
+   "search": {
+    "terms": [
+     "tilt",
+     "family"
+    ],
+    "n_sources_with_all_terms": 1,
+    "top_hits": {
+     "repo:geometry_of_resonance/WCT_FULL_EQUATION_LIST_CORRECTED.md": [
+      1,
+      4
+     ]
+    },
+    "reyes_items_considered": [],
+    "note": "Not in the corpus."
+   },
+   "generic_overlap": "Rotational invariance of the transverse operator; formalised as Bridges.Correspondence.LightBullet.transverse_symbol_rotation_invariant.",
+   "distinctiveness": "established"
+  }
+ ]
+}

@@ -157,7 +157,19 @@ def wzConnection {V : Type*} {n : ℕ} (ip : V → V → ℂ) (u du : Fin n → 
 
 /-- PFF App. N, eq. (35): Fourier symbol of the covariant gradient `(∇_X − iA)a` on the
 amplitude `a = e^{ikX} v`: `i(k v − A v)`. -/
-def pffCovSymbol {n : ℕ} (A : Matrix (Fin n) (Fin n) ℂ) (k : ℂ) (v : Fin n → ℂ) : Fin n → ℂ :=
+noncomputable def pffCovSymbol {n : ℕ} (A : Matrix (Fin n) (Fin n) ℂ) (k : ℂ) (v : Fin n → ℂ) : Fin n → ℂ :=
   fun i => Complex.I * (k * v i - A.mulVec v i)
+
+/-! ### Band-pass registry items E12, E13 -/
+
+/-- E12: growth rate `λ(k) = r + a|k|² − b|k|⁴` (registry: `a, b > 0`), written in `y = |k|²`
+when needed. The coefficients are left general so that complexified instances can be
+compared; the registry's sign conditions are stated separately wherever used. -/
+def e12Rate {R : Type*} [CommRing R] (r a b k : R) : R := r + a * k ^ 2 - b * k ^ 4
+
+/-- E13, pointwise right-hand side of `∂_tA = (r − aΔ − bΔ²)A − β|A|²A`; `lapA` and `bilapA`
+are the values of `ΔA` and `Δ²A` at the point. -/
+def e13Rhs (r a b β A lapA bilapA : ℂ) : ℂ :=
+  r * A - a * lapA - b * bilapA - β * (Complex.normSq A : ℂ) * A
 
 end WCT.Registry

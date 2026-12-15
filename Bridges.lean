@@ -9,3 +9,4 @@ import Bridges.Correspondence.SurfaceNematic
 import Bridges.Correspondence.KoideFlavon
 import Bridges.Correspondence.RingSuperfluid
 import Bridges.Correspondence.TorsionWaveguide
+import Bridges.Correspondence.LightBullet

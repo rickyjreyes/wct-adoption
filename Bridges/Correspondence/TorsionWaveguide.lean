@@ -15,6 +15,8 @@ Reyes objects are the transcriptions in `WCT.Registry`:
 
 Each bridge theorem relates an independently defined external object to a Reyes object. -/
 
+noncomputable section
+
 namespace Bridges.Correspondence.TorsionWaveguide
 
 open WCT.Registry RealInnerProductSpace
@@ -417,3 +419,5 @@ theorem rod_group_velocity (a k : ℝ) :
   ring
 
 end Bridges.Correspondence.TorsionWaveguide
+
+end
