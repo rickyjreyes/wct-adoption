@@ -118,7 +118,7 @@ theorem multiplier_fourth_power (R r : ℝ) (hR : 0 < R) :
 /-- I04, mass-critical relation `Np + 2b = 8` for `p = (8 − 2b)/N`. -/
 theorem mass_critical_relation (N b p : ℝ) (hN : N ≠ 0) (hp : p = (8 - 2 * b) / N) :
     N * p + 2 * b = 8 := by
-  subst hp; field_simp; ring
+  subst hp; first | (field_simp; done) | (field_simp; ring)
 
 /-- I09 (eq. (3.2)), `θ = 1 − b/4 = N(q−2)/8`, `γ = q/2 − θ = p/2 + b/4`, `b + 4θ = 4`. -/
 theorem gn_exponents (N b p : ℝ) (hcrit : N * p + 2 * b = 8) :
@@ -238,7 +238,7 @@ theorem riccati_no_global (y y' : ℝ → ℝ) (t0 κ : ℝ) (hκ : 0 < κ)
       exact hnonpos t (le_of_lt ht)
   have hy0 := hpos t0 le_rfl
   have hinv0 : 0 < (y t0 ^ 3)⁻¹ := inv_pos.2 (pow_pos hy0 3)
-  set T := t0 + (y t0 ^ 3)⁻¹ / (3 * κ) + 1 with hTdef
+  obtain ⟨T, hTdef⟩ : ∃ T : ℝ, T = t0 + (y t0 ^ 3)⁻¹ / (3 * κ) + 1 := ⟨_, rfl⟩
   have hT : t0 ≤ T := by
     have : 0 ≤ (y t0 ^ 3)⁻¹ / (3 * κ) := div_nonneg hinv0.le (by linarith)
     linarith
@@ -317,14 +317,14 @@ theorem weighted_nonlinear_scaling (d : ℕ) (A : EuclideanSpace ℝ (Fin d) →
       rw [← Real.rpow_add hl]; simp
     linear_combination (-(l ^ (η * q)) * ‖x‖ ^ (-b) * |A (l ^ s • x)| ^ q) * hcan
   simp_rw [hpt]
-  rw [integral_mul_left,
+  rw [integral_const_mul,
     Measure.integral_comp_smul volume (fun y => ‖y‖ ^ (-b) * |A y| ^ q) (l ^ s),
     finrank_euclideanSpace_fin, smul_eq_mul]
   have h2 : |((l ^ s) ^ d)⁻¹| = l ^ (-(d * s)) := by
     rw [abs_of_pos (inv_pos.2 (pow_pos hls d)), ← Real.rpow_natCast, ← Real.rpow_mul hl.le,
       Real.rpow_neg hl.le, mul_comm s]
   have h3 : l ^ (s * b) * l ^ (η * q) * l ^ (-(d * s)) = l ^ (s * b + η * q - d * s) := by
-    rw [← Real.rpow_add hl, ← Real.rpow_add hl]; congr 1; ring
+    rw [← Real.rpow_add hl, ← Real.rpow_add hl, sub_eq_add_neg]
   rw [h2, ← h3]
   ring
 
@@ -406,13 +406,13 @@ theorem dilation_unbounded_below (P M L : ℝ) (hP : P < 0) :
   have hnP : 0 < -P := by linarith
   have hq : 0 ≤ |L| / -P := div_nonneg (abs_nonneg L) hnP.le
   refine ⟨1 + |L| / -P, by linarith, ?_⟩
-  set z := 1 + |L| / -P with hz
+  generalize hz : 1 + |L| / -P = z
   have e : d4DilationPoly P 0 0 M z = P * z ^ 2 := by unfold d4DilationPoly; ring
-  have hz1 : 1 ≤ z := by linarith
+  have hz1 : 1 ≤ z := by rw [← hz]; linarith
   have hzz : z ≤ z ^ 2 := by nlinarith
   have h1 : P * z ^ 2 ≤ P * z := mul_le_mul_of_nonpos_left hzz hP.le
   have h2 : P * z = P - |L| := by
-    rw [hz]
+    rw [← hz]
     have : -P ≠ 0 := hnP.ne'
     have : P ≠ 0 := hP.ne
     first | (field_simp; done) | (field_simp; ring)
