@@ -80,7 +80,13 @@ theorem ribbon_curvatures (κ τ ζ E : ℝ) (hE : 0 < E) :
   have hE0 : E ≠ 0 := hE.ne'
   have hf : (τ / Real.sqrt E) ^ 2 = τ ^ 2 / E := by rw [div_pow, hs]
   constructor
-  · rw [hf]; field_simp; ring
+  · rw [hf]
+    have h1 : E * 1 - (0:ℝ) ^ 2 ≠ 0 := by simp [hE0]
+    have h2 : E ^ 2 ≠ 0 := pow_ne_zero 2 hE0
+    rw [div_eq_div_iff h1 h2]
+    have key : τ ^ 2 / E * E ^ 2 = τ ^ 2 * E := by
+      rw [sq E, ← mul_assoc, div_mul_cancel₀ _ hE0]
+    linear_combination (-1 : ℝ) * key
   · rw [show (0 * E - 2 * (τ / Real.sqrt E) * 0 + (-κ * Real.sin ζ * Real.sqrt E) * 1) =
         -κ * Real.sin ζ * Real.sqrt E by ring]
     have h1 : 2 * (E * 1 - 0 ^ 2) ≠ 0 := by simp [hE0]
@@ -107,6 +113,7 @@ theorem principal_roots (M K : ℝ) (h : 0 ≤ M ^ 2 - K) (σ : ℝ) (hσ : σ ^
 /-- Eq. (7), remark: the ribbon is real-curved (`M² − K ≥ 0`) since `K = −τ₀²/E² ≤ 0`. -/
 theorem ribbon_M_sq_sub_K_nonneg (M τ E : ℝ) : 0 ≤ M ^ 2 - (-τ ^ 2 / E ^ 2) := by
   have : 0 ≤ τ ^ 2 / E ^ 2 := by positivity
+  rw [neg_div]
   nlinarith [sq_nonneg M]
 
 /-! ## §5: anisotropic Canham energy, eqs. (9)–(10) -/
