@@ -7,7 +7,7 @@ Definitions: `Correspondence/README.md`. Citation, priority and attribution are 
 
 | Track | Inventory | Records | Completed | Partial | Not started | N | C | L | X | Q | K | G | S | U | (INC) | R |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| WCT | 286 | 8 | 5 | 3 | 278 | 175 | 174 | 82 | 7 | 6 | 0 | 5 | 27 | 129 | 0 | 1 |
+| WCT | 286 | 9 | 6 | 3 | 277 | 196 | 195 | 96 | 9 | 11 | 0 | 5 | 29 | 141 | 0 | 1 |
 | RCA | 81 | 1 | 1 | 0 | 80 | 18 | 18 | 8 | 0 | 0 | 0 | 1 | 1 | 16 | 0 | 0 |
 
 ## Per-paper metrics (second protocol)
@@ -17,6 +17,7 @@ X exact, Q equivalent, K conditional, G specialization+generalization, S partial
 | Track | Paper | Permanent id | N | E_x | C | L | X | Q | K | G | S | U | R | E_x/N | C/N | L/N | (X+Q)/C | (X+Q)/N |
 |---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---|---|---|---|---|
 | RCA | RCA #25 (DIRECT ADOPTION label) Wang, Jiang, Liang, Fleming, Wang, Safeguarding LLM Agents against Long-Horizon Threats via Shadow Memory (v1: MAGE: Safeguarding LLM Agents against Long-Horizon Threats via Shadow Memory) | 10.48550/arXiv.2605.03228 | 18 | 18 | 18 | 8 | 0 | 0 | 0 | 1 | 1 | 16 | 0 | 100.0 | 100.0 | 44.4 | 0.0 (0/18) | 0.0 (0/18) |
+| WCT | #7 (WCT; supplied relationship: post-date convergence, potential adoption unverified) K. Shulga, Charged-Lepton Koide Geometry from a Green-Dressed Compact Family Cycle (J. Phys. G 53, 105001 (2026)) | 10.48550/arXiv.2605.10245 | 21 | 21 | 21 | 14 | 2 | 5 | 0 | 0 | 2 | 12 | 0 | 100.0 | 100.0 | 66.7 | 33.3 (7/21) | 33.3 (7/21) |
 | WCT | #28 Santiago & Monroy, Mass Generation from Embedding Geometry in Surface Nematics | 10.48550/arXiv.2605.19183 | 26+ | 26+ | 25 | 7 | 0 | 0 | 0 | 1 | 6 | 18 | 1 | 100.0 (prov.) | 96.2 (prov.) | 26.9 (prov.) | 0.0 (0/25) | 0.0 (prov.) (0/26+) |
 | WCT | #11 Hou, Gao, Guo, Torsion-induced gauge structure in curved quantum waveguides | 10.48550/arXiv.2606.03725 | 28+ | 28+ | 28 | 22 | 3 | 2 | 0 | 2 | 10 | 11 | 0 | 100.0 (prov.) | 100.0 (prov.) | 78.6 (prov.) | 17.9 (5/28) | 17.9 (prov.) (5/28+) |
 | WCT | #23 Rousselle, Effective flavor interaction for the charged-lepton mass hierarchy and the Koide relation | 10.48550/arXiv.2608.19277 | 24 | 24 | 24 | 9 | 3 | 4 | 0 | 0 | 2 | 15 | 0 | 100.0 | 100.0 | 37.5 | 29.2 (7/24) | 29.2 (7/24) |
@@ -31,6 +32,7 @@ X exact, Q equivalent, K conditional, G specialization+generalization, S partial
 | Paper | DOI | Total mathematics | Checked | Exact | Equivalent | Partial | Coverage % | Exact/equivalent match % | Broader match % | Confirmed paper overlap % |
 |---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | RCA #25 (DIRECT ADOPTION label) Wang, Jiang, Liang, Fleming, Wang, Safeguarding LLM Agents against Long-Horizon Threats via Shadow Memory (v1: MAGE: Safeguarding LLM Agents against Long-Horizon Threats via Shadow Memory) (`arXiv:2605.03228`) | 10.48550/arXiv.2605.03228 | 18 | 18 | 0 | 0 | 0 | 100.0 | 0.0 | 11.1 | 0.0 / 11.1 |
+| #7 (WCT; supplied relationship: post-date convergence, potential adoption unverified) K. Shulga, Charged-Lepton Koide Geometry from a Green-Dressed Compact Family Cycle (J. Phys. G 53, 105001 (2026)) (`arXiv:2605.10245`) | 10.48550/arXiv.2605.10245 | 21 | 21 | 2 | 5 | 1 | 100.0 | 33.3 | 42.9 | 33.3 / 42.9 |
 | #28 Santiago & Monroy, Mass Generation from Embedding Geometry in Surface Nematics (`arXiv:2605.19183`) | 10.48550/arXiv.2605.19183 | 26+ | 25 | 0 | 0 | 2 | ≤96.2 | 0.0 | 28.0 | 0.0 / ≤26.9 |
 | #11 Hou, Gao, Guo, Torsion-induced gauge structure in curved quantum waveguides (`arXiv:2606.03725`) | 10.1103/sr2d-dlh6 (journal); 10.48550/arXiv.2606.03725 | 28+ | 28 | 3 | 2 | 9 | ≤100.0 | 17.9 | 60.7 | ≤17.9 / ≤60.7 |
 | #23 Rousselle, Effective flavor interaction for the charged-lepton mass hierarchy and the Koide relation (`arXiv:2608.19277`) | 10.48550/arXiv.2608.19277 | 24 | 24 | 3 | 4 | 2 | 100.0 | 29.2 | 37.5 | 29.2 / 37.5 |
@@ -47,6 +49,7 @@ X exact, Q equivalent, K conditional, G specialization+generalization, S partial
 | Paper | N | C | E | Q | K | S | G | P | T | NO | INC | UNR | NC | Coverage C/N | (E+Q)/C | match/C | (E+Q)/N | match/N |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---|---|---|---|---|
 | `arXiv:2605.03228` | 18 | 18 | 0 | 0 | 0 | 0 | 1 | 0 | 1 | 16 | 0 | 0 | 0 | 18/18 | 0/18 | 2/18 | 0/18 | 2/18 |
+| `arXiv:2605.10245` | 21 | 21 | 2 | 5 | 0 | 0 | 0 | 1 | 1 | 12 | 0 | 0 | 0 | 21/21 | 7/21 | 9/21 | 7/21 | 9/21 |
 | `arXiv:2605.19183` | 26+ | 25 | 0 | 0 | 0 | 1 | 0 | 2 | 4 | 18 | 0 | 1 | 0 | 25/26+ | 0/25 | 7/25 | 0/26+ | 7/26+ |
 | `arXiv:2606.03725` | 28+ | 28 | 3 | 2 | 0 | 2 | 0 | 9 | 1 | 11 | 0 | 0 | 0 | 28/28+ | 5/28 | 17/28 | 5/28+ | 17/28+ |
 | `arXiv:2608.19277` | 24 | 24 | 3 | 4 | 0 | 0 | 0 | 2 | 0 | 15 | 0 | 0 | 0 | 24/24 | 7/24 | 9/24 | 7/24 | 9/24 |
@@ -61,6 +64,7 @@ X exact, Q equivalent, K conditional, G specialization+generalization, S partial
 | Paper | Distinctiveness | Reyes precedence | Earlier antecedents | Citation of Reyes | Transmission evidence | Attribution status |
 |---|---|---|---|---|---|---|
 | `arXiv:2605.03228` | All objects are established (agent loop; reference monitor and execution monitoring; shadow stack, cited; PPO/GRPO; discounted return). The two Reyes correspondences are generic: halting-on-violation (RCA eq. (71)) and memory-plus-guard (Wavelock kernel). | RCA (original release 2025-06-11; version read 2025-11-26) precedes v1 (2026-05-04) for eq. (71). The Wavelock safety-memory kernel (2026-12-10) postdates both versions, so for the memory-plus-guard correspondence the external paper is earlier. | Explicitly cited: shadow stack, ReAct, Toolformer, AgentDojo, GRPO, MELON, DataSentinel, STAC tool-chain attacks. | No citation of Reyes, WCT or RCA (v2 bibliography and full text checked). | None found. | DIRECT ADOPTION label retained as inventory label; no mathematical evidence of adoption; attribution unresolved |
+| `arXiv:2605.10245` | The Koide-side matches (Koide ratio, Foot angle, sampled profile, Koide-circle spectrum, deformed ratio 1/3 + β²/6) are established Koide–Foot–Brannen–Żenczykowski mathematics. The one structural parallel with a Reyes-characteristic flavour, linking the 45° cone to spin-½ (KO s = ½ versus the antiperiodic doublet), has different mechanisms and is recorded as undetermined. | KO (2025-12-10) and LCF (2026-03-10, in-text) precede v1 (2026-05-11); LCF has no DOI and its first public commit is 2026-06-03. Precedence is not evidence of transmission. | Explicitly cited: Koide (1981–1990), Foot (1994), Rivero–Sponer, Sumino, Koide (2010), Rodejohann–Zhang, Kartavtsev, Cao, Żenczykowski (2012, 2014), Gérard et al., Berry, Wilczek–Zee. | No citation of Reyes, WCT, KO or LCF (full text and bibliography checked). | None found. | Inventory label retained; matches are established mathematics; attribution unresolved |
 | `arXiv:2605.19183` |  |  |  |  |  |  |
 | `arXiv:2606.03725` | Every matched object is established differential geometry or quantum mechanics (Frenet 1847/Serret 1851; Wilczek–Zee 1984; da Costa 1981; Călugăreanu 1959). Two items (I12, I18) match a combination of Reyes items (WZ connection with Frenet twist; RE holonomy shift with Frenet twist). | SOL 2025-10-27 (first commit 2025-05-05), PFF 2025-09-08/11-11 and RE 2025-11-11 precede v1 (2026-06-02). | Takagi–Tanzawa (1992) and Clark–Bracken (1996) torsion-induced phases in twisted waveguides; Wilczek–Zee (1984); the paper cites da Costa and WZ. | No citation of Reyes or WCT in v1 or v2 (full-text search). | None found. | attribution unresolved; no evidence of adoption beyond postdating |
 | `arXiv:2608.19277` |  |  |  |  |  |  |
@@ -70,4 +74,4 @@ X exact, Q equivalent, K conditional, G specialization+generalization, S partial
 | `arXiv:2612.12574` | All objects are established (Lugiato–Lefever model, pure-quartic dispersion, Manton-type force calculation, oscillatory-tail binding). The overlaps with Reyes objects are the E13 operator shape with complexified coefficients (PARTIAL, with proved obstructions) and the textbook current Im(ψ*∇ψ) (EXACT, not distinctive). | WCT-PFF-001 (2025-09-08) and RCA (2025-06-11/2025-11-26) precede v1 (2026-12-08). Precedence alone is not evidence of transmission. | Cited: Lugiato–Lefever, pure-quartic soliton literature (Runge, de Sterke, Blanco-Redondo, Taheri, Bao), Manton force method, Parra-Rivas et al. on tails and molecules. | No citation of Reyes, WCT or RCA (full text and references checked). | None found. | POST-DATE CONVERGENCE label retained as inventory label; matches are established mathematics; attribution unresolved |
 | `doi:10.1140/epjd/s10053-026-01252-6` |  |  |  |  |  |  |
 
-Totals over 9 papers: N=193, C=192, L=90, E=7, Q=6, K=0, S=5, G=1, P=20, T=8, NO=145, INC=0, UNR=1, NC=0.
+Totals over 10 papers: N=214, C=213, L=104, E=9, Q=11, K=0, S=5, G=1, P=21, T=9, NO=157, INC=0, UNR=1, NC=0.

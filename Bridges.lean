@@ -14,3 +14,4 @@ import Bridges.Correspondence.GPBranch
 import Bridges.Correspondence.BiharmonicBlowup
 import Bridges.Correspondence.ShadowMemory
 import Bridges.Correspondence.QuarticLLE
+import Bridges.Correspondence.GreenDressedKoide
