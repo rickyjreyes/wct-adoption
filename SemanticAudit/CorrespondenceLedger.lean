@@ -61,6 +61,12 @@ axiom outside `propext`, `Classical.choice`, `Quot.sound`. -/
 #print axioms Bridges.Correspondence.CurvedWire.quasi_derivative_form
 #print axioms Bridges.Correspondence.CurvedWire.quasi_potential_units
 #print axioms Bridges.Correspondence.CurvedWire.turning_closure
+#print axioms Bridges.Correspondence.FragilitySpectrum.five_fold_spread
+#print axioms Bridges.Correspondence.FragilitySpectrum.grid_gaps
+#print axioms Bridges.Correspondence.FragilitySpectrum.grid_spearman
+#print axioms Bridges.Correspondence.FragilitySpectrum.uniqueFraction
+#print axioms Bridges.Correspondence.FragilitySpectrum.uniqueFraction_eq_one_of_nodup
+#print axioms Bridges.Correspondence.FragilitySpectrum.uniqueFraction_le_one
 #print axioms Bridges.Correspondence.GPBranch.dark_bright_amplitudes
 #print axioms Bridges.Correspondence.GPBranch.dark_bright_background
 #print axioms Bridges.Correspondence.GPBranch.gp_component_is_m7_sector

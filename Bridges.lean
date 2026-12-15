@@ -20,3 +20,4 @@ import Bridges.Correspondence.CurvedWire
 import Bridges.Correspondence.SwiftHohenbergDihedral
 import Bridges.Correspondence.CubicQuinticNLS
 import Bridges.Correspondence.SpectralLocking
+import Bridges.Correspondence.FragilitySpectrum
