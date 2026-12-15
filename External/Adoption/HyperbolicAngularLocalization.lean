@@ -87,18 +87,12 @@ theorem geometric_potential_spherical (a r m : ℝ) (ha : a ≠ 0) (hs : sin (r 
 /-- The constant part of eq. (12), restored to units, is `ħ²/(8Ma²)`. -/
 theorem curvature_energy (hbar M a : ℝ) :
     hbar ^ 2 / (2 * M) * (1 / a ^ 2 * (1 / 4)) = hbar ^ 2 / (8 * M * a ^ 2) := by
-  by_cases hM : M = 0
-  · subst hM; simp
-  by_cases ha : a = 0
-  · subst ha; simp
-  field_simp; ring
+  ring
 
 /-- Eq. (16) from eq. (15): `C̃_r(2k)/(8k²) = W²ℓ sinc²(kℓ)/(96k²)`. -/
 theorem born_exponent (W l k s : ℝ) :
     (W ^ 2 * l / 12 * s) / (8 * k ^ 2) = W ^ 2 * l * s / (96 * k ^ 2) := by
-  by_cases hk : k = 0
-  · subst hk; simp
-  field_simp; ring
+  ring
 
 /-- Eq. (47) from eq. (46): with `2z = c_Q/(π a A ε²)`,
 `a ln(2z) = 2a ln(1/ε) + a ln(c_Q/(πaA))`. -/

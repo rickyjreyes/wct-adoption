@@ -86,9 +86,10 @@ theorem intensity_value :
     |(0.0906 : ℝ) * (1 + (20 - 0.0906) ^ 2) - 36| < 0.01 := by
   norm_num [abs_lt]
 
-/-- The linear part of eq. (1) about `u = 0`, on `e^{ikx}`, has real part `−1` for all `k`. -/
-theorem lle_linear_damping_uniform (Δ k : ℝ) (σ : ℝ) :
-    (-(1 + I * Δ) + σ * I * ((k ^ 4 : ℝ) : ℂ)).re = -1 := by
+/-- The linear part of eq. (1) about `u = 0`, on `e^{ikx}`, has real part `−1` for all `k`
+(`y = k⁴`, any real `y`). -/
+theorem lle_linear_damping_uniform (Δ y : ℝ) (σ : ℝ) :
+    (-(1 + I * Δ) + σ * I * (y : ℂ)).re = -1 := by
   simp
 
 /-- The PFF growth symbol `r + a y − b y²` (`y = k²`) is the constant `−1` only for

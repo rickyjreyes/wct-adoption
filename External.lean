@@ -31,3 +31,5 @@ import External.Adoption.BiharmonicBlowupScaling
 import External.Adoption.SurfaceNematicMass
 import External.Adoption.HyperbolicAngularLocalization
 import External.Adoption.QuarticLugiatoLefever
+import External.Adoption.TorsionGaugeWaveguide
+import External.Adoption.StripeSolitonBending
