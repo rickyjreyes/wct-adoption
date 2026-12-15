@@ -19,7 +19,7 @@ noncomputable section
 
 namespace Bridges.Correspondence.TorsionWaveguide
 
-open WCT.Registry RealInnerProductSpace
+open WCT.Registry
 
 /-! ## Frenet–Serret (item I01) -/
 
@@ -170,10 +170,10 @@ def sigmaY : Matrix (Fin 2) (Fin 2) ℂ := !![0, -Complex.I; Complex.I, 0]
 (`χ₁' = τχ₂`, `χ₂' = −τχ₁`) has connection entries `⟨χ₁|χ₂'⟩ = −τ`, `⟨χ₂|χ₁'⟩ = τ` and zero
 diagonal. -/
 theorem corotating_entries {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
-    (χ1 χ2 : V) (τ : ℝ) (h11 : ⟪χ1, χ1⟫_ℝ = 1) (h22 : ⟪χ2, χ2⟫_ℝ = 1) (h12 : ⟪χ1, χ2⟫_ℝ = 0) :
-    ⟪χ1, τ • χ2⟫_ℝ = 0 ∧ ⟪χ1, (-τ) • χ1⟫_ℝ = -τ ∧ ⟪χ2, τ • χ2⟫_ℝ = τ ∧
-      ⟪χ2, (-τ) • χ1⟫_ℝ = 0 := by
-  have h21 : ⟪χ2, χ1⟫_ℝ = 0 := by rw [real_inner_comm]; exact h12
+    (χ1 χ2 : V) (τ : ℝ) (h11 : (inner χ1 (χ1) : ℝ) = 1) (h22 : (inner χ2 (χ2) : ℝ) = 1) (h12 : (inner χ1 (χ2) : ℝ) = 0) :
+    (inner χ1 (τ • χ2) : ℝ) = 0 ∧ (inner χ1 ((-τ) • χ1) : ℝ) = -τ ∧ (inner χ2 (τ • χ2) : ℝ) = τ ∧
+      (inner χ2 ((-τ) • χ1) : ℝ) = 0 := by
+  have h21 : (inner χ2 (χ1) : ℝ) = 0 := by rw [real_inner_comm]; exact h12
   refine ⟨?_, ?_, ?_, ?_⟩ <;> simp [inner_smul_right, h11, h22, h12, h21]
 
 /-- I12, eq. (28): with those entries the connection (25) is `A_s = ħτσ_y` entrywise
@@ -191,9 +191,9 @@ expansion `Ψ = ψ₁χ₁ + ψ₂χ₂` (eq. (19)) onto `χ₁` gives the covar
 theorem projection_gives_covariant_derivative {V : Type*} [NormedAddCommGroup V]
     [InnerProductSpace ℝ V] (ψ1 ψ2 : ℝ → ℝ) (χ1 χ2 : ℝ → V) (s dψ1 dψ2 : ℝ) (dχ1 dχ2 : V)
     (hψ1 : HasDerivAt ψ1 dψ1 s) (hψ2 : HasDerivAt ψ2 dψ2 s) (hχ1 : HasDerivAt χ1 dχ1 s)
-    (hχ2 : HasDerivAt χ2 dχ2 s) (h11 : ⟪χ1 s, χ1 s⟫_ℝ = 1) (h12 : ⟪χ1 s, χ2 s⟫_ℝ = 0) :
+    (hχ2 : HasDerivAt χ2 dχ2 s) (h11 : (inner (χ1 s) (χ1 s) : ℝ) = 1) (h12 : (inner (χ1 s) (χ2 s) : ℝ) = 0) :
     ∃ D, HasDerivAt (fun t => ψ1 t • χ1 t + ψ2 t • χ2 t) D s ∧
-      ⟪χ1 s, D⟫_ℝ = dψ1 + ψ1 s * ⟪χ1 s, dχ1⟫_ℝ + ψ2 s * ⟪χ1 s, dχ2⟫_ℝ := by
+      (inner (χ1 s) (D) : ℝ) = dψ1 + ψ1 s * (inner (χ1 s) (dχ1) : ℝ) + ψ2 s * (inner (χ1 s) (dχ2) : ℝ) := by
   refine ⟨_, (hψ1.smul hχ1).add (hψ2.smul hχ2), ?_⟩
   simp only [inner_add_right, inner_smul_right, h11, h12]
   ring
@@ -332,8 +332,11 @@ theorem helix_turn_twist (r b : ℝ) (hr : 0 < r ^ 2 + b ^ 2) :
   unfold helixTau helixTurnLength
   have hq : Real.sqrt (r ^ 2 + b ^ 2) ^ 2 = r ^ 2 + b ^ 2 := Real.sq_sqrt hr.le
   have hq0 : Real.sqrt (r ^ 2 + b ^ 2) ≠ 0 := (Real.sqrt_pos.mpr hr).ne'
-  rw [← hq]
-  first | (field_simp; done) | (field_simp; ring)
+  have hne : r ^ 2 + b ^ 2 ≠ 0 := hr.ne'
+  rw [eq_div_iff hq0]
+  calc b / (r ^ 2 + b ^ 2) * (2 * Real.pi * Real.sqrt (r ^ 2 + b ^ 2)) * Real.sqrt (r ^ 2 + b ^ 2)
+      = b / (r ^ 2 + b ^ 2) * (2 * Real.pi) * Real.sqrt (r ^ 2 + b ^ 2) ^ 2 := by ring
+    _ = 2 * Real.pi * b := by rw [hq]; field_simp; ring
 
 /-- I23: the twist number of a helix is not quantised. The one-turn helix `r = √3`, `b = 1`
 has `Tw = ν = 1/2`. -/
