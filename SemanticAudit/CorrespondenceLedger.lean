@@ -8,6 +8,14 @@ import Counterexamples
 correspondence record is elaborated here and its axioms are printed; CI rejects any
 axiom outside `propext`, `Classical.choice`, `Quot.sound`. -/
 
+#print axioms Bridges.Correspondence.GPBranch.dark_bright_amplitudes
+#print axioms Bridges.Correspondence.GPBranch.dark_bright_background
+#print axioms Bridges.Correspondence.GPBranch.gp_component_is_m7_sector
+#print axioms Bridges.Correspondence.GPBranch.multiplier_bound
+#print axioms Bridges.Correspondence.GPBranch.p_alpha_root
+#print axioms Bridges.Correspondence.GPBranch.qc_identity
+#print axioms Bridges.Correspondence.GPBranch.stationary_action_square
+#print axioms Bridges.Correspondence.GPBranch.thresholdF_endpoints
 #print axioms Bridges.Correspondence.KoideFlavon.flavonEigen_is_sampled_profile
 #print axioms Bridges.Correspondence.KoideFlavon.flavonEigen_norm
 #print axioms Bridges.Correspondence.KoideFlavon.flavon_koide_is_r14
@@ -79,6 +87,9 @@ axiom outside `propext`, `Classical.choice`, `Quot.sound`. -/
 #print axioms Bridges.Correspondence.TorsionWaveguide.wz_external_eq_hbar_pff
 #print axioms Bridges.CurveClosureLocking.koide_equipartition_is_wct_spin_half
 #print axioms Bridges.KoideTriangle.cone_iff_r14_ratio
+#print axioms External.Adoption.GrossPitaevskiiBranch.branch_parameters_exist
+#print axioms External.Adoption.GrossPitaevskiiBranch.gp_branch_imag
+#print axioms External.Adoption.GrossPitaevskiiBranch.gp_branch_real
 #print axioms External.Adoption.KoideEquipartition.equipartition_iff_cos_sq_half
 #print axioms External.Adoption.KoideEquipartition.equipartition_iff_sum_rule
 #print axioms External.Adoption.KoideEquipartition.sign_condition_needed

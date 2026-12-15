@@ -172,4 +172,26 @@ are the values of `ΔA` and `Δ²A` at the point. -/
 def e13Rhs (r a b β A lapA bilapA : ℂ) : ℂ :=
   r * A - a * lapA - b * bilapA - β * (Complex.normSq A : ℂ) * A
 
+/-! ### D4 variational problem (geometry_of_resonance docs/d4_binding, 2026-10-23; frozen
+review 2026-10-29) -/
+
+/-- D4:eq, Fourier symbol of the linear part `(Δ + k²)²` on `e^{iξ·x}`: `(k² − |ξ|²)²`,
+written in `y = |ξ|²`. -/
+def d4Symbol (k y : ℝ) : ℝ := (k ^ 2 - y) ^ 2
+
+/-- D4:H, the energy in terms of the scalar functionals: `H = D − 2k²K + k⁴M − (β/2)Q + (γ/3)S`. -/
+noncomputable def d4Energy (k β γ M D K Q S : ℝ) : ℝ :=
+  D - 2 * k ^ 2 * K + k ^ 4 * M - β / 2 * Q + γ / 3 * S
+
+/-- D4:lower, the pointwise square completion
+`−(β/2)r² + (γ/3)r³ = (γ/3)r(r − 3β/(4γ))² − (3β²/(16γ))r` for `γ ≠ 0`. -/
+theorem d4_potential_square (β γ r : ℝ) (hγ : γ ≠ 0) :
+    -(β / 2) * r ^ 2 + γ / 3 * r ^ 3 =
+      γ / 3 * r * (r - 3 * β / (4 * γ)) ^ 2 - 3 * β ^ 2 / (16 * γ) * r := by
+  first | (field_simp; done) | (field_simp; ring)
+
+/-- D4:dilation, the scalar energy polynomial under mass-preserving dilation, `z = λ²`. -/
+def d4DilationPoly (P B k M z : ℝ) : ℝ := P * z ^ 2 - B * z + k ^ 4 * M
+
 end WCT.Registry
+

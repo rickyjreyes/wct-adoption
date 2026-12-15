@@ -1,0 +1,871 @@
+{
+ "pid": "arXiv:2610.24261",
+ "doi": "10.48550/arXiv.2610.24261",
+ "requested_case": "#208 (DIRECT ADOPTION label)",
+ "track": "WCT",
+ "title": "Kowalczyk, Mederski, Miranda, Global well-posedness and orbital stability of the Gross–Pitaevskii branch in a coupled defocusing Schrödinger system",
+ "versions_read": [
+  "arXiv v1 (2026-10-16), the only version (arXiv API checked 2026-12-15)"
+ ],
+ "extraction_complete": true,
+ "extraction_note": "Complete v1 enumerated at statement level: 24 items (every theorem, proposition, lemma, numbered definition and displayed construction). Proof-internal estimates are merged into the item they serve. Remark 1.2 (open problem) is folded into I24.",
+ "attribution": {
+  "distinctiveness": "All objects are established (Tsuzuki dark soliton; Gallo/Gérard Cauchy theory; Lin, Béthuel–Gravejat–Smets, Chiron, Gravejat–Smets stability). The only Reyes overlap is the GP linear–cubic sector inside M7 (c₂ = 0 boundary).",
+  "precedence": "WCT-CORE-001 (2025-04-22) and M7 precede v1 (2026-10-16). The Reyes D4 orbital-stability documents (2026-10-23/29) postdate v1.",
+  "antecedents": "Explicitly cited: Gallo [5,6], Gérard [7], Lin [9], Béthuel–Gravejat–Smets [2,3], Chiron [4], Béthuel–Gravejat–Saut–Smets [1], Gravejat–Smets [8], López-Martínez [10].",
+  "citation": "No citation of Reyes or WCT (full text and references checked).",
+  "transmission": "None found.",
+  "status": "DIRECT ADOPTION label retained as inventory label; no mathematical evidence of adoption; attribution unresolved"
+ },
+ "items": [
+  {
+   "id": "arXiv:2610.24261#I01",
+   "kind": "equation",
+   "source_location": "eqs. (1.1)–(1.2)",
+   "statement": "Coupled defocusing GP system iψ_t = ψ_xx + ψ(1 − |ψ|² − α|ϕ|²), iϕ_t = ϕ_xx + ϕ(1 − α|ψ|² − β|ϕ|²); α, β ≥ 0",
+   "classification": "PARTIAL_MATCH",
+   "reyes": [
+    "WCT:M7"
+   ],
+   "relation": "On the slice ϕ = 0 the first equation is the M7 linear–cubic sector with c₁ = −i, σ = 1, g = i (proved). M7 requires c₂ > 0; here c₂ = 0, so the GP equation is the boundary of M7, not an admissible instance. The cross-coupling and second component have no M7 counterpart.",
+   "assumptions": [
+    "ϕ = 0 slice",
+    "complex M7 coefficients"
+   ],
+   "lean": {
+    "reyes": "WCT.Registry.m7Rhs",
+    "bridge": "Bridges.Correspondence.GPBranch.gp_component_is_m7_sector"
+   },
+   "distinctiveness": "established"
+  },
+  {
+   "id": "arXiv:2610.24261#I02",
+   "kind": "construction",
+   "source_location": "§1, display after (1.2)",
+   "statement": "GP soliton branch U_c(x) = γ_c tanh(γ_c x/√2) − ic/√2, γ_c = √(1 − c²/2), |c| < √2 (c = 0 black soliton)",
+   "classification": "NO_MATCH",
+   "reyes": [],
+   "lean": {
+    "external": [
+     "External.Adoption.GrossPitaevskiiBranch.gp_branch_real",
+     "External.Adoption.GrossPitaevskiiBranch.gp_branch_imag",
+     "External.Adoption.GrossPitaevskiiBranch.branch_parameters_exist"
+    ]
+   },
+   "search": {
+    "terms": [
+     "tanh",
+     "soliton"
+    ],
+    "n_sources_with_all_terms": 2,
+    "top_hits": {
+     "paper:Reyes - 2025 - The Geometry of Resonance Wave Confinement Theory and the Emergence of Mass": [
+      2,
+      5
+     ],
+     "paper:Reyes - 2026 - Nuclear Fusion Tokamak with Self Sustaining Resonance.txt": [
+      3,
+      1
+     ]
+    },
+    "reyes_items_considered": [
+     "WCT:M7"
+    ],
+    "note": "Corpus tanh occurrences are a tanh² Lagrangian term (GoR) and a curvature-damping term (Constants); no GP dark soliton."
+   },
+   "generic_overlap": "Tsuzuki (1971) dark soliton.",
+   "distinctiveness": "established"
+  },
+  {
+   "id": "arXiv:2610.24261#I03",
+   "kind": "definition",
+   "source_location": "§1.1, eq. (1.3)",
+   "statement": "Energy space E = {u ∈ H¹_loc: u_x ∈ L², 1 − |u|² ∈ L²}, X = E × H¹; complete metric d_X",
+   "classification": "NO_MATCH",
+   "reyes": [],
+   "search": {
+    "terms": [
+     "energy space"
+    ],
+    "n_sources_with_all_terms": 2,
+    "top_hits": {
+     "paper:Reyes - 2025 - JUNO Energy Resolution and Detectability of WCT Ghost-Mode Neutrinos.txt": [
+      3
+     ],
+     "repo:wct-lean/WCTLean/Contracts/Analytic.lean": [
+      1
+     ]
+    },
+    "reyes_items_considered": [
+     "D4:GWP"
+    ],
+    "note": "D4 works in H²(ℝ²;ℂ) without background."
+   },
+   "distinctiveness": "established"
+  },
+  {
+   "id": "arXiv:2610.24261#I04",
+   "kind": "functional",
+   "source_location": "eqs. (1.4)–(1.5)",
+   "statement": "Conserved energy H = ½∫(|ψ_x|²+|ϕ_x|²) + ¼∫(1−|ψ|²)² + ½∫(α|ψ|²−1)|ϕ|² + (β/4)∫|ϕ|⁴; bright mass M = ½∫|ϕ|²",
+   "classification": "NO_MATCH",
+   "reyes": [],
+   "search": {
+    "terms": [
+     "Ginzburg"
+    ],
+    "n_sources_with_all_terms": 3,
+    "top_hits": {
+     "paper:Reyes - 2025 - Phase-Flux Field (PFF) Axiomatic Substrate for Wave Confinement Theory Zero": [
+      4
+     ],
+     "paper:Reyes - 2025 - Rest Energy from Density-Weighted Loop Curvature A Covariant Locking Princi": [
+      1
+     ],
+     "paper:Reyes - 2025 - Self-Emergent Fourier Cymatics Entropic Eigenmodes out of Chaos.txt": [
+      1
+     ]
+    },
+    "reyes_items_considered": [
+     "WCT:E14",
+     "D4:H"
+    ],
+    "note": "E14 and D4:H are band-pass (Δ+k²)² energies with focusing quartic terms; this is a Ginzburg–Landau energy with nonzero background."
+   },
+   "generic_overlap": "Ginzburg–Landau/GP energy.",
+   "distinctiveness": "established"
+  },
+  {
+   "id": "arXiv:2610.24261#I05",
+   "kind": "definition",
+   "source_location": "eqs. (1.6)–(1.7)",
+   "statement": "Q_c = 1 − |U_c|² = γ_c² sech²(γ_c x/√2); weighted space H¹_c; distances d_c, d_c^orb (inf over translations and phases)",
+   "classification": "NO_MATCH",
+   "reyes": [],
+   "lean": {
+    "external": "Bridges.Correspondence.GPBranch.qc_identity"
+   },
+   "search": {
+    "terms": [
+     "weighted",
+     "orbit"
+    ],
+    "n_sources_with_all_terms": 9,
+    "top_hits": {
+     "repo:wct-lean/THEOREMS.md": [
+      20,
+      4
+     ],
+     "paper:Reyes - 2025 - The Geometry of Resonance Wave Confinement Theory and the Emergence of Mass": [
+      9,
+      1
+     ],
+     "repo:geometry_of_resonance/docs/cross_paper/CROSS_PAPER_DERIVATION_LEDGER.md": [
+      2,
+      6
+     ],
+     "repo:geometry_of_resonance/README.md": [
+      6,
+      1
+     ],
+     "repo:geometry_of_resonance/docs/cross_paper/LOCALIZATION_AND_DOMAIN_SELECTION.md": [
+      2,
+      3
+     ],
+     "repo:wct-lean/FORMAL_COVERAGE_INDEX.md": [
+      4,
+      1
+     ],
+     "paper:Reyes - 2026 - Nuclear Fusion Tokamak with Self Sustaining Resonance.txt": [
+      2,
+      2
+     ],
+     "repo:geometry_of_resonance/docs/d4_frozen_review/PROOF.md": [
+      1,
+      3
+     ]
+    },
+    "reyes_items_considered": [
+     "D4:orbital"
+    ],
+    "note": "D4 uses the H² distance to the minimizing set."
+   },
+   "distinctiveness": "established"
+  },
+  {
+   "id": "arXiv:2610.24261#I06",
+   "kind": "result",
+   "source_location": "§1.1, comparison paragraph",
+   "statement": "d_c^orb ≤ d_c ≤ C_c d_X; the converse fails (counterexample ψ_n = e^{iχ(x/n)}U_c with d_c → 0, d_X ≥ 2, even after optimising translations and phase)",
+   "classification": "NO_MATCH",
+   "reyes": [],
+   "search": {
+    "terms": [
+     "slowly varying phase"
+    ],
+    "n_sources_with_all_terms": 0,
+    "top_hits": {},
+    "reyes_items_considered": [],
+    "note": "Not in the corpus."
+   },
+   "distinctiveness": "established"
+  },
+  {
+   "id": "arXiv:2610.24261#I07",
+   "kind": "result",
+   "source_location": "Theorem 1.1",
+   "statement": "Orbital stability of (U_c, 0) for |c| < √2, α, β ≥ 0, against two-component perturbations: sup_t d^orb ≤ C_c δ; for c ≠ 0, inf |ψ| ≥ |c|/(2√2)",
+   "classification": "NO_MATCH",
+   "reyes": [],
+   "search": {
+    "terms": [
+     "orbital stab"
+    ],
+    "n_sources_with_all_terms": 24,
+    "top_hits": {
+     "repo:geometry_of_resonance/docs/s004_closure/S004_FOUNDATIONAL_CLOSURE_REPORT.md": [
+      4
+     ],
+     "repo:wct-lean/THEOREMS.md": [
+      4
+     ],
+     "repo:geometry_of_resonance/docs/s004_closure/VARIABLE_COEFFICIENT_ILLPOSEDNESS.md": [
+      3
+     ],
+     "repo:geometry_of_resonance/docs/strict_binding/WHOLE_SPACE_COMPACTNESS.md": [
+      3
+     ],
+     "repo:wct-lean/MyProject/Theta/Core.lean": [
+      3
+     ],
+     "repo:geometry_of_resonance/docs/d4_binding/D4_ORBITAL_STABILITY_STATUS.md": [
+      2
+     ],
+     "repo:geometry_of_resonance/docs/foundational_recovery/INDEPENDENT_HAMILTONIAN_STATUS.md": [
+      2
+     ],
+     "repo:geometry_of_resonance/lean/TASK1_GHOST_FREE_VERDICT.md": [
+      2
+     ]
+    },
+    "reyes_items_considered": [
+     "D4:GWP",
+     "D4:orbital",
+     "D4:H"
+    ],
+    "note": "D4:orbital (2026-10-23, after this v1 of 2026-10-16) proves stability of a minimizing set for a different equation, a 2D fourth-order cubic–quintic NLS, by Cazenave–Lions compactness. Here it is a 1D defocusing GP branch with nonzero background, by energy–momentum coercivity."
+   },
+   "generic_overlap": "Orbital-stability method (Cazenave–Lions 1982; Grillakis–Shatah–Strauss 1987; Lin 2002; Béthuel–Gravejat–Saut–Smets 2008).",
+   "distinctiveness": "established"
+  },
+  {
+   "id": "arXiv:2610.24261#I08",
+   "kind": "result",
+   "source_location": "eqs. (2.1)–(2.3)",
+   "statement": "Λ(U); ‖u‖_∞ ≤ C(1 + ‖u_x‖₂^{1/3}‖1−|u|²‖₂^{1/3}); |u| → 1 at infinity; E + H¹ ⊂ E; completeness of (X, d_X)",
+   "classification": "NO_MATCH",
+   "reyes": [],
+   "search": {
+    "terms": [
+     "Gagliardo|interpolation inequality"
+    ],
+    "n_sources_with_all_terms": 10,
+    "top_hits": {
+     "repo:geometry_of_resonance/EQUATIONS.md": [
+      2
+     ],
+     "repo:wct-lean/EQUATIONS.md": [
+      2
+     ],
+     "repo:wct-lean/WCTLean/Contracts/Analytic.lean": [
+      2
+     ],
+     "registry:WCT:E66": [
+      1
+     ],
+     "paper:Reyes - 2025 - Resonance-Confinement Architecture A Physically Bounded Substrate for Safe ": [
+      1
+     ],
+     "repo:geometry_of_resonance/WCT_FULL_EQUATION_LIST_CORRECTED.md": [
+      1
+     ],
+     "repo:geometry_of_resonance/docs/strict_binding/ADVERSARIAL_SPLITTING_TESTS.md": [
+      1
+     ],
+     "repo:geometry_of_resonance/docs/strict_binding/WHOLE_SPACE_COMPACTNESS.md": [
+      1
+     ]
+    },
+    "reyes_items_considered": [],
+    "note": "Not in the corpus."
+   },
+   "distinctiveness": "established"
+  },
+  {
+   "id": "arXiv:2610.24261#I09",
+   "kind": "construction",
+   "source_location": "eqs. (2.4)–(2.6)",
+   "statement": "Extended free group S_E(t)u = u + A_tu, multiplier (e^{itξ²}−1)/(iξ); group law; |e^{itξ²}−1|/|ξ| ≤ min{|t||ξ|, 2/|ξ|} ≤ √(2|t|)",
+   "classification": "NO_MATCH",
+   "reyes": [],
+   "lean": {
+    "external": "Bridges.Correspondence.GPBranch.multiplier_bound"
+   },
+   "search": {
+    "terms": [
+     "free Schr"
+    ],
+    "n_sources_with_all_terms": 0,
+    "top_hits": {},
+    "reyes_items_considered": [
+     "D4:GWP"
+    ],
+    "note": "D4 uses the unitary group on H² only."
+   },
+   "distinctiveness": "established"
+  },
+  {
+   "id": "arXiv:2610.24261#I10",
+   "kind": "result",
+   "source_location": "Theorem 2.1; Remark 2.2",
+   "statement": "Global energy-space flow: unique global mild solution in C(ℝ; X), continuous dependence, conservation of H and M; nonnegativity of α, β used only in (2.10)",
+   "classification": "NO_MATCH",
+   "reyes": [],
+   "search": {
+    "terms": [
+     "well-posed"
+    ],
+    "n_sources_with_all_terms": 38,
+    "top_hits": {
+     "repo:wct-lean/THEOREMS.md": [
+      9
+     ],
+     "repo:geometry_of_resonance/docs/s004_closure/S004_FOUNDATIONAL_CLOSURE_REPORT.md": [
+      6
+     ],
+     "paper:Reyes - 2025 - Phase-Flux Field (PFF) Axiomatic Substrate for Wave Confinement Theory Zero": [
+      4
+     ],
+     "repo:geometry_of_resonance/docs/s004_closure/VARIABLE_COEFFICIENT_ILLPOSEDNESS.md": [
+      4
+     ],
+     "repo:wct-lean/FORMAL_COVERAGE_INDEX.md": [
+      4
+     ],
+     "paper:Reyes - 2025 - Self-Emergent Fourier Cymatics Entropic Eigenmodes out of Chaos.txt": [
+      3
+     ],
+     "repo:geometry_of_resonance/docs/DYNAMICS_AND_SOURCE_INVENTORY.md": [
+      3
+     ],
+     "repo:geometry_of_resonance/docs/foundational/FOUNDATIONAL_ACTION_AUDIT.md": [
+      2
+     ]
+    },
+    "reyes_items_considered": [
+     "D4:GWP",
+     "D4:orbital",
+     "D4:H"
+    ],
+    "note": "D4:GWP is H² well-posedness for the fourth-order equation without background (after this v1)."
+   },
+   "generic_overlap": "Gallo (2004, 2008); Gérard (2006).",
+   "distinctiveness": "established"
+  },
+  {
+   "id": "arXiv:2610.24261#I11",
+   "kind": "result",
+   "source_location": "eqs. (3.1)–(3.2)",
+   "statement": "Energy expansion H(U_c+ϵ, ω) − H(U_c, 0) = c∫R_c′ϵ₂ + ½q_c(ϵ₁) + ½q_c(ϵ₂) + ½m_c(ω) + ¼∫η² + (α/2)∫ηζ + (β/4)∫ζ²; constraint slice",
+   "classification": "NO_MATCH",
+   "reyes": [],
+   "search": {
+    "terms": [
+     "second variation|Hessian"
+    ],
+    "n_sources_with_all_terms": 50,
+    "top_hits": {
+     "repo:geometry_of_resonance/docs/cross_paper/CROSS_PAPER_DERIVATION_LEDGER.md": [
+      14
+     ],
+     "repo:geometry_of_resonance/docs/foundational/GHOST_FREE_COMPLETION_VERDICT_2026_10_27.md": [
+      13
+     ],
+     "repo:geometry_of_resonance/docs/foundational/ISSUE16_AUXILIARY_GHOST_LEDGER_2026_10_28.md": [
+      10
+     ],
+     "repo:geometry_of_resonance/lean/ReleaseProofs/S004CoefficientFamily.lean": [
+      10
+     ],
+     "repo:geometry_of_resonance/docs/cross_paper/DECISION.md": [
+      9
+     ],
+     "repo:geometry_of_resonance/lean/ReleaseProofs/S004Regularity.lean": [
+      9
+     ],
+     "repo:geometry_of_resonance/lean/ReleaseProofs/R16_CompletionClasses.lean": [
+      7
+     ],
+     "repo:geometry_of_resonance/docs/foundational/CANONICAL_FINITE_K_VERDICT_2026_10_27.md": [
+      6
+     ]
+    },
+    "reyes_items_considered": [
+     "D4:dilation"
+    ],
+    "note": "Not the D4 expansion."
+   },
+   "distinctiveness": "established"
+  },
+  {
+   "id": "arXiv:2610.24261#I12",
+   "kind": "result",
+   "source_location": "Lemma 3.1",
+   "statement": "Weighted spectral estimate q_c(u) ≥ 2(∫Q_cu² − |⟨u,e₁⟩_c|²) via y = tanh(γx/√2) and Legendre polynomials",
+   "classification": "NO_MATCH",
+   "reyes": [],
+   "search": {
+    "terms": [
+     "Legendre"
+    ],
+    "n_sources_with_all_terms": 21,
+    "top_hits": {
+     "repo:geometry_of_resonance/lean/ReleaseProofs/R16_OstrogradskyClass.lean": [
+      6
+     ],
+     "repo:geometry_of_resonance/lean/ReleaseProofs/S004RegularConstraints.lean": [
+      5
+     ],
+     "repo:geometry_of_resonance/docs/foundational_recovery/INDEPENDENT_PR33_REVIEW.md": [
+      4
+     ],
+     "repo:geometry_of_resonance/lean/ReleaseProofs/S004NodalPrimary.lean": [
+      4
+     ],
+     "repo:geometry_of_resonance/docs/foundational/ISSUE16_AUXILIARY_GHOST_LEDGER_2026_10_28.md": [
+      3
+     ],
+     "repo:geometry_of_resonance/lean/ReleaseProofs/S004NodalEnergyObstruction.lean": [
+      3
+     ],
+     "repo:geometry_of_resonance/docs/foundational/GHOST_AND_CONSTRAINT_ANALYSIS.md": [
+      2
+     ],
+     "repo:geometry_of_resonance/lean/TASK1_GHOST_FREE_VERDICT.md": [
+      2
+     ]
+    },
+    "reyes_items_considered": [],
+    "note": "Not in the corpus."
+   },
+   "distinctiveness": "established"
+  },
+  {
+   "id": "arXiv:2610.24261#I13",
+   "kind": "result",
+   "source_location": "Lemma 3.2",
+   "statement": "Dark-component estimate on compact speed intervals",
+   "classification": "NO_MATCH",
+   "reyes": [],
+   "search": {
+    "terms": [
+     "dark"
+    ],
+    "n_sources_with_all_terms": 6,
+    "top_hits": {
+     "paper:Reyes - 2025 - Structure and Derivation of Physical Constants through Wave Confinement.txt": [
+      19
+     ],
+     "paper:Reyes - 2025 - The Geometry of Resonance Wave Confinement Theory and the Emergence of Mass": [
+      12
+     ],
+     "paper:Reyes - 2025 - Observation of Long-Lived Photon Resonance Confinement in Water Cavities.tx": [
+      3
+     ],
+     "paper:Reyes - 2025 - Prediction & Protocol Ledger Long-Lived Harmonic State Induction in Photodi": [
+      2
+     ],
+     "paper:Reyes - 2025 - Resonance-Confinement Architecture A Physically Bounded Substrate for Safe ": [
+      1
+     ],
+     "repo:geometry_of_resonance/SCOPE.md": [
+      1
+     ]
+    },
+    "reyes_items_considered": [],
+    "note": "Not in the corpus."
+   },
+   "distinctiveness": "established"
+  },
+  {
+   "id": "arXiv:2610.24261#I14",
+   "kind": "result",
+   "source_location": "Proposition 3.3",
+   "statement": "Mass-augmented coercivity H + ρ(...)M bounds the distance squared on the slice",
+   "classification": "NO_MATCH",
+   "reyes": [],
+   "search": {
+    "terms": [
+     "coerciv"
+    ],
+    "n_sources_with_all_terms": 43,
+    "top_hits": {
+     "repo:geometry_of_resonance/lean/ReleaseProofs/R16_EnergyAndConstraints.lean": [
+      10
+     ],
+     "repo:geometry_of_resonance/docs/foundational/GHOST_FREE_COMPLETION_VERDICT_2026_10_27.md": [
+      8
+     ],
+     "paper:Reyes - 2025 - Self-Emergent Fourier Cymatics Entropic Eigenmodes out of Chaos.txt": [
+      7
+     ],
+     "paper:Reyes - 2025 - Phase-Flux Field (PFF) Axiomatic Substrate for Wave Confinement Theory Zero": [
+      5
+     ],
+     "repo:geometry_of_resonance/docs/foundational_recovery/INDEPENDENT_HAMILTONIAN_STATUS.md": [
+      5
+     ],
+     "repo:geometry_of_resonance/docs/d4_binding/D4_PROOF_DEPENDENCY_GRAPH.md": [
+      4
+     ],
+     "repo:geometry_of_resonance/docs/d4_frozen_review/PROOF.md": [
+      4
+     ],
+     "repo:geometry_of_resonance/docs/strict_binding/WHOLE_SPACE_COMPACTNESS.md": [
+      4
+     ]
+    },
+    "reyes_items_considered": [
+     "D4:lower"
+    ],
+    "note": "D4:lower is the bound H ≥ T − CM, a lower bound, not orbit coercivity."
+   },
+   "distinctiveness": "established"
+  },
+  {
+   "id": "arXiv:2610.24261#I15",
+   "kind": "result",
+   "source_location": "Lemma 3.4",
+   "statement": "Modulus and density defects define locally equivalent complete distances",
+   "classification": "NO_MATCH",
+   "reyes": [],
+   "search": {
+    "terms": [
+     "density defect"
+    ],
+    "n_sources_with_all_terms": 0,
+    "top_hits": {},
+    "reyes_items_considered": [],
+    "note": "Not in the corpus."
+   },
+   "distinctiveness": "established"
+  },
+  {
+   "id": "arXiv:2610.24261#I16",
+   "kind": "result",
+   "source_location": "Proposition 3.5",
+   "statement": "Sharp threshold: unaugmented coercivity iff α > f(γ_c), f(γ) = 2(s+5)/(s+1)², s = √(9−8γ²), f(0) = 1, f(1) = 3, f′ > 0; ground state sech^{p_α}, p_α = (√(1+8α)−1)/2, λ₀ = α − 1 − γ²p_α²/2",
+   "classification": "NO_MATCH",
+   "reyes": [],
+   "lean": {
+    "external": [
+     "Bridges.Correspondence.GPBranch.thresholdF_endpoints",
+     "Bridges.Correspondence.GPBranch.p_alpha_root"
+    ]
+   },
+   "search": {
+    "terms": [
+     "sech",
+     "ground state"
+    ],
+    "n_sources_with_all_terms": 0,
+    "top_hits": {},
+    "reyes_items_considered": [],
+    "note": "Corpus sech profiles (GoR initial data, Constants metric) are unrelated."
+   },
+   "distinctiveness": "established"
+  },
+  {
+   "id": "arXiv:2610.24261#I17",
+   "kind": "definition",
+   "source_location": "eq. (4.1); Proposition 4.1",
+   "statement": "Total untwisted momentum [P] ∈ ℝ/πZ via exterior phases; continuity and conservation; affine variation formula",
+   "classification": "NO_MATCH",
+   "reyes": [],
+   "search": {
+    "terms": [
+     "momentum",
+     "mod"
+    ],
+    "n_sources_with_all_terms": 49,
+    "top_hits": {
+     "paper:Reyes - 2025 - The Geometry of Resonance Wave Confinement Theory and the Emergence of Mass": [
+      51,
+      398
+     ],
+     "paper:Reyes - 2025 - Structure and Derivation of Physical Constants through Wave Confinement.txt": [
+      3,
+      136
+     ],
+     "paper:Reyes - 2025 - Observation of Long-Lived Photon Resonance Confinement in Water Cavities.tx": [
+      2,
+      81
+     ],
+     "paper:Reyes - 2026 - A Curvature-Induced Log-Periodic Deformation of C9(q 2) Wave Confinement Th": [
+      8,
+      51
+     ],
+     "repo:wct-lean/THEOREMS.md": [
+      5,
+      54
+     ],
+     "paper:Reyes - 2025 - Emergence of Effective Mass Solenoidal Topology of Vibrational Energy.txt": [
+      3,
+      47
+     ],
+     "paper:Reyes - 2026 - Log-Spectral Structure and Koide-Like Winding Geometry in Open-Data B⁰ → K⁰": [
+      1,
+      46
+     ],
+     "repo:wct-lean/FORMAL_COVERAGE_INDEX.md": [
+      2,
+      45
+     ]
+    },
+    "reyes_items_considered": [
+     "RE:I.1",
+     "WCT:E11"
+    ],
+    "note": "RE momentum is ħk_eff on a closed loop; no untwisted momentum on the line."
+   },
+   "generic_overlap": "Béthuel–Gravejat–Saut–Smets untwisted momentum.",
+   "distinctiveness": "established"
+  },
+  {
+   "id": "arXiv:2610.24261#I18",
+   "kind": "result",
+   "source_location": "Lemma 5.1",
+   "statement": "Comparison of hydrodynamic and centered complex distances near the orbit (c ≠ 0)",
+   "classification": "NO_MATCH",
+   "reyes": [],
+   "search": {
+    "terms": [
+     "hydrodynamic"
+    ],
+    "n_sources_with_all_terms": 3,
+    "top_hits": {
+     "paper:Reyes - 2025 - The Geometry of Resonance Wave Confinement Theory and the Emergence of Mass": [
+      3
+     ],
+     "paper:Reyes - 2025 - Phase-Flux Field (PFF) Axiomatic Substrate for Wave Confinement Theory Zero": [
+      1
+     ],
+     "paper:Reyes - 2025 - Self-Emergent Fourier Cymatics Entropic Eigenmodes out of Chaos.txt": [
+      1
+     ]
+    },
+    "reyes_items_considered": [],
+    "note": "Not in the corpus."
+   },
+   "distinctiveness": "established"
+  },
+  {
+   "id": "arXiv:2610.24261#I19",
+   "kind": "functional",
+   "source_location": "eqs. (5.2)–(5.3) and §5.2",
+   "statement": "Hydrodynamic functionals H(r,v,z), P(r,v,z), M(z); S_c = ½∫r_x² + ∫W_c(r) + ½∫r²(v − f_c(r))², f_c = (c/2)(r⁻²−1), W_c = ¼(r²−1)² − (c²/8)(r²−2+r⁻²); profile −r″ + W_c′(r) = 0",
+   "classification": "NO_MATCH",
+   "reyes": [],
+   "lean": {
+    "external": "Bridges.Correspondence.GPBranch.stationary_action_square"
+   },
+   "search": {
+    "terms": [
+     "Madelung"
+    ],
+    "n_sources_with_all_terms": 1,
+    "top_hits": {
+     "repo:geometry_of_resonance/docs/cross_paper/CROSS_PAPER_DERIVATION_LEDGER.md": [
+      1
+     ]
+    },
+    "reyes_items_considered": [],
+    "note": "Not in the corpus."
+   },
+   "distinctiveness": "established"
+  },
+  {
+   "id": "arXiv:2610.24261#I20",
+   "kind": "result",
+   "source_location": "eq. (5.4); Lemma 5.2",
+   "statement": "Second variation q_{d,c} with V_c = 3r_c² − 1 − c²/4 − 3c²/(4r_c⁴); constrained coercivity under ℓ_c = F_c = 0",
+   "classification": "NO_MATCH",
+   "reyes": [],
+   "search": {
+    "terms": [
+     "constrained",
+     "coerciv"
+    ],
+    "n_sources_with_all_terms": 18,
+    "top_hits": {
+     "paper:Reyes - 2025 - Resonance-Confinement Architecture A Physically Bounded Substrate for Safe ": [
+      25,
+      1
+     ],
+     "paper:Reyes - 2025 - P vs NP in Curvature-Bounded Wave Computation A Model-Relative P_WCC ≠ NP_W": [
+      21,
+      3
+     ],
+     "paper:Reyes - 2025 - Discrete Wave-Constrained Computation and Classical Complexity Turing Equiv": [
+      9,
+      2
+     ],
+     "repo:geometry_of_resonance/docs/d4_binding/D4_PROOF_DEPENDENCY_GRAPH.md": [
+      1,
+      4
+     ],
+     "repo:geometry_of_resonance/docs/d4_frozen_review/PROOF.md": [
+      1,
+      4
+     ],
+     "repo:wct-lean/docs/D4_PHASE_VII_ANALYSIS.md": [
+      2,
+      3
+     ],
+     "repo:geometry_of_resonance/docs/DYNAMICS_AND_SOURCE_INVENTORY.md": [
+      3,
+      1
+     ],
+     "repo:geometry_of_resonance/docs/d4_binding/D4_ENERGY_PER_MASS_ANALYSIS.md": [
+      1,
+      3
+     ]
+    },
+    "reyes_items_considered": [],
+    "note": "Not in the corpus."
+   },
+   "distinctiveness": "established"
+  },
+  {
+   "id": "arXiv:2610.24261#I21",
+   "kind": "result",
+   "source_location": "§5.3",
+   "statement": "Bright-mass-corrected Lyapunov functional and global stability at c ≠ 0",
+   "classification": "NO_MATCH",
+   "reyes": [],
+   "search": {
+    "terms": [
+     "Lyapunov functional"
+    ],
+    "n_sources_with_all_terms": 12,
+    "top_hits": {
+     "paper:Reyes - 2025 - Resonance-Confinement Architecture A Physically Bounded Substrate for Safe ": [
+      6
+     ],
+     "paper:Reyes - 2026 - Nuclear Fusion Tokamak with Self Sustaining Resonance.txt": [
+      6
+     ],
+     "paper:Reyes - 2025 - Self-Emergent Fourier Cymatics Entropic Eigenmodes out of Chaos.txt": [
+      5
+     ],
+     "paper:Reyes - 2025 - Phase-Flux Field (PFF) Axiomatic Substrate for Wave Confinement Theory Zero": [
+      4
+     ],
+     "repo:geometry_of_resonance/EQUATIONS.md": [
+      4
+     ],
+     "repo:wct-lean/EQUATIONS.md": [
+      4
+     ],
+     "paper:Reyes - 2025 - P vs NP in Curvature-Bounded Wave Computation A Model-Relative P_WCC ≠ NP_W": [
+      2
+     ],
+     "registry:WCT:E14": [
+      1
+     ]
+    },
+    "reyes_items_considered": [
+     "WCT:E14"
+    ],
+    "note": "E14 is a gradient-flow Lyapunov functional, not a conserved Hamiltonian functional augmented by mass."
+   },
+   "distinctiveness": "established"
+  },
+  {
+   "id": "arXiv:2610.24261#I22",
+   "kind": "result",
+   "source_location": "Lemma 6.1; §6.3",
+   "statement": "Zero speed: static modulation near the black orbit, weighted coercivity, local real lift of momentum, absorption via momentum slope",
+   "classification": "NO_MATCH",
+   "reyes": [],
+   "search": {
+    "terms": [
+     "black"
+    ],
+    "n_sources_with_all_terms": 5,
+    "top_hits": {
+     "paper:Reyes - 2025 - Structure and Derivation of Physical Constants through Wave Confinement.txt": [
+      27
+     ],
+     "paper:Reyes - 2025 - The Geometry of Resonance Wave Confinement Theory and the Emergence of Mass": [
+      11
+     ],
+     "paper:Reyes - 2025 - The Classical P vs NP Problem is Mathematically and Physically Ill-Posed.tx": [
+      1
+     ],
+     "repo:geometry_of_resonance/docs/cross_paper/CROSS_PAPER_DERIVATION_LEDGER.md": [
+      1
+     ],
+     "repo:geometry_of_resonance/docs/cross_paper/QUADRATIC_ACTION_AND_DISPERSION.md": [
+      1
+     ]
+    },
+    "reyes_items_considered": [],
+    "note": "Not in the corpus."
+   },
+   "distinctiveness": "established"
+  },
+  {
+   "id": "arXiv:2610.24261#I23",
+   "kind": "construction",
+   "source_location": "eqs. (7.1)–(7.4)",
+   "statement": "Explicit dark–bright family for α > 1, β > α²: c_DB² = 2(β−α²)/(β−α), b = ½√(c_DB² − c²), A₁ = 2b/c_DB, B₁ = −c/c_DB, A₂ = b√(2(α−1)/(β−α²)), ν* = α − 1 − c_DB²/4; U = A₁tanh(bx) + iB₁, V = e^{−icx/2}A₂sech(bx)",
+   "classification": "NO_MATCH",
+   "reyes": [],
+   "lean": {
+    "external": [
+     "Bridges.Correspondence.GPBranch.dark_bright_amplitudes",
+     "Bridges.Correspondence.GPBranch.dark_bright_background"
+    ]
+   },
+   "search": {
+    "terms": [
+     "dark.bright"
+    ],
+    "n_sources_with_all_terms": 0,
+    "top_hits": {},
+    "reyes_items_considered": [],
+    "note": "Not in the corpus."
+   },
+   "distinctiveness": "established"
+  },
+  {
+   "id": "arXiv:2610.24261#I24",
+   "kind": "result",
+   "source_location": "§7.2",
+   "statement": "Conserved action for the dark–bright family; precise open stability problem",
+   "classification": "NO_MATCH",
+   "reyes": [],
+   "search": {
+    "terms": [
+     "conserved action"
+    ],
+    "n_sources_with_all_terms": 0,
+    "top_hits": {},
+    "reyes_items_considered": [],
+    "note": "Not in the corpus."
+   },
+   "distinctiveness": "established"
+  }
+ ]
+}

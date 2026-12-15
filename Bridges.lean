@@ -10,3 +10,4 @@ import Bridges.Correspondence.KoideFlavon
 import Bridges.Correspondence.RingSuperfluid
 import Bridges.Correspondence.TorsionWaveguide
 import Bridges.Correspondence.LightBullet
+import Bridges.Correspondence.GPBranch

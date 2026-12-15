@@ -7,7 +7,7 @@ Definitions: `Correspondence/README.md`. Citation, priority and attribution are 
 
 | Track | Inventory | Records | Completed | Partial | Not started | N | C | L | X | Q | K | G | S | U | (INC) | R |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| WCT | 286 | 5 | 2 | 3 | 281 | 108 | 107 | 49 | 6 | 6 | 0 | 5 | 22 | 68 | 0 | 1 |
+| WCT | 286 | 6 | 3 | 3 | 280 | 132 | 131 | 56 | 6 | 6 | 0 | 5 | 23 | 91 | 0 | 1 |
 | RCA | 81 | 0 | 0 | 0 | 81 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 
 ## Per-paper metrics (second protocol)
@@ -19,6 +19,7 @@ X exact, Q equivalent, K conditional, G specialization+generalization, S partial
 | WCT | #28 Santiago & Monroy, Mass Generation from Embedding Geometry in Surface Nematics | 10.48550/arXiv.2605.19183 | 26+ | 26+ | 25 | 7 | 0 | 0 | 0 | 1 | 6 | 18 | 1 | 100.0 (prov.) | 96.2 (prov.) | 26.9 (prov.) | 0.0 (0/25) | 0.0 (prov.) (0/26+) |
 | WCT | #11 Hou, Gao, Guo, Torsion-induced gauge structure in curved quantum waveguides | 10.48550/arXiv.2606.03725 | 28+ | 28+ | 28 | 22 | 3 | 2 | 0 | 2 | 10 | 11 | 0 | 100.0 (prov.) | 100.0 (prov.) | 78.6 (prov.) | 17.9 (5/28) | 17.9 (prov.) (5/28+) |
 | WCT | #23 Rousselle, Effective flavor interaction for the charged-lepton mass hierarchy and the Koide relation | 10.48550/arXiv.2608.19277 | 24 | 24 | 24 | 9 | 3 | 4 | 0 | 0 | 2 | 15 | 0 | 100.0 | 100.0 | 37.5 | 29.2 (7/24) | 29.2 (7/24) |
+| WCT | #208 (DIRECT ADOPTION label) Kowalczyk, Mederski, Miranda, Global well-posedness and orbital stability of the Gross–Pitaevskii branch in a coupled defocusing Schrödinger system | 10.48550/arXiv.2610.24261 | 24 | 24 | 24 | 7 | 0 | 0 | 0 | 0 | 1 | 23 | 0 | 100.0 | 100.0 | 29.2 | 0.0 (0/24) | 0.0 (0/24) |
 | WCT | #100 (DIRECT ADOPTION label) Fleck, Seidel, Yelo-Sarrión, Javaloyes, Gurevich, Aberration stabilized light bullets in normal dispersion injected Kerr resonators | 10.48550/arXiv.2611.03459 | 13 | 13 | 13 | 7 | 0 | 0 | 0 | 0 | 2 | 11 | 0 | 100.0 | 100.0 | 53.8 | 0.0 (0/13) | 0.0 (0/13) |
 | WCT | #20 Pires, Phase-space origin of superfluid stability in ring Bose–Einstein condensates | 10.1140/epjd/s10053-026-01252-6 | 17+ | 17+ | 17 | 4 | 0 | 0 | 0 | 2 | 2 | 13 | 0 | 100.0 (prov.) | 100.0 (prov.) | 23.5 (prov.) | 0.0 (0/17) | 0.0 (prov.) (0/17+) |
 
@@ -29,6 +30,7 @@ X exact, Q equivalent, K conditional, G specialization+generalization, S partial
 | #28 Santiago & Monroy, Mass Generation from Embedding Geometry in Surface Nematics (`arXiv:2605.19183`) | 10.48550/arXiv.2605.19183 | 26+ | 25 | 0 | 0 | 2 | ≤96.2 | 0.0 | 28.0 | 0.0 / ≤26.9 |
 | #11 Hou, Gao, Guo, Torsion-induced gauge structure in curved quantum waveguides (`arXiv:2606.03725`) | 10.1103/sr2d-dlh6 (journal); 10.48550/arXiv.2606.03725 | 28+ | 28 | 3 | 2 | 9 | ≤100.0 | 17.9 | 60.7 | ≤17.9 / ≤60.7 |
 | #23 Rousselle, Effective flavor interaction for the charged-lepton mass hierarchy and the Koide relation (`arXiv:2608.19277`) | 10.48550/arXiv.2608.19277 | 24 | 24 | 3 | 4 | 2 | 100.0 | 29.2 | 37.5 | 29.2 / 37.5 |
+| #208 (DIRECT ADOPTION label) Kowalczyk, Mederski, Miranda, Global well-posedness and orbital stability of the Gross–Pitaevskii branch in a coupled defocusing Schrödinger system (`arXiv:2610.24261`) | 10.48550/arXiv.2610.24261 | 24 | 24 | 0 | 0 | 1 | 100.0 | 0.0 | 4.2 | 0.0 / 4.2 |
 | #100 (DIRECT ADOPTION label) Fleck, Seidel, Yelo-Sarrión, Javaloyes, Gurevich, Aberration stabilized light bullets in normal dispersion injected Kerr resonators (`arXiv:2611.03459`) | 10.48550/arXiv.2611.03459 | 13 | 13 | 0 | 0 | 2 | 100.0 | 0.0 | 15.4 | 0.0 / 15.4 |
 | #20 Pires, Phase-space origin of superfluid stability in ring Bose–Einstein condensates (`doi:10.1140/epjd/s10053-026-01252-6`) | 10.1140/epjd/s10053-026-01252-6 | 17+ | 17 | 0 | 0 | 2 | ≤100.0 | 0.0 | 23.5 | 0.0 / ≤23.5 |
 
@@ -41,6 +43,7 @@ X exact, Q equivalent, K conditional, G specialization+generalization, S partial
 | `arXiv:2605.19183` | 26+ | 25 | 0 | 0 | 0 | 1 | 0 | 2 | 4 | 18 | 0 | 1 | 0 | 25/26+ | 0/25 | 7/25 | 0/26+ | 7/26+ |
 | `arXiv:2606.03725` | 28+ | 28 | 3 | 2 | 0 | 2 | 0 | 9 | 1 | 11 | 0 | 0 | 0 | 28/28+ | 5/28 | 17/28 | 5/28+ | 17/28+ |
 | `arXiv:2608.19277` | 24 | 24 | 3 | 4 | 0 | 0 | 0 | 2 | 0 | 15 | 0 | 0 | 0 | 24/24 | 7/24 | 9/24 | 7/24 | 9/24 |
+| `arXiv:2610.24261` | 24 | 24 | 0 | 0 | 0 | 0 | 0 | 1 | 0 | 23 | 0 | 0 | 0 | 24/24 | 0/24 | 1/24 | 0/24 | 1/24 |
 | `arXiv:2611.03459` | 13 | 13 | 0 | 0 | 0 | 0 | 0 | 2 | 0 | 11 | 0 | 0 | 0 | 13/13 | 0/13 | 2/13 | 0/13 | 2/13 |
 | `doi:10.1140/epjd/s10053-026-01252-6` | 17+ | 17 | 0 | 0 | 0 | 2 | 0 | 2 | 0 | 13 | 0 | 0 | 0 | 17/17+ | 0/17 | 4/17 | 0/17+ | 4/17+ |
 
@@ -51,7 +54,8 @@ X exact, Q equivalent, K conditional, G specialization+generalization, S partial
 | `arXiv:2605.19183` |  |  |  |  |  |  |
 | `arXiv:2606.03725` | Every matched object is established differential geometry or quantum mechanics (Frenet 1847/Serret 1851; Wilczek–Zee 1984; da Costa 1981; Călugăreanu 1959). Two items (I12, I18) match a combination of Reyes items (WZ connection with Frenet twist; RE holonomy shift with Frenet twist). | SOL 2025-10-27 (first commit 2025-05-05), PFF 2025-09-08/11-11 and RE 2025-11-11 precede v1 (2026-06-02). | Takagi–Tanzawa (1992) and Clark–Bracken (1996) torsion-induced phases in twisted waveguides; Wilczek–Zee (1984); the paper cites da Costa and WZ. | No citation of Reyes or WCT in v1 or v2 (full-text search). | None found. | attribution unresolved; no evidence of adoption beyond postdating |
 | `arXiv:2608.19277` |  |  |  |  |  |  |
+| `arXiv:2610.24261` | All objects are established (Tsuzuki dark soliton; Gallo/Gérard Cauchy theory; Lin, Béthuel–Gravejat–Smets, Chiron, Gravejat–Smets stability). The only Reyes overlap is the GP linear–cubic sector inside M7 (c₂ = 0 boundary). | WCT-CORE-001 (2025-04-22) and M7 precede v1 (2026-10-16). The Reyes D4 orbital-stability documents (2026-10-23/29) postdate v1. | Explicitly cited: Gallo [5,6], Gérard [7], Lin [9], Béthuel–Gravejat–Smets [2,3], Chiron [4], Béthuel–Gravejat–Saut–Smets [1], Gravejat–Smets [8], López-Martínez [10]. | No citation of Reyes or WCT (full text and references checked). | None found. | DIRECT ADOPTION label retained as inventory label; no mathematical evidence of adoption; attribution unresolved |
 | `arXiv:2611.03459` | Every shared object is established: the complex Swift–Hohenberg/LLE operator with fourth-order term (Lugiato–Lefever 1987; Lega–Moloney–Newell 1994; Tlidi et al. for higher-order LLE) and the biharmonic diffraction (Karpman 1996). | PFF (WCT-PFF-001, 2025-09-08; verified copy 2025-11-14) precedes v1 (2026-11-02). | The aberration operator is the authors' own ref. [44]; LLE with TOD from refs. [28, 29, 47, 48, 54]. | No citation of Reyes, WCT or PFF (full text and references checked). | None found. The only shared mathematics is the E12/E13 polynomial structure with imaginary coefficients; the mechanism (dispersive confinement) differs and a growth obstruction is proved. | DIRECT ADOPTION label retained as inventory label; mathematical evidence does not establish adoption; attribution unresolved |
 | `doi:10.1140/epjd/s10053-026-01252-6` |  |  |  |  |  |  |
 
-Totals over 5 papers: N=108, C=107, L=49, E=6, Q=6, K=0, S=5, G=0, P=17, T=5, NO=68, INC=0, UNR=1, NC=0.
+Totals over 6 papers: N=132, C=131, L=56, E=6, Q=6, K=0, S=5, G=0, P=18, T=5, NO=91, INC=0, UNR=1, NC=0.

@@ -48,6 +48,16 @@
     "2025-11-11"
    ],
    "first_commit": "2025-11-14 (geometry_of_resonance d707295)"
+  },
+  "D4": {
+   "title": "Frozen D4 whole-space binding, compactness and orbital stability (geometry_of_resonance docs/d4_binding, docs/d4_frozen_review)",
+   "file": "docs/d4_binding/*.md (31f322c), docs/d4_frozen_review/PROOF.md (7f50044)",
+   "doi": "",
+   "in_text_dates": [
+    "2026-10-23",
+    "2026-10-29"
+   ],
+   "first_commit": "2026-10-23 (31f322c); 2026-10-29 (7f50044)"
   }
  },
  "items": [
@@ -210,6 +220,70 @@
    "loc": "App. N, eq. (35)",
    "statement": "E_eff[a] = ∫ |(∇_X − iA)a|² + (1/g²) tr(F F) dX + O(ε²), gauge covariant under U(N)",
    "lean": "WCT.Registry.pffCovSymbol"
+  },
+  {
+   "rid": "D4:eq",
+   "paper": "D4",
+   "loc": "D4_ORBITAL_STABILITY_STATUS.md §O1–O2",
+   "statement": "i u_t = (Δ+k²)²u − β|u|²u + γ|u|⁴u on ℝ²; Euler–Lagrange (Δ+k²)²u − β|u|²u + γ|u|⁴u = ωu, ω real; solution e^{−iωt}u",
+   "lean": "WCT.Registry.d4Symbol"
+  },
+  {
+   "rid": "D4:H",
+   "paper": "D4",
+   "loc": "PROOF.md §1",
+   "statement": "M = ∫|u|², D = ‖Δu‖², K = ‖∇u‖², T = ‖(Δ+k²)u‖² = D − 2k²K + k⁴M, Q = ∫|u|⁴, S = ∫|u|⁶, H = T − (β/2)Q + (γ/3)S, I₂(s) = inf{H : M = s} over H²(ℝ²;ℂ)",
+   "lean": "WCT.Registry.d4Energy"
+  },
+  {
+   "rid": "D4:lower",
+   "paper": "D4",
+   "loc": "PROOF.md §2",
+   "statement": "−(β/2)r² + (γ/3)r³ = (γ/3)r(r − 3β/(4γ))² − (3β²/(16γ))r, so H ≥ T − CM with C = 3β²/(16γ); minimizing sequences are H²-bounded",
+   "lean": "WCT.Registry.d4_potential_square"
+  },
+  {
+   "rid": "D4:neg",
+   "paper": "D4",
+   "loc": "PROOF.md §2",
+   "statement": "I₂(s) < 0 for every s > 0, via anisotropic Gaussian trial u_R with H = c₂/R² + c₄/R⁴, c₂ < 0 for a/b > 8πk²/(βs), I₂ ≤ −c₂²/(4c₄)"
+  },
+  {
+   "rid": "D4:dilation",
+   "paper": "D4",
+   "loc": "PROOF.md §2, eq. (3)",
+   "statement": "mass-preserving dilation u_λ = λu(λx): H(u_λ) = Pz² − Bz + k⁴M, z = λ², P = D + γS/3, B = 2k²K + βQ/2; minimiser z₀ = B/(2P); identity D − k²K − βQ/4 + γS/3 = 0 at the optimum",
+   "lean": "WCT.Registry.d4DilationPoly"
+  },
+  {
+   "rid": "D4:binding",
+   "paper": "D4",
+   "loc": "PROOF.md eq. (1); D4_STRICT_BINDING_DECISION.md",
+   "statement": "strict binding I₂(μ) + I₂(m−μ) − I₂(m) > min{μ, m−μ}/400000 > 0 for 0 < μ < m = m_D4 (frozen parameters)"
+  },
+  {
+   "rid": "D4:compact",
+   "paper": "D4",
+   "loc": "D4_WHOLE_SPACE_COMPACTNESS.md C1–C3",
+   "statement": "every minimizing sequence is precompact in H² modulo translations (nonvanishing, Brezis–Lieb splitting, strict binding excludes dichotomy); minimizer set G_m nonempty"
+  },
+  {
+   "rid": "D4:GWP",
+   "paper": "D4",
+   "loc": "D4_ORBITAL_STABILITY_STATUS.md §O2",
+   "statement": "global H² well-posedness: exp(−itA²) unitary, Duhamel contraction, conservation of M and H, coercivity bound excludes blow-up"
+  },
+  {
+   "rid": "D4:orbital",
+   "paper": "D4",
+   "loc": "D4_ORBITAL_STABILITY_STATUS.md §O3",
+   "statement": "orbital stability of the full minimizing set G_m in H² (Cazenave–Lions argument by contradiction)"
+  },
+  {
+   "rid": "D4:EL",
+   "paper": "D4",
+   "loc": "D4_ORBITAL_STABILITY_STATUS.md §O1",
+   "statement": "Euler–Lagrange regularity: u = (A²+1)⁻¹[(ω+1)u + β|u|²u − γ|u|⁴u], bootstrap to smoothness, decay at infinity; ωm < I(m) < 0"
   }
  ]
 }
