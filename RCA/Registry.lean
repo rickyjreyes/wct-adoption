@@ -44,4 +44,15 @@ of the Schrödinger-type current `J = Im(ψ* ∇ψ)`; `dψ` is the value of `∂
 (Textbook probability current; recorded here because the RCA paper states it.) -/
 def rcaCurrent (ψ dψ : ℂ) : ℝ := (starRingEnd ℂ ψ * dψ).im
 
+/-- RCA §2, proof of the criticality proposition: the coarse-grained active-unit recursion
+`A_{t+1} = R_ψ A_t` (branching process with growth factor `R_ψ`). -/
+def rcaAmplitude (R A0 : ℝ) : ℕ → ℝ
+  | 0 => A0
+  | t + 1 => R * rcaAmplitude R A0 t
+
+/-- RCA §4.2 / §5.1 drift metric: Cosine Coherence (Content) Similarity between two embedding
+vectors, `CCS(u, v) = u·v / (‖u‖‖v‖)`. -/
+noncomputable def ccs {n : ℕ} (u v : Fin n → ℝ) : ℝ :=
+  dotProduct u v / (Real.sqrt (dotProduct u u) * Real.sqrt (dotProduct v v))
+
 end RCA.Registry

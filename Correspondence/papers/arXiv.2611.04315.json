@@ -1,0 +1,390 @@
+{
+ "pid": "arXiv:2611.04315",
+ "doi": "10.48550/arXiv.2611.04315",
+ "requested_case": "RCA #31 (inventory RCA rank 31; EMPIRICAL CONVERGENCE; related claim WCT-AI-001)",
+ "track": "RCA",
+ "title": "Pramanik, Maliha, Jha, Jha, Drift No More: Spectral Locking for Long-Horizon Open-Weight Multi-Agent AI",
+ "versions_read": [
+  "arXiv v1 (2026-11-03) TeX source: main.tex, Sections/{Introduction, Method, Experiment, Ablation, Appendix_final}.tex, custom.bib"
+ ],
+ "extraction_complete": true,
+ "extraction_note": "Complete v1 enumerated at statement level: 14 items; numbered equations (1)–(15) and the three appendix theorems are assigned to items.",
+ "attribution": {
+  "distinctiveness": "Overlaps are a cosine-to-anchor drift diagnostic (RCA CCS, anchor survival) and geometric decay (RCA recursion, subcritical). Both are generic. The method (PSD anchor kernel, Rayleigh-quotient steering, subspace memory) has no RCA counterpart; RCA controls drift by thresholds and a kill layer, ATLAS by continuous representation steering.",
+  "precedence": "RCA original release 2025-06-11 (in-text revision 2025-11-26) precedes v1 (2026-11-03). Precedence is not evidence of transmission.",
+  "antecedents": "Representation engineering (Zou et al. 2023), inference-time intervention (Li et al. 2023), activation steering (ActAdd, SEA), A-MEM and MemoryArena memory agents, multi-agent frameworks (CAMEL, AutoGen, generative agents).",
+  "citation": "No citation of Reyes, RCA or WCT (TeX sources and custom.bib, 29 entries, checked).",
+  "transmission": "None found.",
+  "status": "EMPIRICAL CONVERGENCE label retained as inventory label; matches are generic; attribution unresolved"
+ },
+ "items": [
+  {
+   "id": "arXiv:2611.04315#I01",
+   "kind": "result",
+   "source_location": "§2 (Motivation), Fig. 1; Appendix A7 (Pilot Study Details)",
+   "statement": "Pilot over 14,832 annotated turns (200 ten-agent Qwen3-8B conversations): mean cosine similarity of hidden states to the task, role and state anchor subspaces falls from ∼0.80 (coherent) to ∼0.43 (drifted), near-uniformly across anchors (pairwise r = 0.72–0.78)",
+   "classification": "PARTIAL_MATCH",
+   "reyes": [
+    "RCA:drift"
+   ],
+   "relation": "Shared diagnostic: long-horizon drift measured as falling cosine alignment with anchors. RCA §4.2/§5.1 tracks the Cosine Coherence Score of output embeddings against the prompt (or the previous generation) together with anchor survival. Proved link at the level of the score: for a single unit anchor, the paper's coherence (eq. (5)) is the square of the RCA CCS (rank_one_coherence_is_ccs_sq). Differences: subspace anchors versus a single prompt embedding; layer-ℓ⋆ hidden states versus MiniLM sentence embeddings; cosine to a subspace versus to a vector.",
+   "assumptions": [
+    "single unit anchor for the exact identity",
+    "squared score"
+   ],
+   "lean": {
+    "external": "Bridges.Correspondence.SpectralLocking.coherence",
+    "reyes": "RCA.Registry.ccs",
+    "bridge": [
+     "Bridges.Correspondence.SpectralLocking.rank_one_coherence_is_ccs_sq",
+     "Bridges.Correspondence.SpectralLocking.rank_one_mulVec"
+    ]
+   },
+   "generic_overlap": "Cosine similarity of embeddings is a standard drift and alignment measure.",
+   "distinctiveness": "established"
+  },
+  {
+   "id": "arXiv:2611.04315#I02",
+   "kind": "definition",
+   "source_location": "§3.2, eq. (1)",
+   "statement": "Anchor subspaces: hidden states of anchor texts X_c = U_c S_c W_cᵀ (thin SVD), keep the smallest k_c with Σ_{j≤k} s_j² / Σ s_j² ≥ τ; bases are deliberately not orthogonalised",
+   "classification": "NO_MATCH",
+   "reyes": [],
+   "search": {
+    "terms": [
+     "singular value",
+     "subspace"
+    ],
+    "n_sources_with_all_terms": 0,
+    "top_hits": {},
+    "reyes_items_considered": [
+     "RCA:drift"
+    ],
+    "note": "RCA anchors are word lists (anchor survival), not SVD subspaces."
+   },
+   "distinctiveness": "established"
+  },
+  {
+   "id": "arXiv:2611.04315#I03",
+   "kind": "definition",
+   "source_location": "§3.3, eqs. (2)–(4); Appendix A8.2",
+   "statement": "Anchor kernel K = w_T U_TU_Tᵀ + w_R U_RU_Rᵀ + w_S V_SΣ_SV_Sᵀ (w_T + w_R + w_S = 1), K = FFᵀ with F = [√w_T U_T, √w_R U_R, √w_S V_SΣ_S^{1/2}], eigenpairs from the p × p Gram matrix G = FᵀF (same nonzero spectrum), cost O(dp² + p³)",
+   "classification": "NO_MATCH",
+   "reyes": [],
+   "search": {
+    "terms": [
+     "kernel",
+     "Gram"
+    ],
+    "n_sources_with_all_terms": 14,
+    "top_hits": {
+     "paper:Reyes - 2025 - Resonance-Confinement Architecture A Physically Bounded Substrate for Safe ": [
+      17,
+      14
+     ],
+     "paper:Reyes - 2025 - P vs NP in Curvature-Bounded Wave Computation A Model-Relative P_WCC ≠ NP_W": [
+      1,
+      23
+     ],
+     "repo:wct-lean/THEOREMS.md": [
+      19,
+      4
+     ],
+     "repo:wct-lean/FORMAL_COVERAGE_INDEX.md": [
+      14,
+      1
+     ],
+     "repo:wct-lean/README.md": [
+      8,
+      2
+     ],
+     "paper:Reyes - 2026 - Bin-Stable Log-Periodic Structure in Public NIST Atomic Line List.txt": [
+      1,
+      7
+     ],
+     "repo:geometry_of_resonance/docs/cross_paper/DECISION.md": [
+      6,
+      1
+     ],
+     "repo:geometry_of_resonance/docs/foundational/GHOST_FREE_COMPLETION_VERDICT_2026_10_27.md": [
+      4,
+      2
+     ]
+    },
+    "reyes_items_considered": [],
+    "note": "No PSD anchor kernel in the corpus."
+   },
+   "distinctiveness": "established"
+  },
+  {
+   "id": "arXiv:2611.04315#I04",
+   "kind": "definition",
+   "source_location": "§3.4, eqs. (5)–(7)",
+   "statement": "Coherence C(h) = hᵀKh/‖h‖² = Σ λ_j p_j(h), p_j = (v_jᵀh)²/‖h‖²; spectral variance V(h) = hᵀK²h/‖h‖² − C(h)²",
+   "classification": "GENERALIZATION",
+   "reyes": [
+    "RCA:drift"
+   ],
+   "relation": "Proved: with K = uuᵀ, ‖u‖ = 1, C(h) = CCS(u, h)² (rank_one_coherence_is_ccs_sq). Eq. (5) therefore generalises the squared RCA cosine score from one anchor vector to a weighted PSD kernel.",
+   "assumptions": [
+    "squared CCS",
+    "unit anchor"
+   ],
+   "lean": {
+    "external": [
+     "Bridges.Correspondence.SpectralLocking.coherence",
+     "Bridges.Correspondence.SpectralLocking.eigenCoherence",
+     "Bridges.Correspondence.SpectralLocking.eigenVariance"
+    ],
+    "reyes": "RCA.Registry.ccs",
+    "bridge": "Bridges.Correspondence.SpectralLocking.rank_one_coherence_is_ccs_sq"
+   },
+   "generic_overlap": "Rayleigh quotient (textbook); cosine similarity (standard).",
+   "distinctiveness": "established"
+  },
+  {
+   "id": "arXiv:2611.04315#I05",
+   "kind": "construction",
+   "source_location": "§3.5, eqs. (8)–(10)",
+   "statement": "Spectral steering h̃ = (I + α_eff K)h = h + α_eff Σ λ_j(v_jᵀh)v_j with α_eff = min(α, ξ/λ₁), ξ = 0.15, applied after layer ℓ⋆ before the next token",
+   "classification": "NO_MATCH",
+   "reyes": [],
+   "search": {
+    "terms": [
+     "steer"
+    ],
+    "n_sources_with_all_terms": 1,
+    "top_hits": {
+     "paper:Reyes - 2025 - Resonance-Confinement Architecture A Physically Bounded Substrate for Safe ": [
+      4
+     ]
+    },
+    "reyes_items_considered": [
+     "RCA:71",
+     "RCA:T4",
+     "WL:guard"
+    ],
+    "note": "RCA:71 (PSKL) replaces the state by a fixed safe state on a threshold violation; WL:guard blocks inadmissible actions. ATLAS is a continuous amplification with no threshold, no absorbing state and no admissibility test."
+   },
+   "distinctiveness": "established"
+  },
+  {
+   "id": "arXiv:2611.04315#I06",
+   "kind": "result",
+   "source_location": "§3.5; Appendix A8.4, Theorem (continuous coherence monotonicity)",
+   "statement": "Along dh/dα = Kh with K ⪰ 0 and h ≠ 0: dC/dα = 2V(h) ≥ 0, vanishing when h lies in one eigenspace",
+   "classification": "NO_MATCH",
+   "reyes": [],
+   "lean": {
+    "external": [
+     "Bridges.Correspondence.SpectralLocking.eigenVariance_nonneg",
+     "Bridges.Correspondence.SpectralLocking.cov_double_sum"
+    ]
+   },
+   "search": {
+    "terms": [
+     "Rayleigh"
+    ],
+    "n_sources_with_all_terms": 1,
+    "top_hits": {
+     "repo:geometry_of_resonance/docs/foundational/GEOMETRIC_MASS_CLOSURE.md": [
+      2
+     ]
+    },
+    "reyes_items_considered": [],
+    "note": "Not in the corpus."
+   },
+   "rationale": "Proved: V ≥ 0, as the variance of the eigenvalues under p (eigenVariance_nonneg). The derivative identity dC/dα = 2V is checked by hand (quotient rule) but not formalised.",
+   "distinctiveness": "established"
+  },
+  {
+   "id": "arXiv:2611.04315#I07",
+   "kind": "result",
+   "source_location": "Appendix A8.4, Theorem (discrete coherence monotonicity)",
+   "statement": "For a = α_eff ≥ 0: C((I + aK)h) ≥ C(h), via Chebyshev's association inequality for g(λ) = (1 + aλ)²",
+   "classification": "NO_MATCH",
+   "reyes": [],
+   "lean": {
+    "external": [
+     "Bridges.Correspondence.SpectralLocking.discrete_monotone",
+     "Bridges.Correspondence.SpectralLocking.steerGain",
+     "Bridges.Correspondence.SpectralLocking.cov_double_sum"
+    ]
+   },
+   "search": {
+    "terms": [
+     "Chebyshev"
+    ],
+    "n_sources_with_all_terms": 1,
+    "top_hits": {
+     "repo:geometry_of_resonance/docs/cross_domain/EMPIRICAL_TARGET_LEDGER.md": [
+      1
+     ]
+    },
+    "reyes_items_considered": [],
+    "note": "Not in the corpus."
+   },
+   "rationale": "Proved in the eigenbasis for λ_j ≥ 0, p_j ≥ 0, Σp > 0 (discrete_monotone), through the double-sum covariance identity (cov_double_sum). The printed proof is correct.",
+   "distinctiveness": "established"
+  },
+  {
+   "id": "arXiv:2611.04315#I08",
+   "kind": "equation",
+   "source_location": "§3.6, eq. (9); Appendix A8.5",
+   "statement": "State decay σ̄_j = γσ_j (γ = 0.95): every retained direction loses half its importance in ∼14 turns",
+   "classification": "STRUCTURAL_MATCH",
+   "reyes": [
+    "RCA:recursion"
+   ],
+   "relation": "Proved: without enrichment the stored importance after t turns is the RCA recursion A_{t+1} = R_ψA_t with R_ψ = γ, A₀ = σ (decay_is_rca_recursion), i.e. γᵗσ (rcaAmplitude_eq_pow): the subcritical regime R_ψ < 1 of RCA Definition 1. The printed half-life holds: 0.95¹⁴ < ½ < 0.95¹³ (half_life_14). Shared: the linear geometric recursion. RCA applies it to the count of active symbolic units (a branching process), ATLAS to the importance weights of memory directions.",
+   "lean": {
+    "external": "Bridges.Correspondence.SpectralLocking.decayedImportance",
+    "reyes": "RCA.Registry.rcaAmplitude",
+    "bridge": [
+     "Bridges.Correspondence.SpectralLocking.decay_is_rca_recursion",
+     "Bridges.Correspondence.SpectralLocking.rcaAmplitude_eq_pow",
+     "Bridges.Correspondence.SpectralLocking.half_life_14"
+    ]
+   },
+   "generic_overlap": "Geometric (exponential) decay is generic.",
+   "distinctiveness": "established"
+  },
+  {
+   "id": "arXiv:2611.04315#I09",
+   "kind": "construction",
+   "source_location": "§3.6, eqs. (11)–(15)",
+   "statement": "Turn mean of steered states; novelty residual m = (I − V_SV_Sᵀ)h̄; score ν = ‖m‖²/‖h̄‖²; append m̂ = m/‖m‖ with importance β₀ when ν > ρ (ρ = 0.10)",
+   "classification": "NO_MATCH",
+   "reyes": [],
+   "search": {
+    "terms": [
+     "novelty"
+    ],
+    "n_sources_with_all_terms": 4,
+    "top_hits": {
+     "paper:Reyes - 2025 - Resonance-Confinement Architecture A Physically Bounded Substrate for Safe ": [
+      2
+     ],
+     "paper:Reyes - 2025 - WaveLock A Curvature-Locked One-Way Function Based on Nonlinear PDE Evoluti": [
+      1
+     ],
+     "repo:geometry_of_resonance/SCOPE.md": [
+      1
+     ],
+     "repo:wct-lean/SCOPE.md": [
+      1
+     ]
+    },
+    "reyes_items_considered": [
+     "WL:memory"
+    ],
+    "note": "WL:memory is a hash-chained append-only record log with a fail-closed fold, not a subspace memory with novelty thresholding."
+   },
+   "distinctiveness": "established"
+  },
+  {
+   "id": "arXiv:2611.04315#I10",
+   "kind": "result",
+   "source_location": "Appendix A8.6, Theorem (bounded spectral shift)",
+   "statement": "Each enrichment adds w_Sβ₀m̂m̂ᵀ: eigenvalues shift by at most w_Sβ₀ (Weyl), the trace rises by exactly w_Sβ₀; with w_S = 1/3, β₀ = 1 the shift is ∼0.33",
+   "classification": "NO_MATCH",
+   "reyes": [],
+   "lean": {
+    "external": "Bridges.Correspondence.SpectralLocking.enrichment_trace"
+   },
+   "search": {
+    "terms": [
+     "Weyl"
+    ],
+    "n_sources_with_all_terms": 0,
+    "top_hits": {},
+    "reyes_items_considered": [],
+    "note": "Not in the corpus."
+   },
+   "rationale": "Proved trace part: trace(c·m̂m̂ᵀ) = c for ‖m̂‖ = 1 (enrichment_trace). The eigenvalue part is Weyl's inequality (cited, not formalised).",
+   "distinctiveness": "established"
+  },
+  {
+   "id": "arXiv:2611.04315#I11",
+   "kind": "result",
+   "source_location": "§4.1–4.3, Tables 1–3",
+   "statement": "Against A-MEM: +5.7 memory macro-average, write/read failures −31.7%/−24.8%; against MemoryArena-Agent +4.8; +10.7–12.1 under perturbation; 93.5% role consistency; 72B transfer 61.0 vs 56.2",
+   "classification": "NO_MATCH",
+   "reyes": [],
+   "search": {
+    "terms": [
+     "EverMemBench|AMemGym|MemoryArena"
+    ],
+    "n_sources_with_all_terms": 0,
+    "top_hits": {},
+    "reyes_items_considered": [
+     "RCA:drift"
+    ],
+    "note": "RCA reports drift onset in recursive GPT-4 loops, not memory-benchmark accuracy."
+   },
+   "distinctiveness": "established"
+  },
+  {
+   "id": "arXiv:2611.04315#I12",
+   "kind": "result",
+   "source_location": "§4.4; Appendix A10.2",
+   "statement": "Ablations: removing the joint task–role–state span costs 7.2 points versus 0.8 for a matched-rank random span; orthogonalising anchors costs 3.8 (50.3 vs 54.1); supplying anchors by prompt or retrieval recovers 4.3 points less; cost and topology scaling",
+   "classification": "NO_MATCH",
+   "reyes": [],
+   "search": {
+    "terms": [
+     "ablation"
+    ],
+    "n_sources_with_all_terms": 1,
+    "top_hits": {
+     "paper:Reyes - 2026 - Nuclear Fusion Tokamak with Self Sustaining Resonance.txt": [
+      16
+     ]
+    },
+    "reyes_items_considered": [],
+    "note": "Not in the corpus."
+   },
+   "distinctiveness": "established"
+  },
+  {
+   "id": "arXiv:2611.04315#I13",
+   "kind": "result",
+   "source_location": "§4.5; Appendices A3–A4",
+   "statement": "Secondary stress tests: ToolACE tool chains, ALARA least-privilege context discipline (higher success, fewer privilege violations), LIBERO multimodal embodied tasks",
+   "classification": "NO_MATCH",
+   "reyes": [],
+   "search": {
+    "terms": [
+     "least.privilege"
+    ],
+    "n_sources_with_all_terms": 0,
+    "top_hits": {},
+    "reyes_items_considered": [
+     "WL:guard"
+    ],
+    "note": "WL:guard formalises an admissibility test for actions; ATLAS reduces violations statistically by steering and has no guard."
+   },
+   "distinctiveness": "established"
+  },
+  {
+   "id": "arXiv:2611.04315#I14",
+   "kind": "remark",
+   "source_location": "§6–7; Appendix A5 (Does ATLAS require hidden-state access?)",
+   "statement": "ATLAS is a representation-level controller for open-weight agents, complementary to output-level protocols and message contracts for black-box agents",
+   "classification": "NO_MATCH",
+   "reyes": [],
+   "search": {
+    "terms": [
+     "open.weight"
+    ],
+    "n_sources_with_all_terms": 0,
+    "top_hits": {},
+    "reyes_items_considered": [
+     "RCA:SKL"
+    ],
+    "note": "RCA:SKL is an external kill layer, not a representation controller."
+   },
+   "distinctiveness": "established"
+  }
+ ]
+}

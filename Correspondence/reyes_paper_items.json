@@ -358,13 +358,15 @@
    "rid": "RCA:recursion",
    "paper": "RCA",
    "loc": "§2, symbolic recursion system",
-   "statement": "ψ_{t+1} = f(ψ_t, κ_t, σ_t); R_ψ expected reinjection; A_{t+1} = R_ψ A_t; criticality R_ψ vs R_c"
+   "statement": "ψ_{t+1} = f(ψ_t, κ_t, σ_t); R_ψ expected reinjection; A_{t+1} = R_ψ A_t; criticality R_ψ vs R_c",
+   "lean": "RCA.Registry.rcaAmplitude"
   },
   {
    "rid": "RCA:drift",
    "paper": "RCA",
    "loc": "§4–5, drift metrics",
-   "statement": "Cosine Coherence Score, lexical entropy, anchor survival rate, sentence length, compression ratio; composite Collapse Score (weighted aggregate)"
+   "statement": "Cosine Coherence Score, lexical entropy, anchor survival rate, sentence length, compression ratio; composite Collapse Score (weighted aggregate)",
+   "lean": "RCA.Registry.ccs"
   },
   {
    "rid": "WL:memory",
