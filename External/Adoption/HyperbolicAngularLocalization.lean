@@ -57,10 +57,12 @@ theorem metric_radius_derivs (a r : ℝ) (ha : a ≠ 0) :
     convert this using 1; ring
 
 /-- Eq. (11) ⇒ eq. (12) for `K = −a⁻²` (`ħ²/2M` factored out). -/
-theorem geometric_potential_hyperbolic (a r m : ℝ) (ha : a ≠ 0) (hs : sinh (r / a) ≠ 0) :
+theorem geometric_potential_hyperbolic (a r m : ℝ) (hs : sinh (r / a) ≠ 0) :
     m ^ 2 / (a * sinh (r / a)) ^ 2 + (sinh (r / a) / a) / (2 * (a * sinh (r / a)))
       - cosh (r / a) ^ 2 / (4 * (a * sinh (r / a)) ^ 2)
       = (1 / a ^ 2) * (1 / 4 + (m ^ 2 - 1 / 4) / sinh (r / a) ^ 2) := by
+  have ha : a ≠ 0 := by
+    rintro rfl; simp at hs
   have hc : cosh (r / a) ^ 2 = 1 + sinh (r / a) ^ 2 := by
     have := cosh_sq (r / a); linarith
   rw [hc]
@@ -68,16 +70,18 @@ theorem geometric_potential_hyperbolic (a r m : ℝ) (ha : a ≠ 0) (hs : sinh (
   ring
 
 /-- Flat case `S = r` (`S' = 1`, `S'' = 0`): `U = (m² − 1/4)/r²`, no constant shift. -/
-theorem geometric_potential_flat (r m : ℝ) (hr : r ≠ 0) :
+theorem geometric_potential_flat (r m : ℝ) :
     m ^ 2 / r ^ 2 + 0 / (2 * r) - 1 ^ 2 / (4 * r ^ 2) = (m ^ 2 - 1 / 4) / r ^ 2 := by
-  field_simp; ring
+  ring
 
 /-- Spherical case `S = a sin(r/a)` (`S' = cos`, `S'' = −sin/a`): the constant term is
 `−1/(4a²)`, the opposite sign of the hyperbolic shift. -/
-theorem geometric_potential_spherical (a r m : ℝ) (ha : a ≠ 0) (hs : sin (r / a) ≠ 0) :
+theorem geometric_potential_spherical (a r m : ℝ) (hs : sin (r / a) ≠ 0) :
     m ^ 2 / (a * sin (r / a)) ^ 2 + (-sin (r / a) / a) / (2 * (a * sin (r / a)))
       - cos (r / a) ^ 2 / (4 * (a * sin (r / a)) ^ 2)
       = (1 / a ^ 2) * (-(1 / 4) + (m ^ 2 - 1 / 4) / sin (r / a) ^ 2) := by
+  have ha : a ≠ 0 := by
+    rintro rfl; simp at hs
   have hc : cos (r / a) ^ 2 = 1 - sin (r / a) ^ 2 := by
     have := sin_sq_add_cos_sq (r / a); linarith
   rw [hc]
@@ -96,19 +100,24 @@ theorem born_exponent (W l k s : ℝ) :
 
 /-- Eq. (47) from eq. (46): with `2z = c_Q/(π a A ε²)`,
 `a ln(2z) = 2a ln(1/ε) + a ln(c_Q/(πaA))`. -/
-theorem shell_radius_log_split (a cQ A eps : ℝ) (ha : 0 < a) (hc : 0 < cQ) (hA : 0 < A)
-    (he : 0 < eps) :
+theorem shell_radius_log_split (a cQ A eps : ℝ) (hc : cQ ≠ 0) (hA : A ≠ 0)
+    (he : eps ≠ 0) :
     a * log (cQ / (π * a * A * eps ^ 2))
       = 2 * a * log (1 / eps) + a * log (cQ / (π * a * A)) := by
-  have hp : 0 < π * a * A := by positivity
+  by_cases ha : a = 0
+  · subst ha; simp
+  have hp : π * a * A ≠ 0 := mul_ne_zero (mul_ne_zero pi_ne_zero ha) hA
   have h1 : cQ / (π * a * A * eps ^ 2) = cQ / (π * a * A) * (1 / eps) ^ 2 := by
     field_simp
-  rw [h1, log_mul (by positivity) (by positivity), log_pow]
+  rw [h1, log_mul (div_ne_zero hc hp) (pow_ne_zero 2 (one_div_ne_zero he)), log_pow]
   push_cast; ring
 
 /-- Two-sided bound behind eq. (46): `ln(2z) ≤ arsinh z ≤ ln(2z + 1/(2z))` for `z > 0`. -/
-theorem arsinh_bounds (z : ℝ) (hz : 0 < z) :
+theorem arsinh_bounds (z : ℝ) (hz0 : 0 ≤ z) :
     log (2 * z) ≤ arsinh z ∧ arsinh z ≤ log (2 * z + 1 / (2 * z)) := by
+  rcases hz0.lt_or_eq with hz | hz
+  swap
+  · subst hz; simp
   have hlow : z ≤ √(1 + z ^ 2) := by
     calc z = √(z ^ 2) := (sqrt_sq hz.le).symm
       _ ≤ √(1 + z ^ 2) := sqrt_le_sqrt (by linarith)
@@ -128,10 +137,9 @@ theorem arsinh_bounds (z : ℝ) (hz : 0 < z) :
   · apply log_le_log (by positivity); linarith
 
 /-- Eq. (42) with `ξ_θ = (Aε²)⁻¹`: halving `ε` multiplies the Euclidean radius by four. -/
-theorem euclidean_radius_quadratic (cQ A eps : ℝ) (hA : A ≠ 0) (he : eps ≠ 0) :
+theorem euclidean_radius_quadratic (cQ A eps : ℝ) :
     cQ * (1 / (A * (eps / 2) ^ 2)) / (2 * π) = 4 * (cQ * (1 / (A * eps ^ 2)) / (2 * π)) := by
-  have hp : π ≠ 0 := pi_ne_zero
-  field_simp; ring
+  ring
 
 /-- GoR's field curvature `−u''/u` on a channel eigenfunction of eq. (10) equals `E − U`. -/
 theorem field_curvature_of_eigenmode (u'' u U E : ℝ) (hu : u ≠ 0) (heq : u'' = (U - E) * u) :

@@ -24,7 +24,7 @@ theorem closure_profile_is_wct_locking {N : ℕ} (w σ : Fin N → ℝ) (n : ℤ
     lockedProfile w σ (2 * Real.pi * n) i = lockedGradient w σ n i := by
   rfl
 
-theorem koide_equipartition_is_wct_spin_half (S N : ℝ) (hN : 0 < N) :
+theorem koide_equipartition_is_wct_spin_half (S N : ℝ) (hN : N ≠ 0) :
     S ^ 2 / 3 = N - S ^ 2 / 3 ↔ S ^ 2 / (3 * N) = 2 * (1 / 2 : ℝ) / (2 * (1 / 2) + 1) := by
   rw [External.Adoption.KoideEquipartition.equipartition_iff_cos_sq_half S N hN]
   norm_num

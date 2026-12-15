@@ -131,6 +131,13 @@
    "source_layer_module": null,
    "status": "not source-verified (reduced model or blocked)",
    "manuscript": "Papers/SourceVerification.md"
+  },
+  "display_rank": 3,
+  "requested_case": 3,
+  "audit_assessment": {
+   "assessment": "No conclusion (BLK)",
+   "potential_adoption": "undetermined",
+   "status": "identity verified (DOI-keyed, rank 3); full text blocked"
   }
  },
  {
@@ -164,6 +171,13 @@
    "source_layer_module": null,
    "status": "not source-verified (reduced model or blocked)",
    "manuscript": "Papers/SourceVerification.md"
+  },
+  "display_rank": 4,
+  "requested_case": 4,
+  "audit_assessment": {
+   "assessment": "No conclusion (BLK)",
+   "potential_adoption": "undetermined",
+   "status": "identity verified (DOI-keyed, rank 4); full text blocked"
   }
  },
  {
@@ -980,14 +994,14 @@
   },
   "source_status": "arXiv v1 full text",
   "module": "External/Adoption/PhaseRigidity.lean",
-  "dossier": "Papers/Quarantine/AdoptionBatch1-fifth-pass.md",
+  "dossier": "Papers/AdoptionBatch1-Corrected.md",
   "proof_status": "kernel-verified on CI (see STATUS.md)",
   "formalized_results": [
    "External.Adoption.PhaseRigidity.second_difference_exact",
    "External.Adoption.PhaseRigidity.diagonal_rigidity_not_stability",
    "External.Adoption.PhaseRigidity.min_le_diagonal"
   ],
-  "remaining_obligations": "tight-binding Lehmann sums (numerical)",
+  "remaining_obligations": "Lehmann sums numerical",
   "internal_id": 56,
   "display_rank": 49,
   "hidden_from_ledger": false,
@@ -999,6 +1013,13 @@
    "attribution": "no evidence of adoption; no citation",
    "category": "Adoption batch 1",
    "status": "identity error: studied under the wrong requested number; conclusions withdrawn"
+  },
+  "requested_case": 49,
+  "audit_assessment": {
+   "assessment": "Terminological coincidence (\"phase curvature\"); no equation correspondence",
+   "potential_adoption": "not supported",
+   "citation_screen": "no Reyes/WCT citation in accessible text",
+   "status": "proposal only; inventory label unchanged; identity verified 2026-12-15"
   }
  },
  {
@@ -1110,7 +1131,7 @@
   },
   "source_status": "arXiv v1, v2 full text",
   "module": "External/Adoption/RingSolitonNegativeMass.lean",
-  "dossier": "Papers/Quarantine/AdoptionBatch1-fifth-pass.md",
+  "dossier": "Papers/AdoptionBatch1-Corrected.md",
   "proof_status": "kernel-verified on CI (see STATUS.md)",
   "formalized_results": [
    "External.Adoption.RingSolitonNegativeMass.negative_mass_at_maximum_oscillates",
@@ -1128,6 +1149,13 @@
    "attribution": "not applicable",
    "category": "Adoption batch 1",
    "status": "identity error: studied under the wrong requested number; conclusions withdrawn"
+  },
+  "requested_case": 16,
+  "audit_assessment": {
+   "assessment": "Limiting counterexample to \"stable ⇔ minimal\" (CORE-001)",
+   "potential_adoption": "not applicable",
+   "citation_screen": "no Reyes/WCT citation in accessible text",
+   "status": "proposal only; inventory label unchanged; identity verified 2026-12-15"
   }
  },
  {
@@ -1190,12 +1218,12 @@
    "date": "2025-09-08",
    "doi": "10.5281/zenodo.17578766"
   },
-  "source_status": "BLK",
+  "source_status": "BLK (journal only)",
   "module": null,
-  "dossier": "Papers/Quarantine/AdoptionBatch1-fifth-pass.md",
+  "dossier": "Papers/AdoptionBatch1-Corrected.md",
   "proof_status": "no formalisation: source blocked",
   "formalized_results": [],
-  "remaining_obligations": "full text blocked",
+  "remaining_obligations": "full text",
   "internal_id": 20,
   "display_rank": 19,
   "hidden_from_ledger": false,
@@ -1207,6 +1235,13 @@
    "attribution": "overlap explained by prior literature",
    "category": "Adoption batch 1",
    "status": "identity error: studied under the wrong requested number; conclusions withdrawn"
+  },
+  "requested_case": 19,
+  "audit_assessment": {
+   "assessment": "No conclusion (BLK)",
+   "potential_adoption": "undetermined",
+   "citation_screen": "not screened (BLK)",
+   "status": "proposal only; inventory label unchanged; identity verified 2026-12-15"
   }
  },
  {
@@ -1368,7 +1403,7 @@
   },
   "source_status": "arXiv v1 full text",
   "module": "External/Adoption/LightBulletAberration.lean",
-  "dossier": "Papers/AdoptionBatch2.md",
+  "dossier": "Papers/AdoptionBatch1-Corrected.md",
   "proof_status": "kernel-verified on CI (see STATUS.md)",
   "formalized_results": [
    "External.Adoption.LightBulletAberration.transverse_symbol",
@@ -1378,7 +1413,7 @@
    "External.Adoption.LightBulletAberration.aberration_phase_positive",
    "External.Adoption.LightBulletAberration.cw_intensity"
   ],
-  "remaining_obligations": "numerical bifurcation results",
+  "remaining_obligations": "none",
   "internal_id": 109,
   "display_rank": 100,
   "hidden_from_ledger": false,
@@ -1390,6 +1425,13 @@
    "attribution": "no citation; no Reyes-specific construction",
    "category": "Adoption batch 2 (DIRECT ADOPTION label review)",
    "status": "identity correct; reclassification proposal suspended pending verification"
+  },
+  "requested_case": 100,
+  "audit_assessment": {
+   "assessment": "Structural overlap through pre-WCT operator (Δ² with imaginary vs real coefficient); inventory label DIRECT ADOPTION not supported by the accessible text",
+   "potential_adoption": "not supported",
+   "citation_screen": "no Reyes/WCT citation in accessible text",
+   "status": "proposal only; inventory label unchanged; identity verified 2026-12-15"
   }
  },
  {
@@ -1520,6 +1562,373 @@
    "attribution": "no citation; RCA priority rests on unverified Zenodo date (earliest commit copy 2026-06-03)",
    "category": "Adoption batch 2 (DIRECT ADOPTION label review)",
    "status": "identity correct; reclassification proposal suspended pending verification"
+  }
+ },
+ {
+  "key": "PID:10.48550/arXiv.2605.19183",
+  "track": "WCT",
+  "title": "Mass Generation from Embedding Geometry in Surface Nematics",
+  "authors": [
+   "J. A. Santiago; F. Monroy"
+  ],
+  "permanent_id": "10.48550/arXiv.2605.19183",
+  "date": null,
+  "score": 9.4,
+  "inventory_label": "POST-DATE CONVERGENCE",
+  "related_claim": {
+   "id": "WCT-MASS-002",
+   "date": "2025-11-11",
+   "doi": "10.5281/zenodo.20533537"
+  },
+  "internal_id": 29,
+  "display_rank": 28,
+  "hidden_from_ledger": false,
+  "relationship": "POST-DATE CONVERGENCE",
+  "potential_adoption": "unresolved",
+  "requested_case": 28,
+  "source_status": "arXiv v1 full text (SI not reached)",
+  "dossier": "Papers/AdoptionBatch1-Corrected.md",
+  "module": "External/Adoption/SurfaceNematicMass.lean",
+  "formalized_results": [
+   "External.Adoption.SurfaceNematicMass.mass_identity_trace",
+   "External.Adoption.SurfaceNematicMass.mass_identity_fails_for_average",
+   "External.Adoption.SurfaceNematicMass.sphere_average_convention_negative",
+   "External.Adoption.SurfaceNematicMass.cylinder_mass",
+   "External.Adoption.SurfaceNematicMass.sphere_mass",
+   "External.Adoption.SurfaceNematicMass.yukawa_solves",
+   "External.Adoption.SurfaceNematicMass.cylinder_propagator_prefactor",
+   "External.Adoption.SurfaceNematicMass.no_universal_constant_relating_sigma_and_mass"
+  ],
+  "proof_status": "kernel-verified on CI (see STATUS.md)",
+  "remaining_obligations": "SI of the paper",
+  "audit_assessment": {
+   "assessment": "Structural (thematic) overlap: mass from extrinsic curvature; no equation correspondence (no universal constant maps σ² to m²)",
+   "potential_adoption": "not supported",
+   "citation_screen": "no Reyes/WCT citation in accessible text",
+   "status": "proposal only; inventory label unchanged; identity verified 2026-12-15"
+  }
+ },
+ {
+  "key": "PID:10.48550/arXiv.2607.29174",
+  "track": "WCT",
+  "title": "Curvature-amplified angular localization of radially localized states",
+  "authors": [
+   "Hiroyuki Shima"
+  ],
+  "permanent_id": "10.48550/arXiv.2607.29174",
+  "date": null,
+  "score": 9,
+  "inventory_label": "POST-DATE CONVERGENCE",
+  "related_claim": {
+   "id": "WCT-CORE-001",
+   "date": "2025-04-22",
+   "doi": "10.5281/zenodo.15644222"
+  },
+  "internal_id": 63,
+  "display_rank": 56,
+  "hidden_from_ledger": false,
+  "relationship": "POST-DATE CONVERGENCE",
+  "potential_adoption": "unresolved",
+  "requested_case": 56,
+  "source_status": "arXiv v1 full text",
+  "dossier": "Papers/AdoptionBatch1-Corrected.md",
+  "module": "External/Adoption/HyperbolicAngularLocalization.lean",
+  "formalized_results": [
+   "External.Adoption.HyperbolicAngularLocalization.metric_radius_derivs",
+   "External.Adoption.HyperbolicAngularLocalization.geometric_potential_hyperbolic",
+   "External.Adoption.HyperbolicAngularLocalization.geometric_potential_flat",
+   "External.Adoption.HyperbolicAngularLocalization.geometric_potential_spherical",
+   "External.Adoption.HyperbolicAngularLocalization.curvature_energy",
+   "External.Adoption.HyperbolicAngularLocalization.born_exponent",
+   "External.Adoption.HyperbolicAngularLocalization.shell_radius_log_split",
+   "External.Adoption.HyperbolicAngularLocalization.arsinh_bounds",
+   "External.Adoption.HyperbolicAngularLocalization.euclidean_radius_quadratic",
+   "External.Adoption.HyperbolicAngularLocalization.field_curvature_of_eigenmode"
+  ],
+  "proof_status": "kernel-verified on CI (see STATUS.md)",
+  "remaining_obligations": "none",
+  "audit_assessment": {
+   "assessment": "Independent: base-surface Gaussian curvature vs GoR field curvature; GoR ratio generic on eigenfunctions",
+   "potential_adoption": "not supported",
+   "citation_screen": "no Reyes/WCT citation in accessible text",
+   "status": "proposal only; inventory label unchanged; identity verified 2026-12-15"
+  }
+ },
+ {
+  "key": "PID:10.48550/arXiv.2612.12574",
+  "track": "WCT",
+  "title": "Soliton Interactions and Bound States in the Quartic Lugiato Lefever Equation",
+  "authors": [
+   "Robert J. Decker; A. Demirkaya; C. Martijn de Sterke; P. G. Kevrekidis; C. J. Lustri; Antoine F. J. Runge; Carlo Silvestri; G. A. Tsolias"
+  ],
+  "permanent_id": "10.48550/arXiv.2612.12574",
+  "date": null,
+  "score": 9,
+  "inventory_label": "POST-DATE CONVERGENCE",
+  "related_claim": {
+   "id": "WCT-PFF-001",
+   "date": "2025-09-08",
+   "doi": "10.5281/zenodo.17578766"
+  },
+  "internal_id": 76,
+  "display_rank": 68,
+  "hidden_from_ledger": false,
+  "relationship": "POST-DATE CONVERGENCE",
+  "potential_adoption": "unresolved",
+  "requested_case": 68,
+  "source_status": "arXiv v1 full text",
+  "dossier": "Papers/AdoptionBatch1-Corrected.md",
+  "module": "External/Adoption/QuarticLugiatoLefever.lean",
+  "formalized_results": [
+   "External.Adoption.QuarticLugiatoLefever.homogeneous_intensity",
+   "External.Adoption.QuarticLugiatoLefever.fig1_condition",
+   "External.Adoption.QuarticLugiatoLefever.tail_determinant_zero",
+   "External.Adoption.QuarticLugiatoLefever.tail_amplitudes_solve",
+   "External.Adoption.QuarticLugiatoLefever.intensity_value",
+   "External.Adoption.QuarticLugiatoLefever.lle_linear_damping_uniform",
+   "External.Adoption.QuarticLugiatoLefever.pff_symbol_not_uniform"
+  ],
+  "proof_status": "kernel-verified on CI (see STATUS.md)",
+  "remaining_obligations": "Manton force formula not formalized",
+  "audit_assessment": {
+   "assessment": "Structural overlap (fourth-order derivative) with opposite role (dispersive vs PFF growth); independent lineage",
+   "potential_adoption": "not supported",
+   "citation_screen": "no Reyes/WCT citation in accessible text",
+   "status": "proposal only; inventory label unchanged; identity verified 2026-12-15"
+  }
+ },
+ {
+  "key": "PID:10.48550/arXiv.2606.03725",
+  "track": "WCT",
+  "title": "Torsion-induced gauge structure in curved quantum waveguides",
+  "authors": [
+   "Xu-Yang Hou; Xianlong Gao; Hao Guo"
+  ],
+  "permanent_id": "10.48550/arXiv.2606.03725",
+  "date": null,
+  "score": 9.6,
+  "inventory_label": "POST-DATE CONVERGENCE",
+  "related_claim": {
+   "id": "WCT-MASS-002",
+   "date": "2025-11-11",
+   "doi": "10.5281/zenodo.20533537"
+  },
+  "internal_id": 12,
+  "display_rank": 11,
+  "hidden_from_ledger": false,
+  "relationship": "POST-DATE CONVERGENCE",
+  "potential_adoption": "unresolved",
+  "requested_case": 11,
+  "source_status": "arXiv v1, v2 full text; journal 10.1103/sr2d-dlh6 not read",
+  "dossier": "Papers/AdoptionBatch1-Corrected.md",
+  "module": "External/Adoption/TorsionGaugeWaveguide.lean",
+  "formalized_results": [
+   "External.Adoption.TorsionGaugeWaveguide.helix_unit_speed",
+   "External.Adoption.TorsionGaugeWaveguide.helix_sigma",
+   "External.Adoption.TorsionGaugeWaveguide.branch_minimum",
+   "External.Adoption.TorsionGaugeWaveguide.ground_energy_not_function_of_sigma",
+   "External.Adoption.TorsionGaugeWaveguide.locked_wavenumber_is_torsion"
+  ],
+  "proof_status": "kernel-verified on CI (see STATUS.md)",
+  "remaining_obligations": "journal version",
+  "audit_assessment": {
+   "assessment": "Structural overlap (Frenet pair κ, τ); predictions differ (locked wavenumber τ vs WCT σ)",
+   "potential_adoption": "not supported",
+   "citation_screen": "no Reyes/WCT citation in accessible text",
+   "status": "proposal only; inventory label unchanged; identity verified 2026-12-15"
+  }
+ },
+ {
+  "key": "PID:10.48550/arXiv.2606.25687",
+  "track": "WCT",
+  "title": "Self-Organized Stabilization of Straight Dark Solitons in Stripe Supersolids",
+  "authors": [
+   "Koushik Mukherjee; Hiroki Saito"
+  ],
+  "permanent_id": "10.48550/arXiv.2606.25687",
+  "date": null,
+  "score": 9.5,
+  "inventory_label": "POST-DATE CONVERGENCE",
+  "related_claim": {
+   "id": "WCT-PFF-001",
+   "date": "2025-09-08",
+   "doi": "10.5281/zenodo.17578766"
+  },
+  "internal_id": 18,
+  "display_rank": 17,
+  "hidden_from_ledger": false,
+  "relationship": "POST-DATE CONVERGENCE",
+  "potential_adoption": "unresolved",
+  "requested_case": 17,
+  "source_status": "arXiv v1 full text incl. SM",
+  "dossier": "Papers/AdoptionBatch1-Corrected.md",
+  "module": "External/Adoption/StripeSolitonBending.lean",
+  "formalized_results": [
+   "External.Adoption.StripeSolitonBending.sin_sq_integral",
+   "External.Adoption.StripeSolitonBending.local_energy_shift_invariant",
+   "External.Adoption.StripeSolitonBending.positive_stiffness_no_band"
+  ],
+  "proof_status": "kernel-verified on CI (see STATUS.md)",
+  "remaining_obligations": "dipolar term of Γ(k)",
+  "audit_assessment": {
+   "assessment": "Independent: stability is the absence of a growth band, opposite regime to PFF band design",
+   "potential_adoption": "not supported",
+   "citation_screen": "no Reyes/WCT citation in accessible text",
+   "status": "proposal only; inventory label unchanged; identity verified 2026-12-15"
+  }
+ },
+ {
+  "key": "PID:10.1140/epjd/s10053-026-01252-6",
+  "track": "WCT",
+  "title": "Phase-space origin of superfluid stability in ring Bose-Einstein condensates",
+  "authors": [
+   "M. O. C. Pires"
+  ],
+  "permanent_id": "10.1140/epjd/s10053-026-01252-6",
+  "date": null,
+  "score": 9.5,
+  "inventory_label": "POST-DATE CONVERGENCE",
+  "related_claim": {
+   "id": "WCT-CORE-001",
+   "date": "2025-04-22",
+   "doi": "10.5281/zenodo.15644222"
+  },
+  "internal_id": 21,
+  "display_rank": 20,
+  "hidden_from_ledger": false,
+  "relationship": "POST-DATE CONVERGENCE",
+  "potential_adoption": "unresolved",
+  "requested_case": 20,
+  "source_status": "journal BLK; preprint arXiv 2604.12030 v1 full text",
+  "dossier": "Papers/AdoptionBatch1-Corrected.md",
+  "module": "External/Adoption/RingSuperfluidKinetic.lean",
+  "formalized_results": [
+   "External.Adoption.RingSuperfluidKinetic.discrete_dispersion_closed_form",
+   "External.Adoption.RingSuperfluidKinetic.discrete_modes_real",
+   "External.Adoption.RingSuperfluidKinetic.smooth_limit_drops_free_term",
+   "External.Adoption.RingSuperfluidKinetic.resonance_independent_of_flow",
+   "External.Adoption.RingSuperfluidKinetic.ring_winding_quantized",
+   "External.Adoption.RingSuperfluidKinetic.box_quantization"
+  ],
+  "proof_status": "kernel-verified on CI (see STATUS.md)",
+  "remaining_obligations": "journal version",
+  "audit_assessment": {
+   "assessment": "Independent: shared quantization is textbook boundary-condition quantization",
+   "potential_adoption": "not supported (preprint)",
+   "citation_screen": "no Reyes/WCT citation in accessible text",
+   "status": "proposal only; inventory label unchanged; identity verified 2026-12-15"
+  }
+ },
+ {
+  "key": "PID:10.48550/arXiv.2608.19277",
+  "track": "WCT",
+  "title": "Effective flavor interaction for the charged-lepton mass hierarchy and the Koide relation",
+  "authors": [
+   "Olivier Rousselle"
+  ],
+  "permanent_id": "10.48550/arXiv.2608.19277",
+  "date": null,
+  "score": 9.5,
+  "inventory_label": "POST-DATE CONVERGENCE",
+  "related_claim": null,
+  "internal_id": 24,
+  "display_rank": 23,
+  "hidden_from_ledger": false,
+  "relationship": "POST-DATE CONVERGENCE",
+  "potential_adoption": "unresolved",
+  "requested_case": 23,
+  "source_status": "arXiv v1, v2, v3 full text",
+  "dossier": "Papers/AdoptionBatch1-Corrected.md",
+  "module": "External/Adoption/KoideEquipartition.lean",
+  "formalized_results": [
+   "External.Adoption.KoideEquipartition.stationary_equipartition",
+   "External.Adoption.KoideEquipartition.equipartition_iff_sum_rule",
+   "External.Adoption.KoideEquipartition.sum_rule_gives_koide",
+   "External.Adoption.KoideEquipartition.sign_condition_needed",
+   "External.Adoption.KoideEquipartition.wct_spin_half",
+   "External.Adoption.KoideEquipartition.equipartition_iff_cos_sq_half"
+  ],
+  "proof_status": "kernel-verified on CI (see STATUS.md)",
+  "remaining_obligations": "claim assignment by inventory owner",
+  "audit_assessment": {
+   "assessment": "Mathematical equivalence of the Koide 45° condition with WCT-KOIDE-001 (inferred counterpart; no inventory claim) through pre-WCT ancestor (Koide 1981, Foot 1994)",
+   "potential_adoption": "not supported",
+   "citation_screen": "no Reyes/WCT citation in accessible text",
+   "status": "proposal only; inventory label unchanged; identity verified 2026-12-15"
+  }
+ },
+ {
+  "key": "PID:10.1364/OL.603068",
+  "track": "WCT",
+  "title": "Perfect soliton crystals in Kerr optical cavities with pure-quartic dispersion",
+  "authors": [
+   "Krupamaya Panda; Carlo Silvestri; Stephane Coen; Christelle Monat; Christian Grillet; C. Martijn de Sterke; Antoine Runge"
+  ],
+  "permanent_id": "10.1364/OL.603068",
+  "date": null,
+  "score": 9.3,
+  "inventory_label": "POST-DATE CONVERGENCE",
+  "related_claim": {
+   "id": "WCT-PFF-001",
+   "date": "2025-09-08",
+   "doi": "10.5281/zenodo.17578766"
+  },
+  "internal_id": 39,
+  "display_rank": 35,
+  "hidden_from_ledger": false,
+  "relationship": "POST-DATE CONVERGENCE",
+  "potential_adoption": "unresolved",
+  "requested_case": 35,
+  "source_status": "BLK (journal only; no arXiv preprint found)",
+  "dossier": "Papers/AdoptionBatch1-Corrected.md",
+  "remaining_obligations": "full text",
+  "audit_assessment": {
+   "assessment": "No conclusion (BLK)",
+   "potential_adoption": "undetermined",
+   "citation_screen": "not screened (BLK)",
+   "status": "proposal only; inventory label unchanged; identity verified 2026-12-15"
+  }
+ },
+ {
+  "key": "PID:10.1063/5.0331589",
+  "track": "WCT",
+  "title": "Coupling between Phase Separation and Geometry on a Closed Elastic Curve: Free Energy Minimization and Dynamics",
+  "authors": [
+   "Hanchun Wang; Ronojoy Adhikari; Michael E. Cates"
+  ],
+  "permanent_id": "10.1063/5.0331589",
+  "date": null,
+  "score": 9.3,
+  "inventory_label": "POST-DATE CONVERGENCE",
+  "related_claim": {
+   "id": "WCT-CORE-001",
+   "date": "2025-04-22",
+   "doi": "10.5281/zenodo.15644222"
+  },
+  "internal_id": 41,
+  "display_rank": 37,
+  "hidden_from_ledger": false,
+  "relationship": "POST-DATE CONVERGENCE",
+  "potential_adoption": "unresolved",
+  "requested_case": 37,
+  "source_status": "arXiv 2602.22977 v1, v2 full text; journal not read",
+  "dossier": "Papers/AdoptionBatch1-Corrected.md",
+  "module": "External/Adoption/CurveCompositionClosure.lean",
+  "formalized_results": [
+   "External.Adoption.CurveCompositionClosure.locked_profile_constraint",
+   "External.Adoption.CurveCompositionClosure.locked_profile_minimizes",
+   "External.Adoption.CurveCompositionClosure.sharp_energy",
+   "External.Adoption.CurveCompositionClosure.two_arc_closure",
+   "External.Adoption.CurveCompositionClosure.polygon_closes",
+   "External.Adoption.CurveCompositionClosure.polygon_fails_full_turn"
+  ],
+  "proof_status": "kernel-verified on CI (see STATUS.md)",
+  "remaining_obligations": "journal version",
+  "audit_assessment": {
+   "assessment": "Mathematical equivalence of a generic constrained-minimizer formula (eq. (36) ≡ WCT E4 locking, Bridges.CurveClosureLocking); independent lineage",
+   "potential_adoption": "not supported",
+   "citation_screen": "no Reyes/WCT citation in accessible text",
+   "status": "proposal only; inventory label unchanged; identity verified 2026-12-15"
   }
  }
 ]

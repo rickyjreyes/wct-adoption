@@ -50,9 +50,9 @@ theorem mass_identity_fails_for_average :
   ⟨1, 0, by norm_num⟩
 
 /-- Under the averaged convention the sphere's "mass squared" is negative. -/
-theorem sphere_average_convention_negative (R : ℝ) (hR : R ≠ 0) :
+theorem sphere_average_convention_negative (R : ℝ) :
     ((1 / R + 1 / R) / 2) ^ 2 - 2 * (1 / R * (1 / R)) = -(1 / R ^ 2) := by
-  field_simp; ring
+  ring
 
 /-- Eq. (18): cylinder, principal curvatures `1/R` and `0`. -/
 theorem cylinder_mass (R : ℝ) : (1 / R) ^ 2 + 0 ^ 2 = 1 / R ^ 2 := by ring

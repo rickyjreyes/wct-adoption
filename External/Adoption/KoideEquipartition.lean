@@ -68,6 +68,7 @@ theorem sum_rule_gives_koide (a b c : ℝ) (ha : 0 ≤ a) (hb : 0 ≤ b) (hc : 0
   rw [abs_of_nonneg ha, abs_of_nonneg hb, abs_of_nonneg hc, h]
   have : (a + b + c) ^ 2 ≠ 0 := pow_ne_zero 2 hS
   field_simp
+  ring
 
 /-- Eq. (13) holds for `λ = (1 − √2, 1 + √2/2, 1 + √2/2)` but `Q ≠ 2/3`. -/
 theorem sign_condition_needed :
@@ -93,10 +94,11 @@ theorem wct_spin_half :
     (2 * (1 / 2 : ℝ) + 1) / (6 * (1 / 2)) = 2 / 3 := by
   constructor <;> norm_num
 
-/-- With `cos²θ = S²/(3N)`, `I₀ = I₈` ⇔ `cos²θ = 1/2` (`N > 0`). -/
-theorem equipartition_iff_cos_sq_half (S N : ℝ) (hN : 0 < N) :
+/-- With `cos²θ = S²/(3N)`, `I₀ = I₈` ⇔ `cos²θ = 1/2` (`N ≠ 0`). -/
+theorem equipartition_iff_cos_sq_half (S N : ℝ) (hN : N ≠ 0) :
     S ^ 2 / 3 = N - S ^ 2 / 3 ↔ S ^ 2 / (3 * N) = 1 / 2 := by
-  rw [div_eq_iff (by positivity)]
+  have h3N : 3 * N ≠ 0 := mul_ne_zero three_ne_zero hN
+  rw [div_eq_iff h3N]
   constructor <;> intro h <;> linarith
 
 end External.Adoption.KoideEquipartition

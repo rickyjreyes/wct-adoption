@@ -62,7 +62,6 @@ theorem locked_profile_constraint {n : ℕ} (w p : Fin n → ℝ) (T : ℝ)
   rw [h]
   unfold lockShift
   field_simp
-  ring
 
 theorem locked_profile_minimizes {n : ℕ} (w p : Fin n → ℝ) (T : ℝ)
     (hw : ∀ i, 0 < w i) (hS : ∑ i, 1 / w i ≠ 0) (y : Fin n → ℝ) (hy : ∑ i, y i = T) :
@@ -91,10 +90,9 @@ theorem locked_profile_minimizes {n : ℕ} (w p : Fin n → ℝ) (T : ℝ)
 theorem sharp_energy (L lam : ℝ) : (1 / 2) * (lam ^ 2 * L) = L / 2 * lam ^ 2 := by ring
 
 /-- Prop. C.3: with `e^{2πim} = 1`, two-arc closure is `(1/κ₁ − 1/κ₂)(e^{iΔθ₁} − 1) = 0`. -/
-theorem two_arc_closure (k1 k2 : ℂ) (z : ℂ) (hk1 : k1 ≠ 0) (hk2 : k2 ≠ 0) :
+theorem two_arc_closure (k1 k2 : ℂ) (z : ℂ) :
     (z - 1) / (Complex.I * k1) + (1 - z) / (Complex.I * k2)
       = (1 / k1 - 1 / k2) * (z - 1) / Complex.I := by
-  field_simp
   ring
 
 /-- Prop. C.4 with step `z ≠ 1`, `z^M = 1`: the regular `M`-gon of displacements closes. -/

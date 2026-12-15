@@ -35,9 +35,11 @@ namespace External.Adoption.StripeSolitonBending
 open Real
 
 /-- SM eq. (14): `∫_{−L/2}^{L/2} (A sin(kx))² dx = (A²L/2)(1 − sin(kL)/(kL))`. -/
-theorem sin_sq_integral (A k L : ℝ) (hk : k ≠ 0) (hL : L ≠ 0) :
+theorem sin_sq_integral (A k L : ℝ) (hk : k ≠ 0) :
     ∫ x in (-L / 2)..(L / 2), (A * sin (k * x)) ^ 2
       = A ^ 2 * L / 2 * (1 - sin (k * L) / (k * L)) := by
+  by_cases hL : L = 0
+  · subst hL; simp
   have h1 := intervalIntegral.integral_comp_mul_left (f := fun x => sin x ^ 2)
     (a := -L / 2) (b := L / 2) hk
   beta_reduce at h1
