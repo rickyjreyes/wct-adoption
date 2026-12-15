@@ -251,6 +251,13 @@
    "lean": "WCT.Registry.pffCovSymbol"
   },
   {
+   "rid": "PFF:14",
+   "paper": "PFF",
+   "loc": "§7 (Zero–Wave Transform T0 and Thermodynamic Reductions), eq. (14)",
+   "statement": "real stationary-limit Swift–Hohenberg reduction ∂_T w = μw − (∇²_X + k⋆²)²w − γ₃w³ (cites Swift–Hohenberg 1977)",
+   "lean": "WCT.Registry.pffSHRhs"
+  },
+  {
    "rid": "D4:eq",
    "paper": "D4",
    "loc": "D4_ORBITAL_STABILITY_STATUS.md §O1–O2",

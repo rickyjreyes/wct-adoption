@@ -179,6 +179,12 @@ review 2026-10-29) -/
 written in `y = |ξ|²`. -/
 def d4Symbol (k y : ℝ) : ℝ := (k ^ 2 - y) ^ 2
 
+/-- D4:eq, pointwise Euler–Lagrange residual `(Δ+k²)²u − β|u|²u + γ|u|⁴u − ωu`, with
+`(Δ+k²)²u = Δ²u + 2k²Δu + k⁴u`; `lapU`, `bilapU` are the values of `Δu`, `Δ²u` at the point. -/
+noncomputable def d4ELResidual (k β γ ω : ℝ) (u lapU bilapU : ℂ) : ℂ :=
+  bilapU + 2 * k ^ 2 * lapU + k ^ 4 * u - β * (Complex.normSq u : ℂ) * u +
+    γ * (Complex.normSq u : ℂ) ^ 2 * u - ω * u
+
 /-- D4:H, the energy in terms of the scalar functionals: `H = D − 2k²K + k⁴M − (β/2)Q + (γ/3)S`. -/
 noncomputable def d4Energy (k β γ M D K Q S : ℝ) : ℝ :=
   D - 2 * k ^ 2 * K + k ^ 4 * M - β / 2 * Q + γ / 3 * S
@@ -196,6 +202,11 @@ def d4DilationPoly (P B k M z : ℝ) : ℝ := P * z ^ 2 - B * z + k ^ 4 * M
 /-- D4:dilation, eq. (3): the stationarity of the dilation polynomial at its minimizer,
 `D − k²K − βQ/4 + γS/3 = 0` (written as the left-hand side). -/
 noncomputable def d4Stationarity (k β γ D K Q S : ℝ) : ℝ := D - k ^ 2 * K - β * Q / 4 + γ * S / 3
+
+/-- PFF §7 eq. (14): real Swift–Hohenberg reduction `∂_T w = μw − (∇² + k⋆²)²w − γ₃w³`,
+pointwise, with `(∇² + k⋆²)²w = Δ²w + 2k⋆²Δw + k⋆⁴w`; `lapW`, `bilapW` the values of `Δw`, `Δ²w`. -/
+def pffSHRhs (μ k γ3 w lapW bilapW : ℝ) : ℝ :=
+  μ * w - (bilapW + 2 * k ^ 2 * lapW + k ^ 4 * w) - γ3 * w ^ 3
 
 /-! ### HUB App. B (Hard Upper Bound on Spatial Dimensionality, in-text 2025-09-08; original
 release 2025-08-13; first commit 2026-06-03 f925c77) -/
