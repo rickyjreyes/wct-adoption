@@ -12,3 +12,4 @@ import Bridges.Correspondence.TorsionWaveguide
 import Bridges.Correspondence.LightBullet
 import Bridges.Correspondence.GPBranch
 import Bridges.Correspondence.BiharmonicBlowup
+import Bridges.Correspondence.ShadowMemory

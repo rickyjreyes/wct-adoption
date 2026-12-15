@@ -1,0 +1,42 @@
+import Mathlib
+
+/-! # Reyes RCA corpus objects used by correspondence bridges
+
+Source: R. J. Reyes, "Resonance-Confinement Architecture: A Physically Bounded Substrate for
+Safe Superintelligence" (zenodo 10.5281/zenodo.17732661; original release 2025-06-11, in-text
+date of the version read 2025-11-26; first commit of the PDF to
+rickyjreyes/geometry_of_resonance 2026-06-03, f925c77).
+
+Each definition transcribes one displayed object. Nothing here is an external object. -/
+
+namespace RCA.Registry
+
+/-- RCA §26.3, eq. (71) (PSKL): one step of the gated evolution. A violation at `ψ_t` sends the
+state to the collapse configuration `ψc`, and `ψc` is absorbing (`ψ_{t+k} = ψc` for all
+`k ≥ 1`); otherwise the evolution law `F` applies. -/
+def psklStep {Ψ : Type*} [DecidableEq Ψ] (F : Ψ → Ψ) (viol : Ψ → Prop) [DecidablePred viol]
+    (ψc : Ψ) (ψ : Ψ) : Ψ :=
+  if ψ = ψc then ψc else if viol ψ then ψc else F ψ
+
+/-- RCA eq. (71), the trajectory `ψ_t` from `ψ₀`. -/
+def psklRun {Ψ : Type*} [DecidableEq Ψ] (F : Ψ → Ψ) (viol : Ψ → Prop) [DecidablePred viol]
+    (ψc ψ0 : Ψ) : ℕ → Ψ
+  | 0 => ψ0
+  | n + 1 => psklStep F viol ψc (psklRun F viol ψc ψ0 n)
+
+/-- RCA §7.3, Theorem 4: the symbolic activation load `L_{t+1} = L_t + R_prop(t) − R_corr(t)`. -/
+def rcaLoad (L0 : ℝ) (Rprop Rcorr : ℕ → ℝ) : ℕ → ℝ
+  | 0 => L0
+  | t + 1 => rcaLoad L0 Rprop Rcorr t + Rprop t - Rcorr t
+
+/-- RCA eq. (71) irreversibility: once at `ψc`, the trajectory stays there. -/
+theorem psklRun_absorbing {Ψ : Type*} [DecidableEq Ψ] (F : Ψ → Ψ) (viol : Ψ → Prop)
+    [DecidablePred viol] (ψc ψ0 : Ψ) (n : ℕ) (h : psklRun F viol ψc ψ0 n = ψc) (k : ℕ) :
+    psklRun F viol ψc ψ0 (n + k) = ψc := by
+  induction k with
+  | zero => simpa using h
+  | succ k ih =>
+    rw [← add_assoc, psklRun, ih]
+    simp [psklStep]
+
+end RCA.Registry

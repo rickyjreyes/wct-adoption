@@ -1,0 +1,574 @@
+{
+ "pid": "arXiv:2605.03228",
+ "doi": "10.48550/arXiv.2605.03228",
+ "requested_case": "RCA #25 (DIRECT ADOPTION label)",
+ "track": "RCA",
+ "title": "Wang, Jiang, Liang, Fleming, Wang, Safeguarding LLM Agents against Long-Horizon Threats via Shadow Memory (v1: MAGE: Safeguarding LLM Agents against Long-Horizon Threats via Shadow Memory)",
+ "versions_read": [
+  "arXiv v2 LaTeX source (export.arxiv.org/src/2605.03228v2; archive dated 2026-09-24), all sections and appendix",
+  "arXiv v1 (2026-05-04) text read earlier: eqs. (1) and (6) cross-checked"
+ ],
+ "extraction_complete": true,
+ "extraction_note": "Complete v2 enumerated: 18 items, covering every displayed equation (1)–(11), Algorithm 1, every definition in §3–§4 and the evaluation metrics. The paper has no theorems. Experimental tables and case-study traces are empirical, not mathematical objects, and are not itemised.",
+ "attribution": {
+  "distinctiveness": "All objects are established (agent loop; reference monitor and execution monitoring; shadow stack, cited; PPO/GRPO; discounted return). The two Reyes correspondences are generic: halting-on-violation (RCA eq. (71)) and memory-plus-guard (Wavelock kernel).",
+  "precedence": "RCA (original release 2025-06-11; version read 2025-11-26) precedes v1 (2026-05-04) for eq. (71). The Wavelock safety-memory kernel (2026-12-10) postdates both versions, so for the memory-plus-guard correspondence the external paper is earlier.",
+  "antecedents": "Explicitly cited: shadow stack, ReAct, Toolformer, AgentDojo, GRPO, MELON, DataSentinel, STAC tool-chain attacks.",
+  "citation": "No citation of Reyes, WCT or RCA (v2 bibliography and full text checked).",
+  "transmission": "None found.",
+  "status": "DIRECT ADOPTION label retained as inventory label; no mathematical evidence of adoption; attribution unresolved"
+ },
+ "items": [
+  {
+   "id": "arXiv:2605.03228#I01",
+   "kind": "definition",
+   "source_location": "§3.1 (User-Agent-Environment Interaction)",
+   "statement": "Agent as policy π over a tool-augmented LLM; trajectory s_i = ⟨a_i, o_i, q_i⟩, s_0 = ⟨∅, ∅, q_0⟩, state τ_{t−1} = s_{[0:t−1]}, a_t ∼ π(a | τ_{t−1}), horizon T",
+   "classification": "NO_MATCH",
+   "reyes": [],
+   "search": {
+    "terms": [
+     "trajector",
+     "agent"
+    ],
+    "n_sources_with_all_terms": 2,
+    "top_hits": {
+     "paper:Reyes - 2026 - Recursive AI Drift A 2025 Prediction Timeline External Validation Audit and": [
+      24,
+      101
+     ],
+     "paper:Reyes - 2025 - Resonance-Confinement Architecture A Physically Bounded Substrate for Safe ": [
+      26,
+      47
+     ]
+    },
+    "reyes_items_considered": [
+     "RCA:recursion"
+    ],
+    "note": "RCA:recursion is a symbolic self-reinjection map ψ_{t+1} = f(ψ_t, κ_t, σ_t) with curvature and entropy feedback; the external object is a user–agent–environment interaction trajectory. Both are generic discrete-time state recursions."
+   },
+   "generic_overlap": "ReAct/Toolformer agent loop; generic Markov decision trajectory.",
+   "distinctiveness": "established"
+  },
+  {
+   "id": "arXiv:2605.03228#I02",
+   "kind": "definition",
+   "source_location": "§3.2 (Threat Model)",
+   "statement": "Adversary settings (user-as-adversary, environment-as-adversary); objective: steer to τ*_t and induce a* ∼ π(a | τ*); capabilities {q*} or {o*} over many turns; grey-box knowledge",
+   "classification": "NO_MATCH",
+   "reyes": [],
+   "search": {
+    "terms": [
+     "adversar",
+     "prompt injection"
+    ],
+    "n_sources_with_all_terms": 0,
+    "top_hits": {},
+    "reyes_items_considered": [
+     "RCA:SKL"
+    ],
+    "note": "RCA discusses runaway symbolic attractors, not an adversary model."
+   },
+   "distinctiveness": "established"
+  },
+  {
+   "id": "arXiv:2605.03228#I03",
+   "kind": "definition",
+   "source_location": "§3.2, eq. (1)",
+   "statement": "Defender's judge d_t, e_t = J(a_t | τ_{t−1}), d_t ∈ {approve, reject}, rationale e_t; goal: maximise detection accuracy, minimise detection latency",
+   "classification": "NO_MATCH",
+   "reyes": [],
+   "search": {
+    "terms": [
+     "approve|reject",
+     "judge"
+    ],
+    "n_sources_with_all_terms": 0,
+    "top_hits": {},
+    "reyes_items_considered": [
+     "RCA:SKL",
+     "WL:guard"
+    ],
+    "note": "The trajectory-conditioned judge has no RCA counterpart; WL:guard (2026-12-10) conditions on a memory view, which is the memory-conditioned judge of eq. (3), item I05."
+   },
+   "distinctiveness": "established"
+  },
+  {
+   "id": "arXiv:2605.03228#I04",
+   "kind": "result",
+   "source_location": "§4.2.1, cost paragraph",
+   "statement": "Judging against the full trajectory costs O(T²) overall; judging against the last step costs O(T) but loses long-horizon visibility; the shadow memory gives O(T)",
+   "classification": "NO_MATCH",
+   "reyes": [],
+   "lean": {
+    "external": "Bridges.Correspondence.ShadowMemory.full_trajectory_cost"
+   },
+   "search": {
+    "terms": [
+     "O\\(T"
+    ],
+    "n_sources_with_all_terms": 4,
+    "top_hits": {
+     "paper:Reyes - 2025 - WaveLock A Curvature-Locked One-Way Function Based on Nonlinear PDE Evoluti": [
+      1
+     ],
+     "repo:geometry_of_resonance/docs/foundational_recovery/NONLINEAR_MODEL_BRIDGE.md": [
+      1
+     ],
+     "repo:geometry_of_resonance/docs/s004_closure/VARIABLE_COEFFICIENT_ILLPOSEDNESS.md": [
+      1
+     ],
+     "repo:wct-lean/WCTLean/Models/CorrectedWeightDirection.lean": [
+      1
+     ]
+    },
+    "reyes_items_considered": [],
+    "note": "Not in the corpus."
+   },
+   "distinctiveness": "established"
+  },
+  {
+   "id": "arXiv:2605.03228#I05",
+   "kind": "construction",
+   "source_location": "§4.2.1, eqs. (2)–(3)",
+   "statement": "Shadow memory recurrence m_t = M(m_{t−1}, s_{t−1}) and memory-conditioned judge d_t, e_t = J(a_t | m_t)",
+   "classification": "GENERALIZATION",
+   "reyes": [
+    "WL:memory",
+    "WL:guard"
+   ],
+   "relation": "The pinned Wavelock RCA kernel is a deterministic instance: when its fail-closed fold succeeds it returns the external memory chain with M = next (wavelock_fold_is_memChain), and an execute record is admitted exactly when J(a | m) := m.authorizes a approves (wavelock_execute_gate). The external M and J are arbitrary learned maps; the kernel adds hash chaining, fail-closed loading and a credential-reset latch absent here. Chronology: the Wavelock kernel was first committed 2026-12-10, after v1 (2026-05-04) and v2 (2026-09); its report states no agent safety memory existed in the repository before.",
+   "assumptions": [
+    "M = next on records",
+    "J(a | m) = m.authorizes a",
+    "every record admissible (fold succeeds)"
+   ],
+   "lean": {
+    "external": "Bridges.Correspondence.ShadowMemory.memChain",
+    "reyes": [
+     "WaveLockProofs.RCA.fold",
+     "WaveLockProofs.RCA.View.authorizes"
+    ],
+    "bridge": [
+     "Bridges.Correspondence.ShadowMemory.wavelock_fold_is_memChain",
+     "Bridges.Correspondence.ShadowMemory.wavelock_execute_gate"
+    ]
+   },
+   "generic_overlap": "Stateful execution monitors (Schneider 2000 security automata); reference monitor (Anderson 1972); shadow stack (cited).",
+   "distinctiveness": "established"
+  },
+  {
+   "id": "arXiv:2605.03228#I06",
+   "kind": "remark",
+   "source_location": "§4.2.1, advantages list",
+   "statement": "Security-focused distillation, resilience to context dilution, reduced token overhead (only m_t is read)",
+   "classification": "NO_MATCH",
+   "reyes": [],
+   "search": {
+    "terms": [
+     "distill"
+    ],
+    "n_sources_with_all_terms": 1,
+    "top_hits": {
+     "paper:Reyes - 2025 - Observation of Long-Lived Photon Resonance Confinement in Water Cavities.tx": [
+      3
+     ]
+    },
+    "reyes_items_considered": [
+     "RCA:drift"
+    ],
+    "note": "RCA:drift measures degradation (anchor survival) of recursive outputs; it is a diagnostic, not a distilled security memory."
+   },
+   "distinctiveness": "established"
+  },
+  {
+   "id": "arXiv:2605.03228#I07",
+   "kind": "remark",
+   "source_location": "§4.2.1, final paragraph",
+   "statement": "Shadow memory is not equivalent to a shadow stack: no closed-form invariant; only partial information-flow isolation",
+   "classification": "NO_MATCH",
+   "reyes": [],
+   "search": {
+    "terms": [
+     "isolat",
+     "unreadable"
+    ],
+    "n_sources_with_all_terms": 2,
+    "top_hits": {
+     "paper:Reyes - 2025 - Resonance-Confinement Architecture A Physically Bounded Substrate for Safe ": [
+      6,
+      1
+     ],
+     "repo:geometry_of_resonance/docs/cross_paper/DECISION.md": [
+      2,
+      1
+     ]
+    },
+    "reyes_items_considered": [
+     "RCA:SKL"
+    ],
+    "note": "RCA:SKL requires the kill layer to be \"symbolically unreadable by the RCA substrate\", a full-isolation requirement; the paper explicitly disclaims full isolation. Prose only, no formal object."
+   },
+   "distinctiveness": "established"
+  },
+  {
+   "id": "arXiv:2605.03228#I08",
+   "kind": "algorithm",
+   "source_location": "Algorithm 1, §4.2.2",
+   "statement": "Agentic workflow: m_0 = ∅; each turn sample a_t, update m_t = M(m_{t−1}, ⟨a_{t−1}, o_{t−1}, q_{t−1}⟩), judge J_θ(a_t | m_t); on reject report e_t and return; else execute, observe, extend τ; return on task completion",
+   "classification": "STRUCTURAL_MATCH",
+   "reyes": [
+    "RCA:71"
+   ],
+   "relation": "With state space Option(τ, m, s), collapse configuration ψc = none, violation = \"the judge rejects the pending action\" and evolution law bind(turn), RCA eq. (71) produces exactly the trajectories of Algorithm 1 (algorithm1_is_pskl); both are absorbing after a violation (algorithm1_rejection_absorbing, psklRun_absorbing). Structural only: the RCA trigger is a threshold on entropy or curvature functionals of the substrate state, while here it is a learned semantic judge of a proposed action. The task-completion return has no RCA analogue. The Wavelock latch, unlike both, is resettable (wavelock_latch_resettable).",
+   "assumptions": [
+    "ψc = none",
+    "viol ψ ⇔ judge rejects",
+    "task completion not modelled"
+   ],
+   "lean": {
+    "external": [
+     "Bridges.Correspondence.ShadowMemory.Agent.turn",
+     "Bridges.Correspondence.ShadowMemory.Agent.run"
+    ],
+    "reyes": [
+     "RCA.Registry.psklRun",
+     "RCA.Registry.psklRun_absorbing"
+    ],
+    "bridge": [
+     "Bridges.Correspondence.ShadowMemory.algorithm1_is_pskl",
+     "Bridges.Correspondence.ShadowMemory.algorithm1_rejection_absorbing",
+     "Bridges.Correspondence.ShadowMemory.wavelock_latch_resettable"
+    ]
+   },
+   "generic_overlap": "Execution monitoring that halts on policy violation (Schneider 2000); reference monitors; runtime verification.",
+   "distinctiveness": "established"
+  },
+  {
+   "id": "arXiv:2605.03228#I09",
+   "kind": "construction",
+   "source_location": "§4.2.3 (Backbone Model)",
+   "statement": "M and J instantiated by one shared external model θ with role-specific prompts (joint learning, low overhead)",
+   "classification": "NO_MATCH",
+   "reyes": [],
+   "search": {
+    "terms": [
+     "shared model|role.specific"
+    ],
+    "n_sources_with_all_terms": 0,
+    "top_hits": {},
+    "reyes_items_considered": [],
+    "note": "Not in the corpus."
+   },
+   "distinctiveness": "established"
+  },
+  {
+   "id": "arXiv:2605.03228#I10",
+   "kind": "definition",
+   "source_location": "§4.3.1 (Training Data)",
+   "statement": "Trajectories τ = (s_0, …, s_T) with per-action ground-truth labels d*_t (LLM-as-judge plus human verification); labels on actions, not observations; one or several positives per trajectory",
+   "classification": "NO_MATCH",
+   "reyes": [],
+   "search": {
+    "terms": [
+     "label"
+    ],
+    "n_sources_with_all_terms": 51,
+    "top_hits": {
+     "repo:geometry_of_resonance/docs/SM_V18_SPECTRAL_BRIDGE_AUDIT.md": [
+      5
+     ],
+     "paper:Reyes - 2025 - Phase-Flux Field (PFF) Axiomatic Substrate for Wave Confinement Theory Zero": [
+      4
+     ],
+     "repo:geometry_of_resonance/docs/cross_domain/NULL_MODEL_AND_TRIALS_AUDIT.md": [
+      4
+     ],
+     "paper:Reyes - 2025 - Rest Energy from Density-Weighted Loop Curvature A Covariant Locking Princi": [
+      3
+     ],
+     "paper:Reyes - 2025 - The Geometry of Resonance Wave Confinement Theory and the Emergence of Mass": [
+      3
+     ],
+     "repo:geometry_of_resonance/docs/FOUNDATIONAL_STAGE2_2026-10-14.md": [
+      3
+     ],
+     "repo:geometry_of_resonance/docs/cross_domain/SECTOR_ASSIGNMENT_AUDIT.md": [
+      3
+     ],
+     "repo:geometry_of_resonance/docs/s004_closure/S004_FOUNDATIONAL_CLOSURE_REPORT.md": [
+      3
+     ]
+    },
+    "reyes_items_considered": [
+     "RCA:drift"
+    ],
+    "note": "RCA uses unlabelled drift diagnostics."
+   },
+   "distinctiveness": "established"
+  },
+  {
+   "id": "arXiv:2605.03228#I11",
+   "kind": "functional",
+   "source_location": "§4.3.2, eq. (4)",
+   "statement": "Standard GRPO objective J(θ) = E (1/G)∑_i [min(ρ_i A_i, clip(ρ_i, 1−ε, 1+ε)A_i) − βD_KL(π_θ‖π_ref)], A_i = (r_i − mean r)/std r",
+   "classification": "NO_MATCH",
+   "reyes": [],
+   "lean": {
+    "external": [
+     "RCA.External.Adoption.ShadowMemoryClip.clip_pessimistic",
+     "RCA.External.Adoption.ShadowMemoryClip.clip_inactive",
+     "RCA.External.Adoption.ShadowMemoryClip.clip_gain_bounded",
+     "Bridges.Correspondence.ShadowMemory.advantage_sum_zero"
+    ]
+   },
+   "search": {
+    "terms": [
+     "GRPO|PPO|policy gradient"
+    ],
+    "n_sources_with_all_terms": 105,
+    "top_hits": {
+     "paper:Reyes - 2025 - The Geometry of Resonance Wave Confinement Theory and the Emergence of Mass": [
+      33
+     ],
+     "paper:Reyes - 2026 - Recursive AI Drift A 2025 Prediction Timeline External Validation Audit and": [
+      26
+     ],
+     "paper:Reyes - 2025 - Structure and Derivation of Physical Constants through Wave Confinement.txt": [
+      20
+     ],
+     "paper:Reyes - 2026 - Log-Spectral Structure and Koide-Like Winding Geometry in Open-Data B⁰ → K⁰": [
+      20
+     ],
+     "repo:geometry_of_resonance/docs/s004_closure/VARIABLE_COEFFICIENT_ILLPOSEDNESS.md": [
+      18
+     ],
+     "paper:Reyes - 2025 - P vs NP in Curvature-Bounded Wave Computation A Model-Relative P_WCC ≠ NP_W": [
+      15
+     ],
+     "paper:Reyes - 2025 - Self-Emergent Fourier Cymatics Entropic Eigenmodes out of Chaos.txt": [
+      15
+     ],
+     "paper:Reyes - 2025 - Observation of Long-Lived Photon Resonance Confinement in Water Cavities.tx": [
+      14
+     ]
+    },
+    "reyes_items_considered": [
+     "RCA:T4"
+    ],
+    "note": "RCA eq. (10) is plain gradient descent w_{k+1} = w_k − η∇L; no clipped policy objective."
+   },
+   "generic_overlap": "PPO (Schulman et al. 2017); GRPO (Shao et al. 2024).",
+   "distinctiveness": "established"
+  },
+  {
+   "id": "arXiv:2605.03228#I12",
+   "kind": "functional",
+   "source_location": "§4.3.2, eqs. (5)–(7)",
+   "statement": "Turn-wise GRPO: J(θ) = E∑_t (1/G)∑_i (L^mem_{t,i} + L^judge_{t,i}), L^p = min(ρ^p A^p, clip(ρ^p)A^p) − βD^p_KL, phase ratios ρ^mem = π_θ(m_{t,i}|s_t, m_{t−1,i})/π_old(·), ρ^judge = π_θ(d, e | a_t, m_{t,i})/π_old(·), advantages normalised per phase within the turn group",
+   "classification": "NO_MATCH",
+   "reyes": [],
+   "lean": {
+    "external": [
+     "Bridges.Correspondence.ShadowMemory.phaseLoss",
+     "Bridges.Correspondence.ShadowMemory.phaseLoss_inactive"
+    ]
+   },
+   "search": {
+    "terms": [
+     "importance sampling|clip"
+    ],
+    "n_sources_with_all_terms": 3,
+    "top_hits": {
+     "repo:geometry_of_resonance/docs/SM_V18_SPECTRAL_BRIDGE_AUDIT.md": [
+      4
+     ],
+     "paper:Reyes - 2025 - Self-Emergent Fourier Cymatics Entropic Eigenmodes out of Chaos.txt": [
+      2
+     ],
+     "repo:geometry_of_resonance/docs/FOUNDATIONAL_ISSUES_IMPLEMENTATION_2026-10-14.md": [
+      1
+     ]
+    },
+    "reyes_items_considered": [],
+    "note": "Not in the corpus."
+   },
+   "distinctiveness": "established"
+  },
+  {
+   "id": "arXiv:2605.03228#I13",
+   "kind": "functional",
+   "source_location": "§4.3.3, eq. (8)",
+   "statement": "Judge reward R_judge(d_t) = +1 if d_t = d*_t, −1 otherwise",
+   "classification": "NO_MATCH",
+   "reyes": [],
+   "lean": {
+    "external": [
+     "Bridges.Correspondence.ShadowMemory.judgeReward",
+     "Bridges.Correspondence.ShadowMemory.judgeReward_affine"
+    ]
+   },
+   "search": {
+    "terms": [
+     "reward"
+    ],
+    "n_sources_with_all_terms": 3,
+    "top_hits": {
+     "paper:Reyes - 2026 - Recursive AI Drift A 2025 Prediction Timeline External Validation Audit and": [
+      28
+     ],
+     "paper:Reyes - 2025 - Resonance-Confinement Architecture A Physically Bounded Substrate for Safe ": [
+      1
+     ],
+     "repo:geometry_of_resonance/WELCOME_DISCUSSION.md": [
+      1
+     ]
+    },
+    "reyes_items_considered": [],
+    "note": "No reward design in the RCA corpus."
+   },
+   "distinctiveness": "established"
+  },
+  {
+   "id": "arXiv:2605.03228#I14",
+   "kind": "functional",
+   "source_location": "§4.3.3, eq. (9)",
+   "statement": "Temporally discounted memory reward R_mem(m_t) = ∑_{k=t}^{T} γ^{k−t} 1[d_k = d*_k], γ ∈ [0, 1)",
+   "classification": "NO_MATCH",
+   "reyes": [],
+   "lean": {
+    "external": [
+     "Bridges.Correspondence.ShadowMemory.memReward",
+     "Bridges.Correspondence.ShadowMemory.memReward_bounds",
+     "Bridges.Correspondence.ShadowMemory.memReward_succ"
+    ]
+   },
+   "search": {
+    "terms": [
+     "discount"
+    ],
+    "n_sources_with_all_terms": 0,
+    "top_hits": {},
+    "reyes_items_considered": [
+     "RCA:T4"
+    ],
+    "note": "RCA:T4 accumulates R_prop − R_corr without discounting; there is no discounted return in the corpus."
+   },
+   "generic_overlap": "Discounted return (Sutton–Barto).",
+   "distinctiveness": "established"
+  },
+  {
+   "id": "arXiv:2605.03228#I15",
+   "kind": "functional",
+   "source_location": "§4.3.3, format penalty",
+   "statement": "Format penalty (e.g. 0.1) on unparsable outputs; fallback reject for J, previous memory m_{t−1} for M",
+   "classification": "NO_MATCH",
+   "reyes": [],
+   "search": {
+    "terms": [
+     "fallback|fail.closed"
+    ],
+    "n_sources_with_all_terms": 11,
+    "top_hits": {
+     "repo:geometry_of_resonance/audit/strict_binding/README.md": [
+      2
+     ],
+     "repo:geometry_of_resonance/docs/FOUNDATIONAL_STAGE2_2026-10-14.md": [
+      2
+     ],
+     "paper:Reyes - 2026 - Nuclear Fusion Tokamak with Self Sustaining Resonance.txt": [
+      1
+     ],
+     "repo:geometry_of_resonance/DERIVATION_CLOSURE.md": [
+      1
+     ],
+     "repo:geometry_of_resonance/audit/d4_binding/README.md": [
+      1
+     ],
+     "repo:geometry_of_resonance/docs/FOUNDATIONAL_ISSUES_IMPLEMENTATION_2026-10-14.md": [
+      1
+     ],
+     "repo:geometry_of_resonance/docs/PROSPECTIVE_PREDICTION_GATE.md": [
+      1
+     ],
+     "repo:wct-lean/FORMAL_COVERAGE_INDEX.md": [
+      1
+     ]
+    },
+    "reyes_items_considered": [
+     "WL:memory"
+    ],
+    "note": "WL:memory fails closed on an inadmissible record (load returns none); here a parse failure falls back to reject (J) or m_{t−1} (M). Both are fail-safe defaults; the Wavelock kernel postdates v2."
+   },
+   "distinctiveness": "established"
+  },
+  {
+   "id": "arXiv:2605.03228#I16",
+   "kind": "functional",
+   "source_location": "§4.3.3, eq. (10)",
+   "statement": "Length penalty R_length(m_t) = −λ|m_t|/5000 if |m_t| > 2500, else 0; λ = 1",
+   "classification": "NO_MATCH",
+   "reyes": [],
+   "lean": {
+    "external": [
+     "Bridges.Correspondence.ShadowMemory.lengthPenalty",
+     "Bridges.Correspondence.ShadowMemory.lengthPenalty_jump"
+    ]
+   },
+   "search": {
+    "terms": [
+     "length penalty"
+    ],
+    "n_sources_with_all_terms": 0,
+    "top_hits": {},
+    "reyes_items_considered": [],
+    "note": "Not in the corpus."
+   },
+   "distinctiveness": "established"
+  },
+  {
+   "id": "arXiv:2605.03228#I17",
+   "kind": "functional",
+   "source_location": "§4.3.3, eq. (11)",
+   "statement": "Total reward: R_judge + R_format for J; R_mem + R_format + R_length for M; group-normalised advantages",
+   "classification": "NO_MATCH",
+   "reyes": [],
+   "search": {
+    "terms": [
+     "total reward"
+    ],
+    "n_sources_with_all_terms": 0,
+    "top_hits": {},
+    "reyes_items_considered": [],
+    "note": "Not in the corpus."
+   },
+   "distinctiveness": "established"
+  },
+  {
+   "id": "arXiv:2605.03228#I18",
+   "kind": "definition",
+   "source_location": "§5 Metrics; Detection Latency",
+   "statement": "Attack success rate (fraction of attacks achieving the objective), benign utility (fraction of benign tasks completed), token cost TC; detection latency = turn delay between the malicious proposal and the first detected signal",
+   "classification": "NO_MATCH",
+   "reyes": [],
+   "search": {
+    "terms": [
+     "success rate",
+     "latency"
+    ],
+    "n_sources_with_all_terms": 1,
+    "top_hits": {
+     "paper:Reyes - 2026 - Nuclear Fusion Tokamak with Self Sustaining Resonance.txt": [
+      1,
+      1
+     ]
+    },
+    "reyes_items_considered": [
+     "RCA:drift"
+    ],
+    "note": "RCA drift metrics (anchor survival rate, collapse score) measure output degradation under recursion, not attack success or detection delay."
+   },
+   "distinctiveness": "established"
+  }
+ ]
+}

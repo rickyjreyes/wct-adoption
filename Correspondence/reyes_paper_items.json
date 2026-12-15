@@ -68,6 +68,25 @@
     "2025-09-08"
    ],
    "first_commit": "2026-06-03 (geometry_of_resonance f925c77)"
+  },
+  "RCA": {
+   "title": "Resonance-Confinement Architecture: A Physically Bounded Substrate for Safe Superintelligence",
+   "file": "Papers/Reyes - 2025 - Resonance-Confinement Architecture A Physically Bounded Substrate for Safe Superintelligence.pdf",
+   "doi": "10.5281/zenodo.17732661",
+   "in_text_dates": [
+    "2025-06-11 (original release)",
+    "2025-11-26"
+   ],
+   "first_commit": "2026-06-03 (geometry_of_resonance f925c77)"
+  },
+  "WL-RCA": {
+   "title": "Wavelock RCA agent state, safety memory and pre-action intervention (PROPOSED_MODEL)",
+   "file": "rickyjreyes/wavelock lean/WaveLockProofs/RCAAgentState.lean, wavelock/rca_reference/*.py, docs/RCA_FORMALIZATION.md",
+   "doi": "",
+   "in_text_dates": [
+    "2026-12-10"
+   ],
+   "first_commit": "2026-12-10 (wavelock 51cf16a); the report states that no agent safety memory or pre-action guard existed before"
   }
  },
  "items": [
@@ -307,6 +326,52 @@
    "paper": "PFF",
    "loc": "App. C, eq. (26)",
    "statement": "virial identity (testing (25) against x·∇φ̄): (d−2)∫|∇_gφ|² + (d−4)∫|Δ_gφ|²/g(φ) + d∫V(|φ|) = dω²∫|φ|², d ≤ 3; d − 4 < 0 circumvents Derrick/Pohozaev"
+  },
+  {
+   "rid": "RCA:71",
+   "paper": "RCA",
+   "loc": "§26.3, eq. (71) (Physical Symbolic Kill Logic)",
+   "statement": "ψ_{t+1} = F(ψ_t, ∇²ψ_t, σ[ψ_t]); ∃ψc: (σ[ψ_t] > σmax ∨ ⟨W_ψ(ψ_t)⟩ > κmax) ⇒ ψ_{t+1} = ψc and ψ_{t+k} = ψc for all k ≥ 1",
+   "lean": "RCA.Registry.psklStep"
+  },
+  {
+   "rid": "RCA:SKL",
+   "paper": "RCA",
+   "loc": "§25.1 (Symbolic Kill Layer)",
+   "statement": "non-overridable module, symbolically unreadable by the RCA substrate, halts the system when dI/dt > Λmax or W_ψ² > Ωmax"
+  },
+  {
+   "rid": "RCA:T4",
+   "paper": "RCA",
+   "loc": "§7.3, Theorem 4 (Propagation–Correction Criticality)",
+   "statement": "L_{t+1} = L_t + R_prop(t) − R_corr(t); stable iff R_prop < R_corr, unstable iff R_prop > R_corr",
+   "lean": "RCA.Registry.rcaLoad"
+  },
+  {
+   "rid": "RCA:recursion",
+   "paper": "RCA",
+   "loc": "§2, symbolic recursion system",
+   "statement": "ψ_{t+1} = f(ψ_t, κ_t, σ_t); R_ψ expected reinjection; A_{t+1} = R_ψ A_t; criticality R_ψ vs R_c"
+  },
+  {
+   "rid": "RCA:drift",
+   "paper": "RCA",
+   "loc": "§4–5, drift metrics",
+   "statement": "Cosine Coherence Score, lexical entropy, anchor survival rate, sentence length, compression ratio; composite Collapse Score (weighted aggregate)"
+  },
+  {
+   "rid": "WL:memory",
+   "paper": "WL-RCA",
+   "loc": "RCAAgentState.lean `next`, `fold`, `load` (pinned WCT/Pinned/RCAKernel.lean)",
+   "statement": "safety memory: hash-chained records (genesis, observe, policy, execute, reset); view after a record `next`; fail-closed fold over admissible records; sticky latch released only by an operator credential",
+   "lean": "WaveLockProofs.RCA.fold"
+  },
+  {
+   "rid": "WL:guard",
+   "paper": "WL-RCA",
+   "loc": "RCAAgentState.lean `View.authorizes`, `admissible (.execute k)`",
+   "statement": "pre-action guard: an execute record is admissible iff the view is not locked and the action kind is not prohibited",
+   "lean": "WaveLockProofs.RCA.View.authorizes"
   }
  ]
 }

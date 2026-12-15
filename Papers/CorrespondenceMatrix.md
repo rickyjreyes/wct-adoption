@@ -8,7 +8,7 @@ Definitions: `Correspondence/README.md`. Citation, priority and attribution are 
 | Track | Inventory | Records | Completed | Partial | Not started | N | C | L | X | Q | K | G | S | U | (INC) | R |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | WCT | 286 | 7 | 4 | 3 | 279 | 153 | 152 | 70 | 6 | 6 | 0 | 5 | 26 | 109 | 0 | 1 |
-| RCA | 81 | 0 | 0 | 0 | 81 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| RCA | 81 | 1 | 1 | 0 | 80 | 18 | 18 | 8 | 0 | 0 | 0 | 1 | 1 | 16 | 0 | 0 |
 
 ## Per-paper metrics (second protocol)
 
@@ -16,6 +16,7 @@ X exact, Q equivalent, K conditional, G specialization+generalization, S partial
 
 | Track | Paper | Permanent id | N | E_x | C | L | X | Q | K | G | S | U | R | E_x/N | C/N | L/N | (X+Q)/C | (X+Q)/N |
 |---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---|---|---|---|---|
+| RCA | RCA #25 (DIRECT ADOPTION label) Wang, Jiang, Liang, Fleming, Wang, Safeguarding LLM Agents against Long-Horizon Threats via Shadow Memory (v1: MAGE: Safeguarding LLM Agents against Long-Horizon Threats via Shadow Memory) | 10.48550/arXiv.2605.03228 | 18 | 18 | 18 | 8 | 0 | 0 | 0 | 1 | 1 | 16 | 0 | 100.0 | 100.0 | 44.4 | 0.0 (0/18) | 0.0 (0/18) |
 | WCT | #28 Santiago & Monroy, Mass Generation from Embedding Geometry in Surface Nematics | 10.48550/arXiv.2605.19183 | 26+ | 26+ | 25 | 7 | 0 | 0 | 0 | 1 | 6 | 18 | 1 | 100.0 (prov.) | 96.2 (prov.) | 26.9 (prov.) | 0.0 (0/25) | 0.0 (prov.) (0/26+) |
 | WCT | #11 Hou, Gao, Guo, Torsion-induced gauge structure in curved quantum waveguides | 10.48550/arXiv.2606.03725 | 28+ | 28+ | 28 | 22 | 3 | 2 | 0 | 2 | 10 | 11 | 0 | 100.0 (prov.) | 100.0 (prov.) | 78.6 (prov.) | 17.9 (5/28) | 17.9 (prov.) (5/28+) |
 | WCT | #23 Rousselle, Effective flavor interaction for the charged-lepton mass hierarchy and the Koide relation | 10.48550/arXiv.2608.19277 | 24 | 24 | 24 | 9 | 3 | 4 | 0 | 0 | 2 | 15 | 0 | 100.0 | 100.0 | 37.5 | 29.2 (7/24) | 29.2 (7/24) |
@@ -28,6 +29,7 @@ X exact, Q equivalent, K conditional, G specialization+generalization, S partial
 
 | Paper | DOI | Total mathematics | Checked | Exact | Equivalent | Partial | Coverage % | Exact/equivalent match % | Broader match % | Confirmed paper overlap % |
 |---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| RCA #25 (DIRECT ADOPTION label) Wang, Jiang, Liang, Fleming, Wang, Safeguarding LLM Agents against Long-Horizon Threats via Shadow Memory (v1: MAGE: Safeguarding LLM Agents against Long-Horizon Threats via Shadow Memory) (`arXiv:2605.03228`) | 10.48550/arXiv.2605.03228 | 18 | 18 | 0 | 0 | 0 | 100.0 | 0.0 | 11.1 | 0.0 / 11.1 |
 | #28 Santiago & Monroy, Mass Generation from Embedding Geometry in Surface Nematics (`arXiv:2605.19183`) | 10.48550/arXiv.2605.19183 | 26+ | 25 | 0 | 0 | 2 | ≤96.2 | 0.0 | 28.0 | 0.0 / ≤26.9 |
 | #11 Hou, Gao, Guo, Torsion-induced gauge structure in curved quantum waveguides (`arXiv:2606.03725`) | 10.1103/sr2d-dlh6 (journal); 10.48550/arXiv.2606.03725 | 28+ | 28 | 3 | 2 | 9 | ≤100.0 | 17.9 | 60.7 | ≤17.9 / ≤60.7 |
 | #23 Rousselle, Effective flavor interaction for the charged-lepton mass hierarchy and the Koide relation (`arXiv:2608.19277`) | 10.48550/arXiv.2608.19277 | 24 | 24 | 3 | 4 | 2 | 100.0 | 29.2 | 37.5 | 29.2 / 37.5 |
@@ -42,6 +44,7 @@ X exact, Q equivalent, K conditional, G specialization+generalization, S partial
 
 | Paper | N | C | E | Q | K | S | G | P | T | NO | INC | UNR | NC | Coverage C/N | (E+Q)/C | match/C | (E+Q)/N | match/N |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---|---|---|---|---|
+| `arXiv:2605.03228` | 18 | 18 | 0 | 0 | 0 | 0 | 1 | 0 | 1 | 16 | 0 | 0 | 0 | 18/18 | 0/18 | 2/18 | 0/18 | 2/18 |
 | `arXiv:2605.19183` | 26+ | 25 | 0 | 0 | 0 | 1 | 0 | 2 | 4 | 18 | 0 | 1 | 0 | 25/26+ | 0/25 | 7/25 | 0/26+ | 7/26+ |
 | `arXiv:2606.03725` | 28+ | 28 | 3 | 2 | 0 | 2 | 0 | 9 | 1 | 11 | 0 | 0 | 0 | 28/28+ | 5/28 | 17/28 | 5/28+ | 17/28+ |
 | `arXiv:2608.19277` | 24 | 24 | 3 | 4 | 0 | 0 | 0 | 2 | 0 | 15 | 0 | 0 | 0 | 24/24 | 7/24 | 9/24 | 7/24 | 9/24 |
@@ -54,6 +57,7 @@ X exact, Q equivalent, K conditional, G specialization+generalization, S partial
 
 | Paper | Distinctiveness | Reyes precedence | Earlier antecedents | Citation of Reyes | Transmission evidence | Attribution status |
 |---|---|---|---|---|---|---|
+| `arXiv:2605.03228` | All objects are established (agent loop; reference monitor and execution monitoring; shadow stack, cited; PPO/GRPO; discounted return). The two Reyes correspondences are generic: halting-on-violation (RCA eq. (71)) and memory-plus-guard (Wavelock kernel). | RCA (original release 2025-06-11; version read 2025-11-26) precedes v1 (2026-05-04) for eq. (71). The Wavelock safety-memory kernel (2026-12-10) postdates both versions, so for the memory-plus-guard correspondence the external paper is earlier. | Explicitly cited: shadow stack, ReAct, Toolformer, AgentDojo, GRPO, MELON, DataSentinel, STAC tool-chain attacks. | No citation of Reyes, WCT or RCA (v2 bibliography and full text checked). | None found. | DIRECT ADOPTION label retained as inventory label; no mathematical evidence of adoption; attribution unresolved |
 | `arXiv:2605.19183` |  |  |  |  |  |  |
 | `arXiv:2606.03725` | Every matched object is established differential geometry or quantum mechanics (Frenet 1847/Serret 1851; Wilczek–Zee 1984; da Costa 1981; Călugăreanu 1959). Two items (I12, I18) match a combination of Reyes items (WZ connection with Frenet twist; RE holonomy shift with Frenet twist). | SOL 2025-10-27 (first commit 2025-05-05), PFF 2025-09-08/11-11 and RE 2025-11-11 precede v1 (2026-06-02). | Takagi–Tanzawa (1992) and Clark–Bracken (1996) torsion-induced phases in twisted waveguides; Wilczek–Zee (1984); the paper cites da Costa and WZ. | No citation of Reyes or WCT in v1 or v2 (full-text search). | None found. | attribution unresolved; no evidence of adoption beyond postdating |
 | `arXiv:2608.19277` |  |  |  |  |  |  |
@@ -62,4 +66,4 @@ X exact, Q equivalent, K conditional, G specialization+generalization, S partial
 | `arXiv:2611.03459` | Every shared object is established: the complex Swift–Hohenberg/LLE operator with fourth-order term (Lugiato–Lefever 1987; Lega–Moloney–Newell 1994; Tlidi et al. for higher-order LLE) and the biharmonic diffraction (Karpman 1996). | PFF (WCT-PFF-001, 2025-09-08; verified copy 2025-11-14) precedes v1 (2026-11-02). | The aberration operator is the authors' own ref. [44]; LLE with TOD from refs. [28, 29, 47, 48, 54]. | No citation of Reyes, WCT or PFF (full text and references checked). | None found. The only shared mathematics is the E12/E13 polynomial structure with imaginary coefficients; the mechanism (dispersive confinement) differs and a growth obstruction is proved. | DIRECT ADOPTION label retained as inventory label; mathematical evidence does not establish adoption; attribution unresolved |
 | `doi:10.1140/epjd/s10053-026-01252-6` |  |  |  |  |  |  |
 
-Totals over 7 papers: N=153, C=152, L=70, E=6, Q=6, K=0, S=5, G=0, P=19, T=7, NO=109, INC=0, UNR=1, NC=0.
+Totals over 8 papers: N=171, C=170, L=78, E=6, Q=6, K=0, S=5, G=1, P=19, T=8, NO=125, INC=0, UNR=1, NC=0.
