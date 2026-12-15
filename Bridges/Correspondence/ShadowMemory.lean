@@ -59,10 +59,10 @@ def memChain (M : Mem → Stp → Mem) : Mem → List Stp → Mem
 
 /-! ## Bridge: Algorithm 1 halting and RCA eq. (71) (STRUCTURAL) -/
 
+open Classical in
 /-- I08 bridge. Eq. (71) with state space `Option (τ, m, s)`, collapse configuration
 `ψc = none`, violation "the judge rejects the pending action", and evolution law `bind turn`
 produces exactly the trajectories of Algorithm 1. -/
-open Classical in
 theorem algorithm1_is_pskl [DecidableEq Tr] [DecidableEq Mem] [DecidableEq Stp]
     (A : Agent Tr Act Mem Stp) (st0 : Tr × Mem × Stp) (n : ℕ) :
     A.run st0 n =
@@ -93,13 +93,13 @@ open WaveLockProofs.RCA in
 /-- I05 bridge. The Wavelock kernel's fail-closed `fold` over safety-memory records, when it
 succeeds, returns the external memory chain (eq. (2)) with `M = next`. -/
 theorem wavelock_fold_is_memChain (vf : CredOK) :
-    ∀ (rs pre : List Rec) (v w : View), fold vf pre v rs = some w → w = memChain next v rs
-  | [], pre, v, w, h => by simp [fold] at h; simp [memChain, h]
+    ∀ (rs pre : List Rec) (v w : View), WaveLockProofs.RCA.fold vf pre v rs = some w → w = memChain next v rs
+  | [], pre, v, w, h => by simp [WaveLockProofs.RCA.fold] at h; simp [memChain, h]
   | r :: rs, pre, v, w, h => by
     by_cases ha : admissible vf pre v r = true
-    · simp [fold, ha] at h
+    · simp [WaveLockProofs.RCA.fold, ha] at h
       simpa [memChain] using wavelock_fold_is_memChain vf rs (pre ++ [r]) (next v r) w h
-    · simp [fold, ha] at h
+    · simp [WaveLockProofs.RCA.fold, ha] at h
 
 open WaveLockProofs.RCA in
 /-- I05/I03 bridge. The kernel admits an `execute k` record exactly when the external judge
@@ -127,7 +127,7 @@ theorem advantage_sum_zero (G : ℕ) (hG : 0 < G) (r : Fin G → ℝ) (σ : ℝ)
   have hnum : ∑ i, (r i - (∑ j, r j) / G) = 0 := by
     rw [Finset.sum_sub_distrib, Finset.sum_const, Finset.card_univ, Fintype.card_fin,
       nsmul_eq_mul]
-    first | (field_simp; done) | (field_simp; ring)
+    field_simp
   rw [← Finset.sum_div, hnum, zero_div]
 
 /-- I12, eq. (6): the phase loss `min(ρA, clip(ρ)A) − βD_KL`, built on the PPO surrogate. -/
@@ -142,7 +142,7 @@ theorem phaseLoss_inactive (ρ A ε β kl : ℝ) (h1 : 1 - ε ≤ ρ) (h2 : ρ �
 def judgeReward (correct : Bool) : ℝ := if correct then 1 else -1
 
 theorem judgeReward_affine (c : Bool) : judgeReward c = 2 * (if c then 1 else 0) - 1 := by
-  cases c <;> simp [judgeReward] <;> norm_num
+  cases c <;> norm_num [judgeReward]
 
 /-- I14, eq. (9): `R_mem(m_t) = ∑_{j=0}^{n−1} γ^j 1[d_{t+j} = d*_{t+j}]`, `n = T − t + 1`. -/
 def memReward (γ : ℝ) (correct : ℕ → Bool) (t n : ℕ) : ℝ :=
