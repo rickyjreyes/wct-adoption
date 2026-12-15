@@ -82,14 +82,11 @@ theorem flavonEigen_is_sampled_profile (a0 a8 θ : ℝ) :
   unfold flavonEigen sampledProfile
   refine ⟨?_, ?_, ?_⟩
   · rw [show θ + 2 * ((1 : ℕ) : ℝ) * Real.pi / 3 = θ + 2 * Real.pi * ((1 : ℕ) : ℝ) / 3 by ring]
-    ring
   · rw [show θ + 2 * ((2 : ℕ) : ℝ) * Real.pi / 3 = θ + 2 * Real.pi * ((2 : ℕ) : ℝ) / 3 by ring]
-    ring
   · rw [show θ + 2 * ((3 : ℕ) : ℝ) * Real.pi / 3 = θ + 2 * Real.pi by push_cast; ring,
       Real.cos_add_two_pi]
     push_cast
     rw [show θ + 2 * Real.pi * 0 / 3 = θ by ring]
-    ring
 
 /-- Polar coordinates in the plane, used for completeness of the parametrisation. -/
 theorem polar (P R : ℝ) : ∃ r θ : ℝ, 0 ≤ r ∧ r * Real.cos θ = P ∧ r * Real.sin θ = R := by
