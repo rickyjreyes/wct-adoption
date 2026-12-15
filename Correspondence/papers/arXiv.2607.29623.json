@@ -1,0 +1,394 @@
+{
+ "pid": "arXiv:2607.29623",
+ "doi": "10.48550/arXiv.2607.29623",
+ "requested_case": "#30 (inventory physics rank 30; POST-DATE CONVERGENCE; related claim WCT-CORE-001)",
+ "track": "WCT",
+ "title": "Balakrishnan, Dandoloff, Saxena, Quantum geometric potential induced conformational transitions in elastic helical nanoribbons",
+ "versions_read": [
+  "arXiv v1 (2026-07-31), full text"
+ ],
+ "extraction_complete": true,
+ "extraction_note": "Complete v1 enumerated at statement level: 14 items; numbered equations (1)–(32) are each assigned to one item.",
+ "attribution": {
+  "distinctiveness": "All overlaps (Frenet–Serret, helix curvature/torsion, turn length) are textbook differential geometry. The paper's substance (ribbon fundamental forms, da Costa potential, Canham–Helfrich elasticity) has no Reyes counterpart.",
+  "precedence": "SOL (original release 2025-10-27; repository history from 2025-05-05) precedes v1 (2026-07-31). Precedence is not evidence of transmission.",
+  "antecedents": "Cited: da Costa, Canham, Helfrich, Yang, the authors' own PRB 112, 165419 (2025) on normal and binormal ribbons, ab initio bending rigidities.",
+  "citation": "No citation of Reyes, WCT or SOL (full text and references checked).",
+  "transmission": "None found.",
+  "status": "POST-DATE CONVERGENCE label retained as inventory label; matches are established mathematics; attribution unresolved"
+ },
+ "items": [
+  {
+   "id": "arXiv:2607.29623#I01",
+   "kind": "equation",
+   "source_location": "§3, eq. (1)",
+   "statement": "Frenet–Serret equations t_s = κn, n_s = −κt + τb, b_s = −τn; κ = |t_s|, τ = t·(t_s × t_ss)/κ²",
+   "classification": "EXACT_MATCH",
+   "reyes": [
+    "SOL:FS"
+   ],
+   "relation": "Same system as SOL App. B eqs. (4)–(7). The matrix form is proved equivalent to WCT.Registry.frenetSerret in the TorsionWaveguide bridge (frenet_matrix_iff); the system is identical here.",
+   "lean": {
+    "reyes": "WCT.Registry.frenetSerret",
+    "bridge": "Bridges.Correspondence.TorsionWaveguide.frenet_matrix_iff"
+   },
+   "generic_overlap": "Textbook differential geometry (Frenet 1847, Serret 1851).",
+   "distinctiveness": "established"
+  },
+  {
+   "id": "arXiv:2607.29623#I02",
+   "kind": "construction",
+   "source_location": "§3, text before and after eq. (2)",
+   "statement": "Circular helix of radius R₀ and pitch P₀: κ₀ = 4π²R₀/(4π²R₀² + P₀²), τ₀ = 2πP₀/(4π²R₀² + P₀²); R(s) = (1/α²)[κ₀cos αs, κ₀sin αs, τ₀αs], α² = κ₀² + τ₀²",
+   "classification": "EXACT_MATCH",
+   "reyes": [
+    "SOL:helix"
+   ],
+   "relation": "Proved: with b = P₀/2π, κ₀ and τ₀ are the SOL helix values r/(r²+b²), b/(r²+b²) (base_helix_is_sol), and α² = κ₀² + τ₀² = 1/(r² + b²) (sol_alpha_sq).",
+   "lean": {
+    "external": [
+     "Bridges.Correspondence.HelicalRibbon.baseCurv",
+     "Bridges.Correspondence.HelicalRibbon.baseTors"
+    ],
+    "reyes": [
+     "WCT.Registry.helixKappa",
+     "WCT.Registry.helixTau"
+    ],
+    "bridge": [
+     "Bridges.Correspondence.HelicalRibbon.base_helix_is_sol",
+     "Bridges.Correspondence.HelicalRibbon.sol_alpha_sq"
+    ]
+   },
+   "generic_overlap": "Textbook helix curvature and torsion.",
+   "distinctiveness": "established"
+  },
+  {
+   "id": "arXiv:2607.29623#I03",
+   "kind": "construction",
+   "source_location": "§3, eqs. (3)–(4)",
+   "statement": "Ribbon width vector d = n cos ζ₀ + b sin ζ₀; ribbon surface X(s, ξ, ζ₀) = R(s) + ξd, s ∈ [0, L], ξ ∈ [−d, d]; ζ₀ = π normal ribbon, ζ₀ = π/2 binormal ribbon",
+   "classification": "NO_MATCH",
+   "reyes": [],
+   "search": {
+    "terms": [
+     "ribbon"
+    ],
+    "n_sources_with_all_terms": 2,
+    "top_hits": {
+     "paper:Reyes - 2025 - Emergence of Effective Mass Solenoidal Topology of Vibrational Energy.txt": [
+      8
+     ],
+     "paper:Reyes - 2025 - Rest Energy from Density-Weighted Loop Curvature A Covariant Locking Princi": [
+      1
+     ]
+    },
+    "reyes_items_considered": [
+     "SOL:E.Tw"
+    ],
+    "note": "SOL App. E uses a framed ribbon only for Călugăreanu–White–Fuller linking (Tw + Wr); no ribbon surface with fundamental forms."
+   },
+   "distinctiveness": "established"
+  },
+  {
+   "id": "arXiv:2607.29623#I04",
+   "kind": "result",
+   "source_location": "§4, eqs. (5)–(7)",
+   "statement": "E = (1 − κ₀cos ζ₀ ξ)² + τ₀²ξ², F = 0, G = 1; e = −κ₀sin ζ₀√E, f = τ₀/√E, g = 0; K = −τ₀²/E², M = −κ₀sin ζ₀/(2√E); the normal ribbon (ζ₀ = π) is minimal",
+   "classification": "NO_MATCH",
+   "reyes": [],
+   "lean": {
+    "external": [
+     "Bridges.Correspondence.HelicalRibbon.metricE",
+     "Bridges.Correspondence.HelicalRibbon.ribbon_curvatures",
+     "Bridges.Correspondence.HelicalRibbon.ribbon_M_sq_sub_K_nonneg"
+    ]
+   },
+   "search": {
+    "terms": [
+     "Gaussian curvature",
+     "mean curvature"
+    ],
+    "n_sources_with_all_terms": 0,
+    "top_hits": {},
+    "reyes_items_considered": [
+     "RE:GammaS"
+    ],
+    "note": "RE:GammaS uses the Gaussian and geodesic curvature of a surface patch for spin holonomy (Gauss–Bonnet), not ribbon fundamental forms."
+   },
+   "rationale": "E, F, G, e, f, g verified symbolically (sympy, explicit helix and Frenet frame, including signs at a sample point); K and M then follow (ribbon_curvatures).",
+   "distinctiveness": "established"
+  },
+  {
+   "id": "arXiv:2607.29623#I05",
+   "kind": "result",
+   "source_location": "§4, eq. (8)",
+   "statement": "Principal curvatures k₁,₂ = M ± √(M² − K), roots of k² − 2Mk + K = 0; reality needs M² − K ≥ 0",
+   "classification": "NO_MATCH",
+   "reyes": [],
+   "lean": {
+    "external": "Bridges.Correspondence.HelicalRibbon.principal_roots"
+   },
+   "search": {
+    "terms": [
+     "principal curvature"
+    ],
+    "n_sources_with_all_terms": 0,
+    "top_hits": {},
+    "reyes_items_considered": [],
+    "note": "Not in the corpus."
+   },
+   "distinctiveness": "established"
+  },
+  {
+   "id": "arXiv:2607.29623#I06",
+   "kind": "equation",
+   "source_location": "§5, Canham and Helfrich models; eqs. (9)–(10)",
+   "statement": "E_C = ½D_B∫(k₁² + k₂²), E_H = ½D_B∫(k₁ + k₂ − c₀)²; anisotropic E_Y = ½∫(D₁k₁² + D₂k₂²) = ½∫[(D₁+D₂)(2M² − K) + |D₁ − D₂|·2M√(M² − K)]",
+   "classification": "NO_MATCH",
+   "reyes": [],
+   "lean": {
+    "external": [
+     "Bridges.Correspondence.HelicalRibbon.anisotropic_canham",
+     "Bridges.Correspondence.HelicalRibbon.eq10_abs_counterexample"
+    ]
+   },
+   "search": {
+    "terms": [
+     "Canham",
+     "Helfrich",
+     "bending (energy|rigidity)"
+    ],
+    "n_sources_with_all_terms": 0,
+    "top_hits": {},
+    "reyes_items_considered": [],
+    "note": "No bending energy in the corpus texts. A Reyes thin-shell Koide revision (P06, 2026-09-10, cited in geometry_of_resonance docs) uses a torus Willmore functional; its text is not in the corpus."
+   },
+   "rationale": "Proved: with k₁ = M + √(M² − K) the identity holds with (D₁ − D₂), not |D₁ − D₂|; the printed absolute value is wrong when (D₁ − D₂)M < 0 (counterexample D₁ = 1, D₂ = 2, M = 1, K = 0 gives 2 versus 4). The paper later sets D₁ ≈ D₂, so the main results are unaffected.",
+   "distinctiveness": "established"
+  },
+  {
+   "id": "arXiv:2607.29623#I07",
+   "kind": "result",
+   "source_location": "§5, eqs. (11)–(15)",
+   "statement": "For D₁ ≈ D₂: E_elastic = D₁∫(2M² − K)dS; for the ribbon LdD₁∫dξ̄ U_elastic with 2M² − K = κ₀²sin²ζ₀/(2E) + τ₀²/E²; U_elastic = LdD₁[κ₀²sin²ζ₀/(2E^{1/2}) + τ₀²/E^{3/2}] > 0 with a single maximum at ξ̄_max = κ₀cos ζ₀/(d(κ₀²cos²ζ₀ + τ₀²))",
+   "classification": "NO_MATCH",
+   "reyes": [],
+   "lean": {
+    "external": [
+     "Bridges.Correspondence.HelicalRibbon.two_M_sq_sub_K",
+     "Bridges.Correspondence.HelicalRibbon.elasticU",
+     "Bridges.Correspondence.HelicalRibbon.metricE_complete_square",
+     "Bridges.Correspondence.HelicalRibbon.elasticU_antitone"
+    ]
+   },
+   "search": {
+    "terms": [
+     "elastic potential"
+    ],
+    "n_sources_with_all_terms": 0,
+    "top_hits": {},
+    "reyes_items_considered": [],
+    "note": "Not in the corpus."
+   },
+   "distinctiveness": "established"
+  },
+  {
+   "id": "arXiv:2607.29623#I08",
+   "kind": "equation",
+   "source_location": "§6, da Costa equation and eq. (16)",
+   "statement": "Schrödinger equation on a surface with orthogonal coordinates, −(ħ²/2m)(1/h₁h₂)[∂_s(h₂/h₁ ∂_sχ) + ∂_ξ(h₁/h₂ ∂_ξχ)] − (ħ²/2m)(M² − K)χ = Eχ; for the ribbon h₁ = √E, h₂ = 1",
+   "classification": "NO_MATCH",
+   "reyes": [],
+   "search": {
+    "terms": [
+     "da Costa",
+     "geometric potential"
+    ],
+    "n_sources_with_all_terms": 0,
+    "top_hits": {},
+    "reyes_items_considered": [
+     "SOL:D3",
+     "RE:I.1"
+    ],
+    "note": "No da Costa confinement potential in the corpus; SOL:D3 is a frame holonomy, RE:I.1 a ring winding energy."
+   },
+   "generic_overlap": "da Costa (1981); Jensen–Koppe (1971).",
+   "distinctiveness": "established"
+  },
+  {
+   "id": "arXiv:2607.29623#I09",
+   "kind": "result",
+   "source_location": "§6, eqs. (17)–(18)",
+   "statement": "χ = Φ/E^{1/4}, Φ = u(s)w(ξ); −(ħ²/2m)u'' = E₀u; −(ħ²/2m)w'' + [V_eff + E₀/E]w = Ew with V_eff = −(ħ²/2m)[3E_ξ²/(16E²) − E_ξξ/(4E) + (M² − K)]",
+   "classification": "NO_MATCH",
+   "reyes": [],
+   "search": {
+    "terms": [
+     "Lam[eé] coefficient"
+    ],
+    "n_sources_with_all_terms": 0,
+    "top_hits": {},
+    "reyes_items_considered": [],
+    "note": "Not in the corpus."
+   },
+   "rationale": "Verified symbolically: (1/√E)∂_ξ(√E∂_ξ(E^{−1/4}Φ)) = E^{−1/4}[Φ'' + (3E_ξ²/(16E²) − E_ξξ/(4E))Φ], which gives the printed V_eff.",
+   "distinctiveness": "established"
+  },
+  {
+   "id": "arXiv:2607.29623#I10",
+   "kind": "result",
+   "source_location": "§6, eq. (19)",
+   "statement": "u(0) = u(L) = 0 with L(q) = 2πq/√(κ₀² + τ₀²) (q full turns) gives k_{n,q} = nπ/L(q) = (n/2q)√(κ₀² + τ₀²), E₀ = ħ²k²/2m",
+   "classification": "EXACT_MATCH",
+   "reyes": [
+    "SOL:helix"
+   ],
+   "relation": "Proved: L(q) is q times the SOL turn length 2π√(r² + b²) (ribbon_length_is_sol_turns, using SOL √(κ²+τ²) = 2π/L_turn).",
+   "lean": {
+    "external": "Bridges.Correspondence.HelicalRibbon.wavenumber",
+    "reyes": "WCT.Registry.helixTurnLength",
+    "bridge": "Bridges.Correspondence.HelicalRibbon.ribbon_length_is_sol_turns"
+   },
+   "generic_overlap": "Arc length of one helix turn (textbook).",
+   "distinctiveness": "established"
+  },
+  {
+   "id": "arXiv:2607.29623#I11",
+   "kind": "result",
+   "source_location": "§6, eqs. (20)–(26)",
+   "statement": "Quantum geometric potential U_Q = −(ħ²/2m)[3E_ξ²/(16E²) − E_ξξ/(4E) + κ₀²sin²ζ₀/(4E) + τ₀²/E² − k²/E] (21), reduced to −(ħ²/8m)[(κ₀²+τ₀²)(1 − n²/q²)/E + τ₀²/E²] (23); dimensionless form (24)–(25); single negative minimum at ξ̄_min = ξ̄_max (26)",
+   "classification": "NO_MATCH",
+   "reyes": [],
+   "lean": {
+    "external": [
+     "Bridges.Correspondence.HelicalRibbon.eq23_from_eq21",
+     "Bridges.Correspondence.HelicalRibbon.quantumU",
+     "Bridges.Correspondence.HelicalRibbon.quantumU_monotone",
+     "Bridges.Correspondence.HelicalRibbon.common_extremum"
+    ]
+   },
+   "search": {
+    "terms": [
+     "quantum geometric"
+    ],
+    "n_sources_with_all_terms": 1,
+    "top_hits": {
+     "paper:Reyes - 2025 - The Geometry of Resonance Wave Confinement Theory and the Emergence of Mass": [
+      1
+     ]
+    },
+    "reyes_items_considered": [],
+    "note": "Not in the corpus."
+   },
+   "rationale": "Proved: (21) reduces to (23) exactly (the \"very lengthy calculation\"); the coincidence of the elastic maximum and the quantum minimum holds because both potentials are monotone in E, which is minimised at ξ* (common_extremum, for n ≤ q).",
+   "distinctiveness": "established"
+  },
+  {
+   "id": "arXiv:2607.29623#I12",
+   "kind": "result",
+   "source_location": "§7, eqs. (27)–(32)",
+   "statement": "Total potential U_total = U_Q + U_elastic (29); U_total = D₁Ld(κ₀²+τ₀²)U(ξ) with U(ξ) given by (31) and R_H = ħ²/(8mLdD₁) (32), dimensionless",
+   "classification": "NO_MATCH",
+   "reyes": [],
+   "lean": {
+    "external": "Bridges.Correspondence.HelicalRibbon.total_potential_normalisation"
+   },
+   "search": {
+    "terms": [
+     "R_H|R H"
+    ],
+    "n_sources_with_all_terms": 126,
+    "top_hits": {
+     "paper:Reyes - 2025 - The Geometry of Resonance Wave Confinement Theory and the Emergence of Mass": [
+      18
+     ],
+     "paper:Reyes - 2025 - Observation of Long-Lived Photon Resonance Confinement in Water Cavities.tx": [
+      13
+     ],
+     "repo:geometry_of_resonance/lean/ReleaseProofs/S004CharacteristicCone.lean": [
+      13
+     ],
+     "paper:Reyes - 2025 - Resonance-Confinement Architecture A Physically Bounded Substrate for Safe ": [
+      10
+     ],
+     "paper:Reyes - 2025 - P vs NP in Curvature-Bounded Wave Computation A Model-Relative P_WCC ≠ NP_W": [
+      8
+     ],
+     "paper:Reyes - 2025 - Structure and Derivation of Physical Constants through Wave Confinement.txt": [
+      8
+     ],
+     "repo:wct-lean/WCTLean/Models/S004ClassicalField.lean": [
+      8
+     ],
+     "repo:wct-lean/WCTLean/Models/S004SpatialEuler.lean": [
+      8
+     ]
+    },
+    "reyes_items_considered": [],
+    "note": "Not in the corpus."
+   },
+   "distinctiveness": "established"
+  },
+  {
+   "id": "arXiv:2607.29623#I13",
+   "kind": "result",
+   "source_location": "§8, Figs. 1–3",
+   "statement": "With κ₀ = τ₀ = 1, n = 1, q = 5: for R_H < 0.3 the binormal ribbon has the lowest positive maximum, reversed at R_H ≈ 0.3; no localized states; from R_H = 0.5 all conformations have a single negative minimum, deepest for the normal ribbon; the electron localizes toward the inner edge (Hall-like effect without a magnetic field)",
+   "classification": "NO_MATCH",
+   "reyes": [],
+   "search": {
+    "terms": [
+     "Hall"
+    ],
+    "n_sources_with_all_terms": 16,
+    "top_hits": {
+     "paper:Reyes - 2025 - The Geometry of Resonance Wave Confinement Theory and the Emergence of Mass": [
+      6
+     ],
+     "repo:geometry_of_resonance/lean/ReleaseProofs/R18_Admissibility.lean": [
+      4
+     ],
+     "repo:wct-lean/WCTLean/Models/S004BoundaryWeightedEuler.lean": [
+      4
+     ],
+     "paper:Reyes - 2025 - Resonance-Confinement Architecture A Physically Bounded Substrate for Safe ": [
+      2
+     ],
+     "paper:Reyes - 2026 - Bin-Stable Log-Periodic Structure in Public NIST Atomic Line List.txt": [
+      2
+     ],
+     "repo:geometry_of_resonance/lean/ReleaseProofs/R16_LinearTrajectoryEnergy.lean": [
+      2
+     ],
+     "repo:wct-lean/WCTLean/Models/S004FirstSpatialTraceEuler.lean": [
+      2
+     ],
+     "paper:Reyes - 2025 - P vs NP in Curvature-Bounded Wave Computation A Model-Relative P_WCC ≠ NP_W": [
+      1
+     ]
+    },
+    "reyes_items_considered": [],
+    "note": "Corpus Hall mentions are the ordinary or quantum Hall effect, not curvature-induced localization."
+   },
+   "distinctiveness": "established"
+  },
+  {
+   "id": "arXiv:2607.29623#I14",
+   "kind": "remark",
+   "source_location": "§9, Discussion",
+   "statement": "D₁ ≈ D₂ for graphene, Sn, Ge, Si, BN (graphene 1.49/1.50 eV); ħ²/8mLd ≈ 0.01 eV for nanometre L, d, so R_H ≈ 0.01 for D₁ ≈ 1 eV and R_H ≈ 0.5 for graphene oxide (D₁ ≈ k_BT); consistency with the dynamical stability of binormal strips",
+   "classification": "NO_MATCH",
+   "reyes": [],
+   "search": {
+    "terms": [
+     "graphene oxide"
+    ],
+    "n_sources_with_all_terms": 0,
+    "top_hits": {},
+    "reyes_items_considered": [],
+    "note": "Not in the corpus."
+   },
+   "distinctiveness": "established"
+  }
+ ]
+}
