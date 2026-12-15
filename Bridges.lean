@@ -4,3 +4,4 @@ import Bridges.ObservationRCA
 import Bridges.LatchRTW
 import Bridges.LockingWinding
 import Bridges.KoideTriangle
+import Bridges.CurveClosureLocking

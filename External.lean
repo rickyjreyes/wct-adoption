@@ -33,3 +33,6 @@ import External.Adoption.HyperbolicAngularLocalization
 import External.Adoption.QuarticLugiatoLefever
 import External.Adoption.TorsionGaugeWaveguide
 import External.Adoption.StripeSolitonBending
+import External.Adoption.RingSuperfluidKinetic
+import External.Adoption.KoideEquipartition
+import External.Adoption.CurveCompositionClosure
