@@ -1,0 +1,14 @@
+{
+ "note": "Reyes corpus items outside the 142-object registry, cited by paper code and equation. Dates: the in-text date of the version read, then the first commit of the PDF to rickyjreyes/geometry_of_resonance/Papers. Citation and priority are recorded for chronology only; they never enter a correspondence score.",
+ "papers": {
+  "RE": {"title": "Rest Energy from Density-Weighted Loop Curvature: A Covariant Locking Principle", "file": "Papers/Reyes - 2025 - Rest Energy from Density-Weighted Loop Curvature A Covariant Locking Principle.pdf", "doi": "10.5281/zenodo.17371795", "in_text_dates": ["2025-11-11", "2026-06-03 (revision)"], "first_commit": "2025-11-14"}
+ },
+ "items": [
+  {"rid": "RE:3.8", "paper": "RE", "loc": "Prop. 4, eq. (3.8); repeated as eq. (3.10)", "statement": "D_s φ := ∂_s φ − (q/ħ) A_μ t^μ − s Ω_μ t^μ, with Ω_μ the spin connection pulled back to Γ and spin label s ∈ ½ℤ", "lean": "WCT.Registry.covDeriv"},
+  {"rid": "RE:3.9", "paper": "RE", "loc": "eq. (3.9) = eq. (3.16)", "statement": "∮ D_s φ ds = 2πn ⇔ ∮ ∂_s φ ds = 2πn + (q/ħ)Φ + 2πs Γ_s, with Γ_s := (1/2π)∮ Ω_μ t^μ ds"},
+  {"rid": "RE:3.11", "paper": "RE", "loc": "Def. 3.4, eq. (3.11)", "statement": "S_eff^cov[φ;Γ] = ∮ w(s)(D_s φ − σ(s))² ds + Λ(∮ D_s φ ds − 2πn)", "lean": "WCT.Registry.covDensity"},
+  {"rid": "RE:3.12", "paper": "RE", "loc": "Prop. 5, eqs. (3.12)–(3.13)", "statement": "∂_s[2w(D_s φ − σ)] + Λ = 0 ⇒ D_s φ = σ + α/w, α ∮ds/w = 2πn − ∮σ ds; min S = (2πn − ∮σ)²/∮ds/w"},
+  {"rid": "RE:F.1", "paper": "RE", "loc": "App. F, Cor. 8, eq. (F.1)", "statement": "minimiser as in Thm E.2 with σ ↦ σ̃ = σ + (q/ħ)A_s + s ω_s; k_eff = (2π/L_s)(n + Φ/Φ0 + sΓ_s)", "lean": "WCT.Registry.covLockedGradient"},
+  {"rid": "RE:GammaS", "paper": "RE", "loc": "§9 notation table", "statement": "Γ_s := (1/2π)∮_Γ ω_s ds = (1/2π)(∫_D K dA + ∮_Γ κ_g ds) (spin holonomy via Gaussian and geodesic curvature)"}
+ ]
+}

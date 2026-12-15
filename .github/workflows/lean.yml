@@ -20,6 +20,12 @@ jobs:
           set -o pipefail
           lake env lean SemanticAudit/AllDeclarations.lean | tee "$RUNNER_TEMP/all-axioms.txt"
           python3 SemanticAudit/check_all_axioms.py "$RUNNER_TEMP/all-axioms.txt"
+      - name: Correspondence records, metrics and Lean ledger
+        run: |
+          set -o pipefail
+          python3 Correspondence/tools/metrics.py --check
+          lake env lean SemanticAudit/CorrespondenceLedger.lean | tee "$RUNNER_TEMP/ledger-axioms.txt"
+          python3 SemanticAudit/check_ledger_axioms.py "$RUNNER_TEMP/ledger-axioms.txt"
       - uses: actions/checkout@v4
         with:
           repository: rickyjreyes/lean4-trojan-horse
@@ -37,4 +43,5 @@ jobs:
           path: |
             ${{ runner.temp }}/axioms.txt
             ${{ runner.temp }}/all-axioms.txt
+            ${{ runner.temp }}/ledger-axioms.txt
             ${{ runner.temp }}/trojan

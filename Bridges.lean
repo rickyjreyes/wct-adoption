@@ -5,3 +5,4 @@ import Bridges.LatchRTW
 import Bridges.LockingWinding
 import Bridges.KoideTriangle
 import Bridges.CurveClosureLocking
+import Bridges.Correspondence.SurfaceNematic

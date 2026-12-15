@@ -1,0 +1,89 @@
+import Mathlib
+import WCT.Formalized.LoopLocking
+
+/-! # Reyes corpus: transcriptions used as correspondence targets
+
+Each definition transcribes one Reyes corpus item verbatim, in the item's own variables.
+Registry items are cited by their canonical id in
+`rickyjreyes/geometry_of_resonance/WCT_FULL_EQUATION_LIST_CORRECTED.md` (revision 2.0,
+2026-06-27). Paper items are cited by paper code and equation number, as listed in
+`Correspondence/reyes_paper_items.json`.
+
+These declarations are the Reyes side of the bridge theorems in `Bridges/Correspondence/`.
+They are not external mathematics. -/
+
+namespace WCT.Registry
+
+/-- E1A: curvature-rate density `σ_dens = κ² + τ²`. -/
+def sigmaDens (κ τ : ℝ) : ℝ := κ ^ 2 + τ ^ 2
+
+/-- E1B: curvature spectral rate `σ = √(κ² + τ²)`. -/
+noncomputable def sigma (κ τ : ℝ) : ℝ := Real.sqrt (κ ^ 2 + τ ^ 2)
+
+/-- E6: `m = (ħ/c) k_eff`. -/
+noncomputable def restMass (hbar c k : ℝ) : ℝ := hbar / c * k
+
+/-- CLE9: `R = 1/σ⋆`. -/
+noncomputable def lockRadius (σs : ℝ) : ℝ := 1 / σs
+
+/-- E49 hypothesis: the gapped mode frequency `ω_j² = c² λ_j + Δ⋆_ω`. -/
+def gapOmegaSq (c lam Δ : ℝ) : ℝ := c ^ 2 * lam + Δ
+
+/-- E49 comparison relation: `ω² = c²k² + m²c⁴/ħ²`. -/
+noncomputable def kgOmegaSq (hbar c k2 m : ℝ) : ℝ := c ^ 2 * k2 + m ^ 2 * c ^ 4 / hbar ^ 2
+
+/-- E49: if the two dispersion laws agree on every mode, then `m_eff² = ħ² Δ⋆_ω / c⁴`.
+Both directions are proved. -/
+theorem e49_mass_gap (hbar c Δ m : ℝ) (hh : hbar ≠ 0) (hc : c ≠ 0) :
+    (∀ lam : ℝ, gapOmegaSq c lam Δ = kgOmegaSq hbar c lam m) ↔ m ^ 2 = hbar ^ 2 / c ^ 4 * Δ := by
+  unfold gapOmegaSq kgOmegaSq
+  constructor
+  · intro h
+    have h0 := h 0
+    simp only [mul_zero, zero_add] at h0
+    rw [h0]
+    first | (field_simp; done) | (field_simp; ring)
+  · intro h lam
+    rw [h]
+    first | (field_simp; done) | (field_simp; ring)
+
+/-- E58: band-selective Green kernel, as a function of `y = |k|²`. -/
+noncomputable def bandGreen (r a ks2 y : ℝ) : ℝ := 1 / (r + a * (y - ks2) ^ 2)
+
+/-- M6A / M7: the linear term `c₁(Δ + σ²)`. Its Fourier symbol at `y = |k|²` is
+`c₁(σ² − y)`. -/
+def m6aHelmholtzSymbol (c1 σ y : ℝ) : ℝ := c1 * (σ ^ 2 - y)
+
+/-- Rest Energy paper (RE, Reyes 2025), eqs. (3.8)/(3.10): the gauge- and spin-covariant phase
+gradient `D_s φ = ∂_s φ − (q/ħ) A_μ t^μ − s Ω_μ t^μ`. -/
+noncomputable def covDeriv (q hbar A s Ω dφ : ℝ) : ℝ := dφ - q / hbar * A - s * Ω
+
+/-- RE eq. (3.11): integrand of the covariant line action, `w (D_s φ − σ)²`. -/
+noncomputable def covDensity (w q hbar A s Ω σ dφ : ℝ) : ℝ :=
+  w * (covDeriv q hbar A s Ω dφ - σ) ^ 2
+
+/-- RE Corollary 8 / eq. (F.1): the covariant minimiser is the E4 minimiser for the shifted
+rate `σ̃ = σ + (q/ħ)A_s + s ω_s`. In the discrete loop model of `LoopLocking` this reads
+`g_i = σ̃_i + α/w_i`. -/
+noncomputable def covLockedGradient {N : ℕ} (w σ Ω : Fin N → ℝ) (s : ℝ) (n : ℤ) (i : Fin N) : ℝ :=
+  WCT.Formalized.LoopLocking.lockedGradient w (fun j => σ j + s * Ω j) n i
+
+/-- E11: the phase winding `(1/2π)∮∇θ` is an integer exactly when the phase factor
+`e^{iθ}` returns to its starting value. With `θ₀, θ₁` the endpoint values of a continuous lift
+of the phase along the loop, `∮∇θ = θ₁ − θ₀`. -/
+theorem e11_winding_integer (θ0 θ1 : ℝ) :
+    Complex.exp (θ1 * Complex.I) = Complex.exp (θ0 * Complex.I) ↔
+      ∃ n : ℤ, θ1 - θ0 = 2 * Real.pi * n := by
+  rw [Complex.exp_eq_exp_iff_exists_int]
+  constructor
+  · rintro ⟨n, hn⟩
+    refine ⟨n, ?_⟩
+    have h := congrArg Complex.im hn
+    simp at h
+    linear_combination h
+  · rintro ⟨n, hn⟩
+    refine ⟨n, ?_⟩
+    have h' : θ1 = θ0 + 2 * Real.pi * n := by linarith
+    rw [h']; push_cast; ring
+
+end WCT.Registry

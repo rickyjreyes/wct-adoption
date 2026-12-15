@@ -1,0 +1,690 @@
+{
+ "pid": "arXiv:2605.19183",
+ "doi": "10.48550/arXiv.2605.19183",
+ "requested_case": "#28",
+ "title": "Santiago & Monroy, Mass Generation from Embedding Geometry in Surface Nematics",
+ "versions_read": [
+  "v1 PDF (4 pp.)",
+  "v1 arXiv source (MAIN_TEXT.tex, References.bib)"
+ ],
+ "extraction_complete": false,
+ "inaccessible_components": [
+  {
+   "component": "Supplementary Information, Secs. I–X (cited for all derivations)",
+   "reason": "not part of the arXiv PDF or source; journal SI not reachable from this environment"
+  }
+ ],
+ "extraction_note": "Main text fully enumerated; the flat limit is merged into I03, interpretive analogies (Anderson–Higgs) excluded as non-mathematical. SI derivations are unenumerated, so N is a lower bound.",
+ "attribution": {
+  "cites_reyes": false,
+  "note": "Citation, priority and adoption are recorded in Papers/AdoptionBatch1-Corrected.md; they do not affect this record."
+ },
+ "items": [
+  {
+   "id": "arXiv:2605.19183#I01",
+   "kind": "equation",
+   "source_location": "eq. (1), p.1",
+   "statement": "Projected splay and twist of a tangent director: ∇·η = ∇_a η^a, η·∇×η = K_ab η^a η⊥^b",
+   "classification": "NO_MATCH",
+   "reyes": [],
+   "search": {
+    "terms": [
+     "\\bsplay\\b|\\btwist\\b.*director|director.*\\btwist\\b"
+    ],
+    "n_sources_with_all_terms": 1,
+    "top_hits": {
+     "paper:Reyes - 2025 - Emergence of Effective Mass Solenoidal Topology of Vibrational Energy.txt": [
+      2
+     ]
+    },
+    "reyes_items_considered": [
+     "E1A",
+     "E1B",
+     "RE:3.8"
+    ],
+    "note": "No Frank-elastic splay/twist decomposition anywhere in the corpus; WCT torsion τ is a curve invariant, not nematic twist."
+   }
+  },
+  {
+   "id": "arXiv:2605.19183#I02",
+   "kind": "equation",
+   "source_location": "eq. (2), p.1",
+   "statement": "Bend decomposition: (η·∇)η = (η^a∇_a η^b) e_b − K_ab η^a η^b n",
+   "classification": "NO_MATCH",
+   "reyes": [],
+   "search": {
+    "terms": [
+     "\\bbend\\b",
+     "normal curvature|second fundamental"
+    ],
+    "n_sources_with_all_terms": 0,
+    "top_hits": {},
+    "reyes_items_considered": [
+     "E1A"
+    ],
+    "note": "No in-surface/normal bend split in the corpus."
+   }
+  },
+  {
+   "id": "arXiv:2605.19183#I03",
+   "kind": "identity",
+   "source_location": "eq. (6), p.2 (also abstract; flat limit m² = 0 for K_ab = 0, p.3)",
+   "statement": "Geometric mass m² = K_ab K^ab = K² − 2K_G (K = trace of shape operator; flat limit m² = 0)",
+   "classification": "STRUCTURAL_MATCH",
+   "reyes": [
+    "WCT:E1B",
+    "WCT:E6"
+   ],
+   "relation": "Both theories set mass² equal to the sum of squares of two geometric rates: WCT (m c/ħ)² = κ² + τ² (E1B with E6, k_eff = σ); external m² = k₁² + k₂². Same quadratic form under the formal substitution (κ, τ) ↦ (k₁, k₂); the objects differ (Frenet invariants of a curve vs principal curvatures of a surface), and the sphere benchmark breaks every circle-to-surface matching.",
+   "assumptions": [
+    "ħ ≠ 0, c ≠ 0",
+    "trace convention K = k₁ + k₂ (required for eq. (6); see External mass_identity_fails_for_average)"
+   ],
+   "lean": {
+    "external": [
+     "External.Adoption.SurfaceNematicMass.mass_identity_trace",
+     "External.Adoption.SurfaceNematicMass.mass_identity_fails_for_average"
+    ],
+    "reyes": [
+     "WCT.Registry.sigma",
+     "WCT.Registry.restMass"
+    ],
+    "bridge": "Bridges.Correspondence.SurfaceNematic.mass_sq_same_quadratic_form",
+    "obstruction": "Bridges.Correspondence.SurfaceNematic.sphere_breaks_circle_matching"
+   }
+  },
+  {
+   "id": "arXiv:2605.19183#I04",
+   "kind": "identity",
+   "source_location": "p.1, operator-level statement",
+   "statement": "Spin-connection curvature equals Gaussian curvature: ε^{ab}∇_a Ω_b = K_G",
+   "classification": "UNRESOLVED",
+   "reyes": [
+    "RE:GammaS"
+   ],
+   "rationale": "Candidate correspondence: RE §9 defines the spin holonomy Γ_s = (1/2π)∮ω_s ds = (1/2π)(∫_D K dA + ∮κ_g ds), an integrated (Gauss–Bonnet/Stokes) form of the same connection-curvature relation. A Lean bridge needs surface differential geometry (connection 1-forms, Stokes on surfaces) that Mathlib v4.19 does not provide; no reduced model has been formalized. Kept open; this is not evidence for or against the correspondence."
+  },
+  {
+   "id": "arXiv:2605.19183#I05",
+   "kind": "definition",
+   "source_location": "p.2, director in orthonormal frame",
+   "statement": "η = cos Θ e₁ + sin Θ e₂ (in-surface orientation angle)",
+   "classification": "NO_MATCH",
+   "reyes": [],
+   "search": {
+    "terms": [
+     "cos\\s*\\\\?Theta|orientation angle"
+    ],
+    "n_sources_with_all_terms": 1,
+    "top_hits": {
+     "repo:wct-lean/WCTLean/Models/KoideDerivation.lean": [
+      2
+     ]
+    },
+    "reyes_items_considered": [
+     "WCT:E9",
+     "RE:3.8"
+    ],
+    "note": "WCT represents phases of a complex field (E9 S = u∇θ) and frame rotation φ ↦ φ + sθ (RE invariance check); no unit tangent director parametrisation."
+   },
+   "generic_overlap": "Angle-valued phase variable (E9, E11)."
+  },
+  {
+   "id": "arXiv:2605.19183#I06",
+   "kind": "functional",
+   "source_location": "eq. (3), p.2",
+   "statement": "H_grad = (κ/2)∫dA g^{ab}(∂_aΘ − Ω_a)(∂_bΘ − Ω_b)",
+   "classification": "PARTIAL_MATCH",
+   "reyes": [
+    "RE:3.11",
+    "RE:3.8"
+   ],
+   "relation": "In an orthonormal frame the integrand equals the sum of two RE covariant line densities w(D_sφ − σ)², one along each frame direction, with w = κ/2, q = 0, s = 1, σ = 0. RE is a 1-D loop action with a curvature target σ and a winding multiplier, and it has no surface integral. The external functional has no σ target. The match covers the covariant-gradient integrand only.",
+   "assumptions": [
+    "orthonormal frame (g^{ab} = δ^{ab})",
+    "q = 0, s = 1, σ = 0, w = κ/2"
+   ],
+   "lean": {
+    "reyes": [
+     "WCT.Registry.covDensity",
+     "WCT.Registry.covDeriv"
+    ],
+    "bridge": "Bridges.Correspondence.SurfaceNematic.gradient_energy_is_two_covariant_line_densities"
+   }
+  },
+  {
+   "id": "arXiv:2605.19183#I07",
+   "kind": "equation",
+   "source_location": "p.2, after eq. (3)",
+   "statement": "Equilibrium: ∇^a D_aΘ = 0, D_aΘ = ∂_aΘ − Ω_a (divergence-free covariant current)",
+   "classification": "PARTIAL_MATCH",
+   "reyes": [
+    "RE:3.12",
+    "RE:F.1"
+   ],
+   "relation": "RE covariant stationarity ∂_s[2w(D_sφ − σ)] + Λ = 0 with minimiser D_sφ = σ + α/w. At σ = 0 the current w D_sφ is constant along the loop, which is the 1-D form of a divergence-free covariant current. Proved in the discrete loop model: w_i(g_i − Ω_i) is the same on every cell. The 2-D statement on a surface has no RE counterpart.",
+   "assumptions": [
+    "1-D reduction along a closed curve",
+    "w_i > 0",
+    "σ = 0, s = 1, q = 0"
+   ],
+   "lean": {
+    "reyes": [
+     "WCT.Registry.covLockedGradient",
+     "WCT.Formalized.LoopLocking.locking_attained"
+    ],
+    "bridge": "Bridges.Correspondence.SurfaceNematic.covariant_current_constant"
+   }
+  },
+  {
+   "id": "arXiv:2605.19183#I08",
+   "kind": "construction",
+   "source_location": "eq. (4), p.2",
+   "statement": "Auxiliary closure ∇Θ − Ω = ∇×χ, χ = χ^a e_a + χ_n n",
+   "classification": "NO_MATCH",
+   "reyes": [],
+   "search": {
+    "terms": [
+     "\\bcurl\\b|∇\\s*×"
+    ],
+    "n_sources_with_all_terms": 1,
+    "top_hits": {
+     "paper:Reyes - 2025 - The Geometry of Resonance Wave Confinement Theory and the Emergence of Mass": [
+      13
+     ]
+    },
+    "reyes_items_considered": [
+     "WCT:E9",
+     "WCT:E51"
+    ],
+    "note": "Single corpus hit for \"curl\" (GoR) is an unrelated vector identity; no Hodge/curl closure of a covariant current."
+   }
+  },
+  {
+   "id": "arXiv:2605.19183#I09",
+   "kind": "equation",
+   "source_location": "eq. (5), p.2",
+   "statement": "Central field equation (−∇² + m²(x)) χ_n = ρ (screened Helmholtz / static massive Klein–Gordon)",
+   "classification": "STRUCTURAL_MATCH",
+   "reyes": [
+    "WCT:E49",
+    "WCT:E19"
+   ],
+   "relation": "E49 identifies the mass from a gapped Klein–Gordon dispersion, and E19 sets the gap from curvature, Δ ∼ σ². Evaluating the E49 symbol (ħ = c = 1) with mass σ(k₁, k₂) gives exactly the external symbol |k|² + m², m² = k₁² + k₂². The shared mechanism is a curvature-squared mass gap in a Klein–Gordon/Helmholtz operator. Obstruction recorded: the M6A/M7 linear term c₁(Δ + σ²) has the opposite (oscillatory) sign and cannot be proportional to −Δ + m² unless σ = m = 0.",
+   "assumptions": [
+    "ħ = c = 1",
+    "E19 proportionality constant set to 1 (E19 is CONDITIONAL in the registry)"
+   ],
+   "lean": {
+    "external": "External.Adoption.SurfaceNematicMass.yukawa_solves",
+    "reyes": [
+     "WCT.Registry.kgOmegaSq",
+     "WCT.Registry.e49_mass_gap"
+    ],
+    "bridge": "Bridges.Correspondence.SurfaceNematic.helmholtz_symbol_is_kg_symbol",
+    "obstruction": "Bridges.Correspondence.SurfaceNematic.m6a_not_screened"
+   }
+  },
+  {
+   "id": "arXiv:2605.19183#I10",
+   "kind": "equation",
+   "source_location": "eq. (7), p.2 (repeated p.3)",
+   "statement": "Source ρ = 2π Σ q_i δ_S(x, x_i) − K_G(x) (defects plus Gaussian-curvature background charge)",
+   "classification": "NO_MATCH",
+   "reyes": [],
+   "search": {
+    "terms": [
+     "Gaussian curvature"
+    ],
+    "n_sources_with_all_terms": 1,
+    "top_hits": {
+     "repo:wct-lean/WCTLean/Models/CoverageExpansion.lean": [
+      1
+     ]
+    },
+    "reyes_items_considered": [
+     "RE:GammaS"
+    ],
+    "note": "Only corpus hit is a single Lean comment in wct-lean CoverageExpansion; no curvature-as-charge source."
+   }
+  },
+  {
+   "id": "arXiv:2605.19183#I11",
+   "kind": "condition",
+   "source_location": "p.2",
+   "statement": "Adiabatic validity regime |∇K| ≪ |K|²",
+   "classification": "NO_MATCH",
+   "reyes": [],
+   "search": {
+    "terms": [
+     "adiabatic",
+     "curvature gradient"
+    ],
+    "n_sources_with_all_terms": 1,
+    "top_hits": {
+     "paper:Reyes - 2025 - The Geometry of Resonance Wave Confinement Theory and the Emergence of Mass": [
+      1,
+      8
+     ]
+    },
+    "reyes_items_considered": [
+     "WCT:E51"
+    ],
+    "note": "No weak-curvature-gradient validity condition in the corpus."
+   }
+  },
+  {
+   "id": "arXiv:2605.19183#I12",
+   "kind": "equation",
+   "source_location": "eq. (8), p.3",
+   "statement": "Defect winding ∇×∇Θ = 2π Σ q_i δ_S(x, x_i)",
+   "classification": "STRUCTURAL_MATCH",
+   "reyes": [
+    "WCT:E11"
+   ],
+   "relation": "Integrated over a loop, eq. (8) gives ∮∇Θ = 2π Σ q_i. E11 states the phase winding (1/2π)∮∇θ ∈ ℤ for a single-valued phase. For the director angle Θ, closure of η = cosΘ e₁ + sinΘ e₂ is equivalent to integer charge, which is E11 applied to Θ. Half-integer nematic charges (headless director) are outside E11.",
+   "assumptions": [
+    "continuous lift of Θ along the loop",
+    "vector (not headless) director"
+   ],
+   "lean": {
+    "reyes": "WCT.Registry.e11_winding_integer",
+    "bridge": "Bridges.Correspondence.SurfaceNematic.director_closes_iff_integer_charge"
+   }
+  },
+  {
+   "id": "arXiv:2605.19183#I13",
+   "kind": "definition",
+   "source_location": "eq. (9), p.3",
+   "statement": "Green function (−∇² + m²) G(x, x′) = δ_S(x, x′)",
+   "classification": "NO_MATCH",
+   "reyes": [],
+   "search": {
+    "terms": [
+     "Green'?s? (function|kernel)"
+    ],
+    "n_sources_with_all_terms": 8,
+    "top_hits": {
+     "registry:WCT:E58": [
+      2
+     ],
+     "repo:geometry_of_resonance/EQUATIONS.md": [
+      2
+     ],
+     "repo:geometry_of_resonance/WCT_FULL_EQUATION_LIST_CORRECTED.md": [
+      2
+     ],
+     "repo:wct-lean/EQUATIONS.md": [
+      2
+     ],
+     "repo:wct-lean/SYMPY_MAP.md": [
+      2
+     ],
+     "repo:wct-lean/WCTLean/DerivedAudit.lean": [
+      2
+     ],
+     "repo:geometry_of_resonance/PAPER_EQUATION_COVERAGE_MAP.md": [
+      1
+     ],
+     "repo:wct-lean/THEOREMS.md": [
+      1
+     ]
+    },
+    "reyes_items_considered": [
+     "WCT:E58"
+    ],
+    "note": "Corpus Green kernels are E58 band kernels only."
+   },
+   "generic_overlap": "E58 is also a Fourier Green kernel. It cannot specialise to 1/(|k|² + m²): proved in Bridges.Correspondence.SurfaceNematic.e58_does_not_specialise_to_yukawa."
+  },
+  {
+   "id": "arXiv:2605.19183#I14",
+   "kind": "equation",
+   "source_location": "eq. (10), p.3",
+   "statement": "χ_n(x) = ∫ dA′ G(x, x′) ρ(x′)",
+   "classification": "NO_MATCH",
+   "reyes": [],
+   "search": {
+    "terms": [
+     "convolution|∫\\s*G"
+    ],
+    "n_sources_with_all_terms": 7,
+    "top_hits": {
+     "paper:Reyes - 2025 - JUNO Energy Resolution and Detectability of WCT Ghost-Mode Neutrinos.txt": [
+      2
+     ],
+     "repo:geometry_of_resonance/docs/foundational_recovery/INDEPENDENT_HAMILTONIAN_STATUS.md": [
+      2
+     ],
+     "paper:Reyes - 2025 - WaveLock A Curvature-Locked One-Way Function Based on Nonlinear PDE Evoluti": [
+      1
+     ],
+     "repo:geometry_of_resonance/docs/SPECTRAL_OBSERVABLE_MAPPING.md": [
+      1
+     ],
+     "repo:geometry_of_resonance/docs/cross_paper/OBSERVABLE_FORWARD_MAP.md": [
+      1
+     ],
+     "repo:geometry_of_resonance/docs/d4_frozen_review/PROOF.md": [
+      1
+     ],
+     "repo:geometry_of_resonance/lean/ReleaseProofs/R45_NonlinearBridgeObstructions.lean": [
+      1
+     ]
+    },
+    "reyes_items_considered": [
+     "WCT:E58"
+    ],
+    "note": "Green-function superposition does not appear in the corpus."
+   }
+  },
+  {
+   "id": "arXiv:2605.19183#I15",
+   "kind": "functional",
+   "source_location": "eq. (11), p.3",
+   "statement": "On-shell energy F_χ = (κ/2)∫ dA χ_n ρ",
+   "classification": "NO_MATCH",
+   "reyes": [],
+   "search": {
+    "terms": [
+     "on-shell"
+    ],
+    "n_sources_with_all_terms": 15,
+    "top_hits": {
+     "repo:geometry_of_resonance/docs/cross_paper/CROSS_PAPER_DERIVATION_LEDGER.md": [
+      2
+     ],
+     "repo:geometry_of_resonance/docs/cross_paper/QUADRATIC_ACTION_AND_DISPERSION.md": [
+      2
+     ],
+     "repo:geometry_of_resonance/docs/foundational/ISSUE18_MANUSCRIPT_LEAN_CLAIM_MAP_2026_10_28.md": [
+      2
+     ],
+     "repo:geometry_of_resonance/lean/ReleaseProofs/S004ResonanceCertificate.lean": [
+      2
+     ],
+     "repo:wct-lean/THEOREMS.md": [
+      2
+     ],
+     "repo:geometry_of_resonance/docs/cross_paper/CORRECTED_ACTION_TO_EFT_KERNEL.md": [
+      1
+     ],
+     "repo:geometry_of_resonance/docs/cross_paper/OBSERVABLE_FORWARD_MAP.md": [
+      1
+     ],
+     "repo:geometry_of_resonance/docs/cross_paper/RADIAL_OPERATOR_AND_SHELL_SPECTRUM.md": [
+      1
+     ]
+    },
+    "reyes_items_considered": [
+     "WCT:E14",
+     "WCT:E18"
+    ],
+    "note": "No source-field on-shell energy in the corpus."
+   }
+  },
+  {
+   "id": "arXiv:2605.19183#I16",
+   "kind": "decomposition",
+   "source_location": "eqs. (12)–(15), p.3",
+   "statement": "F_χ = F_dd + F_dK + F_KK with F_dd = 2π²κ Σ q_i q_j G(x_i,x_j), F_dK = −2πκ Σ q_i ∫ G K_G, F_KK = (κ/2)∫∫ K_G G K_G",
+   "classification": "NO_MATCH",
+   "reyes": [],
+   "search": {
+    "terms": [
+     "defect.defect|defect.curvature"
+    ],
+    "n_sources_with_all_terms": 0,
+    "top_hits": {},
+    "reyes_items_considered": [],
+    "note": "No defect interaction channels in the corpus."
+   }
+  },
+  {
+   "id": "arXiv:2605.19183#I17",
+   "kind": "expansion",
+   "source_location": "eq. (16), p.3",
+   "statement": "Born series G ≃ G₀ − G₀ m² G₀ + G₀ m² G₀ m² G₀ − ⋯",
+   "classification": "NO_MATCH",
+   "reyes": [],
+   "search": {
+    "terms": [
+     "Born series|Neumann series|Dyson"
+    ],
+    "n_sources_with_all_terms": 0,
+    "top_hits": {},
+    "reyes_items_considered": [],
+    "note": "No resolvent expansion in the corpus."
+   }
+  },
+  {
+   "id": "arXiv:2605.19183#I18",
+   "kind": "result",
+   "source_location": "eq. (17), p.3 (sign claim deferred to SI §IX)",
+   "statement": "F_χ = F⁽⁰⁾ + δF⁽¹⁾ + δF⁽²⁾ + ⋯, leading correction negative definite (screening)",
+   "classification": "NO_MATCH",
+   "reyes": [],
+   "search": {
+    "terms": [
+     "screen(ed|ing)"
+    ],
+    "n_sources_with_all_terms": 3,
+    "top_hits": {
+     "paper:Reyes - 2026 - Log-Spectral Structure and Koide-Like Winding Geometry in Open-Data B⁰ → K⁰": [
+      2
+     ],
+     "paper:Reyes - 2025 - Structure and Derivation of Physical Constants through Wave Confinement.txt": [
+      1
+     ],
+     "repo:geometry_of_resonance/docs/cross_paper/SECTOR_ENERGY_AND_WINDING.md": [
+      1
+     ]
+    },
+    "reyes_items_considered": [],
+    "note": "Corpus hits for \"screening\" are data-screening usages (B0 paper, constants paper, SECTOR_ENERGY doc)."
+   }
+  },
+  {
+   "id": "arXiv:2605.19183#I19",
+   "kind": "result",
+   "source_location": "eq. (18), p.3",
+   "statement": "Cylinder: K_G = 0, m²_cyl = K_ab K^ab = 1/R² (interaction length ℓ_m = R)",
+   "classification": "STRUCTURAL_MATCH",
+   "reyes": [
+    "WCT:E1B",
+    "WCT:CLE9"
+   ],
+   "relation": "m²_cyl equals σ² for the circular cross-section of the cylinder (κ = 1/R, τ = 0, E1B). The interaction length ℓ_m = 1/m = R equals the CLE9 locking radius R = 1/σ of that circle.",
+   "assumptions": [
+    "R > 0",
+    "matching cylinder ↦ its circular directrix"
+   ],
+   "lean": {
+    "external": "External.Adoption.SurfaceNematicMass.cylinder_mass",
+    "reyes": [
+     "WCT.Registry.sigma",
+     "WCT.Registry.lockRadius"
+    ],
+    "bridge": "Bridges.Correspondence.SurfaceNematic.cylinder_mass_is_directrix_rate"
+   }
+  },
+  {
+   "id": "arXiv:2605.19183#I20",
+   "kind": "result",
+   "source_location": "eq. (19), p.3",
+   "statement": "Cylinder propagator G_cyl ∼ (1/4π) e^{−|s−s′|/R} at large axial separation (Yukawa)",
+   "classification": "NO_MATCH",
+   "reyes": [],
+   "search": {
+    "terms": [
+     "Yukawa"
+    ],
+    "n_sources_with_all_terms": 2,
+    "top_hits": {
+     "paper:Reyes - 2025 - The Geometry of Resonance Wave Confinement Theory and the Emergence of Mass": [
+      7
+     ],
+     "paper:Reyes - 2025 - Structure and Derivation of Physical Constants through Wave Confinement.txt": [
+      1
+     ]
+    },
+    "reyes_items_considered": [
+     "WCT:CLE9"
+    ],
+    "note": "Corpus \"Yukawa\" hits are Yukawa couplings (GoR §19, eq. (280)), not a Yukawa propagator."
+   },
+   "generic_overlap": "External prefactor verified in External.Adoption.SurfaceNematicMass.cylinder_propagator_prefactor."
+  },
+  {
+   "id": "arXiv:2605.19183#I21",
+   "kind": "result",
+   "source_location": "eq. (20), p.3",
+   "statement": "Sphere: K_G = 1/R², m²_sph = 2/R²",
+   "classification": "NO_MATCH",
+   "reyes": [],
+   "search": {
+    "terms": [
+     "sphere",
+     "2\\s*/\\s*R"
+    ],
+    "n_sources_with_all_terms": 0,
+    "top_hits": {},
+    "reyes_items_considered": [
+     "WCT:E1B",
+     "WCT:CLE9"
+    ],
+    "note": "No curve rate σ reproduces 2/R² under the circle matching that fits the cylinder."
+   },
+   "generic_overlap": "Obstruction: Bridges.Correspondence.SurfaceNematic.sphere_breaks_circle_matching."
+  },
+  {
+   "id": "arXiv:2605.19183#I22",
+   "kind": "equation",
+   "source_location": "eqs. (21)–(22), p.3",
+   "statement": "Sphere field equation (−∇² + m²_sph) χ_n = ρ, ρ = 2π Σ q_i δ − 1/R²",
+   "classification": "NO_MATCH",
+   "reyes": [],
+   "search": {
+    "terms": [
+     "sphere",
+     "source"
+    ],
+    "n_sources_with_all_terms": 1,
+    "top_hits": {
+     "paper:Reyes - 2025 - The Geometry of Resonance Wave Confinement Theory and the Emergence of Mass": [
+      9,
+      18
+     ]
+    },
+    "reyes_items_considered": [
+     "WCT:E49"
+    ],
+    "note": "No spherical source problem in the corpus."
+   }
+  },
+  {
+   "id": "arXiv:2605.19183#I23",
+   "kind": "fact",
+   "source_location": "eq. (23), p.4",
+   "statement": "−∇² Y_ℓm = ℓ(ℓ+1)/R² Y_ℓm",
+   "classification": "NO_MATCH",
+   "reyes": [],
+   "search": {
+    "terms": [
+     "spherical harmonic"
+    ],
+    "n_sources_with_all_terms": 0,
+    "top_hits": {},
+    "reyes_items_considered": [
+     "WCT:CLE5",
+     "WCT:CLE7"
+    ],
+    "note": "Corpus eigenmode families are torus/circle modes (CLE5–CLE7)."
+   },
+   "generic_overlap": "Laplacian eigenmode families on compact surfaces (CLE7 circle modes)."
+  },
+  {
+   "id": "arXiv:2605.19183#I24",
+   "kind": "result",
+   "source_location": "eq. (24), p.4",
+   "statement": "G_sph(Ω,Ω′) = Σ_ℓm Y_ℓm(Ω)Y*_ℓm(Ω′)/(ℓ(ℓ+1)/R² + m²_sph)",
+   "classification": "NO_MATCH",
+   "reyes": [],
+   "search": {
+    "terms": [
+     "spherical harmonic|Y_\\{?l"
+    ],
+    "n_sources_with_all_terms": 10,
+    "top_hits": {
+     "repo:wct-lean/THEOREMS.md": [
+      3
+     ],
+     "repo:geometry_of_resonance/lean/ReleaseProofs/R16_FirstOrderCandidate.lean": [
+      2
+     ],
+     "repo:geometry_of_resonance/lean/TASK1_GHOST_FREE_VERDICT.md": [
+      1
+     ],
+     "repo:wct-lean/FORMAL_COVERAGE_INDEX.md": [
+      1
+     ],
+     "repo:wct-lean/SYMPY_MAP.md": [
+      1
+     ],
+     "repo:wct-lean/docs/REGISTRY_ONLY_CLOSURES_2026-10-30.md": [
+      1
+     ],
+     "repo:wct-lean/WCTLean/Main.lean": [
+      1
+     ],
+     "repo:wct-lean/WCTLean/Models/AlgebraicChecks.lean": [
+      1
+     ]
+    },
+    "reyes_items_considered": [
+     "WCT:E58"
+    ],
+    "note": "No spectral Green sum in the corpus."
+   }
+  },
+  {
+   "id": "arXiv:2605.19183#I25",
+   "kind": "result",
+   "source_location": "eq. (25), p.4",
+   "statement": "G_sph(γ) = (1/4π) Σ_ℓ (2ℓ+1) P_ℓ(cos γ)/(ℓ(ℓ+1)/R² + m²_sph)",
+   "classification": "NO_MATCH",
+   "reyes": [],
+   "search": {
+    "terms": [
+     "Legendre polynomial|P_\\\\?ell|P_l\\(cos"
+    ],
+    "n_sources_with_all_terms": 0,
+    "top_hits": {},
+    "reyes_items_considered": [],
+    "note": "Corpus \"Legendre\" hits are Legendre transforms (Ostrogradsky files)."
+   }
+  },
+  {
+   "id": "arXiv:2605.19183#I26",
+   "kind": "result",
+   "source_location": "p.4, after eq. (25); Conclusion",
+   "statement": "Spectral gap: the mass removes the Laplacian zero mode and gaps the kernel, lowest denominator m²_sph = 2/R²",
+   "classification": "SPECIALIZATION",
+   "reyes": [
+    "WCT:E49"
+   ],
+   "relation": "The external kernel denominators ℓ(ℓ+1)/R² + m² are exactly the E49 hypothesis ω_j² = c²λ_j + Δ⋆_ω, with c = 1, λ_ℓ the Laplacian eigenvalues and Δ⋆_ω = m². E49 applied with ħ = c = 1 to the gap 2/R² returns the external sphere mass m² = k₁² + k₂² = 2/R². The external gap statement is therefore an instance of E49.",
+   "assumptions": [
+    "ħ = c = 1"
+   ],
+   "lean": {
+    "external": "External.Adoption.SurfaceNematicMass.sphere_mass",
+    "reyes": "WCT.Registry.e49_mass_gap",
+    "bridge": [
+     "Bridges.Correspondence.SurfaceNematic.sphere_denominator_is_gap_law",
+     "Bridges.Correspondence.SurfaceNematic.sphere_e49_mass_is_external_mass"
+    ]
+   }
+  }
+ ]
+}

@@ -1,0 +1,29 @@
+[
+ {
+  "pid": "arXiv:2605.19183",
+  "doi": "10.48550/arXiv.2605.19183",
+  "case": "#28",
+  "title": "Santiago & Monroy, Mass Generation from Embedding Geometry in Surface Nematics",
+  "N": 26,
+  "complete": false,
+  "C": 25,
+  "E": 0,
+  "Q": 0,
+  "S": 1,
+  "G": 0,
+  "P": 2,
+  "T": 4,
+  "NO": 18,
+  "INC": 0,
+  "UNR": 1,
+  "NC": 0,
+  "coverage": "≤96.2",
+  "eq_rate": "0.0",
+  "eq_overlap": "0.0",
+  "broad_rate": "28.0",
+  "broad_overlap": "≤26.9",
+  "EQ": 0,
+  "B": 7,
+  "file": "Correspondence/papers/arXiv.2605.19183.json"
+ }
+]

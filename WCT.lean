@@ -4,3 +4,4 @@ import WCT.Pinned.RCAObservation
 import WCT.Pinned.RCAKernel
 import WCT.Formalized.LoopLocking
 import WCT.Formalized.PhaseFluxField
+import WCT.Registry
