@@ -31,7 +31,7 @@ namespace Bridges.Correspondence.CrossRepoPVNP
 open PVNP.SidebandAmplification
 
 /-- The coefficient map and its inverse. -/
-def toSideband (p r : ℝ) : ℝ × ℝ := (-p, (p - r) / 2)
+noncomputable def toSideband (p r : ℝ) : ℝ × ℝ := (-p, (p - r) / 2)
 def toTimeCrystal (h g : ℝ) : ℝ × ℝ := (-h, -(h + 2 * g))
 
 theorem toSideband_toTimeCrystal (h g : ℝ) :
@@ -90,8 +90,8 @@ theorem sideband_growing_mode_iff {h g : ℝ} (hh : 0 < h) :
 /-- The bounded regimes of the two bound theorems are disjoint under the coefficient map:
 WCT-09 `outside_bounded` assumes `p ≥ 0, r > 0`, which maps to `h ≤ 0, h + 2g < 0`
 (negative-definite Reyes energy), while PVNP `stable_sideband_bound` assumes `h > 0, h + 2g > 0`.
-Neither bound theorem is an instance of the other. -/
-theorem bound_regimes_disjoint (p r : ℝ) (hp : 0 ≤ p) (hr : 0 < r) :
+Already `p ≥ 0` excludes `h > 0`, so neither bound theorem is an instance of the other. -/
+theorem bound_regimes_disjoint (p r : ℝ) (hp : 0 ≤ p) :
     ¬ (0 < (toSideband p r).1 ∧ 0 < (toSideband p r).1 + 2 * (toSideband p r).2) := by
   simp only [toSideband]; intro h; linarith [h.1]
 

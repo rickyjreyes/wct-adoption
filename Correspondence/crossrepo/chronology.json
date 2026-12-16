@@ -1,0 +1,52 @@
+[
+ {
+  "external": "WCT-09 averaged first-tongue system A′ = −pB, B′ = rA conserves rA² + pB² (`outside_conserved`; reduced model: first-order averaging of the source Mathieu equation)",
+  "external_date": "arXiv 2608.13743 v1, 2026-08-13",
+  "reyes": "PVNP `sideband_energy_conserved` (sideband linearisation of the constant cubic–quintic plane wave)",
+  "reyes_date": "PVNP 453cd3d, 2026-11-24",
+  "transformation": "h = −p, g = (p − r)/2; invariant ↦ −invariant (`invariant_map`)",
+  "predates_both": "yes: invariant of a trace-free planar linear system (classical ODE theory)",
+  "stronger": "neither: equivalent under the bijection",
+  "adoption": "none (no citation either way; the Reyes statement is later)"
+ },
+ {
+  "external": "WCT-10 averaged flow: nontrivial mode e^{μτ} iff μ² = −pq (`averaged_flow_iff`)",
+  "external_date": "arXiv 2607.07340 v1, 2026-07-08",
+  "reyes": "PVNP `growing_rate`, `unstable_sideband_iff`",
+  "reyes_date": "PVNP f56ac2d / 6f5ccfe, 2026-11-24",
+  "transformation": "p = h, q = h + 2g (`sideband_growing_mode_iff`)",
+  "predates_both": "yes: eigenvalues of a 2×2 real system; sideband (modulational) instability criterion",
+  "stronger": "neither",
+  "adoption": "none"
+ },
+ {
+  "external": "WCT-09 bound A² ≤ (rA₀² + pB₀²)/r for p ≥ 0, r > 0 (`outside_bounded`)",
+  "external_date": "arXiv 2608.13743 v1, 2026-08-13",
+  "reyes": "PVNP `stable_sideband_bound` (h > 0, h + 2g > 0)",
+  "reyes_date": "PVNP 453cd3d, 2026-11-24",
+  "transformation": "same map; regimes disjoint (`bound_regimes_disjoint`)",
+  "predates_both": "yes",
+  "stronger": "incomparable (opposite definite-sign regimes)",
+  "adoption": "none"
+ },
+ {
+  "external": "arXiv 2610.24244 I05: 1 − e^{−x} ≤ min(x, 1) (`defect_upper`; supporting lemma)",
+  "external_date": "arXiv 2610.24244 v1, 2026-10-16",
+  "reyes": "PVNP `one_sub_exp_neg_le_sqrt`",
+  "reyes_date": "PVNP e069f12, 2026-11-27",
+  "transformation": "min(x, 1) ≤ √x (`pvnp_sqrt_bound_from_defect`)",
+  "predates_both": "yes: elementary exponential inequality",
+  "stronger": "external (strictly sharper, `defect_strictly_sharper`)",
+  "adoption": "none; not counted (supporting lemma)"
+ },
+ {
+  "external": "arXiv 2610.24244 I13: x e^{−x} ≤ 1 − e^{−x} (`xexp_le_defect`; supporting lemma)",
+  "external_date": "arXiv 2610.24244 v1, 2026-10-16",
+  "reyes": "math `E57Cert.mul_exp_neg_le_one`",
+  "reyes_date": "math c1d7da8, 2026-10-30",
+  "transformation": "1 − e^{−x} ≤ 1 (`e57_bound_from_xexp`)",
+  "predates_both": "yes: elementary",
+  "stronger": "external (all real x)",
+  "adoption": "none; not counted (supporting lemma)"
+ }
+]

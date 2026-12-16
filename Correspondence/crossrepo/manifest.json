@@ -1,0 +1,105 @@
+{
+ "tool": "Correspondence/tools/crossrepo.py",
+ "reyes": [
+  {
+   "repo": "PVNP",
+   "sha": "6e90865be7aaa4ef1665a713dfbb4fbb40a2f3b5",
+   "declarations": 8247,
+   "first_commit": "2026-10-27",
+   "commits": 930
+  },
+  {
+   "repo": "math",
+   "sha": "b59519cbaa8936bee3f3184973503e2cf151aff9",
+   "declarations": 4439,
+   "first_commit": "2026-10-26",
+   "commits": 735
+  },
+  {
+   "repo": "Wavelock",
+   "sha": "51cf16a5e00d7612bab0ba3019522b08483c7978",
+   "declarations": 1153,
+   "first_commit": "2025-11-25",
+   "commits": 230
+  },
+  {
+   "repo": "wct-lean",
+   "sha": "a1e3ab515589332b5a1fb62a77f0faddef5f4378",
+   "declarations": 797,
+   "first_commit": "2026-02-02",
+   "commits": 329
+  },
+  {
+   "repo": "prime_engine",
+   "sha": "2c88cffdf8cf8e59d7dfa20dbca1b423e40f976d",
+   "declarations": 647,
+   "first_commit": "2026-05-18",
+   "commits": 41
+  },
+  {
+   "repo": "cryptography",
+   "sha": "c368f51c81b5c21f9490478d906f767cc77b2de2",
+   "declarations": 550,
+   "first_commit": "2026-02-06",
+   "commits": 25
+  },
+  {
+   "repo": "geometry_of_resonance",
+   "sha": "9c7664fe468c5081e7028a4b94bcacff35cee5e0",
+   "declarations": 528,
+   "first_commit": "2025-04-23",
+   "commits": 267
+  },
+  {
+   "repo": "photodiode",
+   "sha": "13ad5ee857b7a282498b18fcec93cc7ca10010aa",
+   "declarations": 141,
+   "first_commit": "2026-05-14",
+   "commits": 36
+  },
+  {
+   "repo": "mass",
+   "sha": "d2598396de81bb013fff05dc4fdedb5a725913cb",
+   "declarations": 92,
+   "first_commit": "2026-02-06",
+   "commits": 44
+  },
+  {
+   "repo": "wct-pde",
+   "sha": "36b03a753811f1cc080b6e8c59c523438e2ac5cf",
+   "declarations": 46,
+   "first_commit": "2026-07-13",
+   "commits": 162
+  },
+  {
+   "repo": "dimension",
+   "sha": "06104ec432000830b614c553f6ed36c422902797",
+   "declarations": 43,
+   "first_commit": "2026-10-14",
+   "commits": 12
+  },
+  {
+   "repo": "entropy",
+   "sha": "326022a62723d13fbba05e278f24d81733cb645b",
+   "declarations": 38,
+   "first_commit": "2026-07-27",
+   "commits": 24
+  },
+  {
+   "repo": "wct-fem",
+   "sha": "961a3023db3e5b1cf85c35649a44de268f9d34fc",
+   "declarations": 18,
+   "first_commit": "2026-07-13",
+   "commits": 165
+  },
+  {
+   "repo": "eigen",
+   "sha": "fc6e6eb46e9ef3d1d274dbb13547b7952d98e9a7",
+   "declarations": 17,
+   "first_commit": "2026-02-06",
+   "commits": 43
+  }
+ ],
+ "external_declarations": 688,
+ "note": "Declarations of kinds theorem/lemma/def/abbrev/structure/class/inductive/instance parsed from every .lean file outside .lake at the listed commits. Full histories were fetched (commit counts below the fetch depth), so first-commit dates are complete."
+}

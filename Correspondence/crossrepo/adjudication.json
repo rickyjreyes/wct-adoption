@@ -1,0 +1,1605 @@
+{
+ "threshold": 0.6,
+ "screen": "Correspondence/crossrepo/screen.json",
+ "entries": [
+  {
+   "external": "Bridges.Correspondence.KoideFlavon.koideQ",
+   "path": "Bridges/Correspondence/KoideFlavon.lean",
+   "line": 24,
+   "reyes": {
+    "repo": "mass",
+    "sha": "d2598396de81bb013fff05dc4fdedb5a725913cb",
+    "path": "lean/ReleaseProofs/R14_PhysicalMassTriplet.lean",
+    "line": 20,
+    "name": "ReleaseProofs.R14PhysicalMass.koideMass"
+   },
+   "score": 1.0,
+   "verdict": "EXISTING_BRIDGE",
+   "class": null,
+   "lean_bridge": [],
+   "note": "Identical formula to mass R14PhysicalMass.koideMass; the KoideFlavon record already compares it with R14 koideFromRoots on square roots."
+  },
+  {
+   "external": "Bridges.Correspondence.SurfaceNematic.nematicMassSq",
+   "path": "Bridges/Correspondence/SurfaceNematic.lean",
+   "line": 18,
+   "reyes": {
+    "repo": "dimension",
+    "sha": "06104ec432000830b614c553f6ed36c422902797",
+    "path": "lean/ReleaseProofs/R08_Cymatics.lean",
+    "line": 7,
+    "name": "ReleaseProofs.R08.twoBandEnergy"
+   },
+   "score": 1.0,
+   "verdict": "GENERIC",
+   "class": null,
+   "lean_bridge": [],
+   "note": "Same expression (sum of two squares); no WCT content."
+  },
+  {
+   "external": "External.Photonics.NonlinearTimeCrystals.outside_conserved",
+   "path": "External/Photonics/NonlinearTimeCrystals.lean",
+   "line": 102,
+   "reyes": {
+    "repo": "PVNP",
+    "sha": "6e90865be7aaa4ef1665a713dfbb4fbb40a2f3b5",
+    "path": "lean/PVNP/SidebandAmplification.lean",
+    "line": 106,
+    "name": "PVNP.SidebandAmplification.sideband_energy_conserved"
+   },
+   "score": 0.917,
+   "verdict": "BRIDGED",
+   "class": "EQUIVALENT_MATCH",
+   "lean_bridge": [
+    "Bridges.Correspondence.CrossRepoPVNP.timeCrystal_conservation_from_sideband",
+    "Bridges.Correspondence.CrossRepoPVNP.sideband_conservation_from_timeCrystal",
+    "Bridges.Correspondence.CrossRepoPVNP.invariant_map",
+    "Bridges.Correspondence.CrossRepoPVNP.toSideband_toTimeCrystal",
+    "Bridges.Correspondence.CrossRepoPVNP.toTimeCrystal_toSideband"
+   ],
+   "note": "Coefficient bijection h = −p, g = (p − r)/2 carries the WCT-09 averaged system A′ = −pB, B′ = rA onto the PVNP sideband system x′ = hy, y′ = −(h+2g)x; each conservation law is derived from the other side's theorem. Generic: the textbook invariant of a trace-free planar linear system."
+  },
+  {
+   "external": "External.Topology.WindingEngineeringSource.density_min",
+   "path": "External/Topology/WindingEngineeringSource.lean",
+   "line": 89,
+   "reyes": {
+    "repo": "dimension",
+    "sha": "06104ec432000830b614c553f6ed36c422902797",
+    "path": "lean/ReleaseProofs/R08_Cymatics.lean",
+    "line": 10,
+    "name": "ReleaseProofs.R08.selected_energy_le_total"
+   },
+   "score": 0.85,
+   "verdict": "GENERIC",
+   "class": null,
+   "lean_bridge": [],
+   "note": "Same fact (a square is at most a sum of squares)."
+  },
+  {
+   "external": "External.Mass.CompactCycleKoide.equalNorms",
+   "path": "External/Mass/CompactCycleKoide.lean",
+   "line": 12,
+   "reyes": {
+    "repo": "mass",
+    "sha": "d2598396de81bb013fff05dc4fdedb5a725913cb",
+    "path": "lean/ReleaseProofs/R14_Koide.lean",
+    "line": 10,
+    "name": "ReleaseProofs.R14.angleCosSquared"
+   },
+   "score": 0.829,
+   "verdict": "EXISTING_BRIDGE",
+   "class": null,
+   "lean_bridge": [],
+   "note": "Covered by Bridges/KoideR14 equal_norms_iff_r14."
+  },
+  {
+   "external": "External.Authentication.RawCurveFingerprintsSource.conf",
+   "path": "External/Authentication/RawCurveFingerprintsSource.lean",
+   "line": 39,
+   "reyes": {
+    "repo": "wct-lean",
+    "sha": "a1e3ab515589332b5a1fb62a77f0faddef5f4378",
+    "path": "WCTLean/Models/CoverageExpansion.lean",
+    "line": 97,
+    "name": "WCTLean.scalarCurvatureQuotient"
+   },
+   "score": 0.828,
+   "verdict": "LEXICAL",
+   "class": null,
+   "lean_bridge": [],
+   "note": "Token overlap only: the two statements assert different facts about different objects."
+  },
+  {
+   "external": "External.Topology.WindingEngineering.phaseSlip",
+   "path": "External/Topology/WindingEngineering.lean",
+   "line": 12,
+   "reyes": {
+    "repo": "PVNP",
+    "sha": "6e90865be7aaa4ef1665a713dfbb4fbb40a2f3b5",
+    "path": "lean/PVNP/EvalInteg.lean",
+    "line": 67,
+    "name": "PVNP.Discrete.SweepReg.Ev.rnd"
+   },
+   "score": 0.823,
+   "verdict": "EXISTING_BRIDGE",
+   "class": null,
+   "lean_bridge": [],
+   "note": "Covered by Bridges/WindingR25 slip_transport."
+  },
+  {
+   "external": "External.Mass.VortonKoide.coneConstraint",
+   "path": "External/Mass/VortonKoide.lean",
+   "line": 12,
+   "reyes": {
+    "repo": "mass",
+    "sha": "d2598396de81bb013fff05dc4fdedb5a725913cb",
+    "path": "lean/ReleaseProofs/R14_Koide.lean",
+    "line": 10,
+    "name": "ReleaseProofs.R14.angleCosSquared"
+   },
+   "score": 0.81,
+   "verdict": "EXISTING_BRIDGE",
+   "class": null,
+   "lean_bridge": [],
+   "note": "Covered by Bridges/KoideTriangle cone_iff_r14_ratio / cone_iff_equal_norms."
+  },
+  {
+   "external": "External.Adoption.ParametricLimitCycle.rot",
+   "path": "External/Adoption/ParametricLimitCycle.lean",
+   "line": 82,
+   "reyes": {
+    "repo": "math",
+    "sha": "b59519cbaa8936bee3f3184973503e2cf151aff9",
+    "path": "lean/MathProofs/S004ConstraintCount.lean",
+    "line": 909,
+    "name": "ReyesMath.S004.rot"
+   },
+   "score": 0.788,
+   "verdict": "GENERIC",
+   "class": null,
+   "lean_bridge": [],
+   "note": "Same object (planar rotation matrix)."
+  },
+  {
+   "external": "Bridges.Correspondence.GreenDressedKoide.koideQ",
+   "path": "Bridges/Correspondence/GreenDressedKoide.lean",
+   "line": 28,
+   "reyes": {
+    "repo": "wct-lean",
+    "sha": "a1e3ab515589332b5a1fb62a77f0faddef5f4378",
+    "path": "WCTLean/Koide.lean",
+    "line": 53,
+    "name": "WCTLean.koide_positive"
+   },
+   "score": 0.782,
+   "verdict": "EXISTING_BRIDGE",
+   "class": null,
+   "lean_bridge": [],
+   "note": "Covered by the GreenDressedKoide record (R14 bridge)."
+  },
+  {
+   "external": "External.Photonics.NonlinearTimeCrystals.cubicRestoring",
+   "path": "External/Photonics/NonlinearTimeCrystals.lean",
+   "line": 12,
+   "reyes": {
+    "repo": "geometry_of_resonance",
+    "sha": "9c7664fe468c5081e7028a4b94bcacff35cee5e0",
+    "path": "lean/ReleaseProofs/R16_CompletionClasses.lean",
+    "line": 45,
+    "name": "ReleaseProofs.R16Completion.competingFrequencySq"
+   },
+   "score": 0.775,
+   "verdict": "LEXICAL",
+   "class": null,
+   "lean_bridge": [],
+   "note": "Token overlap only: the two statements assert different facts about different objects."
+  },
+  {
+   "external": "External.Solitons.GaugeQuasiparticles.linkGauge",
+   "path": "External/Solitons/GaugeQuasiparticles.lean",
+   "line": 18,
+   "reyes": {
+    "repo": "geometry_of_resonance",
+    "sha": "9c7664fe468c5081e7028a4b94bcacff35cee5e0",
+    "path": "lean/ReleaseProofs/R18_FiniteScale.lean",
+    "line": 186,
+    "name": "ReleaseProofs.R18.dissipativeGrowth"
+   },
+   "score": 0.77,
+   "verdict": "LEXICAL",
+   "class": null,
+   "lean_bridge": [],
+   "note": "Token overlap only: the two statements assert different facts about different objects."
+  },
+  {
+   "external": "Bridges.Correspondence.BiharmonicBlowup.defect_upper",
+   "path": "Bridges/Correspondence/BiharmonicBlowup.lean",
+   "line": 85,
+   "reyes": {
+    "repo": "PVNP",
+    "sha": "6e90865be7aaa4ef1665a713dfbb4fbb40a2f3b5",
+    "path": "lean/PVNP/AnalyticAlmostConservation.lean",
+    "line": 45,
+    "name": "PVNP.Analytic.one_sub_exp_neg_le_sqrt"
+   },
+   "score": 0.765,
+   "verdict": "BRIDGED_SUPPORTING",
+   "class": "GENERALIZATION",
+   "lean_bridge": [
+    "Bridges.Correspondence.CrossRepoPVNP.pvnp_sqrt_bound_from_defect",
+    "Bridges.Correspondence.CrossRepoPVNP.defect_strictly_sharper"
+   ],
+   "note": "External bound 1 − e^{−x} ≤ min(x, 1) implies PVNP 1 − e^{−x} ≤ √x and is strictly sharper (defect_strictly_sharper). Elementary supporting lemma; not counted."
+  },
+  {
+   "external": "External.Mass.VortonKoide.cone_ratio",
+   "path": "External/Mass/VortonKoide.lean",
+   "line": 22,
+   "reyes": {
+    "repo": "mass",
+    "sha": "d2598396de81bb013fff05dc4fdedb5a725913cb",
+    "path": "lean/ReleaseProofs/R14_Koide.lean",
+    "line": 13,
+    "name": "ReleaseProofs.R14.koide_geometric_invariant"
+   },
+   "score": 0.765,
+   "verdict": "EXISTING_BRIDGE",
+   "class": null,
+   "lean_bridge": [],
+   "note": "Covered by Bridges/KoideTriangle cone_iff_r14_ratio."
+  },
+  {
+   "external": "External.Mass.CompactCycleKoide.physicalMassRatio",
+   "path": "External/Mass/CompactCycleKoide.lean",
+   "line": 89,
+   "reyes": {
+    "repo": "mass",
+    "sha": "d2598396de81bb013fff05dc4fdedb5a725913cb",
+    "path": "lean/ReleaseProofs/R14_PhysicalMassTriplet.lean",
+    "line": 20,
+    "name": "ReleaseProofs.R14PhysicalMass.koideMass"
+   },
+   "score": 0.761,
+   "verdict": "EXISTING_BRIDGE",
+   "class": null,
+   "lean_bridge": [],
+   "note": "Covered by Bridges/KoideR14 coherent_samples_r14."
+  },
+  {
+   "external": "Bridges.Correspondence.HelicalRibbon.quantumU",
+   "path": "Bridges/Correspondence/HelicalRibbon.lean",
+   "line": 156,
+   "reyes": {
+    "repo": "wct-lean",
+    "sha": "a1e3ab515589332b5a1fb62a77f0faddef5f4378",
+    "path": "WCTLean/Models/CoverageExpansion.lean",
+    "line": 97,
+    "name": "WCTLean.scalarCurvatureQuotient"
+   },
+   "score": 0.754,
+   "verdict": "LEXICAL",
+   "class": null,
+   "lean_bridge": [],
+   "note": "Token overlap only: the two statements assert different facts about different objects."
+  },
+  {
+   "external": "External.Mass.CompactCycleKoide.sample0",
+   "path": "External/Mass/CompactCycleKoide.lean",
+   "line": 20,
+   "reyes": {
+    "repo": "math",
+    "sha": "b59519cbaa8936bee3f3184973503e2cf151aff9",
+    "path": "lean/MathProofs/E16SpectralCore.lean",
+    "line": 20,
+    "name": "ReyesMath.E16Core.preferredQ"
+   },
+   "score": 0.744,
+   "verdict": "LEXICAL",
+   "class": null,
+   "lean_bridge": [],
+   "note": "Token overlap only: the two statements assert different facts about different objects."
+  },
+  {
+   "external": "External.Photonics.KGapSolitons.pairMismatch",
+   "path": "External/Photonics/KGapSolitons.lean",
+   "line": 12,
+   "reyes": {
+    "repo": "PVNP",
+    "sha": "6e90865be7aaa4ef1665a713dfbb4fbb40a2f3b5",
+    "path": "lean/PVNP/FixedMassNodal.lean",
+    "line": 26,
+    "name": "PVNP.FixedMassNodal.scalarWeight"
+   },
+   "score": 0.742,
+   "verdict": "LEXICAL",
+   "class": null,
+   "lean_bridge": [],
+   "note": "Token overlap only: the two statements assert different facts about different objects."
+  },
+  {
+   "external": "External.Solitons.D4NLSE.pw",
+   "path": "External/Solitons/D4NLSE.lean",
+   "line": 64,
+   "reyes": {
+    "repo": "geometry_of_resonance",
+    "sha": "9c7664fe468c5081e7028a4b94bcacff35cee5e0",
+    "path": "lean/ReleaseProofs/S004LocalizedHadamard.lean",
+    "line": 111,
+    "name": "ReleaseProofs.S004LocalizedHadamard.beam"
+   },
+   "score": 0.742,
+   "verdict": "LEXICAL",
+   "class": null,
+   "lean_bridge": [],
+   "note": "Token overlap only: the two statements assert different facts about different objects."
+  },
+  {
+   "external": "Bridges.Correspondence.SwiftHohenbergDihedral.shSymbol",
+   "path": "Bridges/Correspondence/SwiftHohenbergDihedral.lean",
+   "line": 29,
+   "reyes": {
+    "repo": "math",
+    "sha": "b59519cbaa8936bee3f3184973503e2cf151aff9",
+    "path": "lean/MathProofs/E62Projector.lean",
+    "line": 71,
+    "name": "ReyesMath.E62Projector.twoModeFraction"
+   },
+   "score": 0.731,
+   "verdict": "LEXICAL",
+   "class": null,
+   "lean_bridge": [],
+   "note": "Token overlap only: the two statements assert different facts about different objects."
+  },
+  {
+   "external": "External.Photonics.KGapSolitons.zero_mismatch_iff",
+   "path": "External/Photonics/KGapSolitons.lean",
+   "line": 18,
+   "reyes": {
+    "repo": "wct-lean",
+    "sha": "a1e3ab515589332b5a1fb62a77f0faddef5f4378",
+    "path": "WCTLean/ResolvedAudit.lean",
+    "line": 13,
+    "name": "WCTLean.conservationResidual_zero_iff"
+   },
+   "score": 0.73,
+   "verdict": "LEXICAL",
+   "class": null,
+   "lean_bridge": [],
+   "note": "Token overlap only: the two statements assert different facts about different objects."
+  },
+  {
+   "external": "External.Mass.CompactCycleKoide.coherentDet",
+   "path": "External/Mass/CompactCycleKoide.lean",
+   "line": 25,
+   "reyes": {
+    "repo": "entropy",
+    "sha": "326022a62723d13fbba05e278f24d81733cb645b",
+    "path": "lean/EntropyProofs/DiscreteAutocorrelationParseval.lean",
+    "line": 30,
+    "name": "EntropyProofs.DiscreteAutocorrelationParseval.energy"
+   },
+   "score": 0.728,
+   "verdict": "LEXICAL",
+   "class": null,
+   "lean_bridge": [],
+   "note": "Token overlap only: the two statements assert different facts about different objects."
+  },
+  {
+   "external": "External.Topology.GiantVorticesSource.muTF",
+   "path": "External/Topology/GiantVorticesSource.lean",
+   "line": 115,
+   "reyes": {
+    "repo": "geometry_of_resonance",
+    "sha": "9c7664fe468c5081e7028a4b94bcacff35cee5e0",
+    "path": "lean/ReleaseProofs/R16_GhostObstruction.lean",
+    "line": 47,
+    "name": "ReleaseProofs.R16.ostroHamiltonian"
+   },
+   "score": 0.726,
+   "verdict": "LEXICAL",
+   "class": null,
+   "lean_bridge": [],
+   "note": "Token overlap only: the two statements assert different facts about different objects."
+  },
+  {
+   "external": "External.Solitons.GaugeQuasiparticles.gaugeShift",
+   "path": "External/Solitons/GaugeQuasiparticles.lean",
+   "line": 12,
+   "reyes": {
+    "repo": "wct-pde",
+    "sha": "36b03a753811f1cc080b6e8c59c523438e2ac5cf",
+    "path": "formal/ProjectionFree/PhaseMassConservation.lean",
+    "line": 21,
+    "name": "ProjectionFree.PhaseMassConservation.rotateRe"
+   },
+   "score": 0.722,
+   "verdict": "LEXICAL",
+   "class": null,
+   "lean_bridge": [],
+   "note": "Token overlap only: the two statements assert different facts about different objects."
+  },
+  {
+   "external": "Bridges.Correspondence.BiharmonicBlowup.defect_lower",
+   "path": "Bridges/Correspondence/BiharmonicBlowup.lean",
+   "line": 74,
+   "reyes": {
+    "repo": "PVNP",
+    "sha": "6e90865be7aaa4ef1665a713dfbb4fbb40a2f3b5",
+    "path": "lean/PVNP/AnalyticAlmostConservation.lean",
+    "line": 45,
+    "name": "PVNP.Analytic.one_sub_exp_neg_le_sqrt"
+   },
+   "score": 0.721,
+   "verdict": "LEXICAL",
+   "class": null,
+   "lean_bridge": [],
+   "note": "Token overlap only: the two statements assert different facts about different objects."
+  },
+  {
+   "external": "External.Mass.CompactCycleKoide.fourierS",
+   "path": "External/Mass/CompactCycleKoide.lean",
+   "line": 142,
+   "reyes": {
+    "repo": "entropy",
+    "sha": "326022a62723d13fbba05e278f24d81733cb645b",
+    "path": "lean/EntropyProofs/DiscreteAutocorrelationParseval.lean",
+    "line": 18,
+    "name": "EntropyProofs.DiscreteAutocorrelationParseval.fft00"
+   },
+   "score": 0.719,
+   "verdict": "LEXICAL",
+   "class": null,
+   "lean_bridge": [],
+   "note": "Token overlap only: the two statements assert different facts about different objects."
+  },
+  {
+   "external": "Bridges.Correspondence.GreenDressedKoide.formFactor",
+   "path": "Bridges/Correspondence/GreenDressedKoide.lean",
+   "line": 81,
+   "reyes": {
+    "repo": "photodiode",
+    "sha": "13ad5ee857b7a282498b18fcec93cc7ca10010aa",
+    "path": "formal/PhotodiodeProtocol/HarmonicLadder.lean",
+    "line": 268,
+    "name": "PhotodiodeProtocol.HarmonicLadder.rotA"
+   },
+   "score": 0.717,
+   "verdict": "LEXICAL",
+   "class": null,
+   "lean_bridge": [],
+   "note": "Token overlap only: the two statements assert different facts about different objects."
+  },
+  {
+   "external": "External.Photonics.NonlinearTimeCrystalsSource.Ham",
+   "path": "External/Photonics/NonlinearTimeCrystalsSource.lean",
+   "line": 75,
+   "reyes": {
+    "repo": "math",
+    "sha": "b59519cbaa8936bee3f3184973503e2cf151aff9",
+    "path": "lean/MathProofs/GC01SpectralReduction.lean",
+    "line": 9,
+    "name": "ReyesMath.GC01SpectralReduction.potential"
+   },
+   "score": 0.713,
+   "verdict": "LEXICAL",
+   "class": null,
+   "lean_bridge": [],
+   "note": "Token overlap only: the two statements assert different facts about different objects."
+  },
+  {
+   "external": "Bridges.Correspondence.SpectralLocking.steerGain",
+   "path": "Bridges/Correspondence/SpectralLocking.lean",
+   "line": 71,
+   "reyes": {
+    "repo": "wct-lean",
+    "sha": "a1e3ab515589332b5a1fb62a77f0faddef5f4378",
+    "path": "WCTLean/Models/CoverageExpansion.lean",
+    "line": 189,
+    "name": "WCTLean.alphaDropFromAverage"
+   },
+   "score": 0.712,
+   "verdict": "LEXICAL",
+   "class": null,
+   "lean_bridge": [],
+   "note": "Token overlap only: the two statements assert different facts about different objects."
+  },
+  {
+   "external": "External.Solitons.D4NLSE.pwc",
+   "path": "External/Solitons/D4NLSE.lean",
+   "line": 65,
+   "reyes": {
+    "repo": "PVNP",
+    "sha": "6e90865be7aaa4ef1665a713dfbb4fbb40a2f3b5",
+    "path": "lean/PVNP/TorusH2.lean",
+    "line": 480,
+    "name": "PVNP.Torus.ph"
+   },
+   "score": 0.704,
+   "verdict": "LEXICAL",
+   "class": null,
+   "lean_bridge": [],
+   "note": "Token overlap only: the two statements assert different facts about different objects."
+  },
+  {
+   "external": "External.Photonics.TimeCavity.movingCoordinate",
+   "path": "External/Photonics/TimeCavity.lean",
+   "line": 12,
+   "reyes": {
+    "repo": "mass",
+    "sha": "d2598396de81bb013fff05dc4fdedb5a725913cb",
+    "path": "lean/ReleaseProofs/R16_LogCurvature.lean",
+    "line": 13,
+    "name": "ReleaseProofs.R16.logarithmicResidual"
+   },
+   "score": 0.702,
+   "verdict": "LEXICAL",
+   "class": null,
+   "lean_bridge": [],
+   "note": "Token overlap only: the two statements assert different facts about different objects."
+  },
+  {
+   "external": "External.Adoption.ChirpMass.chirp5",
+   "path": "External/Adoption/ChirpMass.lean",
+   "line": 45,
+   "reyes": {
+    "repo": "PVNP",
+    "sha": "6e90865be7aaa4ef1665a713dfbb4fbb40a2f3b5",
+    "path": "lean/PVNP/FixedMassNodal.lean",
+    "line": 26,
+    "name": "PVNP.FixedMassNodal.scalarWeight"
+   },
+   "score": 0.701,
+   "verdict": "LEXICAL",
+   "class": null,
+   "lean_bridge": [],
+   "note": "Token overlap only: the two statements assert different facts about different objects."
+  },
+  {
+   "external": "External.Mass.CompactCycleKoide.koide_from_equal_norms",
+   "path": "External/Mass/CompactCycleKoide.lean",
+   "line": 14,
+   "reyes": {
+    "repo": "mass",
+    "sha": "d2598396de81bb013fff05dc4fdedb5a725913cb",
+    "path": "lean/ReleaseProofs/R14_Koide.lean",
+    "line": 13,
+    "name": "ReleaseProofs.R14.koide_geometric_invariant"
+   },
+   "score": 0.698,
+   "verdict": "EXISTING_BRIDGE",
+   "class": null,
+   "lean_bridge": [],
+   "note": "Covered by Bridges/KoideR14 equal_norms_iff_r14."
+  },
+  {
+   "external": "Bridges.Correspondence.GPBranch.dark_bright_background",
+   "path": "Bridges/Correspondence/GPBranch.lean",
+   "line": 99,
+   "reyes": {
+    "repo": "wct-lean",
+    "sha": "a1e3ab515589332b5a1fb62a77f0faddef5f4378",
+    "path": "WCTLean/Models/RegistryOnlyClosures.lean",
+    "line": 52,
+    "name": "WCTLean.cm3_potential_poisson_relation"
+   },
+   "score": 0.689,
+   "verdict": "LEXICAL",
+   "class": null,
+   "lean_bridge": [],
+   "note": "Token overlap only: the two statements assert different facts about different objects."
+  },
+  {
+   "external": "External.Mass.CompactCycleKoideSource.complete_square",
+   "path": "External/Mass/CompactCycleKoideSource.lean",
+   "line": 49,
+   "reyes": {
+    "repo": "geometry_of_resonance",
+    "sha": "9c7664fe468c5081e7028a4b94bcacff35cee5e0",
+    "path": "lean/ReleaseProofs/R16_CompletionClasses.lean",
+    "line": 23,
+    "name": "ReleaseProofs.R16Completion.invertible_point_change_cannot_degenerate"
+   },
+   "score": 0.686,
+   "verdict": "LEXICAL",
+   "class": null,
+   "lean_bridge": [],
+   "note": "Token overlap only: the two statements assert different facts about different objects."
+  },
+  {
+   "external": "External.Adoption.SurfaceNematicMass.sphere_mass",
+   "path": "External/Adoption/SurfaceNematicMass.lean",
+   "line": 61,
+   "reyes": {
+    "repo": "wct-lean",
+    "sha": "a1e3ab515589332b5a1fb62a77f0faddef5f4378",
+    "path": "WCTLean/Models/FormalUpgrades.lean",
+    "line": 101,
+    "name": "WCTLean.helixAspectScaleSq_identity"
+   },
+   "score": 0.685,
+   "verdict": "LEXICAL",
+   "class": null,
+   "lean_bridge": [],
+   "note": "Token overlap only: the two statements assert different facts about different objects."
+  },
+  {
+   "external": "External.Photonics.NonlinearTimeCrystalsSource.rho16",
+   "path": "External/Photonics/NonlinearTimeCrystalsSource.lean",
+   "line": 290,
+   "reyes": {
+    "repo": "wct-lean",
+    "sha": "a1e3ab515589332b5a1fb62a77f0faddef5f4378",
+    "path": "WCTLean/Models/KoideDerivation.lean",
+    "line": 19,
+    "name": "WCTLean.geometricKoide"
+   },
+   "score": 0.682,
+   "verdict": "LEXICAL",
+   "class": null,
+   "lean_bridge": [],
+   "note": "Token overlap only: the two statements assert different facts about different objects."
+  },
+  {
+   "external": "External.Adoption.MergerCoagulation.loss_symmetrization",
+   "path": "External/Adoption/MergerCoagulation.lean",
+   "line": 46,
+   "reyes": {
+    "repo": "wct-fem",
+    "sha": "961a3023db3e5b1cf85c35649a44de268f9d34fc",
+    "path": "lean/FEMProofs/PeriodicCondensation.lean",
+    "line": 45,
+    "name": "FEMProofs.PeriodicCondensation.quadratic"
+   },
+   "score": 0.68,
+   "verdict": "LEXICAL",
+   "class": null,
+   "lean_bridge": [],
+   "note": "Token overlap only: the two statements assert different facts about different objects."
+  },
+  {
+   "external": "External.Photonics.NonlinearTimeCrystalsSource.solC",
+   "path": "External/Photonics/NonlinearTimeCrystalsSource.lean",
+   "line": 286,
+   "reyes": {
+    "repo": "geometry_of_resonance",
+    "sha": "9c7664fe468c5081e7028a4b94bcacff35cee5e0",
+    "path": "lean/ReleaseProofs/R16_PaisUhlenbeck.lean",
+    "line": 147,
+    "name": "ReleaseProofs.R16PU.puRoot"
+   },
+   "score": 0.679,
+   "verdict": "LEXICAL",
+   "class": null,
+   "lean_bridge": [],
+   "note": "Token overlap only: the two statements assert different facts about different objects."
+  },
+  {
+   "external": "External.Adoption.ParametricLimitCycle.fieldRe",
+   "path": "External/Adoption/ParametricLimitCycle.lean",
+   "line": 33,
+   "reyes": {
+    "repo": "wct-lean",
+    "sha": "a1e3ab515589332b5a1fb62a77f0faddef5f4378",
+    "path": "WCTLean/Models/S004JetVariation.lean",
+    "line": 29,
+    "name": "WCTLean.S004JetVariation.curvatureQuadraticDirection"
+   },
+   "score": 0.677,
+   "verdict": "LEXICAL",
+   "class": null,
+   "lean_bridge": [],
+   "note": "Token overlap only: the two statements assert different facts about different objects."
+  },
+  {
+   "external": "External.Topology.GiantVortices.sectorEnergy_complete_square",
+   "path": "External/Topology/GiantVortices.lean",
+   "line": 62,
+   "reyes": {
+    "repo": "wct-lean",
+    "sha": "a1e3ab515589332b5a1fb62a77f0faddef5f4378",
+    "path": "WCTLean/Models/D4Binding.lean",
+    "line": 82,
+    "name": "WCTLean.D4.dilation_gap"
+   },
+   "score": 0.673,
+   "verdict": "GENERIC",
+   "class": null,
+   "lean_bridge": [],
+   "note": "Same technique (completing the square of a quadratic)."
+  },
+  {
+   "external": "External.Topology.GiantVortices.zero_sector",
+   "path": "External/Topology/GiantVortices.lean",
+   "line": 14,
+   "reyes": {
+    "repo": "geometry_of_resonance",
+    "sha": "9c7664fe468c5081e7028a4b94bcacff35cee5e0",
+    "path": "lean/ReleaseProofs/R01_Geometry.lean",
+    "line": 18,
+    "name": "ReleaseProofs.R01.zero_is_fixed"
+   },
+   "score": 0.672,
+   "verdict": "LEXICAL",
+   "class": null,
+   "lean_bridge": [],
+   "note": "Token overlap only: the two statements assert different facts about different objects."
+  },
+  {
+   "external": "External.Adoption.DissipativeBondSelection.bulk_eigenvalue",
+   "path": "External/Adoption/DissipativeBondSelection.lean",
+   "line": 99,
+   "reyes": {
+    "repo": "photodiode",
+    "sha": "13ad5ee857b7a282498b18fcec93cc7ca10010aa",
+    "path": "formal/PhotodiodeProtocol/HarmonicLadder.lean",
+    "line": 279,
+    "name": "PhotodiodeProtocol.HarmonicLadder.rot_amplitude"
+   },
+   "score": 0.672,
+   "verdict": "LEXICAL",
+   "class": null,
+   "lean_bridge": [],
+   "note": "Token overlap only: the two statements assert different facts about different objects."
+  },
+  {
+   "external": "Bridges.Correspondence.ShadowMemory.judgeReward_affine",
+   "path": "Bridges/Correspondence/ShadowMemory.lean",
+   "line": 144,
+   "reyes": {
+    "repo": "PVNP",
+    "sha": "6e90865be7aaa4ef1665a713dfbb4fbb40a2f3b5",
+    "path": "lean/PVNP/InvariantRegression.lean",
+    "line": 1213,
+    "name": "PVNP.InvariantRegression.bz_injective"
+   },
+   "score": 0.671,
+   "verdict": "LEXICAL",
+   "class": null,
+   "lean_bridge": [],
+   "note": "Token overlap only: the two statements assert different facts about different objects."
+  },
+  {
+   "external": "External.Adoption.GrossPitaevskiiBranch.T",
+   "path": "External/Adoption/GrossPitaevskiiBranch.lean",
+   "line": 33,
+   "reyes": {
+    "repo": "wct-lean",
+    "sha": "a1e3ab515589332b5a1fb62a77f0faddef5f4378",
+    "path": "WCTLean/DerivedAudit.lean",
+    "line": 21,
+    "name": "WCTLean.constantWeightedAverage"
+   },
+   "score": 0.668,
+   "verdict": "LEXICAL",
+   "class": null,
+   "lean_bridge": [],
+   "note": "Token overlap only: the two statements assert different facts about different objects."
+  },
+  {
+   "external": "External.Adoption.StripeSolitonBending.positive_stiffness_no_band",
+   "path": "External/Adoption/StripeSolitonBending.lean",
+   "line": 61,
+   "reyes": {
+    "repo": "dimension",
+    "sha": "06104ec432000830b614c553f6ed36c422902797",
+    "path": "lean/ReleaseProofs/R27_Turbulence.lean",
+    "line": 21,
+    "name": "ReleaseProofs.R27.positiveModeEnergy_nonnegative"
+   },
+   "score": 0.668,
+   "verdict": "GENERIC",
+   "class": null,
+   "lean_bridge": [],
+   "note": "Same fact (positive quadratic form in k² is positive)."
+  },
+  {
+   "external": "External.Photonics.TimeCavity.relative_motion",
+   "path": "External/Photonics/TimeCavity.lean",
+   "line": 27,
+   "reyes": {
+    "repo": "geometry_of_resonance",
+    "sha": "9c7664fe468c5081e7028a4b94bcacff35cee5e0",
+    "path": "lean/ReleaseProofs/R16_CompletionClasses.lean",
+    "line": 45,
+    "name": "ReleaseProofs.R16Completion.competingFrequencySq"
+   },
+   "score": 0.667,
+   "verdict": "LEXICAL",
+   "class": null,
+   "lean_bridge": [],
+   "note": "Token overlap only: the two statements assert different facts about different objects."
+  },
+  {
+   "external": "Bridges.Correspondence.BiharmonicBlowup.h",
+   "path": "Bridges/Correspondence/BiharmonicBlowup.lean",
+   "line": 29,
+   "reyes": {
+    "repo": "wct-lean",
+    "sha": "a1e3ab515589332b5a1fb62a77f0faddef5f4378",
+    "path": "WCTLean/Models/AlgebraicChecks.lean",
+    "line": 52,
+    "name": "WCTLean.entropyPrunedUpperBound"
+   },
+   "score": 0.66,
+   "verdict": "LEXICAL",
+   "class": null,
+   "lean_bridge": [],
+   "note": "Token overlap only: the two statements assert different facts about different objects."
+  },
+  {
+   "external": "External.Topology.GiantVorticesSource.coefG",
+   "path": "External/Topology/GiantVorticesSource.lean",
+   "line": 46,
+   "reyes": {
+    "repo": "math",
+    "sha": "b59519cbaa8936bee3f3184973503e2cf151aff9",
+    "path": "lean/MathProofs/DispersionCriticalPoint.lean",
+    "line": 19,
+    "name": "ReyesMath.finiteScaleRadicand"
+   },
+   "score": 0.66,
+   "verdict": "LEXICAL",
+   "class": null,
+   "lean_bridge": [],
+   "note": "Token overlap only: the two statements assert different facts about different objects."
+  },
+  {
+   "external": "External.Topology.GiantVorticesSource.coefW",
+   "path": "External/Topology/GiantVorticesSource.lean",
+   "line": 47,
+   "reyes": {
+    "repo": "geometry_of_resonance",
+    "sha": "9c7664fe468c5081e7028a4b94bcacff35cee5e0",
+    "path": "lean/ReleaseProofs/R07_PhaseFlux.lean",
+    "line": 7,
+    "name": "ReleaseProofs.R07.finiteBandRate"
+   },
+   "score": 0.658,
+   "verdict": "LEXICAL",
+   "class": null,
+   "lean_bridge": [],
+   "note": "Token overlap only: the two statements assert different facts about different objects."
+  },
+  {
+   "external": "External.Topology.WindingEngineeringSource.kk",
+   "path": "External/Topology/WindingEngineeringSource.lean",
+   "line": 40,
+   "reyes": {
+    "repo": "math",
+    "sha": "b59519cbaa8936bee3f3184973503e2cf151aff9",
+    "path": "lean/MathProofs/DispersionMinimum.lean",
+    "line": 43,
+    "name": "ReyesMath.Dispersion.s"
+   },
+   "score": 0.657,
+   "verdict": "LEXICAL",
+   "class": null,
+   "lean_bridge": [],
+   "note": "Token overlap only: the two statements assert different facts about different objects."
+  },
+  {
+   "external": "External.Authentication.RawCurveFingerprints.scalarScore",
+   "path": "External/Authentication/RawCurveFingerprints.lean",
+   "line": 12,
+   "reyes": {
+    "repo": "wct-lean",
+    "sha": "a1e3ab515589332b5a1fb62a77f0faddef5f4378",
+    "path": "WCTLean/Models/FormalUpgrades.lean",
+    "line": 120,
+    "name": "WCTLean.curvatureLockStationarity"
+   },
+   "score": 0.648,
+   "verdict": "LEXICAL",
+   "class": null,
+   "lean_bridge": [],
+   "note": "Token overlap only: the two statements assert different facts about different objects."
+  },
+  {
+   "external": "External.Photonics.NonlinearTimeCrystals.outside_bounded",
+   "path": "External/Photonics/NonlinearTimeCrystals.lean",
+   "line": 116,
+   "reyes": {
+    "repo": "PVNP",
+    "sha": "6e90865be7aaa4ef1665a713dfbb4fbb40a2f3b5",
+    "path": "lean/PVNP/SidebandAmplification.lean",
+    "line": 117,
+    "name": "PVNP.SidebandAmplification.stable_sideband_bound"
+   },
+   "score": 0.648,
+   "verdict": "BRIDGED",
+   "class": "PARTIAL_MATCH",
+   "lean_bridge": [
+    "Bridges.Correspondence.CrossRepoPVNP.bound_regimes_disjoint",
+    "Bridges.Correspondence.CrossRepoPVNP.bound_regimes_witness"
+   ],
+   "note": "Both bounds are corollaries of the shared invariant, but under the coefficient map the WCT-09 regime (p ≥ 0, r > 0) is the negative-definite Reyes regime, disjoint from the PVNP hypotheses (h > 0, h + 2g > 0); neither bound theorem is an instance of the other (witness (p, r) = (1, 1))."
+  },
+  {
+   "external": "External.Adoption.PhaseRigidity.second_difference_exact",
+   "path": "External/Adoption/PhaseRigidity.lean",
+   "line": 32,
+   "reyes": {
+    "repo": "geometry_of_resonance",
+    "sha": "9c7664fe468c5081e7028a4b94bcacff35cee5e0",
+    "path": "lean/ReleaseProofs/S004CharacteristicCone.lean",
+    "line": 179,
+    "name": "ReleaseProofs.S004CharacteristicCone.symbol_homogeneous"
+   },
+   "score": 0.646,
+   "verdict": "LEXICAL",
+   "class": null,
+   "lean_bridge": [],
+   "note": "Token overlap only: the two statements assert different facts about different objects."
+  },
+  {
+   "external": "Bridges.Correspondence.QuarticLLE.eq13_swap",
+   "path": "Bridges/Correspondence/QuarticLLE.lean",
+   "line": 180,
+   "reyes": {
+    "repo": "PVNP",
+    "sha": "6e90865be7aaa4ef1665a713dfbb4fbb40a2f3b5",
+    "path": "lean/PVNP/WCTLattice.lean",
+    "line": 122,
+    "name": "PVNP.WCTLattice.re_mul_ofReal_mul"
+   },
+   "score": 0.644,
+   "verdict": "LEXICAL",
+   "class": null,
+   "lean_bridge": [],
+   "note": "Token overlap only: the two statements assert different facts about different objects."
+  },
+  {
+   "external": "External.Mass.CompactCycleKoide.fourierU",
+   "path": "External/Mass/CompactCycleKoide.lean",
+   "line": 143,
+   "reyes": {
+    "repo": "entropy",
+    "sha": "326022a62723d13fbba05e278f24d81733cb645b",
+    "path": "lean/EntropyProofs/DiscreteAutocorrelationParseval.lean",
+    "line": 20,
+    "name": "EntropyProofs.DiscreteAutocorrelationParseval.fft10"
+   },
+   "score": 0.642,
+   "verdict": "LEXICAL",
+   "class": null,
+   "lean_bridge": [],
+   "note": "Token overlap only: the two statements assert different facts about different objects."
+  },
+  {
+   "external": "External.Adoption.CurvedMagnonProfile.zc",
+   "path": "External/Adoption/CurvedMagnonProfile.lean",
+   "line": 33,
+   "reyes": {
+    "repo": "math",
+    "sha": "b59519cbaa8936bee3f3184973503e2cf151aff9",
+    "path": "lean/MathProofs/DispersionCriticalPoint.lean",
+    "line": 19,
+    "name": "ReyesMath.finiteScaleRadicand"
+   },
+   "score": 0.641,
+   "verdict": "LEXICAL",
+   "class": null,
+   "lean_bridge": [],
+   "note": "Token overlap only: the two statements assert different facts about different objects."
+  },
+  {
+   "external": "Bridges.Correspondence.AgentDrift.csem",
+   "path": "Bridges/Correspondence/AgentDrift.lean",
+   "line": 23,
+   "reyes": {
+    "repo": "math",
+    "sha": "b59519cbaa8936bee3f3184973503e2cf151aff9",
+    "path": "lean/MathProofs/GC08Spatial.lean",
+    "line": 51,
+    "name": "ReyesMath.GC08.dot"
+   },
+   "score": 0.64,
+   "verdict": "GENERIC",
+   "class": null,
+   "lean_bridge": [],
+   "note": "Cosine similarity contains the dot product; the RCA comparison is the csem_eq_ccs bridge."
+  },
+  {
+   "external": "External.Curvature.QuantumWires.smoothProxy",
+   "path": "External/Curvature/QuantumWires.lean",
+   "line": 12,
+   "reyes": {
+    "repo": "geometry_of_resonance",
+    "sha": "9c7664fe468c5081e7028a4b94bcacff35cee5e0",
+    "path": "lean/ReleaseProofs/R16_FirstOrderCandidate.lean",
+    "line": 88,
+    "name": "ReleaseProofs.R16Candidate.candidateSymbol"
+   },
+   "score": 0.639,
+   "verdict": "LEXICAL",
+   "class": null,
+   "lean_bridge": [],
+   "note": "Token overlap only: the two statements assert different facts about different objects."
+  },
+  {
+   "external": "Bridges.Correspondence.LightBullet.transverse_symbol_rotation_invariant",
+   "path": "Bridges/Correspondence/LightBullet.lean",
+   "line": 63,
+   "reyes": {
+    "repo": "geometry_of_resonance",
+    "sha": "9c7664fe468c5081e7028a4b94bcacff35cee5e0",
+    "path": "lean/ReleaseProofs/S004ChargeFibre.lean",
+    "line": 26,
+    "name": "ReleaseProofs.S004ChargeFibre.canonicalJetEnergy"
+   },
+   "score": 0.635,
+   "verdict": "LEXICAL",
+   "class": null,
+   "lean_bridge": [],
+   "note": "Token overlap only: the two statements assert different facts about different objects."
+  },
+  {
+   "external": "Bridges.Correspondence.TorsionWaveguide.torsionFormula",
+   "path": "Bridges/Correspondence/TorsionWaveguide.lean",
+   "line": 54,
+   "reyes": {
+    "repo": "geometry_of_resonance",
+    "sha": "9c7664fe468c5081e7028a4b94bcacff35cee5e0",
+    "path": "lean/ReleaseProofs/R16_FirstOrderCandidate.lean",
+    "line": 49,
+    "name": "ReleaseProofs.R16Candidate.candidateLagrangian"
+   },
+   "score": 0.634,
+   "verdict": "LEXICAL",
+   "class": null,
+   "lean_bridge": [],
+   "note": "Token overlap only: the two statements assert different facts about different objects."
+  },
+  {
+   "external": "External.Adoption.SurfaceNematicMass.no_universal_constant_relating_sigma_and_mass",
+   "path": "External/Adoption/SurfaceNematicMass.lean",
+   "line": 85,
+   "reyes": {
+    "repo": "wct-lean",
+    "sha": "a1e3ab515589332b5a1fb62a77f0faddef5f4378",
+    "path": "WCTLean/Models/FormalUpgrades.lean",
+    "line": 101,
+    "name": "WCTLean.helixAspectScaleSq_identity"
+   },
+   "score": 0.634,
+   "verdict": "LEXICAL",
+   "class": null,
+   "lean_bridge": [],
+   "note": "Token overlap only: the two statements assert different facts about different objects."
+  },
+  {
+   "external": "Bridges.Correspondence.HelicalRibbon.metricE_complete_square",
+   "path": "Bridges/Correspondence/HelicalRibbon.lean",
+   "line": 142,
+   "reyes": {
+    "repo": "photodiode",
+    "sha": "13ad5ee857b7a282498b18fcec93cc7ca10010aa",
+    "path": "formal/PhotodiodeProtocol/HarmonicLadder.lean",
+    "line": 279,
+    "name": "PhotodiodeProtocol.HarmonicLadder.rot_amplitude"
+   },
+   "score": 0.632,
+   "verdict": "LEXICAL",
+   "class": null,
+   "lean_bridge": [],
+   "note": "Token overlap only: the two statements assert different facts about different objects."
+  },
+  {
+   "external": "External.Adoption.CurveCompositionClosure.lockedProfile",
+   "path": "External/Adoption/CurveCompositionClosure.lean",
+   "line": 49,
+   "reyes": {
+    "repo": "wct-lean",
+    "sha": "a1e3ab515589332b5a1fb62a77f0faddef5f4378",
+    "path": "WCTLean/Models/FiniteLoopAndDrag.lean",
+    "line": 19,
+    "name": "WCTLean.top1FiniteSpectralLoop"
+   },
+   "score": 0.63,
+   "verdict": "EXISTING_BRIDGE",
+   "class": null,
+   "lean_bridge": [],
+   "note": "Covered by Bridges/CurveClosureLocking closure_profile_is_wct_locking."
+  },
+  {
+   "external": "Bridges.Correspondence.QuarticLLE.mode_exponents_rotate",
+   "path": "Bridges/Correspondence/QuarticLLE.lean",
+   "line": 150,
+   "reyes": {
+    "repo": "PVNP",
+    "sha": "6e90865be7aaa4ef1665a713dfbb4fbb40a2f3b5",
+    "path": "lean/PVNP/TorusFlow.lean",
+    "line": 61,
+    "name": "PVNP.Torus.re_neg_I_mul"
+   },
+   "score": 0.628,
+   "verdict": "LEXICAL",
+   "class": null,
+   "lean_bridge": [],
+   "note": "Token overlap only: the two statements assert different facts about different objects."
+  },
+  {
+   "external": "External.Photonics.NonlinearTimeCrystals.gainDiscriminant",
+   "path": "External/Photonics/NonlinearTimeCrystals.lean",
+   "line": 35,
+   "reyes": {
+    "repo": "wct-lean",
+    "sha": "a1e3ab515589332b5a1fb62a77f0faddef5f4378",
+    "path": "WCTLean/Models/BandPass.lean",
+    "line": 14,
+    "name": "WCTLean.finiteBandPenalty"
+   },
+   "score": 0.627,
+   "verdict": "GENERIC",
+   "class": null,
+   "lean_bridge": [],
+   "note": "Concave quadratic with a unique maximiser, as in finite-band selection; shared step is completing the square only."
+  },
+  {
+   "external": "External.Adoption.SurfaceNematicMass.mass_identity_trace",
+   "path": "External/Adoption/SurfaceNematicMass.lean",
+   "line": 44,
+   "reyes": {
+    "repo": "dimension",
+    "sha": "06104ec432000830b614c553f6ed36c422902797",
+    "path": "lean/ReleaseProofs/R08_Cymatics.lean",
+    "line": 7,
+    "name": "ReleaseProofs.R08.twoBandEnergy"
+   },
+   "score": 0.625,
+   "verdict": "GENERIC",
+   "class": null,
+   "lean_bridge": [],
+   "note": "Same identity (k₁² + k₂² = (k₁+k₂)² − 2k₁k₂)."
+  },
+  {
+   "external": "Bridges.Correspondence.BiharmonicBlowup.xexp_le_defect",
+   "path": "Bridges/Correspondence/BiharmonicBlowup.lean",
+   "line": 91,
+   "reyes": {
+    "repo": "math",
+    "sha": "b59519cbaa8936bee3f3184973503e2cf151aff9",
+    "path": "lean/MathProofs/E57Certification.lean",
+    "line": 334,
+    "name": "ReyesMath.E57Cert.mul_exp_neg_le_one"
+   },
+   "score": 0.624,
+   "verdict": "BRIDGED_SUPPORTING",
+   "class": "GENERALIZATION",
+   "lean_bridge": [
+    "Bridges.Correspondence.CrossRepoPVNP.e57_bound_from_xexp"
+   ],
+   "note": "External x e^{−x} ≤ 1 − e^{−x} (all real x) implies math E57 x e^{−x} ≤ 1 (x ≥ 0). Elementary supporting lemma; not counted."
+  },
+  {
+   "external": "Bridges.Correspondence.BiharmonicBlowup.quadratic_bound",
+   "path": "Bridges/Correspondence/BiharmonicBlowup.lean",
+   "line": 196,
+   "reyes": {
+    "repo": "mass",
+    "sha": "d2598396de81bb013fff05dc4fdedb5a725913cb",
+    "path": "lean/ReleaseProofs/R14_PhysicalMassTriplet.lean",
+    "line": 30,
+    "name": "ReleaseProofs.R14PhysicalMass.root_square_sum"
+   },
+   "score": 0.624,
+   "verdict": "LEXICAL",
+   "class": null,
+   "lean_bridge": [],
+   "note": "Token overlap only: the two statements assert different facts about different objects."
+  },
+  {
+   "external": "External.Adoption.SurfaceNematicMass.cylinder_mass",
+   "path": "External/Adoption/SurfaceNematicMass.lean",
+   "line": 58,
+   "reyes": {
+    "repo": "wct-lean",
+    "sha": "a1e3ab515589332b5a1fb62a77f0faddef5f4378",
+    "path": "WCTLean/Models/FormalUpgrades.lean",
+    "line": 101,
+    "name": "WCTLean.helixAspectScaleSq_identity"
+   },
+   "score": 0.624,
+   "verdict": "LEXICAL",
+   "class": null,
+   "lean_bridge": [],
+   "note": "Token overlap only: the two statements assert different facts about different objects."
+  },
+  {
+   "external": "Bridges.Correspondence.HelicalRibbon.metricE",
+   "path": "Bridges/Correspondence/HelicalRibbon.lean",
+   "line": 69,
+   "reyes": {
+    "repo": "wct-lean",
+    "sha": "a1e3ab515589332b5a1fb62a77f0faddef5f4378",
+    "path": "WCTLean/Energy.lean",
+    "line": 32,
+    "name": "WCTLean.toyEnergy"
+   },
+   "score": 0.623,
+   "verdict": "LEXICAL",
+   "class": null,
+   "lean_bridge": [],
+   "note": "Token overlap only: the two statements assert different facts about different objects."
+  },
+  {
+   "external": "External.Photonics.NonlinearTimeCrystals.odd_restoring",
+   "path": "External/Photonics/NonlinearTimeCrystals.lean",
+   "line": 14,
+   "reyes": {
+    "repo": "wct-pde",
+    "sha": "36b03a753811f1cc080b6e8c59c523438e2ac5cf",
+    "path": "formal/ProjectionFree/PotentialVariation.lean",
+    "line": 40,
+    "name": "ProjectionFree.PotentialVariation.variationCoefficient"
+   },
+   "score": 0.619,
+   "verdict": "LEXICAL",
+   "class": null,
+   "lean_bridge": [],
+   "note": "Token overlap only: the two statements assert different facts about different objects."
+  },
+  {
+   "external": "Bridges.Correspondence.SpectralLocking.eigenVariance",
+   "path": "Bridges/Correspondence/SpectralLocking.lean",
+   "line": 32,
+   "reyes": {
+    "repo": "PVNP",
+    "sha": "6e90865be7aaa4ef1665a713dfbb4fbb40a2f3b5",
+    "path": "lean/PVNP/EvalBudget.lean",
+    "line": 204,
+    "name": "PVNP.Eval.sum_sq_le_sq_sum"
+   },
+   "score": 0.618,
+   "verdict": "LEXICAL",
+   "class": null,
+   "lean_bridge": [],
+   "note": "Token overlap only: the two statements assert different facts about different objects."
+  },
+  {
+   "external": "External.Solitons.GaugeQuasiparticles.bogo_stable_of_repulsive",
+   "path": "External/Solitons/GaugeQuasiparticles.lean",
+   "line": 88,
+   "reyes": {
+    "repo": "wct-lean",
+    "sha": "a1e3ab515589332b5a1fb62a77f0faddef5f4378",
+    "path": "WCTLean/Models/CoverageExpansion.lean",
+    "line": 67,
+    "name": "WCTLean.channelCapacityUpperBound_nonnegative"
+   },
+   "score": 0.617,
+   "verdict": "LEXICAL",
+   "class": null,
+   "lean_bridge": [],
+   "note": "Token overlap only: the two statements assert different facts about different objects."
+  },
+  {
+   "external": "Bridges.Correspondence.BiharmonicBlowup.one_add_mul_exp_neg_le",
+   "path": "Bridges/Correspondence/BiharmonicBlowup.lean",
+   "line": 68,
+   "reyes": {
+    "repo": "math",
+    "sha": "b59519cbaa8936bee3f3184973503e2cf151aff9",
+    "path": "lean/MathProofs/E57Certification.lean",
+    "line": 334,
+    "name": "ReyesMath.E57Cert.mul_exp_neg_le_one"
+   },
+   "score": 0.616,
+   "verdict": "BRIDGED_SUPPORTING",
+   "class": "GENERALIZATION",
+   "lean_bridge": [
+    "Bridges.Correspondence.CrossRepoPVNP.e57_bound_from_xexp"
+   ],
+   "note": "(1 + x)e^{−x} ≤ 1 is the lemma behind xexp_le_defect, which implies math E57 mul_exp_neg_le_one. Elementary supporting lemma; not counted."
+  },
+  {
+   "external": "Bridges.Correspondence.ShadowMemory.phaseLoss",
+   "path": "Bridges/Correspondence/ShadowMemory.lean",
+   "line": 134,
+   "reyes": {
+    "repo": "math",
+    "sha": "b59519cbaa8936bee3f3184973503e2cf151aff9",
+    "path": "lean/MathProofs/DispersionCriticalPoint.lean",
+    "line": 19,
+    "name": "ReyesMath.finiteScaleRadicand"
+   },
+   "score": 0.614,
+   "verdict": "LEXICAL",
+   "class": null,
+   "lean_bridge": [],
+   "note": "Token overlap only: the two statements assert different facts about different objects."
+  },
+  {
+   "external": "External.Authentication.RawCurveFingerprints.diagonalDistance",
+   "path": "External/Authentication/RawCurveFingerprints.lean",
+   "line": 21,
+   "reyes": {
+    "repo": "wct-fem",
+    "sha": "961a3023db3e5b1cf85c35649a44de268f9d34fc",
+    "path": "lean/FEMProofs/PeriodicCondensation.lean",
+    "line": 50,
+    "name": "FEMProofs.PeriodicCondensation.prolong"
+   },
+   "score": 0.613,
+   "verdict": "LEXICAL",
+   "class": null,
+   "lean_bridge": [],
+   "note": "Token overlap only: the two statements assert different facts about different objects."
+  },
+  {
+   "external": "Bridges.Correspondence.GPBranch.stationary_action_square",
+   "path": "Bridges/Correspondence/GPBranch.lean",
+   "line": 82,
+   "reyes": {
+    "repo": "wct-lean",
+    "sha": "a1e3ab515589332b5a1fb62a77f0faddef5f4378",
+    "path": "WCTLean/Models/FormalUpgrades.lean",
+    "line": 44,
+    "name": "WCTLean.finiteBandGrowth_completedSquare"
+   },
+   "score": 0.61,
+   "verdict": "GENERIC",
+   "class": null,
+   "lean_bridge": [],
+   "note": "Same technique (completing the square)."
+  },
+  {
+   "external": "External.Adoption.KoideEquipartition.wct_spin_half",
+   "path": "External/Adoption/KoideEquipartition.lean",
+   "line": 92,
+   "reyes": {
+    "repo": "wct-lean",
+    "sha": "a1e3ab515589332b5a1fb62a77f0faddef5f4378",
+    "path": "WCTLean/Models/KoideDerivation.lean",
+    "line": 16,
+    "name": "WCTLean.spinKoide_half"
+   },
+   "score": 0.61,
+   "verdict": "EXISTING_BRIDGE",
+   "class": null,
+   "lean_bridge": [],
+   "note": "Covered by Bridges/CurveClosureLocking koide_equipartition_is_wct_spin_half."
+  },
+  {
+   "external": "External.Adoption.CarrierDriftHyperbolic.eps",
+   "path": "External/Adoption/CarrierDriftHyperbolic.lean",
+   "line": 29,
+   "reyes": {
+    "repo": "dimension",
+    "sha": "06104ec432000830b614c553f6ed36c422902797",
+    "path": "lean/ReleaseProofs/LinearGrowthBand.lean",
+    "line": 23,
+    "name": "ReleaseProofs.LinearGrowthBand.linearSymbol"
+   },
+   "score": 0.608,
+   "verdict": "LEXICAL",
+   "class": null,
+   "lean_bridge": [],
+   "note": "Token overlap only: the two statements assert different facts about different objects."
+  },
+  {
+   "external": "Bridges.Correspondence.GPBranch.dark_bright_amplitudes",
+   "path": "Bridges/Correspondence/GPBranch.lean",
+   "line": 91,
+   "reyes": {
+    "repo": "wct-lean",
+    "sha": "a1e3ab515589332b5a1fb62a77f0faddef5f4378",
+    "path": "WCTLean/Models/FormalUpgrades.lean",
+    "line": 44,
+    "name": "WCTLean.finiteBandGrowth_completedSquare"
+   },
+   "score": 0.607,
+   "verdict": "GENERIC",
+   "class": null,
+   "lean_bridge": [],
+   "note": "Same technique (completing the square)."
+  },
+  {
+   "external": "External.Topology.GiantVorticesSource.eq16Plus",
+   "path": "External/Topology/GiantVorticesSource.lean",
+   "line": 175,
+   "reyes": {
+    "repo": "dimension",
+    "sha": "06104ec432000830b614c553f6ed36c422902797",
+    "path": "lean/ReleaseProofs/LinearGrowthBand.lean",
+    "line": 23,
+    "name": "ReleaseProofs.LinearGrowthBand.linearSymbol"
+   },
+   "score": 0.607,
+   "verdict": "LEXICAL",
+   "class": null,
+   "lean_bridge": [],
+   "note": "Token overlap only: the two statements assert different facts about different objects."
+  },
+  {
+   "external": "External.Adoption.CurveCompositionClosure.sharp_energy",
+   "path": "External/Adoption/CurveCompositionClosure.lean",
+   "line": 90,
+   "reyes": {
+    "repo": "math",
+    "sha": "b59519cbaa8936bee3f3184973503e2cf151aff9",
+    "path": "lean/MathProofs/BandPassFlow.lean",
+    "line": 1156,
+    "name": "ReyesMath.BandPass.kstar2"
+   },
+   "score": 0.607,
+   "verdict": "LEXICAL",
+   "class": null,
+   "lean_bridge": [],
+   "note": "Token overlap only: the two statements assert different facts about different objects."
+  },
+  {
+   "external": "External.Photonics.KGapSolitonsSource.cInd_one",
+   "path": "External/Photonics/KGapSolitonsSource.lean",
+   "line": 434,
+   "reyes": {
+    "repo": "PVNP",
+    "sha": "6e90865be7aaa4ef1665a713dfbb4fbb40a2f3b5",
+    "path": "lean/PVNP/SweepMul.lean",
+    "line": 269,
+    "name": "PVNP.Discrete.SweepArith.trips_zero"
+   },
+   "score": 0.606,
+   "verdict": "LEXICAL",
+   "class": null,
+   "lean_bridge": [],
+   "note": "Token overlap only: the two statements assert different facts about different objects."
+  },
+  {
+   "external": "External.Adoption.PhaseRigidity.min_le_diagonal",
+   "path": "External/Adoption/PhaseRigidity.lean",
+   "line": 54,
+   "reyes": {
+    "repo": "wct-fem",
+    "sha": "961a3023db3e5b1cf85c35649a44de268f9d34fc",
+    "path": "lean/FEMProofs/PeriodicCondensation.lean",
+    "line": 45,
+    "name": "FEMProofs.PeriodicCondensation.quadratic"
+   },
+   "score": 0.606,
+   "verdict": "LEXICAL",
+   "class": null,
+   "lean_bridge": [],
+   "note": "Token overlap only: the two statements assert different facts about different objects."
+  },
+  {
+   "external": "Bridges.Correspondence.FragilitySpectrum.uniqueFraction",
+   "path": "Bridges/Correspondence/FragilitySpectrum.lean",
+   "line": 14,
+   "reyes": {
+    "repo": "PVNP",
+    "sha": "6e90865be7aaa4ef1665a713dfbb4fbb40a2f3b5",
+    "path": "lean/PVNP/PartIIIExtended.lean",
+    "line": 48,
+    "name": "PVNP.PartIII.normalizedInfluence"
+   },
+   "score": 0.604,
+   "verdict": "LEXICAL",
+   "class": null,
+   "lean_bridge": [],
+   "note": "Token overlap only: the two statements assert different facts about different objects."
+  },
+  {
+   "external": "Bridges.Correspondence.ShadowMemory.judgeReward",
+   "path": "Bridges/Correspondence/ShadowMemory.lean",
+   "line": 142,
+   "reyes": {
+    "repo": "Wavelock",
+    "sha": "51cf16a5e00d7612bab0ba3019522b08483c7978",
+    "path": "lean/WaveLockProofs/OTSSliceCorrespondence.lean",
+    "line": 94,
+    "name": "WaveLockProofs.OTSSlices.bitIdx"
+   },
+   "score": 0.604,
+   "verdict": "LEXICAL",
+   "class": null,
+   "lean_bridge": [],
+   "note": "Token overlap only: the two statements assert different facts about different objects."
+  },
+  {
+   "external": "External.Adoption.HyperbolicAngularLocalization.metric_radius_derivs",
+   "path": "External/Adoption/HyperbolicAngularLocalization.lean",
+   "line": 48,
+   "reyes": {
+    "repo": "geometry_of_resonance",
+    "sha": "9c7664fe468c5081e7028a4b94bcacff35cee5e0",
+    "path": "lean/ReleaseProofs/S004NodalDiracClosure.lean",
+    "line": 314,
+    "name": "ReleaseProofs.S004NodalDiracClosure.correctedWeight_hasDerivAt_zero"
+   },
+   "score": 0.604,
+   "verdict": "LEXICAL",
+   "class": null,
+   "lean_bridge": [],
+   "note": "Token overlap only: the two statements assert different facts about different objects."
+  },
+  {
+   "external": "Bridges.Correspondence.HelicalRibbon.baseTors",
+   "path": "Bridges/Correspondence/HelicalRibbon.lean",
+   "line": 24,
+   "reyes": {
+    "repo": "PVNP",
+    "sha": "6e90865be7aaa4ef1665a713dfbb4fbb40a2f3b5",
+    "path": "lean/PVNP/EvalBudget.lean",
+    "line": 279,
+    "name": "PVNP.Eval.RDev.L"
+   },
+   "score": 0.603,
+   "verdict": "LEXICAL",
+   "class": null,
+   "lean_bridge": [],
+   "note": "Token overlap only: the two statements assert different facts about different objects."
+  },
+  {
+   "external": "Bridges.Correspondence.TorsionWaveguide.helixBand",
+   "path": "Bridges/Correspondence/TorsionWaveguide.lean",
+   "line": 234,
+   "reyes": {
+    "repo": "geometry_of_resonance",
+    "sha": "9c7664fe468c5081e7028a4b94bcacff35cee5e0",
+    "path": "lean/ReleaseProofs/R16_GhostObstruction.lean",
+    "line": 47,
+    "name": "ReleaseProofs.R16.ostroHamiltonian"
+   },
+   "score": 0.602,
+   "verdict": "LEXICAL",
+   "class": null,
+   "lean_bridge": [],
+   "note": "Token overlap only: the two statements assert different facts about different objects."
+  },
+  {
+   "external": "External.Adoption.SurfaceNematicMass.sphere_average_convention_negative",
+   "path": "External/Adoption/SurfaceNematicMass.lean",
+   "line": 53,
+   "reyes": {
+    "repo": "wct-lean",
+    "sha": "a1e3ab515589332b5a1fb62a77f0faddef5f4378",
+    "path": "WCTLean/Models/FormalUpgrades.lean",
+    "line": 101,
+    "name": "WCTLean.helixAspectScaleSq_identity"
+   },
+   "score": 0.601,
+   "verdict": "LEXICAL",
+   "class": null,
+   "lean_bridge": [],
+   "note": "Token overlap only: the two statements assert different facts about different objects."
+  },
+  {
+   "external": "External.Adoption.CurveCompositionClosure.lockShift",
+   "path": "External/Adoption/CurveCompositionClosure.lean",
+   "line": 45,
+   "reyes": {
+    "repo": "wct-lean",
+    "sha": "a1e3ab515589332b5a1fb62a77f0faddef5f4378",
+    "path": "WCTLean/Models/FiniteLoopAndDrag.lean",
+    "line": 19,
+    "name": "WCTLean.top1FiniteSpectralLoop"
+   },
+   "score": 0.6,
+   "verdict": "EXISTING_BRIDGE",
+   "class": null,
+   "lean_bridge": [],
+   "note": "Covered by Bridges/CurveClosureLocking closure_profile_is_wct_locking."
+  },
+  {
+   "external": "External.Photonics.KGapSolitonsSource.averaged_flow_iff",
+   "path": "External/Photonics/KGapSolitonsSource.lean",
+   "line": 115,
+   "reyes": {
+    "repo": "PVNP",
+    "sha": "6e90865be7aaa4ef1665a713dfbb4fbb40a2f3b5",
+    "path": "lean/PVNP/SidebandAmplification.lean",
+    "line": 0,
+    "name": "PVNP.SidebandAmplification.unstable_sideband_iff"
+   },
+   "score": null,
+   "verdict": "BRIDGED",
+   "class": "EQUIVALENT_MATCH",
+   "lean_bridge": [
+    "Bridges.Correspondence.CrossRepoPVNP.sideband_growing_mode_iff"
+   ],
+   "note": "Found by targeted search after the sideband pair. The real-mode eigenvalue condition μ² = −pq (WCT-10) with p = h, q = h + 2g is the PVNP growth condition r² = −h(h + 2g); combined with unstable_sideband_iff it gives: a growing mode exists iff h + 2g < 0 (for h > 0). Generic planar linear algebra."
+  }
+ ]
+}
