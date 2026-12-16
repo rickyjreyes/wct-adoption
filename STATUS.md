@@ -1,5 +1,27 @@
 # Status
 
+**Exhaustive cross-repository convergence audit (2026-12-16):** [10a672e](https://github.com/rickyjreyes/wct-adoption/commit/10a672ea6d5d8bff1d90fb6f1d697bda939f5086), [CI run 49866575368](https://github.com/rickyjreyes/wct-adoption/actions/runs/49866575368).
+- **1945 project declarations (1416 theorems)**, standard axioms only.
+- Pinned Trojan scan: 111/111 files, 13,799 lines, 0 errors, replay passing, verdict `review_required`.
+- E10 candidates: 209, down from 224 before premise elimination.
+- 868 external declarations were screened against 16,756 Reyes declarations in 14 repositories. Results are in [Papers/ConvergenceAudit.md](Papers/ConvergenceAudit.md), with the 11 priority targets.
+- New cross-repository bridges, with plain-language derivations and the counterexample and obstruction inventory in [Papers/CrossRepoDerivations.md](Papers/CrossRepoDerivations.md):
+  - Koide equal-norm: EQUIVALENT on the nonnegative cone, Reyes stronger; sign obstruction.
+  - Winding selection: EQUIVALENT, Reyes stronger.
+  - Sideband conservation: EQUIVALENT; bound regimes disjoint.
+  - Registry fidelity to wct-lean: EXACT.
+  - Mahalanobis/WaveLock band: STRUCTURAL.
+  - RCA #66 drift detection: PARTIAL; category-masking obstruction.
+- Four priority targets have no Reyes Lean counterpart: curvature confinement, counterpropagating pairing, density-dependent gauge/PFF, bifurcation/mean-field. These are recorded as unmatched, not as incompatible.
+- Premise audit, per-candidate in [SemanticAudit/E10Adjudication.md](SemanticAudit/E10Adjudication.md) (CI-checked), covering the 98 new candidates:
+  - 15 premises removed and 1 weakened;
+  - 13 necessity counterexamples mechanised;
+  - 4 premises unnecessary in verbatim pinned Reyes code, with premise-free variants proved;
+  - 5 domain premises stronger than needed;
+  - 54 necessary by argument, not mechanised;
+  - 2 argued unnecessary, not mechanised;
+  - 4 scanner false positives.
+
 **Identity reconciliation (2026-12-15).** The fifth pass mapped the requested case numbers to the internal `id` field of the inventory records. The numbers are actually displayed ledger ranks, so **13 of the 15 requested cases were investigated with the wrong paper**; only #3 and #4 matched. See [Papers/IdentityReconciliation.md](Papers/IdentityReconciliation.md).
 - The complete crosswalk is in [References/identity_crosswalk.json](References/identity_crosswalk.json).
 - The batch-1 dossier is quarantined in [Papers/Quarantine/](Papers/Quarantine/AdoptionBatch1-fifth-pass.md), and its classifications and chronology conclusions are withdrawn.
