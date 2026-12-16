@@ -3,3 +3,4 @@ import Counterexamples.AdoptionBatchPremises
 import Counterexamples.CorrectedBatchPremises
 import Counterexamples.CrossRepoPremises
 import Counterexamples.BridgePremises
+import Counterexamples.E10Witnesses

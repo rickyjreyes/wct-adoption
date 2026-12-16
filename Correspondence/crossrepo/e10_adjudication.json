@@ -1,10 +1,10 @@
 {
  "scope": "98 E10 candidates new since adjudicated receipt 6bbd1b0 (lint at ffcd4f7)",
  "counts": {
-  "ARGUED_UNNECESSARY_UNMECHANISED": 2,
-  "NECESSARY_ARGUED": 15,
-  "NECESSARY_MECHANISED": 52,
+  "NECESSARY_ARGUED": 6,
+  "NECESSARY_MECHANISED": 61,
   "REMOVED": 15,
+  "REMOVED_IN_CORRECTED_MODULE": 2,
   "SCANNER_FALSE_POSITIVE": 4,
   "STRONGER_THAN_NEEDED": 1,
   "UNNECESSARY_IN_PINNED_SOURCE": 4,
@@ -272,16 +272,16 @@
    "declaration": "prop22_from_identities",
    "premise": "hN",
    "type": "K + ω * M + S - Q = 0",
-   "verdict": "NECESSARY_ARGUED",
-   "evidence": "substantive input of the claim (derivative, identity or sign hypothesis the conclusion depends on); counterexample by deleting it is immediate but not mechanised"
+   "verdict": "NECESSARY_MECHANISED",
+   "evidence": "Counterexamples/E10Witnesses.lean: prop22_needs_N"
   },
   {
    "path": "Bridges/Correspondence/CubicQuinticNLS.lean",
    "declaration": "prop22_from_identities",
    "premise": "hP",
    "type": "K / 3 + S / 3 - Q / 4 = 0",
-   "verdict": "NECESSARY_ARGUED",
-   "evidence": "substantive input of the claim (derivative, identity or sign hypothesis the conclusion depends on); counterexample by deleting it is immediate but not mechanised"
+   "verdict": "NECESSARY_MECHANISED",
+   "evidence": "Counterexamples/E10Witnesses.lean: prop22_needs_P"
   },
   {
    "path": "Bridges/Correspondence/CubicQuinticNLS.lean",
@@ -336,8 +336,8 @@
    "declaration": "qc_identity",
    "premise": "hγ",
    "type": "γ ^ 2 = 1 - c ^ 2 / 2",
-   "verdict": "NECESSARY_ARGUED",
-   "evidence": "substantive input of the claim (derivative, identity or sign hypothesis the conclusion depends on); counterexample by deleting it is immediate but not mechanised"
+   "verdict": "NECESSARY_MECHANISED",
+   "evidence": "Counterexamples/E10Witnesses.lean: qc_needs_gamma"
   },
   {
    "path": "Bridges/Correspondence/GPBranch.lean",
@@ -368,16 +368,16 @@
    "declaration": "masses_from_samples",
    "premise": "hs",
    "type": "0 < s",
-   "verdict": "NECESSARY_ARGUED",
-   "evidence": "substantive input of the claim (derivative, identity or sign hypothesis the conclusion depends on); counterexample by deleting it is immediate but not mechanised"
+   "verdict": "NECESSARY_MECHANISED",
+   "evidence": "Counterexamples/E10Witnesses.lean: masses_needs_s"
   },
   {
    "path": "Bridges/Correspondence/GreenDressedKoide.lean",
    "declaration": "masses_from_samples",
    "premise": "hr",
    "type": "0 ≤ r",
-   "verdict": "NECESSARY_ARGUED",
-   "evidence": "substantive input of the claim (derivative, identity or sign hypothesis the conclusion depends on); counterexample by deleting it is immediate but not mechanised"
+   "verdict": "NECESSARY_MECHANISED",
+   "evidence": "Counterexamples/E10Witnesses.lean: masses_needs_r"
   },
   {
    "path": "Bridges/Correspondence/GreenDressedKoide.lean",
@@ -448,8 +448,8 @@
    "declaration": "common_extremum",
    "premise": "hτ",
    "type": "τ ≠ 0",
-   "verdict": "NECESSARY_ARGUED",
-   "evidence": "substantive input of the claim (derivative, identity or sign hypothesis the conclusion depends on); counterexample by deleting it is immediate but not mechanised"
+   "verdict": "NECESSARY_MECHANISED",
+   "evidence": "Counterexamples/E10Witnesses.lean: common_extremum_needs_tau"
   },
   {
    "path": "Bridges/Correspondence/HelicalRibbon.lean",
@@ -472,40 +472,40 @@
    "declaration": "total_potential_normalisation",
    "premise": "hm",
    "type": "m ≠ 0",
-   "verdict": "ARGUED_UNNECESSARY_UNMECHANISED",
-   "evidence": "proof sketch shows the excluded case is trivial (division by zero yields 0 on both sides); not yet compiled, so the premise is kept"
+   "verdict": "REMOVED_IN_CORRECTED_MODULE",
+   "evidence": "Counterexamples/E10Witnesses.lean: total_potential_normalisation_general (pinned statement kept; corrected statement without the premise compiled separately)"
   },
   {
    "path": "Bridges/Correspondence/HelicalRibbon.lean",
    "declaration": "total_potential_normalisation",
    "premise": "hL",
    "type": "L ≠ 0",
-   "verdict": "NECESSARY_ARGUED",
-   "evidence": "witness: the factor set to 0 with hbar = m = 1, κ²+τ² ≠ 0, a = E = 1 makes the right side drop the hbar² term while the left keeps it"
+   "verdict": "NECESSARY_MECHANISED",
+   "evidence": "Counterexamples/E10Witnesses.lean: total_potential_needs_L"
   },
   {
    "path": "Bridges/Correspondence/HelicalRibbon.lean",
    "declaration": "total_potential_normalisation",
    "premise": "hd",
    "type": "d ≠ 0",
-   "verdict": "NECESSARY_ARGUED",
-   "evidence": "witness: the factor set to 0 with hbar = m = 1, κ²+τ² ≠ 0, a = E = 1 makes the right side drop the hbar² term while the left keeps it"
+   "verdict": "NECESSARY_MECHANISED",
+   "evidence": "Counterexamples/E10Witnesses.lean: total_potential_needs_d"
   },
   {
    "path": "Bridges/Correspondence/HelicalRibbon.lean",
    "declaration": "total_potential_normalisation",
    "premise": "hD",
    "type": "D1 ≠ 0",
-   "verdict": "NECESSARY_ARGUED",
-   "evidence": "witness: the factor set to 0 with hbar = m = 1, κ²+τ² ≠ 0, a = E = 1 makes the right side drop the hbar² term while the left keeps it"
+   "verdict": "NECESSARY_MECHANISED",
+   "evidence": "Counterexamples/E10Witnesses.lean: total_potential_needs_D"
   },
   {
    "path": "Bridges/Correspondence/HelicalRibbon.lean",
    "declaration": "total_potential_normalisation",
    "premise": "hα",
    "type": "κ ^ 2 + τ ^ 2 ≠ 0",
-   "verdict": "ARGUED_UNNECESSARY_UNMECHANISED",
-   "evidence": "proof sketch shows the excluded case is trivial (division by zero yields 0 on both sides); not yet compiled, so the premise is kept"
+   "verdict": "REMOVED_IN_CORRECTED_MODULE",
+   "evidence": "Counterexamples/E10Witnesses.lean: total_potential_normalisation_general (pinned statement kept; corrected statement without the premise compiled separately)"
   },
   {
    "path": "Bridges/Correspondence/LightBullet.lean",

@@ -74,7 +74,7 @@ theorem update_le_linear (δ si f lin : ℝ) (hs0 : 0 ≤ si) (hf0 : 0 ≤ f)
   nlinarith [mul_nonneg hs0 hf0]
 
 /-- Linearised step `s ↦ (1 − δ) s + β A s`. -/
-def linearStep {n : ℕ} (δ β : ℝ) (A : Matrix (Fin n) (Fin n) ℝ) (s : Fin n → ℝ) : Fin n → ℝ :=
+noncomputable def linearStep {n : ℕ} (δ β : ℝ) (A : Matrix (Fin n) (Fin n) ℝ) (s : Fin n → ℝ) : Fin n → ℝ :=
   (1 - δ) • s + β • (A *ᵥ s)
 
 theorem linearStep_smul {n : ℕ} (δ β c : ℝ) (A : Matrix (Fin n) (Fin n) ℝ) (s : Fin n → ℝ) :

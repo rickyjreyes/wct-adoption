@@ -65,6 +65,6 @@ noncomputable def keff {N : ℕ} (coupling : ℝ) (w k A : Fin N → ℝ) : ℝ 
 /-! ## [RCA] Recursive-activation trichotomy -/
 
 /-- [RCA] Theorem 1: expected activation under recursion factor `R_ψ`: `E[A_t] = R_ψ^t A₀`. -/
-def expectedActivation (R A₀ : ℝ) (t : ℕ) : ℝ := R ^ t * A₀
+noncomputable def expectedActivation (R A₀ : ℝ) (t : ℕ) : ℝ := R ^ t * A₀
 
 end ReyesPub

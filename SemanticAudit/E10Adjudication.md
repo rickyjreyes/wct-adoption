@@ -2,14 +2,14 @@
 
 Scope: 98 E10 candidates new since adjudicated receipt 6bbd1b0 (lint at ffcd4f7).
 
-Only `REMOVED`, `WEAKENED`, `NECESSARY_MECHANISED` and `UNNECESSARY_IN_PINNED_SOURCE` are backed by compiled Lean. `NECESSARY_ARGUED`, `STRONGER_THAN_NEEDED` and `ARGUED_UNNECESSARY_UNMECHANISED` are reasoned verdicts that have not been compiler-checked; they are not counted as verified.
+Only `REMOVED`, `REMOVED_IN_CORRECTED_MODULE` (pinned statement kept, premise-free statement compiled in a separate module), `WEAKENED`, `NECESSARY_MECHANISED` and `UNNECESSARY_IN_PINNED_SOURCE` are backed by compiled Lean. `NECESSARY_ARGUED`, `STRONGER_THAN_NEEDED` and `ARGUED_UNNECESSARY_UNMECHANISED` are reasoned verdicts that have not been compiler-checked; they are not counted as verified.
 
 | verdict | count |
 |---|---|
-| ARGUED_UNNECESSARY_UNMECHANISED | 2 |
-| NECESSARY_ARGUED | 15 |
-| NECESSARY_MECHANISED | 52 |
+| NECESSARY_ARGUED | 6 |
+| NECESSARY_MECHANISED | 61 |
 | REMOVED | 15 |
+| REMOVED_IN_CORRECTED_MODULE | 2 |
 | SCANNER_FALSE_POSITIVE | 4 |
 | STRONGER_THAN_NEEDED | 1 |
 | UNNECESSARY_IN_PINNED_SOURCE | 4 |
@@ -49,20 +49,20 @@ Only `REMOVED`, `WEAKENED`, `NECESSARY_MECHANISED` and `UNNECESSARY_IN_PINNED_SO
 | 29 | CrossRepoWinding.lean | `uniform_weight_centre` | `hS : S ≠ 0` | REMOVED | hS deleted; S = 0 case closed by simp |
 | 30 | CrossRepoWinding.lean | `uniform_weight_centre` | `hw : w₀ ≠ 0` | NECESSARY_MECHANISED | Counterexamples/CrossRepoPremises.lean: centre_needs_weight |
 | 31 | CubicQuinticNLS.lean | `prop22_from_identities` | `hK : K ≠ 0` | NECESSARY_MECHANISED | Counterexamples/BridgePremises.lean: prop22_needs_K |
-| 32 | CubicQuinticNLS.lean | `prop22_from_identities` | `hN : K + ω * M + S - Q = 0` | NECESSARY_ARGUED | substantive input of the claim (derivative, identity or sign hypothesis the conclusion depends on); counterexample by deleting it is immediate but not mechanised |
-| 33 | CubicQuinticNLS.lean | `prop22_from_identities` | `hP : K / 3 + S / 3 - Q / 4 = 0` | NECESSARY_ARGUED | substantive input of the claim (derivative, identity or sign hypothesis the conclusion depends on); counterexample by deleting it is immediate but not mechanised |
+| 32 | CubicQuinticNLS.lean | `prop22_from_identities` | `hN : K + ω * M + S - Q = 0` | NECESSARY_MECHANISED | Counterexamples/E10Witnesses.lean: prop22_needs_N |
+| 33 | CubicQuinticNLS.lean | `prop22_from_identities` | `hP : K / 3 + S / 3 - Q / 4 = 0` | NECESSARY_MECHANISED | Counterexamples/E10Witnesses.lean: prop22_needs_P |
 | 34 | CubicQuinticNLS.lean | `rescaled_constraints` | `hβ : 0 < β` | STRONGER_THAN_NEEDED | β ∉ {0, −1} suffices; β ≠ 0 alone fails at β = −1: Counterexamples/BridgePremises.lean: rescaled_needs_beta_ne_neg_one |
 | 35 | CurvedWire.lean | `quasi_derivative_form` | `h2 : HasDerivAt dχ d2χ s` | NECESSARY_ARGUED | substantive input of the claim (derivative, identity or sign hypothesis the conclusion depends on); counterexample by deleting it is immediate but not mechanised |
 | 36 | CurvedWire.lean | `quasi_derivative_form` | `hu : HasDerivAt u v s` | NECESSARY_ARGUED | substantive input of the claim (derivative, identity or sign hypothesis the conclusion depends on); counterexample by deleting it is immediate but not mechanised |
 | 37 | CurvedWire.lean | `quasi_potential_units` | `hh : hbar ≠ 0` | NECESSARY_MECHANISED | Counterexamples/BridgePremises.lean: quasi_units_needs_hbar |
 | 38 | CurvedWire.lean | `quasi_potential_units` | `hm : m ≠ 0` | NECESSARY_MECHANISED | Counterexamples/BridgePremises.lean: quasi_units_needs_m |
 | 39 | DriftDetection.lean | `ramp_step_evaded_rath_fires` | `hθ : ε < θ` | NECESSARY_MECHANISED | Counterexamples/CrossRepoPremises.lean: ramp_needs_strict |
-| 40 | GPBranch.lean | `qc_identity` | `hγ : γ ^ 2 = 1 - c ^ 2 / 2` | NECESSARY_ARGUED | substantive input of the claim (derivative, identity or sign hypothesis the conclusion depends on); counterexample by deleting it is immediate but not mechanised |
+| 40 | GPBranch.lean | `qc_identity` | `hγ : γ ^ 2 = 1 - c ^ 2 / 2` | NECESSARY_MECHANISED | Counterexamples/E10Witnesses.lean: qc_needs_gamma |
 | 41 | GPBranch.lean | `p_alpha_root` | `hα : 0 ≤ α` | WEAKENED | 0 ≤ α weakened to −1/8 ≤ α; necessity: Counterexamples/BridgePremises.lean: p_alpha_needs |
 | 42 | GPBranch.lean | `stationary_action_square` | `hr : r ≠ 0` | NECESSARY_MECHANISED | Counterexamples/BridgePremises.lean: action_square_needs_r |
 | 43 | GPBranch.lean | `dark_bright_amplitudes` | `h : β - α ^ 2 ≠ 0` | NECESSARY_MECHANISED | Counterexamples/BridgePremises.lean: dark_bright_needs |
-| 44 | GreenDressedKoide.lean | `masses_from_samples` | `hs : 0 < s` | NECESSARY_ARGUED | substantive input of the claim (derivative, identity or sign hypothesis the conclusion depends on); counterexample by deleting it is immediate but not mechanised |
-| 45 | GreenDressedKoide.lean | `masses_from_samples` | `hr : 0 ≤ r` | NECESSARY_ARGUED | substantive input of the claim (derivative, identity or sign hypothesis the conclusion depends on); counterexample by deleting it is immediate but not mechanised |
+| 44 | GreenDressedKoide.lean | `masses_from_samples` | `hs : 0 < s` | NECESSARY_MECHANISED | Counterexamples/E10Witnesses.lean: masses_needs_s |
+| 45 | GreenDressedKoide.lean | `masses_from_samples` | `hr : 0 ≤ r` | NECESSARY_MECHANISED | Counterexamples/E10Witnesses.lean: masses_needs_r |
 | 46 | GreenDressedKoide.lean | `selfdual_iff_spin_half` | `hβ : 0 < β` | NECESSARY_MECHANISED | Counterexamples/BridgePremises.lean: selfdual_needs_beta |
 | 47 | GreenDressedKoide.lean | `appendixA_eta` | `hη : 1 + η ≠ 0` | NECESSARY_MECHANISED | Counterexamples/BridgePremises.lean: eta_needs |
 | 48 | GreenDressedKoide.lean | `appendixA_eta_spin` | `hη : 0 < 1 + η` | REMOVED | premise deleted from the statement; proof covers the excluded case (commit e4d906a) |
@@ -71,14 +71,14 @@ Only `REMOVED`, `WEAKENED`, `NECESSARY_MECHANISED` and `UNNECESSARY_IN_PINNED_SO
 | 51 | HelicalRibbon.lean | `wavenumber` | `hα : α ≠ 0` | REMOVED | premise deleted from the statement; proof covers the excluded case (commit e4d906a) |
 | 52 | HelicalRibbon.lean | `two_M_sq_sub_K` | `hE : 0 < E` | WEAKENED | 0 < E weakened to 0 ≤ E (E = 0 case closed); necessity: Counterexamples/BridgePremises.lean: two_M_sq_needs_E |
 | 53 | HelicalRibbon.lean | `metricE_complete_square` | `hA : κ ^ 2 * Real.cos ζ ^ 2 + τ ^ 2 ≠ 0` | REMOVED | premise deleted from the statement; proof covers the excluded case (commit e4d906a) |
-| 54 | HelicalRibbon.lean | `common_extremum` | `hτ : τ ≠ 0` | NECESSARY_ARGUED | substantive input of the claim (derivative, identity or sign hypothesis the conclusion depends on); counterexample by deleting it is immediate but not mechanised |
+| 54 | HelicalRibbon.lean | `common_extremum` | `hτ : τ ≠ 0` | NECESSARY_MECHANISED | Counterexamples/E10Witnesses.lean: common_extremum_needs_tau |
 | 55 | HelicalRibbon.lean | `eq23_from_eq21` | `hq : q ≠ 0` | REMOVED | premise deleted; degenerate case closed in the proof (this commit) |
 | 56 | HelicalRibbon.lean | `eq23_from_eq21` | `hE : E ≠ 0` | REMOVED | premise deleted; degenerate case closed in the proof (this commit) |
-| 57 | HelicalRibbon.lean | `total_potential_normalisation` | `hm : m ≠ 0` | ARGUED_UNNECESSARY_UNMECHANISED | proof sketch shows the excluded case is trivial (division by zero yields 0 on both sides); not yet compiled, so the premise is kept |
-| 58 | HelicalRibbon.lean | `total_potential_normalisation` | `hL : L ≠ 0` | NECESSARY_ARGUED | witness: the factor set to 0 with hbar = m = 1, κ²+τ² ≠ 0, a = E = 1 makes the right side drop the hbar² term while the left keeps it |
-| 59 | HelicalRibbon.lean | `total_potential_normalisation` | `hd : d ≠ 0` | NECESSARY_ARGUED | witness: the factor set to 0 with hbar = m = 1, κ²+τ² ≠ 0, a = E = 1 makes the right side drop the hbar² term while the left keeps it |
-| 60 | HelicalRibbon.lean | `total_potential_normalisation` | `hD : D1 ≠ 0` | NECESSARY_ARGUED | witness: the factor set to 0 with hbar = m = 1, κ²+τ² ≠ 0, a = E = 1 makes the right side drop the hbar² term while the left keeps it |
-| 61 | HelicalRibbon.lean | `total_potential_normalisation` | `hα : κ ^ 2 + τ ^ 2 ≠ 0` | ARGUED_UNNECESSARY_UNMECHANISED | proof sketch shows the excluded case is trivial (division by zero yields 0 on both sides); not yet compiled, so the premise is kept |
+| 57 | HelicalRibbon.lean | `total_potential_normalisation` | `hm : m ≠ 0` | REMOVED_IN_CORRECTED_MODULE | Counterexamples/E10Witnesses.lean: total_potential_normalisation_general (pinned statement kept; corrected statement without the premise compiled separately) |
+| 58 | HelicalRibbon.lean | `total_potential_normalisation` | `hL : L ≠ 0` | NECESSARY_MECHANISED | Counterexamples/E10Witnesses.lean: total_potential_needs_L |
+| 59 | HelicalRibbon.lean | `total_potential_normalisation` | `hd : d ≠ 0` | NECESSARY_MECHANISED | Counterexamples/E10Witnesses.lean: total_potential_needs_d |
+| 60 | HelicalRibbon.lean | `total_potential_normalisation` | `hD : D1 ≠ 0` | NECESSARY_MECHANISED | Counterexamples/E10Witnesses.lean: total_potential_needs_D |
+| 61 | HelicalRibbon.lean | `total_potential_normalisation` | `hα : κ ^ 2 + τ ^ 2 ≠ 0` | REMOVED_IN_CORRECTED_MODULE | Counterexamples/E10Witnesses.lean: total_potential_normalisation_general (pinned statement kept; corrected statement without the premise compiled separately) |
 | 62 | LightBullet.lean | `confinement_regime_violates_e12_sign` | `hS : S < 0` | NECESSARY_ARGUED | S < 0 is the regime the theorem is about; with S > 0 the first conjunct ¬(0 < S) is false (immediate) |
 | 63 | RingSuperfluid.lean | `flow_momentum_is_re_momentum` | `hm : m ≠ 0` | NECESSARY_MECHANISED | Counterexamples/BridgePremises.lean: flow_needs_m |
 | 64 | RingSuperfluid.lean | `flow_momentum_is_re_momentum` | `hR : R ≠ 0` | REMOVED | premise deleted from the statement; proof covers the excluded case (commit e4d906a) |
