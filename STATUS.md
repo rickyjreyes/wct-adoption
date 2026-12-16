@@ -1,8 +1,8 @@
 # Status
 
-**Exhaustive correspondence and semantic verification (2026-12-16):** [08002aa](https://github.com/rickyjreyes/wct-adoption/commit/08002aa6ea2747d44a0a9449189a5885c7cab8aa), [CI run 49896606708](https://github.com/rickyjreyes/wct-adoption/actions/runs/49896606708).
-- **2111 project declarations (1553 theorems)**, standard axioms only.
-- Pinned Trojan scan: 122/122 files, 15,032 lines, independent replay passing, verdict `review_required`, 212 E10 candidates.
+**Exhaustive correspondence and semantic verification (2026-12-16):** [1fc8d97](https://github.com/rickyjreyes/wct-adoption/commit/1fc8d97ca80cab48ddde6d90209699c4575655a4), [CI run 49898828204](https://github.com/rickyjreyes/wct-adoption/actions/runs/49898828204).
+- **2112 project declarations (1554 theorems)**, standard axioms only.
+- Pinned Trojan scan: 122/122 files, 15,043 lines, independent replay passing, verdict `review_required`, 212 E10 candidates.
 - Publication-level bridges: 12 entries in [Papers/PublicationCorrespondence.md](Papers/PublicationCorrespondence.md), CI-checked against `Correspondence/crossrepo/publication_ledger.json`. They compare external equations with equations transcribed from the dated manuscripts (`WCT/Publications/ReyesManuscripts.lean`: Solenoidal, Rest Energy, RCA), not only with existing Lean declarations. Derivations are in [Papers/CrossRepoDerivations.md §9](Papers/CrossRepoDerivations.md).
   - Mathematical classes:
     - EXACT 1;
