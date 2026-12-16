@@ -1,0 +1,799 @@
+{
+ "scope": "98 E10 candidates new since adjudicated receipt 6bbd1b0 (lint at ffcd4f7)",
+ "counts": {
+  "ARGUED_UNNECESSARY_UNMECHANISED": 2,
+  "NECESSARY_ARGUED": 54,
+  "NECESSARY_MECHANISED": 13,
+  "REMOVED": 15,
+  "SCANNER_FALSE_POSITIVE": 4,
+  "STRONGER_THAN_NEEDED": 5,
+  "UNNECESSARY_IN_PINNED_SOURCE": 4,
+  "WEAKENED": 1
+ },
+ "entries": [
+  {
+   "path": "Bridges/Correspondence/AuthenticationBand.lean",
+   "declaration": "band_no_false_negative",
+   "premise": "hε",
+   "type": "dist m t ≤ ε",
+   "verdict": "NECESSARY_MECHANISED",
+   "evidence": "Counterexamples/CrossRepoPremises.lean: band_fn_needs_noise"
+  },
+  {
+   "path": "Bridges/Correspondence/AuthenticationBand.lean",
+   "declaration": "band_no_false_negative",
+   "premise": "htrue",
+   "type": "θ + ε ≤ dist t b",
+   "verdict": "NECESSARY_MECHANISED",
+   "evidence": "Counterexamples/CrossRepoPremises.lean: band_fn_needs_margin"
+  },
+  {
+   "path": "Bridges/Correspondence/AuthenticationBand.lean",
+   "declaration": "band_no_false_positive",
+   "premise": "hε",
+   "type": "dist m t ≤ ε",
+   "verdict": "NECESSARY_MECHANISED",
+   "evidence": "Counterexamples/CrossRepoPremises.lean: band_fp_needs_noise"
+  },
+  {
+   "path": "Bridges/Correspondence/AuthenticationBand.lean",
+   "declaration": "band_no_false_positive",
+   "premise": "htrue",
+   "type": "dist t b + ε < θ",
+   "verdict": "NECESSARY_MECHANISED",
+   "evidence": "Counterexamples/CrossRepoPremises.lean: band_fp_needs_margin"
+  },
+  {
+   "path": "Bridges/Correspondence/BiharmonicBlowup.lean",
+   "declaration": "multiplier_laplacian",
+   "premise": "hr",
+   "type": "r ≠ 0",
+   "verdict": "NECESSARY_ARGUED",
+   "evidence": "N = 2, r = 0, s = 0 breaks the closed form"
+  },
+  {
+   "path": "Bridges/Correspondence/BiharmonicBlowup.lean",
+   "declaration": "defect_upper",
+   "premise": "hx",
+   "type": "0 ≤ x",
+   "verdict": "REMOVED",
+   "evidence": "premise deleted from the statement; proof covers the excluded case (commit e4d906a)"
+  },
+  {
+   "path": "Bridges/Correspondence/BiharmonicBlowup.lean",
+   "declaration": "multiplier_fourth_power",
+   "premise": "hR",
+   "type": "0 < R",
+   "verdict": "STRONGER_THAN_NEEDED",
+   "evidence": "domain premise stronger than required: R ≠ 0 suffices (argued; statement left as the source states it)"
+  },
+  {
+   "path": "Bridges/Correspondence/BiharmonicBlowup.lean",
+   "declaration": "mass_critical_relation",
+   "premise": "hN",
+   "type": "N ≠ 0",
+   "verdict": "NECESSARY_ARGUED",
+   "evidence": "N = 0"
+  },
+  {
+   "path": "Bridges/Correspondence/BiharmonicBlowup.lean",
+   "declaration": "young_exponents",
+   "premise": "hb",
+   "type": "b ≠ 0",
+   "verdict": "NECESSARY_ARGUED",
+   "evidence": "b = 0"
+  },
+  {
+   "path": "Bridges/Correspondence/BiharmonicBlowup.lean",
+   "declaration": "coercive_virial_assembly",
+   "premise": "hH",
+   "type": "Hs ≤ 8 * K - 8 * DR",
+   "verdict": "NECESSARY_ARGUED",
+   "evidence": "substantive input of the claim (derivative, identity or sign hypothesis the conclusion depends on); counterexample by deleting it is immediate but not mechanised"
+  },
+  {
+   "path": "Bridges/Correspondence/BiharmonicBlowup.lean",
+   "declaration": "coercive_virial_assembly",
+   "premise": "hL",
+   "type": "Ls ≤ ε * DR + F1",
+   "verdict": "NECESSARY_ARGUED",
+   "evidence": "substantive input of the claim (derivative, identity or sign hypothesis the conclusion depends on); counterexample by deleting it is immediate but not mechanised"
+  },
+  {
+   "path": "Bridges/Correspondence/BiharmonicBlowup.lean",
+   "declaration": "coercive_virial_assembly",
+   "premise": "hN",
+   "type": "Ns ≤ ε * DR + F2",
+   "verdict": "NECESSARY_ARGUED",
+   "evidence": "substantive input of the claim (derivative, identity or sign hypothesis the conclusion depends on); counterexample by deleting it is immediate but not mechanised"
+  },
+  {
+   "path": "Bridges/Correspondence/BiharmonicBlowup.lean",
+   "declaration": "quadratic_bound",
+   "premise": "hX",
+   "type": "0 ≤ X",
+   "verdict": "REMOVED",
+   "evidence": "premise deleted from the statement; proof covers the excluded case (commit e4d906a)"
+  },
+  {
+   "path": "Bridges/Correspondence/BiharmonicBlowup.lean",
+   "declaration": "quadratic_bound",
+   "premise": "ha",
+   "type": "0 ≤ a",
+   "verdict": "NECESSARY_ARGUED",
+   "evidence": "substantive input of the claim (derivative, identity or sign hypothesis the conclusion depends on); counterexample by deleting it is immediate but not mechanised"
+  },
+  {
+   "path": "Bridges/Correspondence/BiharmonicBlowup.lean",
+   "declaration": "quadratic_bound",
+   "premise": "h",
+   "type": "X ^ 2 ≤ a * X + c",
+   "verdict": "NECESSARY_ARGUED",
+   "evidence": "substantive input of the claim (derivative, identity or sign hypothesis the conclusion depends on); counterexample by deleting it is immediate but not mechanised"
+  },
+  {
+   "path": "Bridges/Correspondence/BiharmonicBlowup.lean",
+   "declaration": "riccati_no_global",
+   "premise": "hκ",
+   "type": "0 < κ",
+   "verdict": "NECESSARY_ARGUED",
+   "evidence": "κ = 0 admits the constant solution y = 1"
+  },
+  {
+   "path": "Bridges/Correspondence/BiharmonicBlowup.lean",
+   "declaration": "pohozaev_consequences",
+   "premise": "hb4",
+   "type": "b < 4",
+   "verdict": "NECESSARY_ARGUED",
+   "evidence": "b = 4 gives ω = 0"
+  },
+  {
+   "path": "Bridges/Correspondence/BiharmonicBlowup.lean",
+   "declaration": "pohozaev_consequences",
+   "premise": "hB",
+   "type": "0 < B",
+   "verdict": "NECESSARY_ARGUED",
+   "evidence": "B = 0 removes the sign of ω"
+  },
+  {
+   "path": "Bridges/Correspondence/BiharmonicBlowup.lean",
+   "declaration": "pohozaev_consequences",
+   "premise": "hq0",
+   "type": "0 < q",
+   "verdict": "REMOVED",
+   "evidence": "premise deleted from the statement; proof covers the excluded case (commit e4d906a)"
+  },
+  {
+   "path": "Bridges/Correspondence/BiharmonicBlowup.lean",
+   "declaration": "scaled_energy_negative",
+   "premise": "hA",
+   "type": "0 < A",
+   "verdict": "NECESSARY_ARGUED",
+   "evidence": "substantive input of the claim (derivative, identity or sign hypothesis the conclusion depends on); counterexample by deleting it is immediate but not mechanised"
+  },
+  {
+   "path": "Bridges/Correspondence/BiharmonicBlowup.lean",
+   "declaration": "hub_stated_exponents_inconsistent",
+   "premise": "hp",
+   "type": "0 < p",
+   "verdict": "WEAKENED",
+   "evidence": "0 < p weakened to p + 2 ≠ 0, the exact condition the proof uses"
+  },
+  {
+   "path": "Bridges/Correspondence/BiharmonicBlowup.lean",
+   "declaration": "d4_dilation_positive",
+   "premise": "hD",
+   "type": "0 < D",
+   "verdict": "NECESSARY_ARGUED",
+   "evidence": "substantive input of the claim (derivative, identity or sign hypothesis the conclusion depends on); counterexample by deleting it is immediate but not mechanised"
+  },
+  {
+   "path": "Bridges/Correspondence/BiharmonicBlowup.lean",
+   "declaration": "d4_dilation_positive",
+   "premise": "hγ",
+   "type": "0 ≤ γ",
+   "verdict": "NECESSARY_ARGUED",
+   "evidence": "substantive input of the claim (derivative, identity or sign hypothesis the conclusion depends on); counterexample by deleting it is immediate but not mechanised"
+  },
+  {
+   "path": "Bridges/Correspondence/BiharmonicBlowup.lean",
+   "declaration": "d4_dilation_positive",
+   "premise": "hS",
+   "type": "0 ≤ S",
+   "verdict": "NECESSARY_ARGUED",
+   "evidence": "substantive input of the claim (derivative, identity or sign hypothesis the conclusion depends on); counterexample by deleting it is immediate but not mechanised"
+  },
+  {
+   "path": "Bridges/Correspondence/BiharmonicBlowup.lean",
+   "declaration": "d4_dilation_positive",
+   "premise": "hz",
+   "type": "0 < z",
+   "verdict": "STRONGER_THAN_NEEDED",
+   "evidence": "domain premise stronger than required: z ≠ 0 suffices for the identity; positivity used only for the sign conclusion (argued; statement left as the source states it)"
+  },
+  {
+   "path": "Bridges/Correspondence/BiharmonicBlowup.lean",
+   "declaration": "negative_energy_needs_focusing",
+   "premise": "hD",
+   "type": "0 < D",
+   "verdict": "NECESSARY_ARGUED",
+   "evidence": "substantive input of the claim (derivative, identity or sign hypothesis the conclusion depends on); counterexample by deleting it is immediate but not mechanised"
+  },
+  {
+   "path": "Bridges/Correspondence/BiharmonicBlowup.lean",
+   "declaration": "negative_energy_needs_focusing",
+   "premise": "h",
+   "type": "D + γ * S / 3 < 0",
+   "verdict": "NECESSARY_ARGUED",
+   "evidence": "substantive input of the claim (derivative, identity or sign hypothesis the conclusion depends on); counterexample by deleting it is immediate but not mechanised"
+  },
+  {
+   "path": "Bridges/Correspondence/BiharmonicBlowup.lean",
+   "declaration": "dilation_unbounded_below",
+   "premise": "hP",
+   "type": "P < 0",
+   "verdict": "NECESSARY_ARGUED",
+   "evidence": "P = 0 makes the energy bounded below"
+  },
+  {
+   "path": "Bridges/Correspondence/CrossRepoPVNP.lean",
+   "declaration": "bound_regimes_disjoint",
+   "premise": "hp",
+   "type": "0 ≤ p",
+   "verdict": "NECESSARY_MECHANISED",
+   "evidence": "Counterexamples/CrossRepoPremises.lean: disjoint_needs_sign"
+  },
+  {
+   "path": "Bridges/Correspondence/CrossRepoWinding.lean",
+   "declaration": "uniform_weight_centre",
+   "premise": "hS",
+   "type": "S ≠ 0",
+   "verdict": "REMOVED",
+   "evidence": "hS deleted; S = 0 case closed by simp"
+  },
+  {
+   "path": "Bridges/Correspondence/CrossRepoWinding.lean",
+   "declaration": "uniform_weight_centre",
+   "premise": "hw",
+   "type": "w₀ ≠ 0",
+   "verdict": "NECESSARY_MECHANISED",
+   "evidence": "Counterexamples/CrossRepoPremises.lean: centre_needs_weight"
+  },
+  {
+   "path": "Bridges/Correspondence/CubicQuinticNLS.lean",
+   "declaration": "prop22_from_identities",
+   "premise": "hK",
+   "type": "K ≠ 0",
+   "verdict": "NECESSARY_ARGUED",
+   "evidence": "substantive input of the claim (derivative, identity or sign hypothesis the conclusion depends on); counterexample by deleting it is immediate but not mechanised"
+  },
+  {
+   "path": "Bridges/Correspondence/CubicQuinticNLS.lean",
+   "declaration": "prop22_from_identities",
+   "premise": "hN",
+   "type": "K + ω * M + S - Q = 0",
+   "verdict": "NECESSARY_ARGUED",
+   "evidence": "substantive input of the claim (derivative, identity or sign hypothesis the conclusion depends on); counterexample by deleting it is immediate but not mechanised"
+  },
+  {
+   "path": "Bridges/Correspondence/CubicQuinticNLS.lean",
+   "declaration": "prop22_from_identities",
+   "premise": "hP",
+   "type": "K / 3 + S / 3 - Q / 4 = 0",
+   "verdict": "NECESSARY_ARGUED",
+   "evidence": "substantive input of the claim (derivative, identity or sign hypothesis the conclusion depends on); counterexample by deleting it is immediate but not mechanised"
+  },
+  {
+   "path": "Bridges/Correspondence/CubicQuinticNLS.lean",
+   "declaration": "rescaled_constraints",
+   "premise": "hβ",
+   "type": "0 < β",
+   "verdict": "STRONGER_THAN_NEEDED",
+   "evidence": "domain premise stronger than required: β ≠ 0 suffices for the rescaling identity (argued; statement left as the source states it)"
+  },
+  {
+   "path": "Bridges/Correspondence/CurvedWire.lean",
+   "declaration": "quasi_derivative_form",
+   "premise": "h2",
+   "type": "HasDerivAt dχ d2χ s",
+   "verdict": "NECESSARY_ARGUED",
+   "evidence": "substantive input of the claim (derivative, identity or sign hypothesis the conclusion depends on); counterexample by deleting it is immediate but not mechanised"
+  },
+  {
+   "path": "Bridges/Correspondence/CurvedWire.lean",
+   "declaration": "quasi_derivative_form",
+   "premise": "hu",
+   "type": "HasDerivAt u v s",
+   "verdict": "NECESSARY_ARGUED",
+   "evidence": "substantive input of the claim (derivative, identity or sign hypothesis the conclusion depends on); counterexample by deleting it is immediate but not mechanised"
+  },
+  {
+   "path": "Bridges/Correspondence/CurvedWire.lean",
+   "declaration": "quasi_potential_units",
+   "premise": "hh",
+   "type": "hbar ≠ 0",
+   "verdict": "NECESSARY_ARGUED",
+   "evidence": "substantive input of the claim (derivative, identity or sign hypothesis the conclusion depends on); counterexample by deleting it is immediate but not mechanised"
+  },
+  {
+   "path": "Bridges/Correspondence/CurvedWire.lean",
+   "declaration": "quasi_potential_units",
+   "premise": "hm",
+   "type": "m ≠ 0",
+   "verdict": "NECESSARY_ARGUED",
+   "evidence": "substantive input of the claim (derivative, identity or sign hypothesis the conclusion depends on); counterexample by deleting it is immediate but not mechanised"
+  },
+  {
+   "path": "Bridges/Correspondence/DriftDetection.lean",
+   "declaration": "ramp_step_evaded_rath_fires",
+   "premise": "hθ",
+   "type": "ε < θ",
+   "verdict": "NECESSARY_MECHANISED",
+   "evidence": "Counterexamples/CrossRepoPremises.lean: ramp_needs_strict"
+  },
+  {
+   "path": "Bridges/Correspondence/GPBranch.lean",
+   "declaration": "qc_identity",
+   "premise": "hγ",
+   "type": "γ ^ 2 = 1 - c ^ 2 / 2",
+   "verdict": "NECESSARY_ARGUED",
+   "evidence": "substantive input of the claim (derivative, identity or sign hypothesis the conclusion depends on); counterexample by deleting it is immediate but not mechanised"
+  },
+  {
+   "path": "Bridges/Correspondence/GPBranch.lean",
+   "declaration": "p_alpha_root",
+   "premise": "hα",
+   "type": "0 ≤ α",
+   "verdict": "STRONGER_THAN_NEEDED",
+   "evidence": "domain premise stronger than required: α ≥ −1/8 suffices (discriminant) (argued; statement left as the source states it)"
+  },
+  {
+   "path": "Bridges/Correspondence/GPBranch.lean",
+   "declaration": "stationary_action_square",
+   "premise": "hr",
+   "type": "r ≠ 0",
+   "verdict": "NECESSARY_ARGUED",
+   "evidence": "substantive input of the claim (derivative, identity or sign hypothesis the conclusion depends on); counterexample by deleting it is immediate but not mechanised"
+  },
+  {
+   "path": "Bridges/Correspondence/GPBranch.lean",
+   "declaration": "dark_bright_amplitudes",
+   "premise": "h",
+   "type": "β - α ^ 2 ≠ 0",
+   "verdict": "NECESSARY_ARGUED",
+   "evidence": "substantive input of the claim (derivative, identity or sign hypothesis the conclusion depends on); counterexample by deleting it is immediate but not mechanised"
+  },
+  {
+   "path": "Bridges/Correspondence/GreenDressedKoide.lean",
+   "declaration": "masses_from_samples",
+   "premise": "hs",
+   "type": "0 < s",
+   "verdict": "NECESSARY_ARGUED",
+   "evidence": "substantive input of the claim (derivative, identity or sign hypothesis the conclusion depends on); counterexample by deleting it is immediate but not mechanised"
+  },
+  {
+   "path": "Bridges/Correspondence/GreenDressedKoide.lean",
+   "declaration": "masses_from_samples",
+   "premise": "hr",
+   "type": "0 ≤ r",
+   "verdict": "NECESSARY_ARGUED",
+   "evidence": "substantive input of the claim (derivative, identity or sign hypothesis the conclusion depends on); counterexample by deleting it is immediate but not mechanised"
+  },
+  {
+   "path": "Bridges/Correspondence/GreenDressedKoide.lean",
+   "declaration": "selfdual_iff_spin_half",
+   "premise": "hβ",
+   "type": "0 < β",
+   "verdict": "NECESSARY_ARGUED",
+   "evidence": "β = −√2"
+  },
+  {
+   "path": "Bridges/Correspondence/GreenDressedKoide.lean",
+   "declaration": "appendixA_eta",
+   "premise": "hη",
+   "type": "1 + η ≠ 0",
+   "verdict": "NECESSARY_ARGUED",
+   "evidence": "substantive input of the claim (derivative, identity or sign hypothesis the conclusion depends on); counterexample by deleting it is immediate but not mechanised"
+  },
+  {
+   "path": "Bridges/Correspondence/GreenDressedKoide.lean",
+   "declaration": "appendixA_eta_spin",
+   "premise": "hη",
+   "type": "0 < 1 + η",
+   "verdict": "REMOVED",
+   "evidence": "premise deleted from the statement; proof covers the excluded case (commit e4d906a)"
+  },
+  {
+   "path": "Bridges/Correspondence/HelicalRibbon.lean",
+   "declaration": "sol_alpha_sq",
+   "premise": "h",
+   "type": "0 < r ^ 2 + b ^ 2",
+   "verdict": "REMOVED",
+   "evidence": "premise deleted from the statement; proof covers the excluded case (commit e4d906a)"
+  },
+  {
+   "path": "Bridges/Correspondence/HelicalRibbon.lean",
+   "declaration": "wavenumber",
+   "premise": "hq",
+   "type": "q ≠ 0",
+   "verdict": "REMOVED",
+   "evidence": "premise deleted from the statement; proof covers the excluded case (commit e4d906a)"
+  },
+  {
+   "path": "Bridges/Correspondence/HelicalRibbon.lean",
+   "declaration": "wavenumber",
+   "premise": "hα",
+   "type": "α ≠ 0",
+   "verdict": "REMOVED",
+   "evidence": "premise deleted from the statement; proof covers the excluded case (commit e4d906a)"
+  },
+  {
+   "path": "Bridges/Correspondence/HelicalRibbon.lean",
+   "declaration": "two_M_sq_sub_K",
+   "premise": "hE",
+   "type": "0 < E",
+   "verdict": "NECESSARY_ARGUED",
+   "evidence": "substantive input of the claim (derivative, identity or sign hypothesis the conclusion depends on); counterexample by deleting it is immediate but not mechanised"
+  },
+  {
+   "path": "Bridges/Correspondence/HelicalRibbon.lean",
+   "declaration": "metricE_complete_square",
+   "premise": "hA",
+   "type": "κ ^ 2 * Real.cos ζ ^ 2 + τ ^ 2 ≠ 0",
+   "verdict": "REMOVED",
+   "evidence": "premise deleted from the statement; proof covers the excluded case (commit e4d906a)"
+  },
+  {
+   "path": "Bridges/Correspondence/HelicalRibbon.lean",
+   "declaration": "common_extremum",
+   "premise": "hτ",
+   "type": "τ ≠ 0",
+   "verdict": "NECESSARY_ARGUED",
+   "evidence": "substantive input of the claim (derivative, identity or sign hypothesis the conclusion depends on); counterexample by deleting it is immediate but not mechanised"
+  },
+  {
+   "path": "Bridges/Correspondence/HelicalRibbon.lean",
+   "declaration": "eq23_from_eq21",
+   "premise": "hq",
+   "type": "q ≠ 0",
+   "verdict": "REMOVED",
+   "evidence": "premise deleted; degenerate case closed in the proof (this commit)"
+  },
+  {
+   "path": "Bridges/Correspondence/HelicalRibbon.lean",
+   "declaration": "eq23_from_eq21",
+   "premise": "hE",
+   "type": "E ≠ 0",
+   "verdict": "REMOVED",
+   "evidence": "premise deleted; degenerate case closed in the proof (this commit)"
+  },
+  {
+   "path": "Bridges/Correspondence/HelicalRibbon.lean",
+   "declaration": "total_potential_normalisation",
+   "premise": "hm",
+   "type": "m ≠ 0",
+   "verdict": "ARGUED_UNNECESSARY_UNMECHANISED",
+   "evidence": "proof sketch shows the excluded case is trivial (division by zero yields 0 on both sides); not yet compiled, so the premise is kept"
+  },
+  {
+   "path": "Bridges/Correspondence/HelicalRibbon.lean",
+   "declaration": "total_potential_normalisation",
+   "premise": "hL",
+   "type": "L ≠ 0",
+   "verdict": "NECESSARY_ARGUED",
+   "evidence": "witness: the factor set to 0 with hbar = m = 1, κ²+τ² ≠ 0, a = E = 1 makes the right side drop the hbar² term while the left keeps it"
+  },
+  {
+   "path": "Bridges/Correspondence/HelicalRibbon.lean",
+   "declaration": "total_potential_normalisation",
+   "premise": "hd",
+   "type": "d ≠ 0",
+   "verdict": "NECESSARY_ARGUED",
+   "evidence": "witness: the factor set to 0 with hbar = m = 1, κ²+τ² ≠ 0, a = E = 1 makes the right side drop the hbar² term while the left keeps it"
+  },
+  {
+   "path": "Bridges/Correspondence/HelicalRibbon.lean",
+   "declaration": "total_potential_normalisation",
+   "premise": "hD",
+   "type": "D1 ≠ 0",
+   "verdict": "NECESSARY_ARGUED",
+   "evidence": "witness: the factor set to 0 with hbar = m = 1, κ²+τ² ≠ 0, a = E = 1 makes the right side drop the hbar² term while the left keeps it"
+  },
+  {
+   "path": "Bridges/Correspondence/HelicalRibbon.lean",
+   "declaration": "total_potential_normalisation",
+   "premise": "hα",
+   "type": "κ ^ 2 + τ ^ 2 ≠ 0",
+   "verdict": "ARGUED_UNNECESSARY_UNMECHANISED",
+   "evidence": "proof sketch shows the excluded case is trivial (division by zero yields 0 on both sides); not yet compiled, so the premise is kept"
+  },
+  {
+   "path": "Bridges/Correspondence/LightBullet.lean",
+   "declaration": "confinement_regime_violates_e12_sign",
+   "premise": "hS",
+   "type": "S < 0",
+   "verdict": "NECESSARY_ARGUED",
+   "evidence": "substantive input of the claim (derivative, identity or sign hypothesis the conclusion depends on); counterexample by deleting it is immediate but not mechanised"
+  },
+  {
+   "path": "Bridges/Correspondence/RingSuperfluid.lean",
+   "declaration": "flow_momentum_is_re_momentum",
+   "premise": "hm",
+   "type": "m ≠ 0",
+   "verdict": "NECESSARY_ARGUED",
+   "evidence": "substantive input of the claim (derivative, identity or sign hypothesis the conclusion depends on); counterexample by deleting it is immediate but not mechanised"
+  },
+  {
+   "path": "Bridges/Correspondence/RingSuperfluid.lean",
+   "declaration": "flow_momentum_is_re_momentum",
+   "premise": "hR",
+   "type": "R ≠ 0",
+   "verdict": "REMOVED",
+   "evidence": "premise deleted from the statement; proof covers the excluded case (commit e4d906a)"
+  },
+  {
+   "path": "Bridges/Correspondence/ShadowMemory.lean",
+   "declaration": "algorithm1_is_pskl",
+   "premise": "A",
+   "type": "Agent Tr Act Mem Stp",
+   "verdict": "SCANNER_FALSE_POSITIVE",
+   "evidence": "bound variable of a structure or complex type, not a hypothesis"
+  },
+  {
+   "path": "Bridges/Correspondence/ShadowMemory.lean",
+   "declaration": "algorithm1_rejection_absorbing",
+   "premise": "A",
+   "type": "Agent Tr Act Mem Stp",
+   "verdict": "SCANNER_FALSE_POSITIVE",
+   "evidence": "bound variable of a structure or complex type, not a hypothesis"
+  },
+  {
+   "path": "Bridges/Correspondence/ShadowMemory.lean",
+   "declaration": "wavelock_latch_resettable",
+   "premise": "_hv",
+   "type": "v.locked = true",
+   "verdict": "REMOVED",
+   "evidence": "premise deleted from the statement; proof covers the excluded case (commit e4d906a)"
+  },
+  {
+   "path": "Bridges/Correspondence/ShadowMemory.lean",
+   "declaration": "advantage_sum_zero",
+   "premise": "hG",
+   "type": "0 < G",
+   "verdict": "REMOVED",
+   "evidence": "premise deleted from the statement; proof covers the excluded case (commit e4d906a)"
+  },
+  {
+   "path": "Bridges/Correspondence/ShadowMemory.lean",
+   "declaration": "memReward_bounds",
+   "premise": "hγ1",
+   "type": "γ < 1",
+   "verdict": "NECESSARY_ARGUED",
+   "evidence": "substantive input of the claim (derivative, identity or sign hypothesis the conclusion depends on); counterexample by deleting it is immediate but not mechanised"
+  },
+  {
+   "path": "Bridges/Correspondence/ShadowMemory.lean",
+   "declaration": "lengthPenalty_jump",
+   "premise": "h",
+   "type": "0 ≤ lam",
+   "verdict": "NECESSARY_ARGUED",
+   "evidence": "lam < 0 reverses the jump"
+  },
+  {
+   "path": "Bridges/Correspondence/SpectralLocking.lean",
+   "declaration": "rank_one_coherence_is_ccs_sq",
+   "premise": "hh",
+   "type": "0 < dotProduct h h",
+   "verdict": "REMOVED",
+   "evidence": "premise deleted; degenerate case closed in the proof (this commit)"
+  },
+  {
+   "path": "Bridges/Correspondence/SurfaceNematic.lean",
+   "declaration": "mass_sq_same_quadratic_form",
+   "premise": "hh",
+   "type": "hbar ≠ 0",
+   "verdict": "NECESSARY_ARGUED",
+   "evidence": "substantive input of the claim (derivative, identity or sign hypothesis the conclusion depends on); counterexample by deleting it is immediate but not mechanised"
+  },
+  {
+   "path": "Bridges/Correspondence/SurfaceNematic.lean",
+   "declaration": "mass_sq_same_quadratic_form",
+   "premise": "hc",
+   "type": "c ≠ 0",
+   "verdict": "NECESSARY_ARGUED",
+   "evidence": "substantive input of the claim (derivative, identity or sign hypothesis the conclusion depends on); counterexample by deleting it is immediate but not mechanised"
+  },
+  {
+   "path": "Bridges/Correspondence/SurfaceNematic.lean",
+   "declaration": "sphere_breaks_circle_matching",
+   "premise": "hR",
+   "type": "R ≠ 0",
+   "verdict": "NECESSARY_ARGUED",
+   "evidence": "substantive input of the claim (derivative, identity or sign hypothesis the conclusion depends on); counterexample by deleting it is immediate but not mechanised"
+  },
+  {
+   "path": "Bridges/Correspondence/SurfaceNematic.lean",
+   "declaration": "cylinder_mass_is_directrix_rate",
+   "premise": "hR",
+   "type": "0 < R",
+   "verdict": "STRONGER_THAN_NEEDED",
+   "evidence": "domain premise stronger than required: R ≥ 0 suffices (argued; statement left as the source states it)"
+  },
+  {
+   "path": "Bridges/Correspondence/SwiftHohenbergDihedral.lean",
+   "declaration": "sh_symbol_pos",
+   "premise": "hμ",
+   "type": "0 < μ",
+   "verdict": "NECESSARY_ARGUED",
+   "evidence": "μ = 0, k = 1 gives symbol 0"
+  },
+  {
+   "path": "Bridges/Correspondence/SwiftHohenbergDihedral.lean",
+   "declaration": "sh_no_growing_band",
+   "premise": "hμ",
+   "type": "0 < μ",
+   "verdict": "NECESSARY_ARGUED",
+   "evidence": "μ = 0"
+  },
+  {
+   "path": "Bridges/Correspondence/SwiftHohenbergDihedral.lean",
+   "declaration": "no_e13_instance",
+   "premise": "u",
+   "type": "ℂ",
+   "verdict": "SCANNER_FALSE_POSITIVE",
+   "evidence": "bound variable of a structure or complex type, not a hypothesis"
+  },
+  {
+   "path": "Bridges/Correspondence/SwiftHohenbergDihedral.lean",
+   "declaration": "no_d4_instance",
+   "premise": "u",
+   "type": "ℂ",
+   "verdict": "SCANNER_FALSE_POSITIVE",
+   "evidence": "bound variable of a structure or complex type, not a hypothesis"
+  },
+  {
+   "path": "Bridges/Correspondence/SwiftHohenbergDihedral.lean",
+   "declaration": "radii_forces_Z1",
+   "premise": "hY",
+   "type": "0 ≤ Y0",
+   "verdict": "NECESSARY_ARGUED",
+   "evidence": "Y0 < 0"
+  },
+  {
+   "path": "Bridges/Correspondence/SwiftHohenbergDihedral.lean",
+   "declaration": "radii_forces_Z1",
+   "premise": "hr",
+   "type": "0 < r",
+   "verdict": "NECESSARY_ARGUED",
+   "evidence": "r = 0"
+  },
+  {
+   "path": "Bridges/Correspondence/TorsionWaveguide.lean",
+   "declaration": "projection_gives_covariant_derivative",
+   "premise": "hψ1",
+   "type": "HasDerivAt ψ1 dψ1 s",
+   "verdict": "NECESSARY_ARGUED",
+   "evidence": "substantive input of the claim (derivative, identity or sign hypothesis the conclusion depends on); counterexample by deleting it is immediate but not mechanised"
+  },
+  {
+   "path": "Bridges/Correspondence/TorsionWaveguide.lean",
+   "declaration": "projection_gives_covariant_derivative",
+   "premise": "hψ2",
+   "type": "HasDerivAt ψ2 dψ2 s",
+   "verdict": "NECESSARY_ARGUED",
+   "evidence": "substantive input of the claim (derivative, identity or sign hypothesis the conclusion depends on); counterexample by deleting it is immediate but not mechanised"
+  },
+  {
+   "path": "WCT/Pinned/PVNPSideband.lean",
+   "declaration": "stable_sideband_bound",
+   "premise": "hh",
+   "type": "0 < h",
+   "verdict": "UNNECESSARY_IN_PINNED_SOURCE",
+   "evidence": "pinned Reyes code kept verbatim; premise-free version stable_sideband_bound_unconditional proved, plus indefinite_regime_lhs_nonpos"
+  },
+  {
+   "path": "WCT/Pinned/PVNPSideband.lean",
+   "declaration": "stable_sideband_bound",
+   "premise": "hg",
+   "type": "0 < h+2*g",
+   "verdict": "UNNECESSARY_IN_PINNED_SOURCE",
+   "evidence": "pinned Reyes code kept verbatim; premise-free version stable_sideband_bound_unconditional proved, plus indefinite_regime_lhs_nonpos"
+  },
+  {
+   "path": "WCT/Pinned/PVNPSideband.lean",
+   "declaration": "mul_exp_neg_le_one",
+   "premise": "hx",
+   "type": "0 ≤ x",
+   "verdict": "UNNECESSARY_IN_PINNED_SOURCE",
+   "evidence": "pinned verbatim; mul_exp_neg_le_one_all proves it for every real x"
+  },
+  {
+   "path": "WCT/Pinned/RCADriftDetectors.lean",
+   "declaration": "step_detector_evaded",
+   "premise": "hθ",
+   "type": "2 ≤ θ",
+   "verdict": "NECESSARY_MECHANISED",
+   "evidence": "Counterexamples/CrossRepoPremises.lean: step_evasion_needs_two"
+  },
+  {
+   "path": "WCT/Pinned/RCADriftDetectors.lean",
+   "declaration": "measured_dev_bounds",
+   "premise": "hε",
+   "type": "l1 m t ≤ ε",
+   "verdict": "NECESSARY_MECHANISED",
+   "evidence": "Counterexamples/CrossRepoPremises.lean: measured_needs_noise"
+  },
+  {
+   "path": "WCT/Pinned/RCADriftDetectors.lean",
+   "declaration": "no_false_negative_outside_band",
+   "premise": "htrue",
+   "type": "θ + ε ≤ l1 t b",
+   "verdict": "NECESSARY_MECHANISED",
+   "evidence": "Counterexamples/CrossRepoPremises.lean: fn_band_needs_margin"
+  },
+  {
+   "path": "WCT/Pinned/RCADriftDetectors.lean",
+   "declaration": "no_false_positive_outside_band",
+   "premise": "htrue",
+   "type": "l1 t b + ε < θ",
+   "verdict": "NECESSARY_MECHANISED",
+   "evidence": "Counterexamples/CrossRepoPremises.lean: fp_band_needs_margin"
+  },
+  {
+   "path": "WCT/Pinned/WCTLeanCore.lean",
+   "declaration": "dilation_lower_bound",
+   "premise": "hP",
+   "type": "0 < P",
+   "verdict": "NECESSARY_MECHANISED",
+   "evidence": "Counterexamples/CrossRepoPremises.lean: lower_bound_needs_P"
+  },
+  {
+   "path": "WCT/Pinned/WCTLeanCore.lean",
+   "declaration": "dilation_unique_positive",
+   "premise": "hP",
+   "type": "0 < P",
+   "verdict": "UNNECESSARY_IN_PINNED_SOURCE",
+   "evidence": "pinned verbatim; dilation_unique_positive_any_P proves it with no sign on P"
+  },
+  {
+   "path": "WCT/Pinned/WCTLeanCore.lean",
+   "declaration": "dilation_unique_positive",
+   "premise": "hlam",
+   "type": "0 < lam",
+   "verdict": "NECESSARY_MECHANISED",
+   "evidence": "Counterexamples/CrossRepoPremises.lean: unique_needs_positive_lam"
+  },
+  {
+   "path": "WCT/Registry.lean",
+   "declaration": "e49_mass_gap",
+   "premise": "hh",
+   "type": "hbar ≠ 0",
+   "verdict": "NECESSARY_ARGUED",
+   "evidence": "hbar = 0 or c = 0 with Δ = 0, m = 1"
+  },
+  {
+   "path": "WCT/Registry.lean",
+   "declaration": "e49_mass_gap",
+   "premise": "hc",
+   "type": "c ≠ 0",
+   "verdict": "NECESSARY_ARGUED",
+   "evidence": "see hbar"
+  },
+  {
+   "path": "WCT/Registry.lean",
+   "declaration": "twistAngle_hasDerivAt",
+   "premise": "hτ",
+   "type": "Continuous τ",
+   "verdict": "NECESSARY_ARGUED",
+   "evidence": "substantive input of the claim (derivative, identity or sign hypothesis the conclusion depends on); counterexample by deleting it is immediate but not mechanised"
+  },
+  {
+   "path": "WCT/Registry.lean",
+   "declaration": "d4_potential_square",
+   "premise": "hγ",
+   "type": "γ ≠ 0",
+   "verdict": "NECESSARY_ARGUED",
+   "evidence": "substantive input of the claim (derivative, identity or sign hypothesis the conclusion depends on); counterexample by deleting it is immediate but not mechanised"
+  }
+ ]
+}

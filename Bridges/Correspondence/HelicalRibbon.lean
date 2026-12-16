@@ -155,8 +155,8 @@ theorem metricE_complete_square (κ τ ζ ξ : ℝ) :
     have hc : κ * Real.cos ζ = 0 := pow_eq_zero_iff two_ne_zero |>.mp h1
     have ht : τ = 0 := pow_eq_zero_iff two_ne_zero |>.mp h2
     unfold metricE
-    rw [hc, ht, h0]
-    ring
+    rw [h0, hc, ht]
+    first | ring | simp
   · unfold metricE
     field_simp
     ring
@@ -221,19 +221,23 @@ theorem common_extremum (κ τ ζ a b ξ : ℝ) (hτ : τ ≠ 0) (ha : 0 ≤ a) 
 /-- Eqs. (21) → (23): with `E = 1 − 2cξ + Aξ²` (`c = κ₀cos ζ₀`, `A = c² + τ₀²`),
 `E_ξ = 2Aξ − 2c`, `E_ξξ = 2A` and `k² = (n²/4q²)(κ₀²+τ₀²)`, the bracket of (21) equals
 `¼[(κ₀²+τ₀²)(1 − n²/q²)/E + τ₀²/E²]`, so (21) reduces to (23) exactly. -/
-theorem eq23_from_eq21 (κ τ ζ ξ n q c A E Ex Exx k2 : ℝ) (hq : q ≠ 0)
+theorem eq23_from_eq21 (κ τ ζ ξ n q c A E Ex Exx k2 : ℝ)
     (hc : c = κ * Real.cos ζ) (hA : A = c ^ 2 + τ ^ 2) (hEd : E = (1 - c * ξ) ^ 2 + τ ^ 2 * ξ ^ 2)
     (hEx : Ex = 2 * A * ξ - 2 * c) (hExx : Exx = 2 * A)
-    (hk : k2 = n ^ 2 / (4 * q ^ 2) * (κ ^ 2 + τ ^ 2)) (hE : E ≠ 0) :
+    (hk : k2 = n ^ 2 / (4 * q ^ 2) * (κ ^ 2 + τ ^ 2)) :
     3 * Ex ^ 2 / (16 * E ^ 2) - Exx / (4 * E) + κ ^ 2 * Real.sin ζ ^ 2 / (4 * E) + τ ^ 2 / E ^ 2
         - k2 / E =
       (1 / 4) * ((κ ^ 2 + τ ^ 2) * (1 - n ^ 2 / q ^ 2) / E + τ ^ 2 / E ^ 2) := by
   have hsc : Real.sin ζ ^ 2 = 1 - Real.cos ζ ^ 2 := by rw [← Real.sin_sq_add_cos_sq ζ]; ring
-  subst hEx hExx hk
+  have hk' : k2 = n ^ 2 / q ^ 2 / 4 * (κ ^ 2 + τ ^ 2) := by rw [hk]; ring
+  generalize n ^ 2 / q ^ 2 = t at hk' ⊢
+  subst hEx hExx hk'
   rw [hsc]
-  field_simp
-  rw [hEd, hA, hc]
-  ring
+  rcases eq_or_ne E 0 with h0 | hE
+  · rw [h0]; simp
+  · field_simp
+    rw [hEd, hA, hc]
+    ring
 
 /-! ## §7: total potential, eqs. (29)–(32) -/
 

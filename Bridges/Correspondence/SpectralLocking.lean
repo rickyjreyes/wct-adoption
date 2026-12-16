@@ -144,11 +144,13 @@ theorem rank_one_mulVec {n : ℕ} (u h : Fin n → ℝ) :
 
 /-- For a single unit anchor `u` (`K = uuᵀ`), the ATLAS coherence of eq. (5) is the square of
 the RCA cosine coherence score between the anchor and the hidden state. -/
-theorem rank_one_coherence_is_ccs_sq {n : ℕ} (u h : Fin n → ℝ) (hu : dotProduct u u = 1)
-    (hh : 0 < dotProduct h h) :
+theorem rank_one_coherence_is_ccs_sq {n : ℕ} (u h : Fin n → ℝ) (hu : dotProduct u u = 1) :
     coherence (Matrix.vecMulVec u u) h = ccs u h ^ 2 := by
+  have hh : 0 ≤ dotProduct h h := by
+    simp only [dotProduct]
+    exact Finset.sum_nonneg (fun i _ => mul_self_nonneg (h i))
   unfold coherence ccs
-  rw [rank_one_mulVec, hu, Real.sqrt_one, one_mul, div_pow, Real.sq_sqrt hh.le]
+  rw [rank_one_mulVec, hu, Real.sqrt_one, one_mul, div_pow, Real.sq_sqrt hh]
   have e : dotProduct h (fun i => u i * dotProduct u h) = dotProduct u h ^ 2 := by
     simp only [dotProduct]
     rw [sq, Finset.sum_mul]
