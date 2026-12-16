@@ -47,11 +47,13 @@ theorem ring_state_single_valued_iff (l θ : ℝ) :
 `v_ℓ = ħℓ/(mR)` (eq. (4)), is the RE locked momentum `P = ħθ/R` at holonomy index `θ = ℓ`
 (zero flux and spin). Consecutive windings are spaced by `ħ/R`; RE eq. (I.3) gives the same
 spacing as `ΔE = ħc/R`. -/
-theorem flow_momentum_is_re_momentum (hbar m R l Φ0 Γ : ℝ) (hm : m ≠ 0) (hR : R ≠ 0) :
+theorem flow_momentum_is_re_momentum (hbar m R l Φ0 Γ : ℝ) (hm : m ≠ 0) :
     m * (hbar * l / (m * R)) = reMomentum hbar (holonomyIndex l 0 Φ0 0 Γ) R ∧
     reMomentum hbar (holonomyIndex (l + 1) 0 Φ0 0 Γ) R - reMomentum hbar (holonomyIndex l 0 Φ0 0 Γ) R
       = hbar / R := by
   unfold reMomentum holonomyIndex
+  rcases eq_or_ne R 0 with rfl | hR
+  · simp
   constructor
   · first | (field_simp; done) | (field_simp; ring)
   · first | (field_simp; done) | (field_simp; ring)

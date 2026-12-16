@@ -95,11 +95,13 @@ theorem uniform_weight_transform (S w₀ σ₀ : ℝ) (hS : S ≠ 0) (n : ℤ) :
   ring
 
 /-- The two centres agree: `b/(2a) = Sσ₀/(2π)`. -/
-theorem uniform_weight_centre (S w₀ σ₀ : ℝ) (hS : S ≠ 0) (hw : w₀ ≠ 0) :
+theorem uniform_weight_centre (S w₀ σ₀ : ℝ) (hw : w₀ ≠ 0) :
     (4 * Real.pi * w₀ * σ₀) / (2 * (4 * Real.pi ^ 2 * w₀ / S)) = S * σ₀ / (2 * Real.pi) := by
   have hπ : Real.pi ≠ 0 := Real.pi_ne_zero
-  field_simp
-  ring
+  rcases eq_or_ne S 0 with rfl | hS
+  · simp
+  · field_simp
+    ring
 
 /-- Nonvacuity: with `a = b = 1` the centre is `1/2` and the ground windings are `{0, 1}`. -/
 theorem half_integer_witness :

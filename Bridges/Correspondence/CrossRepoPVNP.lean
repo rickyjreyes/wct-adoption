@@ -90,7 +90,12 @@ theorem sideband_growing_mode_iff {h g : ℝ} (hh : 0 < h) :
 /-- The bounded regimes of the two bound theorems are disjoint under the coefficient map:
 WCT-09 `outside_bounded` assumes `p ≥ 0, r > 0`, which maps to `h ≤ 0, h + 2g < 0`
 (negative-definite Reyes energy), while PVNP `stable_sideband_bound` assumes `h > 0, h + 2g > 0`.
-Already `p ≥ 0` excludes `h > 0`, so neither bound theorem is an instance of the other. -/
+Already `p ≥ 0` excludes `h > 0`, so neither bound theorem is an instance of the other.
+The premise audit (`Counterexamples.CrossRepoPremises`) shows the PVNP sign premises are not
+needed for the inequality itself (`stable_sideband_bound_unconditional`). Outside the
+positive-definite regime, however, its left side is nonpositive (`indefinite_regime_lhs_nonpos`)
+and it bounds nothing. The disjointness is therefore a disjointness of the *informative* regimes:
+the WCT-09 upper bound is not a consequence of the PVNP theorem in either form. -/
 theorem bound_regimes_disjoint (p r : ℝ) (hp : 0 ≤ p) :
     ¬ (0 < (toSideband p r).1 ∧ 0 < (toSideband p r).1 + 2 * (toSideband p r).2) := by
   simp only [toSideband]; intro h; linarith [h.1]
@@ -107,7 +112,7 @@ theorem bound_regimes_witness :
 /-- PVNP `one_sub_exp_neg_le_sqrt` follows from the arXiv 2610.24244 bound
 `1 − e^{−x} ≤ min(x, 1)` (`defect_upper`) and `min(x, 1) ≤ √x`. -/
 theorem pvnp_sqrt_bound_from_defect (x : ℝ) (hx : 0 ≤ x) : 1 - Real.exp (-x) ≤ Real.sqrt x := by
-  have hd := Bridges.Correspondence.BiharmonicBlowup.defect_upper x hx
+  have hd := Bridges.Correspondence.BiharmonicBlowup.defect_upper x
   have hm : min x 1 ≤ Real.sqrt x := by
     rcases le_total x 1 with h1 | h1
     · rw [min_eq_left h1]

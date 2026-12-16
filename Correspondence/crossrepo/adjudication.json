@@ -913,7 +913,7 @@
     "Bridges.Correspondence.CrossRepoPVNP.bound_regimes_disjoint",
     "Bridges.Correspondence.CrossRepoPVNP.bound_regimes_witness"
    ],
-   "note": "Both bounds are corollaries of the shared invariant, but under the coefficient map the WCT-09 regime (p ≥ 0, r > 0) is the negative-definite Reyes regime, disjoint from the PVNP hypotheses (h > 0, h + 2g > 0); neither bound theorem is an instance of the other (witness (p, r) = (1, 1))."
+   "note": "Both bounds are corollaries of the shared invariant, but under the coefficient map the WCT-09 regime (p ≥ 0, r > 0) is the negative-definite Reyes regime, disjoint from the PVNP hypotheses (h > 0, h + 2g > 0); neither bound theorem is an instance of the other (witness (p, r) = (1, 1)). Premise audit: the PVNP sign premises are not needed for the stated inequality (stable_sideband_bound_unconditional), but outside the positive-definite regime its left side is nonpositive (indefinite_regime_lhs_nonpos), so the WCT-09 upper bound still does not follow from it."
   },
   {
    "external": "External.Adoption.PhaseRigidity.second_difference_exact",

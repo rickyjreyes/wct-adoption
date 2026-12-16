@@ -82,7 +82,7 @@ theorem defect_lower (x : ℝ) (hx : 0 ≤ x) : min x 1 / 2 ≤ 1 - Real.exp (-x
     nlinarith
 
 /-- I05, the upper bound `1 − e^{−x} ≤ min(x, 1)`. -/
-theorem defect_upper (x : ℝ) (hx : 0 ≤ x) : 1 - Real.exp (-x) ≤ min x 1 := by
+theorem defect_upper (x : ℝ) : 1 - Real.exp (-x) ≤ min x 1 := by
   have h1 := Real.add_one_le_exp (-x)
   have h2 := Real.exp_pos (-x)
   exact le_min (by linarith) (by linarith)
@@ -193,7 +193,7 @@ theorem coercive_virial_assembly (Mp K V E DR Hs Ls Ns ε F1 F2 : ℝ)
 /-! ## External: virial–defect estimate and the Riccati argument (§5–6) -/
 
 /-- I14 (Prop. 5.1), solving the quadratic inequality `X² ≤ aX + c` gives `X ≤ a + √c`. -/
-theorem quadratic_bound (X a c : ℝ) (hX : 0 ≤ X) (ha : 0 ≤ a) (hc : 0 ≤ c)
+theorem quadratic_bound (X a c : ℝ) (ha : 0 ≤ a) (hc : 0 ≤ c)
     (h : X ^ 2 ≤ a * X + c) : X ≤ a + Real.sqrt c := by
   by_contra hlt
   push_neg at hlt
@@ -259,9 +259,14 @@ theorem riccati_no_global (y y' : ℝ → ℝ) (t0 κ : ℝ) (hκ : 0 < κ)
 `A = ‖ΔQ‖²`, `B = ‖Q‖²`, `C = ∫|x|^{−b}|Q|^q` and `qN = 2N + 8 − 2b`:
 `A/2 = C/q` (so `E(Q) = 0`), `ωB = ((4 − b)/N)A`, and `ω > 0`. -/
 theorem pohozaev_consequences (N b ω A B C q : ℝ) (hN : 0 < N) (hb4 : b < 4) (hA : 0 < A)
-    (hB : 0 < B) (hq0 : 0 < q) (hq : q * N = 2 * N + 8 - 2 * b)
+    (hB : 0 < B) (hq : q * N = 2 * N + 8 - 2 * b)
     (h1 : A + ω * B - C = 0) (h2 : (N - 4) / 2 * A + N / 2 * ω * B - (N - b) / q * C = 0) :
     A / 2 = C / q ∧ ω * B = (4 - b) / N * A ∧ 0 < ω := by
+  have hq0 : 0 < q := by
+    by_contra hc
+    push_neg at hc
+    have hqN : q * N ≤ 0 := mul_nonpos_of_nonpos_of_nonneg hc hN.le
+    linarith
   have hq0' : q ≠ 0 := hq0.ne'
   have h2' : (N - 4) / 2 * A + N / 2 * ω * B = (N - b) * C / q := by
     have : (N - b) / q * C = (N - b) * C / q := by ring
@@ -333,7 +338,7 @@ exponent is `(p+2)η − ds` (`weighted_nonlinear_scaling`, `b = 0`). If the pri
 exponent `d − 2 + 2η` equals the chain-rule count `2η + 2s − ds` (`d ≠ 2`), and the printed
 nonlinear exponent `d − (p+2)η` equals `(p+2)η − ds`, then `η = 0`. The three printed HUB:B
 exponents are therefore not jointly consistent for any `η ≠ 0`. -/
-theorem hub_stated_exponents_inconsistent (d p η s : ℝ) (hd : d ≠ 2) (hp : 0 < p)
+theorem hub_stated_exponents_inconsistent (d p η s : ℝ) (hd : d ≠ 2) (hp : p + 2 ≠ 0)
     (hgrad : (hubStatedExponents d p η).1 = 2 * η + 2 * s - d * s)
     (hnl : (hubStatedExponents d p η).2.2 = (p + 2) * η - d * s) : η = 0 := by
   simp only [hubStatedExponents] at hgrad hnl
@@ -344,7 +349,7 @@ theorem hub_stated_exponents_inconsistent (d p η s : ℝ) (hd : d ≠ 2) (hp : 
     · linarith
   have : (p + 2) * η = 0 := by rw [hs] at hnl; linarith
   rcases mul_eq_zero.1 this with h | h
-  · linarith
+  · exact absurd h hp
   · exact h
 
 /-- HUB:B, the printed bilaplacian and gradient exponents are both the chain-rule counts for

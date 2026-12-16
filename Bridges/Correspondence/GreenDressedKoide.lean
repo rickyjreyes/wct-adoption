@@ -205,10 +205,9 @@ theorem appendixA_eta (η : ℝ) (hη : 1 + η ≠ 0) :
   first | (field_simp; done) | (field_simp; ring)
 
 /-- Appendix A: the deformation parameter maps to the KO spin label as `s = (1+η)/2`. -/
-theorem appendixA_eta_spin (η : ℝ) (hη : 0 < 1 + η) :
+theorem appendixA_eta_spin (η : ℝ) :
     1 / (2 / (1 + η)) = (1 + η) / 2 := by
-  have : (1 + η) ≠ 0 := hη.ne'
-  first | (field_simp; done) | (field_simp; ring)
+  rw [one_div_div]
 
 /-- I07 bridge (EQUIVALENT with LCF eqs. (61)–(62), (70)): for `s ≠ 0` the three samples
 `s + 2r cos(θ + 2πa/3)` satisfy Koide `Q = 2/3` iff the self-dual condition `s² = 2r²` holds. -/

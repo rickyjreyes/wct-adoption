@@ -40,25 +40,30 @@ theorem base_helix_is_sol (R0 P0 : ℝ) :
   rw [e2]
 
 /-- §3 and eq. (19): `κ² + τ² = 1/(r² + b²)`, the SOL identity `√(κ²+τ²) = 2π/L_turn`. -/
-theorem sol_alpha_sq (r b : ℝ) (h : 0 < r ^ 2 + b ^ 2) :
+theorem sol_alpha_sq (r b : ℝ) :
     helixKappa r b ^ 2 + helixTau r b ^ 2 = (r ^ 2 + b ^ 2)⁻¹ := by
   unfold helixKappa helixTau
-  have h0 : r ^ 2 + b ^ 2 ≠ 0 := h.ne'
-  field_simp
-  ring
+  rcases eq_or_ne (r ^ 2 + b ^ 2) 0 with h0 | h0
+  · simp [h0]
+  · field_simp
+    ring
 
 /-- Eq. (19), I13 bridge (EXACT with SOL helix): the ribbon length `L(q) = 2πq/√(κ₀²+τ₀²)` of
 `q` full turns is `q` times the SOL turn length `2π√(r²+b²)`. -/
 theorem ribbon_length_is_sol_turns (r b q : ℝ) (h : 0 < r ^ 2 + b ^ 2) :
     2 * Real.pi * q / Real.sqrt (helixKappa r b ^ 2 + helixTau r b ^ 2) =
       q * helixTurnLength r b := by
-  rw [sol_alpha_sq r b h, Real.sqrt_inv, div_inv_eq_mul]
+  rw [sol_alpha_sq r b, Real.sqrt_inv, div_inv_eq_mul]
   unfold helixTurnLength
   ring
 
 /-- Eq. (19): `k_{n,q} = nπ/L(q) = (n/2q)√(κ₀² + τ₀²)`. -/
-theorem wavenumber (n q α : ℝ) (hq : q ≠ 0) (hα : α ≠ 0) :
+theorem wavenumber (n q α : ℝ) :
     n * Real.pi / (2 * Real.pi * q / α) = n / (2 * q) * α := by
+  rcases eq_or_ne q 0 with rfl | hq
+  · simp
+  rcases eq_or_ne α 0 with rfl | hα
+  · simp
   have hπ : Real.pi ≠ 0 := Real.pi_ne_zero
   field_simp
   ring
@@ -139,14 +144,22 @@ theorem eq10_abs_counterexample :
 
 /-- `E` is a quadratic in `ξ` minimised at `ξ* = κ₀cos ζ₀/(κ₀²cos²ζ₀ + τ₀²)`:
 `E(ξ) = E(ξ*) + (κ₀²cos²ζ₀ + τ₀²)(ξ − ξ*)²`. -/
-theorem metricE_complete_square (κ τ ζ ξ : ℝ) (hA : κ ^ 2 * Real.cos ζ ^ 2 + τ ^ 2 ≠ 0) :
+theorem metricE_complete_square (κ τ ζ ξ : ℝ) :
     metricE κ τ ζ ξ =
       metricE κ τ ζ (κ * Real.cos ζ / (κ ^ 2 * Real.cos ζ ^ 2 + τ ^ 2)) +
         (κ ^ 2 * Real.cos ζ ^ 2 + τ ^ 2) *
           (ξ - κ * Real.cos ζ / (κ ^ 2 * Real.cos ζ ^ 2 + τ ^ 2)) ^ 2 := by
-  unfold metricE
-  field_simp
-  ring
+  rcases eq_or_ne (κ ^ 2 * Real.cos ζ ^ 2 + τ ^ 2) 0 with h0 | hA
+  · have h1 : (κ * Real.cos ζ) ^ 2 = 0 := by nlinarith [sq_nonneg (κ * Real.cos ζ), sq_nonneg τ]
+    have h2 : τ ^ 2 = 0 := by nlinarith [sq_nonneg (κ * Real.cos ζ), sq_nonneg τ]
+    have hc : κ * Real.cos ζ = 0 := pow_eq_zero_iff two_ne_zero |>.mp h1
+    have ht : τ = 0 := pow_eq_zero_iff two_ne_zero |>.mp h2
+    unfold metricE
+    rw [hc, ht, h0]
+    ring
+  · unfold metricE
+    field_simp
+    ring
 
 /-- Eq. (14): local elastic potential `κ₀² sin²ζ₀/(2E^{1/2}) + τ₀²/E^{3/2}` (up to `LdD₁`). -/
 def elasticU (κ τ ζ E : ℝ) : ℝ :=
@@ -191,7 +204,7 @@ theorem common_extremum (κ τ ζ a b ξ : ℝ) (hτ : τ ≠ 0) (ha : 0 ≤ a) 
       quantumU a b (metricE κ τ ζ (κ * Real.cos ζ / (κ ^ 2 * Real.cos ζ ^ 2 + τ ^ 2))) ≤
         quantumU a b (metricE κ τ ζ ξ) := by
   have hA : 0 < κ ^ 2 * Real.cos ζ ^ 2 + τ ^ 2 := by positivity
-  have hsq := metricE_complete_square κ τ ζ ξ hA.ne'
+  have hsq := metricE_complete_square κ τ ζ ξ
   generalize κ * Real.cos ζ / (κ ^ 2 * Real.cos ζ ^ 2 + τ ^ 2) = ξs at hsq ⊢
   have hle : metricE κ τ ζ ξs ≤ metricE κ τ ζ ξ := by
     rw [hsq]; have := mul_nonneg hA.le (sq_nonneg (ξ - ξs)); linarith

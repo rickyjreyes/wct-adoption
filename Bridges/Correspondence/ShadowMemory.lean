@@ -110,7 +110,7 @@ theorem wavelock_execute_gate (vf : CredOK) (pre : List Rec) (v : View) (k : ℕ
 open WaveLockProofs.RCA in
 /-- Counter-bridge (inside the Reyes corpus). The Wavelock latch is not absorbing: a credential
 reset clears it. Eq. (71), and Algorithm 1 after a rejection, admit no such exit. -/
-theorem wavelock_latch_resettable (v : View) (c : ℕ) (_hv : v.locked = true) :
+theorem wavelock_latch_resettable (v : View) (c : ℕ) :
     (next v (.reset c)).locked = false := rfl
 
 /-! ## External: cost, advantages and rewards (§3.2, §4.2–4.3) -/
@@ -121,8 +121,10 @@ theorem full_trajectory_cost (T : ℕ) : (∑ t ∈ range (T + 1), t) * 2 = T * 
   rw [Finset.sum_range_id_mul_two, Nat.add_sub_cancel, mul_comm]
 
 /-- I11: group-normalized advantages `A_i = (r_i − mean r)/std r` sum to zero. -/
-theorem advantage_sum_zero (G : ℕ) (hG : 0 < G) (r : Fin G → ℝ) (σ : ℝ) :
+theorem advantage_sum_zero (G : ℕ) (r : Fin G → ℝ) (σ : ℝ) :
     ∑ i, (r i - (∑ j, r j) / G) / σ = 0 := by
+  rcases Nat.eq_zero_or_pos G with rfl | hG
+  · simp
   have hG' : (G : ℝ) ≠ 0 := by exact_mod_cast hG.ne'
   have hnum : ∑ i, (r i - (∑ j, r j) / G) = 0 := by
     rw [Finset.sum_sub_distrib, Finset.sum_const, Finset.card_univ, Fintype.card_fin,
