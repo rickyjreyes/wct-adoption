@@ -1,8 +1,8 @@
 {
  "scope": "98 E10 candidates new since adjudicated receipt 6bbd1b0 (lint at ffcd4f7), plus 7 candidates from modules added in the publication-bridge pass (lint at b8ee01e)",
  "counts": {
-  "NECESSARY_ARGUED": 6,
-  "NECESSARY_MECHANISED": 66,
+  "NECESSARY_ARGUED": 5,
+  "NECESSARY_MECHANISED": 67,
   "REMOVED": 15,
   "REMOVED_IN_CORRECTED_MODULE": 2,
   "SCANNER_FALSE_POSITIVE": 6,
@@ -512,8 +512,8 @@
    "declaration": "confinement_regime_violates_e12_sign",
    "premise": "hS",
    "type": "S < 0",
-   "verdict": "NECESSARY_ARGUED",
-   "evidence": "S < 0 is the regime the theorem is about; with S > 0 the first conjunct ¬(0 < S) is false (immediate)"
+   "verdict": "NECESSARY_MECHANISED",
+   "evidence": "Counterexamples/E10Witnesses.lean: light_bullet_needs_S"
   },
   {
    "path": "Bridges/Correspondence/RingSuperfluid.lean",

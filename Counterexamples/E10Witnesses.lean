@@ -177,4 +177,15 @@ theorem update_le_linear_needs_lin (δ : ℝ) :
     ¬ (RCA.External.Cascades.ErrorCascade.update δ 0 1 ≤ (1 - δ) * 0 + 0) := by
   unfold RCA.External.Cascades.ErrorCascade.update; norm_num
 
+/-! ## LightBullet.confinement_regime_violates_e12_sign -/
+
+/-- `hS : S < 0` is needed: at `S = 1` the first conjunct fails, and at `S = 0` the second
+fails at `k = 1`. -/
+theorem light_bullet_needs_S :
+    ¬ (¬ (0 < (1 : ℝ)) ∧ ∀ k : ℝ, k ≠ 0 → 0 < -1 * k ^ 4) ∧
+      ¬ (¬ (0 < (0 : ℝ)) ∧ ∀ k : ℝ, k ≠ 0 → 0 < -0 * k ^ 4) := by
+  refine ⟨fun h => h.1 one_pos, fun h => ?_⟩
+  have := h.2 1 one_ne_zero
+  norm_num at this
+
 end Counterexamples.E10Witnesses

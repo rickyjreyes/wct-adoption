@@ -6,8 +6,8 @@ Only `REMOVED`, `REMOVED_IN_CORRECTED_MODULE` (pinned statement kept, premise-fr
 
 | verdict | count |
 |---|---|
-| NECESSARY_ARGUED | 6 |
-| NECESSARY_MECHANISED | 66 |
+| NECESSARY_ARGUED | 5 |
+| NECESSARY_MECHANISED | 67 |
 | REMOVED | 15 |
 | REMOVED_IN_CORRECTED_MODULE | 2 |
 | SCANNER_FALSE_POSITIVE | 6 |
@@ -79,7 +79,7 @@ Only `REMOVED`, `REMOVED_IN_CORRECTED_MODULE` (pinned statement kept, premise-fr
 | 59 | HelicalRibbon.lean | `total_potential_normalisation` | `hd : d ≠ 0` | NECESSARY_MECHANISED | Counterexamples/E10Witnesses.lean: total_potential_needs_d |
 | 60 | HelicalRibbon.lean | `total_potential_normalisation` | `hD : D1 ≠ 0` | NECESSARY_MECHANISED | Counterexamples/E10Witnesses.lean: total_potential_needs_D |
 | 61 | HelicalRibbon.lean | `total_potential_normalisation` | `hα : κ ^ 2 + τ ^ 2 ≠ 0` | REMOVED_IN_CORRECTED_MODULE | Counterexamples/E10Witnesses.lean: total_potential_normalisation_general (pinned statement kept; corrected statement without the premise compiled separately) |
-| 62 | LightBullet.lean | `confinement_regime_violates_e12_sign` | `hS : S < 0` | NECESSARY_ARGUED | S < 0 is the regime the theorem is about; with S > 0 the first conjunct ¬(0 < S) is false (immediate) |
+| 62 | LightBullet.lean | `confinement_regime_violates_e12_sign` | `hS : S < 0` | NECESSARY_MECHANISED | Counterexamples/E10Witnesses.lean: light_bullet_needs_S |
 | 63 | RingSuperfluid.lean | `flow_momentum_is_re_momentum` | `hm : m ≠ 0` | NECESSARY_MECHANISED | Counterexamples/BridgePremises.lean: flow_needs_m |
 | 64 | RingSuperfluid.lean | `flow_momentum_is_re_momentum` | `hR : R ≠ 0` | REMOVED | premise deleted from the statement; proof covers the excluded case (commit e4d906a) |
 | 65 | ShadowMemory.lean | `algorithm1_is_pskl` | `A : Agent Tr Act Mem Stp` | SCANNER_FALSE_POSITIVE | bound variable of a structure or complex type, not a hypothesis |

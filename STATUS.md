@@ -13,15 +13,15 @@
     - UNRESOLVED 1 (counter-propagating rest mass: the Reyes identity `M²c⁴ = 4E₁E₂` is proved, but no external counterpart exists).
   - History class: all 12 are CLASSICAL_CONVERGENCE. Every Reyes date precedes the external v1, each shared object has a complete classical antecedent, and no external text cites Reyes.
 - The four RCA papers (2603.04474, 2605.10481, 2611.10884, 2605.10721) have new Lean modules (`RCA/External/Cascades`, `RCA/External/Governance`) and item records: 38 items: 6 STRUCTURAL, 4 PARTIAL and 28 NO_MATCH, each NO_MATCH with a search record. The portfolio now has 24 papers and 372 items.
-- Trojan/E10: this pass's 105 candidates ([SemanticAudit/E10Adjudication.md](SemanticAudit/E10Adjudication.md); earlier candidates are adjudicated in earlier receipts) are backed by compiled Lean except for 7:
-  - 66 necessity counterexamples mechanised (`Counterexamples/BridgePremises.lean`, `Counterexamples/E10Witnesses.lean`);
+- Trojan/E10: this pass's 105 candidates ([SemanticAudit/E10Adjudication.md](SemanticAudit/E10Adjudication.md); earlier candidates are adjudicated in earlier receipts) are backed by compiled Lean except for 6:
+  - 67 necessity counterexamples mechanised (`Counterexamples/BridgePremises.lean`, `Counterexamples/E10Witnesses.lean`);
   - 15 premises removed;
   - 2 removed in a corrected module, with the pinned statement kept (`total_potential_normalisation_general`);
   - 5 weakened;
   - 4 unnecessary in pinned source;
   - 6 scanner false positives.
-- Remaining E10 obligations (7):
-  - 6 NECESSARY_ARGUED: quasi_derivative_form h2/hu, projection_gives_covariant_derivative hψ1/hψ2 and twistAngle continuity, which are derivative hypotheses needing a non-differentiable witness, plus LightBullet hS;
+- Remaining E10 obligations (6):
+  - 5 NECESSARY_ARGUED: quasi_derivative_form h2/hu, projection_gives_covariant_derivative hψ1/hψ2 and twistAngle continuity, all derivative or continuity hypotheses that need a non-differentiable witness;
   - 1 STRONGER_THAN_NEEDED: rescaled_constraints β.
 - **Remaining mathematical verification obligations:**
   1. Fourth-order dispersion and pure-quartic soliton stability: no Reyes manuscript equation was matched; not compared.
