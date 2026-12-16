@@ -91,7 +91,7 @@ theorem uniform_weight_transform (S w₀ σ₀ : ℝ) (hS : S ≠ 0) (n : ℤ) :
     sectorEnergy (4 * Real.pi ^ 2 * w₀ / S) (4 * Real.pi * w₀ * σ₀) n =
       w₀ / S * (2 * Real.pi * n - S * σ₀) ^ 2 - w₀ * S * σ₀ ^ 2 := by
   unfold sectorEnergy
-  field_simp
+  field_simp [hS]
   ring
 
 /-- The two centres agree: `b/(2a) = Sσ₀/(2π)`. -/

@@ -76,6 +76,14 @@ axiom outside `propext`, `Classical.choice`, `Quot.sound`. -/
 #print axioms Bridges.Correspondence.CurvedWire.quasi_derivative_form
 #print axioms Bridges.Correspondence.CurvedWire.quasi_potential_units
 #print axioms Bridges.Correspondence.CurvedWire.turning_closure
+#print axioms Bridges.Correspondence.DriftDetection.anchored_two_windows_earlier
+#print axioms Bridges.Correspondence.DriftDetection.category_masking
+#print axioms Bridges.Correspondence.DriftDetection.category_masking_never_fires
+#print axioms Bridges.Correspondence.DriftDetection.ramp_step_evaded_rath_fires
+#print axioms Bridges.Correspondence.DriftDetection.rathFires
+#print axioms Bridges.Correspondence.DriftDetection.rath_imp_anchored
+#print axioms Bridges.Correspondence.DriftDetection.transient_counterexample
+#print axioms Bridges.Correspondence.DriftDetection.wavelock_ce7
 #print axioms Bridges.Correspondence.FragilitySpectrum.five_fold_spread
 #print axioms Bridges.Correspondence.FragilitySpectrum.grid_gaps
 #print axioms Bridges.Correspondence.FragilitySpectrum.grid_spearman
@@ -393,4 +401,5 @@ axiom outside `propext`, `Classical.choice`, `Quot.sound`. -/
 #print axioms WCT.Registry.twistNumber
 #print axioms WCT.Registry.wzConnection
 #print axioms WaveLockProofs.RCA.View.authorizes
+#print axioms WaveLockProofs.RCA.anchoredDetects
 #print axioms WaveLockProofs.RCA.fold

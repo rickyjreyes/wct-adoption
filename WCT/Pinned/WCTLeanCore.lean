@@ -16,6 +16,10 @@ a1e3ab515589332b5a1fb62a77f0faddef5f4378:
   E58 `bandGreenDenominator`, `bandGreenKernel`, `bandGreenDenominator_pos`. The file entered in
   d4d9e75 (2026-06-27).
 
+One proof is adjusted for the Lean/Mathlib version used here (v4.19; the source uses v4.23):
+`helixCurvatureSq_add_torsionSq` needs a closing `ring` after `field_simp [hden]`. Its statement
+is unchanged. Every other definition, statement and proof is verbatim.
+
 The dates are those of the files, not of the individual declarations. They are used here only as
 upper bounds. -/
 namespace WCTLean
@@ -83,6 +87,7 @@ theorem helixCurvatureSq_add_torsionSq
       1 / (R ^ 2 + p ^ 2) := by
   unfold helixCurvature helixTorsion
   field_simp [hden]
+  ring
 
 def bandGreenDenominator (r a k kStar : ℝ) : ℝ :=
   r + a * (k ^ 2 - kStar ^ 2) ^ 2

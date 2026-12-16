@@ -5,6 +5,7 @@ import WCT.Pinned.RCAKernel
 import WCT.Pinned.PVNPSideband
 import WCT.Pinned.PhaseLockingNearest
 import WCT.Pinned.WCTLeanCore
+import WCT.Pinned.RCADriftDetectors
 import WCT.Formalized.LoopLocking
 import WCT.Formalized.PhaseFluxField
 import WCT.Registry

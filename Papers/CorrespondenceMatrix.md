@@ -8,7 +8,7 @@ Definitions: `Correspondence/README.md`. Citation, priority and attribution are 
 | Track | Inventory | Records | Completed | Partial | Not started | N | C | L | X | Q | K | G | S | U | (INC) | R |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | WCT | 286 | 16 | 10 | 6 | 270 | 273 | 265 | 124 | 12 | 12 | 1 | 6 | 35 | 199 | 0 | 8 |
-| RCA | 81 | 4 | 4 | 0 | 77 | 61 | 61 | 23 | 0 | 0 | 0 | 2 | 4 | 55 | 0 | 0 |
+| RCA | 81 | 4 | 4 | 0 | 77 | 61 | 61 | 23 | 0 | 0 | 0 | 2 | 5 | 54 | 0 | 0 |
 
 ## Per-paper metrics (second protocol)
 
@@ -18,7 +18,7 @@ X exact, Q equivalent, K conditional, G specialization+generalization, S partial
 |---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---|---|---|---|---|
 | WCT | #47 (inventory physics rank 47; POST-DATE CONVERGENCE; related claim WCT-PFF-001) Blanco, Cadiot, Proving symmetry of localized solutions and application to dihedral patterns in the planar Swift-Hohenberg PDE | 10.48550/arXiv.2509.10375 | 16 | 16 | 16 | 4 | 0 | 1 | 0 | 0 | 2 | 13 | 0 | 100.0 | 100.0 | 25.0 | 6.2 (1/16) | 6.2 (1/16) |
 | WCT | #147 (inventory physics rank 147; POST-DATE CONVERGENCE; related claim WCT-PFF-001) Zhang, Wang, Zhu, Monotonicity Conjectures and Sharp Stability for Solitons of the Cubic-Quintic NLS on R³ | 10.48550/arXiv.2511.00471 | 17 | 17 | 17 | 7 | 0 | 0 | 0 | 0 | 3 | 14 | 0 | 100.0 | 100.0 | 41.2 | 0.0 (0/17) | 0.0 (0/17) |
-| RCA | RCA #66 (inventory RCA rank 66; POST-DATE CONVERGENCE; related claim WCT-AI-001) Rath, Agent Drift: Quantifying Behavioral Degradation in Multi-Agent LLM Systems Over Extended Interactions | 10.48550/arXiv.2601.04170 | 17 | 17 | 17 | 6 | 0 | 0 | 0 | 0 | 1 | 16 | 0 | 100.0 | 100.0 | 35.3 | 0.0 (0/17) | 0.0 (0/17) |
+| RCA | RCA #66 (inventory RCA rank 66; POST-DATE CONVERGENCE; related claim WCT-AI-001) Rath, Agent Drift: Quantifying Behavioral Degradation in Multi-Agent LLM Systems Over Extended Interactions | 10.48550/arXiv.2601.04170 | 17 | 17 | 17 | 6 | 0 | 0 | 0 | 0 | 2 | 15 | 0 | 100.0 | 100.0 | 35.3 | 0.0 (0/17) | 0.0 (0/17) |
 | WCT | #8 (inventory physics rank 8; supplied label "Post-date convergence; potential adoption (unverified)"; related claim WCT-CORE-001) Bergmann, Schwager, Berakdar, Curvature-induced bound states in quantum wires | 10.1103/rt1z-yf5j | 18 | 18 | 18 | 7 | 0 | 0 | 0 | 1 | 1 | 16 | 0 | 100.0 | 100.0 | 38.9 | 0.0 (0/18) | 0.0 (0/18) |
 | RCA | RCA #25 (DIRECT ADOPTION label) Wang, Jiang, Liang, Fleming, Wang, Safeguarding LLM Agents against Long-Horizon Threats via Shadow Memory (v1: MAGE: Safeguarding LLM Agents against Long-Horizon Threats via Shadow Memory) | 10.48550/arXiv.2605.03228 | 18 | 18 | 18 | 8 | 0 | 0 | 0 | 1 | 1 | 16 | 0 | 100.0 | 100.0 | 44.4 | 0.0 (0/18) | 0.0 (0/18) |
 | WCT | #7 (WCT; supplied relationship: post-date convergence, potential adoption unverified) K. Shulga, Charged-Lepton Koide Geometry from a Green-Dressed Compact Family Cycle (J. Phys. G 53, 105001 (2026)) | 10.48550/arXiv.2605.10245 | 21 | 21 | 21 | 14 | 2 | 5 | 0 | 0 | 2 | 12 | 0 | 100.0 | 100.0 | 66.7 | 33.3 (7/21) | 33.3 (7/21) |
@@ -43,7 +43,7 @@ X exact, Q equivalent, K conditional, G specialization+generalization, S partial
 |---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | #47 (inventory physics rank 47; POST-DATE CONVERGENCE; related claim WCT-PFF-001) Blanco, Cadiot, Proving symmetry of localized solutions and application to dihedral patterns in the planar Swift-Hohenberg PDE (`arXiv:2509.10375`) | 10.48550/arXiv.2509.10375 | 16 | 16 | 0 | 1 | 2 | 100.0 | 6.2 | 18.8 | 6.2 / 18.8 |
 | #147 (inventory physics rank 147; POST-DATE CONVERGENCE; related claim WCT-PFF-001) Zhang, Wang, Zhu, Monotonicity Conjectures and Sharp Stability for Solitons of the Cubic-Quintic NLS on R³ (`arXiv:2511.00471`) | 10.48550/arXiv.2511.00471 | 17 | 17 | 0 | 0 | 1 | 100.0 | 0.0 | 17.6 | 0.0 / 17.6 |
-| RCA #66 (inventory RCA rank 66; POST-DATE CONVERGENCE; related claim WCT-AI-001) Rath, Agent Drift: Quantifying Behavioral Degradation in Multi-Agent LLM Systems Over Extended Interactions (`arXiv:2601.04170`) | 10.48550/arXiv.2601.04170 | 17 | 17 | 0 | 0 | 1 | 100.0 | 0.0 | 5.9 | 0.0 / 5.9 |
+| RCA #66 (inventory RCA rank 66; POST-DATE CONVERGENCE; related claim WCT-AI-001) Rath, Agent Drift: Quantifying Behavioral Degradation in Multi-Agent LLM Systems Over Extended Interactions (`arXiv:2601.04170`) | 10.48550/arXiv.2601.04170 | 17 | 17 | 0 | 0 | 2 | 100.0 | 0.0 | 11.8 | 0.0 / 11.8 |
 | #8 (inventory physics rank 8; supplied label "Post-date convergence; potential adoption (unverified)"; related claim WCT-CORE-001) Bergmann, Schwager, Berakdar, Curvature-induced bound states in quantum wires (`arXiv:2604.01856`) | 10.1103/rt1z-yf5j | 18 | 18 | 0 | 0 | 0 | 100.0 | 0.0 | 11.1 | 0.0 / 11.1 |
 | RCA #25 (DIRECT ADOPTION label) Wang, Jiang, Liang, Fleming, Wang, Safeguarding LLM Agents against Long-Horizon Threats via Shadow Memory (v1: MAGE: Safeguarding LLM Agents against Long-Horizon Threats via Shadow Memory) (`arXiv:2605.03228`) | 10.48550/arXiv.2605.03228 | 18 | 18 | 0 | 0 | 0 | 100.0 | 0.0 | 11.1 | 0.0 / 11.1 |
 | #7 (WCT; supplied relationship: post-date convergence, potential adoption unverified) K. Shulga, Charged-Lepton Koide Geometry from a Green-Dressed Compact Family Cycle (J. Phys. G 53, 105001 (2026)) (`arXiv:2605.10245`) | 10.48550/arXiv.2605.10245 | 21 | 21 | 2 | 5 | 1 | 100.0 | 33.3 | 42.9 | 33.3 / 42.9 |
@@ -70,7 +70,7 @@ X exact, Q equivalent, K conditional, G specialization+generalization, S partial
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---|---|---|---|---|
 | `arXiv:2509.10375` | 16 | 16 | 0 | 1 | 0 | 0 | 0 | 2 | 0 | 13 | 0 | 0 | 0 | 16/16 | 1/16 | 3/16 | 1/16 | 3/16 |
 | `arXiv:2511.00471` | 17 | 17 | 0 | 0 | 0 | 0 | 0 | 1 | 2 | 14 | 0 | 0 | 0 | 17/17 | 0/17 | 3/17 | 0/17 | 3/17 |
-| `arXiv:2601.04170` | 17 | 17 | 0 | 0 | 0 | 0 | 0 | 1 | 0 | 16 | 0 | 0 | 0 | 17/17 | 0/17 | 1/17 | 0/17 | 1/17 |
+| `arXiv:2601.04170` | 17 | 17 | 0 | 0 | 0 | 0 | 0 | 2 | 0 | 15 | 0 | 0 | 0 | 17/17 | 0/17 | 2/17 | 0/17 | 2/17 |
 | `arXiv:2604.01856` | 18 | 18 | 0 | 0 | 0 | 1 | 0 | 0 | 1 | 16 | 0 | 0 | 0 | 18/18 | 0/18 | 2/18 | 0/18 | 2/18 |
 | `arXiv:2605.03228` | 18 | 18 | 0 | 0 | 0 | 0 | 1 | 0 | 1 | 16 | 0 | 0 | 0 | 18/18 | 0/18 | 2/18 | 0/18 | 2/18 |
 | `arXiv:2605.10245` | 21 | 21 | 2 | 5 | 0 | 0 | 0 | 1 | 1 | 12 | 0 | 0 | 0 | 21/21 | 7/21 | 9/21 | 7/21 | 9/21 |
@@ -114,4 +114,4 @@ X exact, Q equivalent, K conditional, G specialization+generalization, S partial
 | `doi:10.5281/zenodo.20090881` | Undetermined (text inaccessible). | Unknown (record not reachable). | Title cites Kocik's circle geometry. | Unknown (text inaccessible). | Unknown. | POST-DATE CONVERGENCE label retained as inventory label; source inaccessible; attribution unresolved |
 | `doi:10.5281/zenodo.21195612` | The one checkable claim (Koide ⇔ 45°) is Foot's 1994 reformulation, established mathematics. | Source date unknown (record not reachable); KO in-text 2025-12-10. | Unknown (text inaccessible). | Unknown (text inaccessible). | Unknown. | POST-DATE CONVERGENCE label retained as inventory label; source inaccessible; attribution unresolved |
 
-Totals over 20 papers: N=334, C=326, L=147, E=12, Q=12, K=1, S=6, G=2, P=26, T=13, NO=254, INC=0, UNR=8, NC=0.
+Totals over 20 papers: N=334, C=326, L=147, E=12, Q=12, K=1, S=6, G=2, P=27, T=13, NO=253, INC=0, UNR=8, NC=0.

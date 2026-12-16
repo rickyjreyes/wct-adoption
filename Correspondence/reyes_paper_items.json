@@ -383,6 +383,13 @@
    "lean": "WaveLockProofs.RCA.View.authorizes"
   },
   {
+   "rid": "WL:drift",
+   "paper": "WL-RCA",
+   "loc": "RCADriftMetrics.lean `anchoredDetects`, `stepDetects`, `step_detector_evaded`, `kernel_latches_on_anchored` (pinned WCT/Pinned/RCADriftDetectors.lean; file bc14529, 2026-11-21)",
+   "statement": "drift detection: anchored latch (deviation of each observation from the committed baseline reaches θ) vs step detector (consecutive deviation reaches θ); step detectors are evaded by slow ramps (counterexample 7), the anchored latch fires",
+   "lean": "WaveLockProofs.RCA.anchoredDetects"
+  },
+  {
    "rid": "RCA:J",
    "paper": "RCA",
    "loc": "§9.1 (State, Normalization, and Assumptions), continuity law eq. (1) and the sentence after it",
