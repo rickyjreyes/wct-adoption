@@ -185,7 +185,6 @@ theorem memReward_needs_gamma :
     ¬ (Bridges.Correspondence.ShadowMemory.memReward 1 (fun _ => true) 0 2 ≤ 1 / (1 - 1)) := by
   unfold Bridges.Correspondence.ShadowMemory.memReward
   simp [Finset.sum_range_succ]
-  norm_num
 
 theorem lengthPenalty_needs_lam :
     ¬ (Bridges.Correspondence.ShadowMemory.lengthPenalty (-2) 2500 -

@@ -50,7 +50,7 @@ theorem sol_alpha_sq (r b : ℝ) :
 
 /-- Eq. (19), I13 bridge (EXACT with SOL helix): the ribbon length `L(q) = 2πq/√(κ₀²+τ₀²)` of
 `q` full turns is `q` times the SOL turn length `2π√(r²+b²)`. -/
-theorem ribbon_length_is_sol_turns (r b q : ℝ) (h : 0 < r ^ 2 + b ^ 2) :
+theorem ribbon_length_is_sol_turns (r b q : ℝ) :
     2 * Real.pi * q / Real.sqrt (helixKappa r b ^ 2 + helixTau r b ^ 2) =
       q * helixTurnLength r b := by
   rw [sol_alpha_sq r b, Real.sqrt_inv, div_inv_eq_mul]
@@ -158,7 +158,7 @@ theorem metricE_complete_square (κ τ ζ ξ : ℝ) :
     have ht : τ = 0 := pow_eq_zero_iff two_ne_zero |>.mp h2
     unfold metricE
     rw [h0, hc, ht]
-    first | ring | simp
+    ring
   · unfold metricE
     field_simp
     ring

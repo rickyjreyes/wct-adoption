@@ -2,13 +2,13 @@
  "scope": "98 E10 candidates new since adjudicated receipt 6bbd1b0 (lint at ffcd4f7)",
  "counts": {
   "ARGUED_UNNECESSARY_UNMECHANISED": 2,
-  "NECESSARY_ARGUED": 54,
-  "NECESSARY_MECHANISED": 13,
+  "NECESSARY_ARGUED": 15,
+  "NECESSARY_MECHANISED": 52,
   "REMOVED": 15,
   "SCANNER_FALSE_POSITIVE": 4,
-  "STRONGER_THAN_NEEDED": 5,
+  "STRONGER_THAN_NEEDED": 1,
   "UNNECESSARY_IN_PINNED_SOURCE": 4,
-  "WEAKENED": 1
+  "WEAKENED": 5
  },
  "entries": [
   {
@@ -48,8 +48,8 @@
    "declaration": "multiplier_laplacian",
    "premise": "hr",
    "type": "r ≠ 0",
-   "verdict": "NECESSARY_ARGUED",
-   "evidence": "N = 2, r = 0, s = 0 breaks the closed form"
+   "verdict": "NECESSARY_MECHANISED",
+   "evidence": "Counterexamples/BridgePremises.lean: multiplier_laplacian_needs_r"
   },
   {
    "path": "Bridges/Correspondence/BiharmonicBlowup.lean",
@@ -64,48 +64,48 @@
    "declaration": "multiplier_fourth_power",
    "premise": "hR",
    "type": "0 < R",
-   "verdict": "STRONGER_THAN_NEEDED",
-   "evidence": "domain premise stronger than required: R ≠ 0 suffices (argued; statement left as the source states it)"
+   "verdict": "WEAKENED",
+   "evidence": "0 < R weakened to R ≠ 0; necessity of R ≠ 0: Counterexamples/BridgePremises.lean: multiplier_fourth_needs_R"
   },
   {
    "path": "Bridges/Correspondence/BiharmonicBlowup.lean",
    "declaration": "mass_critical_relation",
    "premise": "hN",
    "type": "N ≠ 0",
-   "verdict": "NECESSARY_ARGUED",
-   "evidence": "N = 0"
+   "verdict": "NECESSARY_MECHANISED",
+   "evidence": "Counterexamples/BridgePremises.lean: mass_critical_needs_N"
   },
   {
    "path": "Bridges/Correspondence/BiharmonicBlowup.lean",
    "declaration": "young_exponents",
    "premise": "hb",
    "type": "b ≠ 0",
-   "verdict": "NECESSARY_ARGUED",
-   "evidence": "b = 0"
+   "verdict": "NECESSARY_MECHANISED",
+   "evidence": "Counterexamples/BridgePremises.lean: young_needs_b"
   },
   {
    "path": "Bridges/Correspondence/BiharmonicBlowup.lean",
    "declaration": "coercive_virial_assembly",
    "premise": "hH",
    "type": "Hs ≤ 8 * K - 8 * DR",
-   "verdict": "NECESSARY_ARGUED",
-   "evidence": "substantive input of the claim (derivative, identity or sign hypothesis the conclusion depends on); counterexample by deleting it is immediate but not mechanised"
+   "verdict": "NECESSARY_MECHANISED",
+   "evidence": "Counterexamples/BridgePremises.lean: virial_needs_H"
   },
   {
    "path": "Bridges/Correspondence/BiharmonicBlowup.lean",
    "declaration": "coercive_virial_assembly",
    "premise": "hL",
    "type": "Ls ≤ ε * DR + F1",
-   "verdict": "NECESSARY_ARGUED",
-   "evidence": "substantive input of the claim (derivative, identity or sign hypothesis the conclusion depends on); counterexample by deleting it is immediate but not mechanised"
+   "verdict": "NECESSARY_MECHANISED",
+   "evidence": "Counterexamples/BridgePremises.lean: virial_needs_L"
   },
   {
    "path": "Bridges/Correspondence/BiharmonicBlowup.lean",
    "declaration": "coercive_virial_assembly",
    "premise": "hN",
    "type": "Ns ≤ ε * DR + F2",
-   "verdict": "NECESSARY_ARGUED",
-   "evidence": "substantive input of the claim (derivative, identity or sign hypothesis the conclusion depends on); counterexample by deleting it is immediate but not mechanised"
+   "verdict": "NECESSARY_MECHANISED",
+   "evidence": "Counterexamples/BridgePremises.lean: virial_needs_N"
   },
   {
    "path": "Bridges/Correspondence/BiharmonicBlowup.lean",
@@ -113,47 +113,47 @@
    "premise": "hX",
    "type": "0 ≤ X",
    "verdict": "REMOVED",
-   "evidence": "premise deleted from the statement; proof covers the excluded case (commit e4d906a)"
+   "evidence": "hX removed (e4d906a); hc subsequently also removed: the c < 0 case is proved separately"
   },
   {
    "path": "Bridges/Correspondence/BiharmonicBlowup.lean",
    "declaration": "quadratic_bound",
    "premise": "ha",
    "type": "0 ≤ a",
-   "verdict": "NECESSARY_ARGUED",
-   "evidence": "substantive input of the claim (derivative, identity or sign hypothesis the conclusion depends on); counterexample by deleting it is immediate but not mechanised"
+   "verdict": "NECESSARY_MECHANISED",
+   "evidence": "Counterexamples/BridgePremises.lean: quadratic_needs_a"
   },
   {
    "path": "Bridges/Correspondence/BiharmonicBlowup.lean",
    "declaration": "quadratic_bound",
    "premise": "h",
    "type": "X ^ 2 ≤ a * X + c",
-   "verdict": "NECESSARY_ARGUED",
-   "evidence": "substantive input of the claim (derivative, identity or sign hypothesis the conclusion depends on); counterexample by deleting it is immediate but not mechanised"
+   "verdict": "NECESSARY_MECHANISED",
+   "evidence": "Counterexamples/BridgePremises.lean: quadratic_needs_main"
   },
   {
    "path": "Bridges/Correspondence/BiharmonicBlowup.lean",
    "declaration": "riccati_no_global",
    "premise": "hκ",
    "type": "0 < κ",
-   "verdict": "NECESSARY_ARGUED",
-   "evidence": "κ = 0 admits the constant solution y = 1"
+   "verdict": "NECESSARY_MECHANISED",
+   "evidence": "Counterexamples/BridgePremises.lean: riccati_needs_kappa"
   },
   {
    "path": "Bridges/Correspondence/BiharmonicBlowup.lean",
    "declaration": "pohozaev_consequences",
    "premise": "hb4",
    "type": "b < 4",
-   "verdict": "NECESSARY_ARGUED",
-   "evidence": "b = 4 gives ω = 0"
+   "verdict": "NECESSARY_MECHANISED",
+   "evidence": "Counterexamples/BridgePremises.lean: pohozaev_needs_b4"
   },
   {
    "path": "Bridges/Correspondence/BiharmonicBlowup.lean",
    "declaration": "pohozaev_consequences",
    "premise": "hB",
    "type": "0 < B",
-   "verdict": "NECESSARY_ARGUED",
-   "evidence": "B = 0 removes the sign of ω"
+   "verdict": "NECESSARY_MECHANISED",
+   "evidence": "Counterexamples/BridgePremises.lean: pohozaev_needs_B"
   },
   {
    "path": "Bridges/Correspondence/BiharmonicBlowup.lean",
@@ -168,8 +168,8 @@
    "declaration": "scaled_energy_negative",
    "premise": "hA",
    "type": "0 < A",
-   "verdict": "NECESSARY_ARGUED",
-   "evidence": "substantive input of the claim (derivative, identity or sign hypothesis the conclusion depends on); counterexample by deleting it is immediate but not mechanised"
+   "verdict": "NECESSARY_MECHANISED",
+   "evidence": "Counterexamples/BridgePremises.lean: scaled_needs_A (and scaled_needs_c for c > 1)"
   },
   {
    "path": "Bridges/Correspondence/BiharmonicBlowup.lean",
@@ -184,56 +184,56 @@
    "declaration": "d4_dilation_positive",
    "premise": "hD",
    "type": "0 < D",
-   "verdict": "NECESSARY_ARGUED",
-   "evidence": "substantive input of the claim (derivative, identity or sign hypothesis the conclusion depends on); counterexample by deleting it is immediate but not mechanised"
+   "verdict": "NECESSARY_MECHANISED",
+   "evidence": "Counterexamples/BridgePremises.lean: d4_positive_needs_D"
   },
   {
    "path": "Bridges/Correspondence/BiharmonicBlowup.lean",
    "declaration": "d4_dilation_positive",
    "premise": "hγ",
    "type": "0 ≤ γ",
-   "verdict": "NECESSARY_ARGUED",
-   "evidence": "substantive input of the claim (derivative, identity or sign hypothesis the conclusion depends on); counterexample by deleting it is immediate but not mechanised"
+   "verdict": "NECESSARY_MECHANISED",
+   "evidence": "Counterexamples/BridgePremises.lean: d4_positive_needs_gamma"
   },
   {
    "path": "Bridges/Correspondence/BiharmonicBlowup.lean",
    "declaration": "d4_dilation_positive",
    "premise": "hS",
    "type": "0 ≤ S",
-   "verdict": "NECESSARY_ARGUED",
-   "evidence": "substantive input of the claim (derivative, identity or sign hypothesis the conclusion depends on); counterexample by deleting it is immediate but not mechanised"
+   "verdict": "NECESSARY_MECHANISED",
+   "evidence": "Counterexamples/BridgePremises.lean: d4_positive_needs_S"
   },
   {
    "path": "Bridges/Correspondence/BiharmonicBlowup.lean",
    "declaration": "d4_dilation_positive",
    "premise": "hz",
    "type": "0 < z",
-   "verdict": "STRONGER_THAN_NEEDED",
-   "evidence": "domain premise stronger than required: z ≠ 0 suffices for the identity; positivity used only for the sign conclusion (argued; statement left as the source states it)"
+   "verdict": "NECESSARY_MECHANISED",
+   "evidence": "z = 0 fails: Counterexamples/BridgePremises.lean: d4_positive_needs_z (z > 0 vs z ≠ 0 kept; positivity of z² is what is used)"
   },
   {
    "path": "Bridges/Correspondence/BiharmonicBlowup.lean",
    "declaration": "negative_energy_needs_focusing",
    "premise": "hD",
    "type": "0 < D",
-   "verdict": "NECESSARY_ARGUED",
-   "evidence": "substantive input of the claim (derivative, identity or sign hypothesis the conclusion depends on); counterexample by deleting it is immediate but not mechanised"
+   "verdict": "NECESSARY_MECHANISED",
+   "evidence": "Counterexamples/BridgePremises.lean: focusing_needs_D"
   },
   {
    "path": "Bridges/Correspondence/BiharmonicBlowup.lean",
    "declaration": "negative_energy_needs_focusing",
    "premise": "h",
    "type": "D + γ * S / 3 < 0",
-   "verdict": "NECESSARY_ARGUED",
-   "evidence": "substantive input of the claim (derivative, identity or sign hypothesis the conclusion depends on); counterexample by deleting it is immediate but not mechanised"
+   "verdict": "NECESSARY_MECHANISED",
+   "evidence": "Counterexamples/BridgePremises.lean: focusing_needs_main"
   },
   {
    "path": "Bridges/Correspondence/BiharmonicBlowup.lean",
    "declaration": "dilation_unbounded_below",
    "premise": "hP",
    "type": "P < 0",
-   "verdict": "NECESSARY_ARGUED",
-   "evidence": "P = 0 makes the energy bounded below"
+   "verdict": "NECESSARY_MECHANISED",
+   "evidence": "Counterexamples/BridgePremises.lean: unbounded_needs_P"
   },
   {
    "path": "Bridges/Correspondence/CrossRepoPVNP.lean",
@@ -264,8 +264,8 @@
    "declaration": "prop22_from_identities",
    "premise": "hK",
    "type": "K ≠ 0",
-   "verdict": "NECESSARY_ARGUED",
-   "evidence": "substantive input of the claim (derivative, identity or sign hypothesis the conclusion depends on); counterexample by deleting it is immediate but not mechanised"
+   "verdict": "NECESSARY_MECHANISED",
+   "evidence": "Counterexamples/BridgePremises.lean: prop22_needs_K"
   },
   {
    "path": "Bridges/Correspondence/CubicQuinticNLS.lean",
@@ -289,7 +289,7 @@
    "premise": "hβ",
    "type": "0 < β",
    "verdict": "STRONGER_THAN_NEEDED",
-   "evidence": "domain premise stronger than required: β ≠ 0 suffices for the rescaling identity (argued; statement left as the source states it)"
+   "evidence": "β ∉ {0, −1} suffices; β ≠ 0 alone fails at β = −1: Counterexamples/BridgePremises.lean: rescaled_needs_beta_ne_neg_one"
   },
   {
    "path": "Bridges/Correspondence/CurvedWire.lean",
@@ -312,16 +312,16 @@
    "declaration": "quasi_potential_units",
    "premise": "hh",
    "type": "hbar ≠ 0",
-   "verdict": "NECESSARY_ARGUED",
-   "evidence": "substantive input of the claim (derivative, identity or sign hypothesis the conclusion depends on); counterexample by deleting it is immediate but not mechanised"
+   "verdict": "NECESSARY_MECHANISED",
+   "evidence": "Counterexamples/BridgePremises.lean: quasi_units_needs_hbar"
   },
   {
    "path": "Bridges/Correspondence/CurvedWire.lean",
    "declaration": "quasi_potential_units",
    "premise": "hm",
    "type": "m ≠ 0",
-   "verdict": "NECESSARY_ARGUED",
-   "evidence": "substantive input of the claim (derivative, identity or sign hypothesis the conclusion depends on); counterexample by deleting it is immediate but not mechanised"
+   "verdict": "NECESSARY_MECHANISED",
+   "evidence": "Counterexamples/BridgePremises.lean: quasi_units_needs_m"
   },
   {
    "path": "Bridges/Correspondence/DriftDetection.lean",
@@ -344,24 +344,24 @@
    "declaration": "p_alpha_root",
    "premise": "hα",
    "type": "0 ≤ α",
-   "verdict": "STRONGER_THAN_NEEDED",
-   "evidence": "domain premise stronger than required: α ≥ −1/8 suffices (discriminant) (argued; statement left as the source states it)"
+   "verdict": "WEAKENED",
+   "evidence": "0 ≤ α weakened to −1/8 ≤ α; necessity: Counterexamples/BridgePremises.lean: p_alpha_needs"
   },
   {
    "path": "Bridges/Correspondence/GPBranch.lean",
    "declaration": "stationary_action_square",
    "premise": "hr",
    "type": "r ≠ 0",
-   "verdict": "NECESSARY_ARGUED",
-   "evidence": "substantive input of the claim (derivative, identity or sign hypothesis the conclusion depends on); counterexample by deleting it is immediate but not mechanised"
+   "verdict": "NECESSARY_MECHANISED",
+   "evidence": "Counterexamples/BridgePremises.lean: action_square_needs_r"
   },
   {
    "path": "Bridges/Correspondence/GPBranch.lean",
    "declaration": "dark_bright_amplitudes",
    "premise": "h",
    "type": "β - α ^ 2 ≠ 0",
-   "verdict": "NECESSARY_ARGUED",
-   "evidence": "substantive input of the claim (derivative, identity or sign hypothesis the conclusion depends on); counterexample by deleting it is immediate but not mechanised"
+   "verdict": "NECESSARY_MECHANISED",
+   "evidence": "Counterexamples/BridgePremises.lean: dark_bright_needs"
   },
   {
    "path": "Bridges/Correspondence/GreenDressedKoide.lean",
@@ -384,16 +384,16 @@
    "declaration": "selfdual_iff_spin_half",
    "premise": "hβ",
    "type": "0 < β",
-   "verdict": "NECESSARY_ARGUED",
-   "evidence": "β = −√2"
+   "verdict": "NECESSARY_MECHANISED",
+   "evidence": "Counterexamples/BridgePremises.lean: selfdual_needs_beta"
   },
   {
    "path": "Bridges/Correspondence/GreenDressedKoide.lean",
    "declaration": "appendixA_eta",
    "premise": "hη",
    "type": "1 + η ≠ 0",
-   "verdict": "NECESSARY_ARGUED",
-   "evidence": "substantive input of the claim (derivative, identity or sign hypothesis the conclusion depends on); counterexample by deleting it is immediate but not mechanised"
+   "verdict": "NECESSARY_MECHANISED",
+   "evidence": "Counterexamples/BridgePremises.lean: eta_needs"
   },
   {
    "path": "Bridges/Correspondence/GreenDressedKoide.lean",
@@ -432,8 +432,8 @@
    "declaration": "two_M_sq_sub_K",
    "premise": "hE",
    "type": "0 < E",
-   "verdict": "NECESSARY_ARGUED",
-   "evidence": "substantive input of the claim (derivative, identity or sign hypothesis the conclusion depends on); counterexample by deleting it is immediate but not mechanised"
+   "verdict": "WEAKENED",
+   "evidence": "0 < E weakened to 0 ≤ E (E = 0 case closed); necessity: Counterexamples/BridgePremises.lean: two_M_sq_needs_E"
   },
   {
    "path": "Bridges/Correspondence/HelicalRibbon.lean",
@@ -513,15 +513,15 @@
    "premise": "hS",
    "type": "S < 0",
    "verdict": "NECESSARY_ARGUED",
-   "evidence": "substantive input of the claim (derivative, identity or sign hypothesis the conclusion depends on); counterexample by deleting it is immediate but not mechanised"
+   "evidence": "S < 0 is the regime the theorem is about; with S > 0 the first conjunct ¬(0 < S) is false (immediate)"
   },
   {
    "path": "Bridges/Correspondence/RingSuperfluid.lean",
    "declaration": "flow_momentum_is_re_momentum",
    "premise": "hm",
    "type": "m ≠ 0",
-   "verdict": "NECESSARY_ARGUED",
-   "evidence": "substantive input of the claim (derivative, identity or sign hypothesis the conclusion depends on); counterexample by deleting it is immediate but not mechanised"
+   "verdict": "NECESSARY_MECHANISED",
+   "evidence": "Counterexamples/BridgePremises.lean: flow_needs_m"
   },
   {
    "path": "Bridges/Correspondence/RingSuperfluid.lean",
@@ -568,16 +568,16 @@
    "declaration": "memReward_bounds",
    "premise": "hγ1",
    "type": "γ < 1",
-   "verdict": "NECESSARY_ARGUED",
-   "evidence": "substantive input of the claim (derivative, identity or sign hypothesis the conclusion depends on); counterexample by deleting it is immediate but not mechanised"
+   "verdict": "NECESSARY_MECHANISED",
+   "evidence": "Counterexamples/BridgePremises.lean: memReward_needs_gamma"
   },
   {
    "path": "Bridges/Correspondence/ShadowMemory.lean",
    "declaration": "lengthPenalty_jump",
    "premise": "h",
    "type": "0 ≤ lam",
-   "verdict": "NECESSARY_ARGUED",
-   "evidence": "lam < 0 reverses the jump"
+   "verdict": "NECESSARY_MECHANISED",
+   "evidence": "Counterexamples/BridgePremises.lean: lengthPenalty_needs_lam"
   },
   {
    "path": "Bridges/Correspondence/SpectralLocking.lean",
@@ -592,48 +592,48 @@
    "declaration": "mass_sq_same_quadratic_form",
    "premise": "hh",
    "type": "hbar ≠ 0",
-   "verdict": "NECESSARY_ARGUED",
-   "evidence": "substantive input of the claim (derivative, identity or sign hypothesis the conclusion depends on); counterexample by deleting it is immediate but not mechanised"
+   "verdict": "NECESSARY_MECHANISED",
+   "evidence": "Counterexamples/BridgePremises.lean: mass_sq_needs_hbar"
   },
   {
    "path": "Bridges/Correspondence/SurfaceNematic.lean",
    "declaration": "mass_sq_same_quadratic_form",
    "premise": "hc",
    "type": "c ≠ 0",
-   "verdict": "NECESSARY_ARGUED",
-   "evidence": "substantive input of the claim (derivative, identity or sign hypothesis the conclusion depends on); counterexample by deleting it is immediate but not mechanised"
+   "verdict": "NECESSARY_MECHANISED",
+   "evidence": "Counterexamples/BridgePremises.lean: mass_sq_needs_c"
   },
   {
    "path": "Bridges/Correspondence/SurfaceNematic.lean",
    "declaration": "sphere_breaks_circle_matching",
    "premise": "hR",
    "type": "R ≠ 0",
-   "verdict": "NECESSARY_ARGUED",
-   "evidence": "substantive input of the claim (derivative, identity or sign hypothesis the conclusion depends on); counterexample by deleting it is immediate but not mechanised"
+   "verdict": "NECESSARY_MECHANISED",
+   "evidence": "Counterexamples/BridgePremises.lean: sphere_needs_R"
   },
   {
    "path": "Bridges/Correspondence/SurfaceNematic.lean",
    "declaration": "cylinder_mass_is_directrix_rate",
    "premise": "hR",
    "type": "0 < R",
-   "verdict": "STRONGER_THAN_NEEDED",
-   "evidence": "domain premise stronger than required: R ≥ 0 suffices (argued; statement left as the source states it)"
+   "verdict": "WEAKENED",
+   "evidence": "0 < R weakened to 0 ≤ R; necessity: Counterexamples/BridgePremises.lean: cylinder_needs_R"
   },
   {
    "path": "Bridges/Correspondence/SwiftHohenbergDihedral.lean",
    "declaration": "sh_symbol_pos",
    "premise": "hμ",
    "type": "0 < μ",
-   "verdict": "NECESSARY_ARGUED",
-   "evidence": "μ = 0, k = 1 gives symbol 0"
+   "verdict": "NECESSARY_MECHANISED",
+   "evidence": "Counterexamples/BridgePremises.lean: sh_symbol_needs_mu"
   },
   {
    "path": "Bridges/Correspondence/SwiftHohenbergDihedral.lean",
    "declaration": "sh_no_growing_band",
    "premise": "hμ",
    "type": "0 < μ",
-   "verdict": "NECESSARY_ARGUED",
-   "evidence": "μ = 0"
+   "verdict": "NECESSARY_MECHANISED",
+   "evidence": "Counterexamples/BridgePremises.lean: sh_band_needs_mu"
   },
   {
    "path": "Bridges/Correspondence/SwiftHohenbergDihedral.lean",
@@ -656,16 +656,16 @@
    "declaration": "radii_forces_Z1",
    "premise": "hY",
    "type": "0 ≤ Y0",
-   "verdict": "NECESSARY_ARGUED",
-   "evidence": "Y0 < 0"
+   "verdict": "NECESSARY_MECHANISED",
+   "evidence": "Counterexamples/BridgePremises.lean: radii_needs_Y"
   },
   {
    "path": "Bridges/Correspondence/SwiftHohenbergDihedral.lean",
    "declaration": "radii_forces_Z1",
    "premise": "hr",
    "type": "0 < r",
-   "verdict": "NECESSARY_ARGUED",
-   "evidence": "r = 0"
+   "verdict": "NECESSARY_MECHANISED",
+   "evidence": "Counterexamples/BridgePremises.lean: radii_needs_r"
   },
   {
    "path": "Bridges/Correspondence/TorsionWaveguide.lean",
@@ -768,16 +768,16 @@
    "declaration": "e49_mass_gap",
    "premise": "hh",
    "type": "hbar ≠ 0",
-   "verdict": "NECESSARY_ARGUED",
-   "evidence": "hbar = 0 or c = 0 with Δ = 0, m = 1"
+   "verdict": "NECESSARY_MECHANISED",
+   "evidence": "Counterexamples/BridgePremises.lean: e49_needs_hbar"
   },
   {
    "path": "WCT/Registry.lean",
    "declaration": "e49_mass_gap",
    "premise": "hc",
    "type": "c ≠ 0",
-   "verdict": "NECESSARY_ARGUED",
-   "evidence": "see hbar"
+   "verdict": "NECESSARY_MECHANISED",
+   "evidence": "Counterexamples/BridgePremises.lean: e49_needs_c"
   },
   {
    "path": "WCT/Registry.lean",
@@ -792,8 +792,8 @@
    "declaration": "d4_potential_square",
    "premise": "hγ",
    "type": "γ ≠ 0",
-   "verdict": "NECESSARY_ARGUED",
-   "evidence": "substantive input of the claim (derivative, identity or sign hypothesis the conclusion depends on); counterexample by deleting it is immediate but not mechanised"
+   "verdict": "NECESSARY_MECHANISED",
+   "evidence": "Counterexamples/BridgePremises.lean: d4_square_needs_gamma"
   }
  ]
 }
