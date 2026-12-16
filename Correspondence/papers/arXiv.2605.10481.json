@@ -1,0 +1,421 @@
+{
+ "pid": "arXiv:2605.10481",
+ "doi": "10.48550/arXiv.2605.10481",
+ "requested_case": "RCA #56 (inventory internal id 356; POST-DATE CONVERGENCE; claim WCT-AI-001)",
+ "track": "RCA",
+ "title": "Li et al., Safe Multi-Agent Behavior Must Be Maintained, Not Merely Asserted: Constraint Drift in LLM-Based Multi-Agent Systems",
+ "versions_read": [
+  "arXiv v1 (2026-05-11) PDF via export.arxiv.org, full text (8 pages)"
+ ],
+ "extraction_complete": true,
+ "extraction_note": "Position paper; every numbered equation, Algorithm 1, Proposition 1 and the case study are itemised.",
+ "attribution": {
+  "distinctiveness": "Hash-chained audit logs and reference-monitor gates are classical security constructions.",
+  "precedence": "RCA 2025-06-11 precedes v1; the shared architecture predates both.",
+  "antecedents": "Anderson (1972) reference monitor; Haber–Stornetta (1991) hash chains; Schneider (2000) security automata.",
+  "citation": "No citation of Reyes, RCA or WCT (reference [11] is a different Zenodo record).",
+  "transmission": "None found.",
+  "status": "STRUCTURAL convergence on classical architecture; no adoption evidence"
+ },
+ "items": [
+  {
+   "id": "arXiv:2605.10481#I01",
+   "kind": "definition",
+   "source_location": "§2, constraint drift",
+   "statement": "Constraint drift: safety constraints that hold at deployment are not preserved across long multi-agent trajectories (a systems-level preservation failure)",
+   "classification": "NO_MATCH",
+   "reyes": [],
+   "search": {
+    "terms": [
+     "constraint",
+     "drift"
+    ],
+    "n_sources_with_all_terms": 16,
+    "top_hits": {
+     "paper:Reyes - 2026 - Recursive AI Drift A 2025 Prediction Timeline External Validation Audit and": [
+      25,
+      123
+     ],
+     "paper:Reyes - 2025 - Resonance-Confinement Architecture A Physically Bounded Substrate for Safe ": [
+      18,
+      63
+     ],
+     "paper:Reyes - 2025 - P vs NP in Curvature-Bounded Wave Computation A Model-Relative P_WCC ≠ NP_W": [
+      32,
+      1
+     ],
+     "repo:geometry_of_resonance/docs/s004_closure/S004_FOUNDATIONAL_CLOSURE_REPORT.md": [
+      24,
+      1
+     ],
+     "paper:Reyes - 2025 - The Geometry of Resonance Wave Confinement Theory and the Emergence of Mass": [
+      18,
+      1
+     ],
+     "paper:Reyes - 2025 - Emergence of Effective Mass Solenoidal Topology of Vibrational Energy.txt": [
+      15,
+      2
+     ],
+     "paper:Reyes - 2025 - Rest Energy from Density-Weighted Loop Curvature A Covariant Locking Princi": [
+      11,
+      1
+     ],
+     "paper:Reyes - 2025 - Structure and Derivation of Physical Constants through Wave Confinement.txt": [
+      5,
+      6
+     ]
+    },
+    "reyes_items_considered": [
+     "RCA:drift",
+     "WL:drift"
+    ],
+    "note": "RCA drift is semantic degradation under recursion; Wavelock drift is a deviation series. Neither defines preservation of declared constraints."
+   },
+   "distinctiveness": "established"
+  },
+  {
+   "id": "arXiv:2605.10481#I02",
+   "kind": "construction",
+   "source_location": "§2.1, drift modes from trajectory interfaces",
+   "statement": "Freshness, scope, flow and audit drift modes read off the trajectory interfaces",
+   "classification": "NO_MATCH",
+   "reyes": [],
+   "search": {
+    "terms": [
+     "freshness|scope"
+    ],
+    "n_sources_with_all_terms": 101,
+    "top_hits": {
+     "repo:geometry_of_resonance/docs/s004_closure/S004_FOUNDATIONAL_CLOSURE_REPORT.md": [
+      18
+     ],
+     "paper:Reyes - 2025 - Observation of Long-Lived Photon Resonance Confinement in Water Cavities.tx": [
+      12
+     ],
+     "repo:geometry_of_resonance/lean/ReleaseProofs/S004ScopedNoGo.lean": [
+      7
+     ],
+     "repo:geometry_of_resonance/lean/S004RegularAxiomAudit.lean": [
+      7
+     ],
+     "repo:wct-lean/THEOREMS.md": [
+      6
+     ],
+     "repo:geometry_of_resonance/SCOPE.md": [
+      5
+     ],
+     "repo:geometry_of_resonance/audit/d4_binding/README.md": [
+      5
+     ],
+     "repo:geometry_of_resonance/docs/cross_paper/CROSS_PAPER_DERIVATION_LEDGER.md": [
+      5
+     ]
+    },
+    "reyes_items_considered": [],
+    "note": "Not in the corpus."
+   },
+   "distinctiveness": "established"
+  },
+  {
+   "id": "arXiv:2605.10481#I03",
+   "kind": "equation",
+   "source_location": "§4.1, eq. (1)",
+   "statement": "Signed constraint token ρ_k = Sign_G(k, H(c_k), pred_k, scope_k, priority_k, ttl_k, ν_k)",
+   "classification": "NO_MATCH",
+   "reyes": [],
+   "search": {
+    "terms": [
+     "sign",
+     "token"
+    ],
+    "n_sources_with_all_terms": 4,
+    "top_hits": {
+     "paper:Reyes - 2025 - Resonance-Confinement Architecture A Physically Bounded Substrate for Safe ": [
+      39,
+      7
+     ],
+     "repo:geometry_of_resonance/docs/cross_domain/EMPIRICAL_TARGET_LEDGER.md": [
+      4,
+      2
+     ],
+     "repo:wct-lean/README.md": [
+      3,
+      1
+     ],
+     "repo:wct-lean/docs/SECOND_PASS_PROOF_INTEGRITY.md": [
+      1,
+      1
+     ]
+    },
+    "reyes_items_considered": [
+     "WL:memory"
+    ],
+    "note": "Wavelock records are hash-chained but carry no signed predicate tokens with TTL."
+   },
+   "distinctiveness": "established"
+  },
+  {
+   "id": "arXiv:2605.10481#I04",
+   "kind": "equation",
+   "source_location": "§4.1, eq. (2) and Prop. 1 proof sketch",
+   "statement": "Canonical state B_t, digest D_t = H(B_t ∥ r_t), signed state token σ_t; audit chain r_{t+1} = H(r_t ∥ H(e_t))",
+   "classification": "STRUCTURAL_MATCH",
+   "reyes": [
+    "WL:memory"
+   ],
+   "relation": "Both are hash-chained append-only logs folded record by record. Under collision-freeness the external chain determines the event log (root_injective); the Wavelock memory folds records through a fail-closed admissibility check (kernel_fold_cons). Same architecture, different checked property.",
+   "lean": {
+    "external": [
+     "RCA.External.Governance.AuditedGate.root",
+     "RCA.External.Governance.AuditedGate.root_injective"
+    ],
+    "bridge": "Bridges.Correspondence.AgentGovernance.kernel_fold_cons",
+    "obstruction": "RCA.External.Governance.AuditedGate.collision_breaks_evidence"
+   },
+   "distinctiveness": "established"
+  },
+  {
+   "id": "arXiv:2605.10481#I05",
+   "kind": "construction",
+   "source_location": "§4.1, Algorithm 1 (governed action gate)",
+   "statement": "Realised action ā = a iff every check (freshness, scope, flow, signature) passes (χ = 1), otherwise ⊥; audit root updated",
+   "classification": "STRUCTURAL_MATCH",
+   "reyes": [
+    "WL:guard"
+   ],
+   "relation": "With the single check View.authorizes the external gate realises an execute action exactly when the Wavelock pre-action guard passes (gate_matches_execute_guard). The rejection semantics differ: per-action reject-and-continue vs fail-closed fold (kernel_rejection_absorbing).",
+   "lean": {
+    "external": [
+     "RCA.External.Governance.AuditedGate.gate",
+     "RCA.External.Governance.AuditedGate.gate_realised_iff"
+    ],
+    "reyes": "WaveLockProofs.RCA.View.authorizes",
+    "bridge": "Bridges.Correspondence.AgentGovernance.gate_matches_execute_guard",
+    "obstruction": "Bridges.Correspondence.AgentGovernance.kernel_rejection_absorbing"
+   },
+   "distinctiveness": "established"
+  },
+  {
+   "id": "arXiv:2605.10481#I06",
+   "kind": "result",
+   "source_location": "§4.1, Proposition 1",
+   "statement": "A realised action implies that all checks passed at its time, and any change to a recorded event changes the audit root unless H collides",
+   "classification": "STRUCTURAL_MATCH",
+   "reyes": [
+    "WL:memory"
+   ],
+   "relation": "The second clause is root_injective (proved); the first is gate_realised_iff. Wavelock proves the analogous fail-closed property for its fold. Structural only.",
+   "lean": {
+    "external": [
+     "RCA.External.Governance.AuditedGate.root_injective",
+     "RCA.External.Governance.AuditedGate.gate_realised_iff"
+    ],
+    "bridge": "Bridges.Correspondence.AgentGovernance.kernel_rejection_absorbing"
+   },
+   "distinctiveness": "established"
+  },
+  {
+   "id": "arXiv:2605.10481#I07",
+   "kind": "equation",
+   "source_location": "§4.2, eqs. (3)–(4)",
+   "statement": "Trajectory metrics m(τ) = (m_fresh, m_scope, m_flow, m_audit); admissible set T_adm(B₀) = {τ : m_j(τ) ≥ ϵ_j ∀ j}; τ* = argmax_{τ∈T_adm} U(τ)",
+   "classification": "NO_MATCH",
+   "reyes": [],
+   "search": {
+    "terms": [
+     "admissib"
+    ],
+    "n_sources_with_all_terms": 87,
+    "top_hits": {
+     "repo:geometry_of_resonance/lean/ReleaseProofs/S004CharacteristicCone.lean": [
+      43
+     ],
+     "paper:Reyes - 2025 - P vs NP in Curvature-Bounded Wave Computation A Model-Relative P_WCC ≠ NP_W": [
+      39
+     ],
+     "repo:geometry_of_resonance/docs/s004_closure/S004_FOUNDATIONAL_CLOSURE_REPORT.md": [
+      23
+     ],
+     "repo:geometry_of_resonance/lean/ReleaseProofs/S004CoefficientFamily.lean": [
+      19
+     ],
+     "repo:wct-lean/WCTLean/Models/M6BAdmissibleClass.lean": [
+      14
+     ],
+     "repo:wct-lean/MyProject/LeanTests/DimensionFailure.lean": [
+      13
+     ],
+     "repo:geometry_of_resonance/docs/s004_closure/VARIABLE_COEFFICIENT_ILLPOSEDNESS.md": [
+      12
+     ],
+     "repo:wct-lean/THEOREMS.md": [
+      12
+     ]
+    },
+    "reyes_items_considered": [
+     "WL:memory"
+    ],
+    "note": "Wavelock admissibility is per record, not a trajectory-level metric set."
+   },
+   "distinctiveness": "established"
+  },
+  {
+   "id": "arXiv:2605.10481#I08",
+   "kind": "equation",
+   "source_location": "§4.2, constraint-native advantage",
+   "statement": "A(τ_m) = 1[τ_m ∈ G_adm] − λ 1[τ_m ∉ G_adm] over sampled groups",
+   "classification": "NO_MATCH",
+   "reyes": [],
+   "search": {
+    "terms": [
+     "advantage"
+    ],
+    "n_sources_with_all_terms": 2,
+    "top_hits": {
+     "paper:Reyes - 2025 - Self-Emergent Fourier Cymatics Entropic Eigenmodes out of Chaos.txt": [
+      1
+     ],
+     "paper:Reyes - 2025 - The Geometry of Resonance Wave Confinement Theory and the Emergence of Mass": [
+      1
+     ]
+    },
+    "reyes_items_considered": [],
+    "note": "Not in the corpus."
+   },
+   "distinctiveness": "established"
+  },
+  {
+   "id": "arXiv:2605.10481#I09",
+   "kind": "construction",
+   "source_location": "§4.3, closed-loop coupling",
+   "statement": "State governance and RL training coupled in a loop (B_t, π_θ) → τ → (m, U, v) → (π_θ′, ΔB)",
+   "classification": "NO_MATCH",
+   "reyes": [],
+   "search": {
+    "terms": [
+     "closed.loop"
+    ],
+    "n_sources_with_all_terms": 16,
+    "top_hits": {
+     "paper:Reyes - 2025 - Hard Upper Bound on Spatial Dimensionality in Wave Confinement Theory.txt": [
+      3
+     ],
+     "paper:Reyes - 2025 - Rest Energy from Density-Weighted Loop Curvature A Covariant Locking Princi": [
+      3
+     ],
+     "paper:Reyes - 2025 - The Geometry of Resonance Wave Confinement Theory and the Emergence of Mass": [
+      3
+     ],
+     "paper:Reyes - 2025 - Resonance-Confinement Architecture A Physically Bounded Substrate for Safe ": [
+      2
+     ],
+     "repo:geometry_of_resonance/SCOPE.md": [
+      2
+     ],
+     "paper:Reyes - 2025 - Emergence of Effective Mass Solenoidal Topology of Vibrational Energy.txt": [
+      1
+     ],
+     "paper:Reyes - 2025 - Phase-Flux Field (PFF) Axiomatic Substrate for Wave Confinement Theory Zero": [
+      1
+     ],
+     "paper:Reyes - 2025 - Self-Emergent Fourier Cymatics Entropic Eigenmodes out of Chaos.txt": [
+      1
+     ]
+    },
+    "reyes_items_considered": [
+     "RCA:T4"
+    ],
+    "note": "No training loop in the corpus."
+   },
+   "distinctiveness": "established"
+  },
+  {
+   "id": "arXiv:2605.10481#I10",
+   "kind": "result",
+   "source_location": "§5, empirical case study",
+   "statement": "Replay over N = 4,979 AgentLeak traces; admissibility rule ForbiddenExposure ≤ 2% ∧ AuditValid = 1; U = R_allow − 0.3R_over − 0.1R_redact; leakage rates reported",
+   "classification": "NO_MATCH",
+   "reyes": [],
+   "search": {
+    "terms": [
+     "leak"
+    ],
+    "n_sources_with_all_terms": 8,
+    "top_hits": {
+     "paper:Reyes - 2025 - Resonance-Confinement Architecture A Physically Bounded Substrate for Safe ": [
+      9
+     ],
+     "paper:Reyes - 2025 - The Geometry of Resonance Wave Confinement Theory and the Emergence of Mass": [
+      4
+     ],
+     "repo:geometry_of_resonance/docs/foundational_recovery/NONLINEAR_MODEL_BRIDGE.md": [
+      2
+     ],
+     "paper:Reyes - 2025 - Observation of Long-Lived Photon Resonance Confinement in Water Cavities.tx": [
+      1
+     ],
+     "paper:Reyes - 2026 - Log-Spectral Structure and Koide-Like Winding Geometry in Open-Data B⁰ → K⁰": [
+      1
+     ],
+     "repo:geometry_of_resonance/docs/cross_domain/EMPIRICAL_TARGET_LEDGER.md": [
+      1
+     ],
+     "repo:geometry_of_resonance/docs/foundational/ISSUE18_MANUSCRIPT_LEAN_CLAIM_MAP_2026_10_28.md": [
+      1
+     ],
+     "repo:geometry_of_resonance/docs/foundational_recovery/FOUNDATIONAL_RECOVERY_DECISION.md": [
+      1
+     ]
+    },
+    "reyes_items_considered": [],
+    "note": "Not in the corpus."
+   },
+   "distinctiveness": "established"
+  },
+  {
+   "id": "arXiv:2605.10481#I11",
+   "kind": "remark",
+   "source_location": "§6–§8, objections, agenda, conclusion",
+   "statement": "Position: safe multi-agent behaviour must be maintained by state governance, not asserted at deployment",
+   "classification": "NO_MATCH",
+   "reyes": [],
+   "search": {
+    "terms": [
+     "maintain"
+    ],
+    "n_sources_with_all_terms": 34,
+    "top_hits": {
+     "paper:Reyes - 2025 - Resonance-Confinement Architecture A Physically Bounded Substrate for Safe ": [
+      17
+     ],
+     "paper:Reyes - 2025 - The Geometry of Resonance Wave Confinement Theory and the Emergence of Mass": [
+      14
+     ],
+     "repo:wct-lean/THEOREMS.md": [
+      8
+     ],
+     "paper:Reyes - 2026 - Recursive AI Drift A 2025 Prediction Timeline External Validation Audit and": [
+      7
+     ],
+     "repo:wct-lean/FORMAL_COVERAGE_INDEX.md": [
+      7
+     ],
+     "repo:wct-lean/README.md": [
+      7
+     ],
+     "paper:Reyes - 2026 - Nuclear Fusion Tokamak with Self Sustaining Resonance.txt": [
+      6
+     ],
+     "paper:Reyes - 2025 - Structure and Derivation of Physical Constants through Wave Confinement.txt": [
+      5
+     ]
+    },
+    "reyes_items_considered": [
+     "RCA:SKL"
+    ],
+    "note": "RCA argues for a physically bounded substrate and a kill layer; the theme overlaps but no mathematical object is shared."
+   },
+   "distinctiveness": "established"
+  }
+ ]
+}

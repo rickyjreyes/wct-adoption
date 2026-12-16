@@ -26,6 +26,7 @@ jobs:
           python3 Correspondence/tools/metrics.py --check
           python3 Correspondence/tools/convergence.py --check
           python3 Correspondence/tools/e10_report.py --check
+          python3 Correspondence/tools/publication_ledger.py --check
           lake env lean SemanticAudit/CorrespondenceLedger.lean | tee "$RUNNER_TEMP/ledger-axioms.txt"
           python3 SemanticAudit/check_ledger_axioms.py "$RUNNER_TEMP/ledger-axioms.txt"
       - uses: actions/checkout@v4

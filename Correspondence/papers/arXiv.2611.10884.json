@@ -1,0 +1,227 @@
+{
+ "pid": "arXiv:2611.10884",
+ "doi": "10.48550/arXiv.2611.10884",
+ "requested_case": "RCA #43 (inventory internal id 343; EMPIRICAL CONVERGENCE; claim WCT-AI-001)",
+ "track": "RCA",
+ "title": "Sun et al., Keeping LLM Agents on Procedure: Executable Finite-State Control for Long-Horizon Instruction Fidelity",
+ "versions_read": [
+  "arXiv v1 (2026-11-07) PDF via export.arxiv.org, full text"
+ ],
+ "extraction_complete": false,
+ "extraction_note": "Equations (2), (3) and (7) and the stated predictions are itemised; individual table cells are not, so the record is provisional.",
+ "attribution": {
+  "distinctiveness": "Guarded finite-state control is classical.",
+  "precedence": "RCA 2025-06-11 precedes v1 (2026-11-07); guarded commands predate both.",
+  "antecedents": "Dijkstra (1975) guarded commands; Schneider (2000) security automata.",
+  "citation": "No citation of Reyes, RCA or WCT in v1 (full text searched).",
+  "transmission": "None found.",
+  "status": "STRUCTURAL convergence on classical architecture; no adoption evidence"
+ },
+ "items": [
+  {
+   "id": "arXiv:2611.10884#I01",
+   "kind": "definition",
+   "source_location": "§3, workflow",
+   "statement": "Workflow W = (S, s₀, s_exit, P, Δ): finite states, start, exit, per-state admitted tool calls P(s) (allow/deny rules over tool name and arguments), guarded transitions Δ",
+   "classification": "STRUCTURAL_MATCH",
+   "reyes": [
+    "WL:guard"
+   ],
+   "relation": "P(s) plays the role of the Wavelock prohibited-action set in View.authorizes; both are guarded transition systems (fsm_is_gated_with_stay, gate_matches_execute_guard).",
+   "lean": {
+    "external": "RCA.External.Governance.ProcedureFSM.step",
+    "bridge": [
+     "Bridges.Correspondence.AgentGovernance.fsm_is_gated_with_stay"
+    ]
+   },
+   "distinctiveness": "established"
+  },
+  {
+   "id": "arXiv:2611.10884#I02",
+   "kind": "equation",
+   "source_location": "§3, eq. (2)",
+   "statement": "s_{t+1} = s′ ⟺ τ_t = s′ ∧ g_{s_t→s′}(h_t); otherwise s_{t+1} = s_t",
+   "classification": "STRUCTURAL_MATCH",
+   "reyes": [
+    "WL:memory"
+   ],
+   "relation": "A gated step whose rejection default is to stay; the Wavelock fold is a gated step whose rejection is absorbing failure. Same abstraction, provably different rejection semantics.",
+   "lean": {
+    "external": [
+     "RCA.External.Governance.ProcedureFSM.step_rejected",
+     "RCA.External.Governance.ProcedureFSM.step_accepted",
+     "RCA.External.Governance.ProcedureFSM.reachable_cases"
+    ],
+    "bridge": "Bridges.Correspondence.AgentGovernance.fsm_is_gated_with_stay",
+    "obstruction": "Bridges.Correspondence.AgentGovernance.kernel_rejection_absorbing"
+   },
+   "distinctiveness": "established"
+  },
+  {
+   "id": "arXiv:2611.10884#I03",
+   "kind": "equation",
+   "source_location": "§3, eq. (3)",
+   "statement": "End of turn ⟺ s_t = ⊥ ∨ s_t ∈ S_pause; the runtime refuses to let the agent stop early",
+   "classification": "NO_MATCH",
+   "reyes": [],
+   "search": {
+    "terms": [
+     "pause"
+    ],
+    "n_sources_with_all_terms": 0,
+    "top_hits": {},
+    "reyes_items_considered": [
+     "WL:memory"
+    ],
+    "note": "No turn-termination rule in the corpus."
+   },
+   "distinctiveness": "established"
+  },
+  {
+   "id": "arXiv:2611.10884#I04",
+   "kind": "construction",
+   "source_location": "§3, runtime and remind-loop baseline",
+   "statement": "Executable runtime enforcing the FSM versus a remind-loop baseline that re-injects instructions",
+   "classification": "NO_MATCH",
+   "reyes": [],
+   "search": {
+    "terms": [
+     "remind"
+    ],
+    "n_sources_with_all_terms": 0,
+    "top_hits": {},
+    "reyes_items_considered": [
+     "RCA:drift"
+    ],
+    "note": "Not in the corpus."
+   },
+   "distinctiveness": "established"
+  },
+  {
+   "id": "arXiv:2611.10884#I05",
+   "kind": "definition",
+   "source_location": "§5, eq. (7)",
+   "statement": "Fidelity-and-correctness FC = Σ 1[compliant(a) ∧ correct(a)]",
+   "classification": "NO_MATCH",
+   "reyes": [],
+   "search": {
+    "terms": [
+     "complian"
+    ],
+    "n_sources_with_all_terms": 0,
+    "top_hits": {},
+    "reyes_items_considered": [],
+    "note": "Not in the corpus."
+   },
+   "distinctiveness": "established"
+  },
+  {
+   "id": "arXiv:2611.10884#I06",
+   "kind": "result",
+   "source_location": "§5, drift regime",
+   "statement": "A model drifts if remind-loop compliance < 80% and does not drift if ≥ 95%; FSM keeps compliance ≥ 95% in every seed; FSM − remind-loop +90.9 (7/8 seeds)",
+   "classification": "NO_MATCH",
+   "reyes": [],
+   "search": {
+    "terms": [
+     "compliance"
+    ],
+    "n_sources_with_all_terms": 0,
+    "top_hits": {},
+    "reyes_items_considered": [
+     "RCA:drift"
+    ],
+    "note": "RCA drift forecasts are qualitative and concern semantic coherence, not procedure compliance."
+   },
+   "distinctiveness": "established"
+  },
+  {
+   "id": "arXiv:2611.10884#I07",
+   "kind": "result",
+   "source_location": "Appendix, preregistered predictions P1–P5 and falsification rule",
+   "statement": "P1–P5 (decisions, compliance, contrasts, no-harm accuracy, long horizon); falsification if mean FSM − remind-loop ≤ 0 or ≥ 4/8 seeds negative",
+   "classification": "NO_MATCH",
+   "reyes": [],
+   "search": {
+    "terms": [
+     "falsif"
+    ],
+    "n_sources_with_all_terms": 34,
+    "top_hits": {
+     "repo:geometry_of_resonance/docs/cross_paper/CROSS_PAPER_DERIVATION_LEDGER.md": [
+      38
+     ],
+     "repo:wct-lean/FIXES.md": [
+      7
+     ],
+     "repo:wct-lean/MyProject/Falsification.lean": [
+      6
+     ],
+     "paper:Reyes - 2026 - Log-Spectral Structure and Koide-Like Winding Geometry in Open-Data B⁰ → K⁰": [
+      3
+     ],
+     "repo:geometry_of_resonance/SOURCE_OF_TRUTH_COMPILER_SPEC.md": [
+      3
+     ],
+     "repo:wct-lean/MyProject.lean": [
+      3
+     ],
+     "paper:Reyes - 2025 - Emergence of Effective Mass Solenoidal Topology of Vibrational Energy.txt": [
+      2
+     ],
+     "paper:Reyes - 2025 - Prediction & Protocol Ledger Long-Lived Harmonic State Induction in Photodi": [
+      2
+     ]
+    },
+    "reyes_items_considered": [
+     "RCA:drift"
+    ],
+    "note": "RCA publishes a prediction ledger but no shared metric."
+   },
+   "distinctiveness": "established"
+  },
+  {
+   "id": "arXiv:2611.10884#I08",
+   "kind": "result",
+   "source_location": "Appendix, extension models",
+   "statement": "Qwen and Sonnet extensions; falsification triggered for Sonnet",
+   "classification": "NO_MATCH",
+   "reyes": [],
+   "search": {
+    "terms": [
+     "extension"
+    ],
+    "n_sources_with_all_terms": 30,
+    "top_hits": {
+     "paper:Reyes - 2025 - The Geometry of Resonance Wave Confinement Theory and the Emergence of Mass": [
+      13
+     ],
+     "paper:Reyes - 2025 - Structure and Derivation of Physical Constants through Wave Confinement.txt": [
+      5
+     ],
+     "paper:Reyes - 2025 - Resonance-Confinement Architecture A Physically Bounded Substrate for Safe ": [
+      4
+     ],
+     "paper:Reyes - 2025 - P vs NP in Curvature-Bounded Wave Computation A Model-Relative P_WCC ≠ NP_W": [
+      3
+     ],
+     "paper:Reyes - 2025 - Rest Energy from Density-Weighted Loop Curvature A Covariant Locking Princi": [
+      3
+     ],
+     "paper:Reyes - 2025 - Hard Upper Bound on Spatial Dimensionality in Wave Confinement Theory.txt": [
+      2
+     ],
+     "paper:Reyes - 2025 - Observation of Long-Lived Photon Resonance Confinement in Water Cavities.tx": [
+      2
+     ],
+     "paper:Reyes - 2025 - The Classical P vs NP Problem is Mathematically and Physically Ill-Posed.tx": [
+      2
+     ]
+    },
+    "reyes_items_considered": [],
+    "note": "Not in the corpus."
+   },
+   "distinctiveness": "established"
+  }
+ ]
+}

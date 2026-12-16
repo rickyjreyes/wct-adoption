@@ -2,6 +2,7 @@ import Mathlib
 import WCT.Publications.ReyesManuscripts
 import RCA.External.Cascades.ErrorCascade
 import RCA.External.Dynamics.CollectiveConformity
+import RCA.Registry
 
 /-! # Recursive criticality ([RCA], 2025-06-11) versus error cascades and mean-field conformity
 
@@ -103,5 +104,30 @@ theorem conformity_threshold_coincides (β : ℝ) (hβ : 0 ≤ β) :
   · intro hT
     by_contra hb
     exact hT (reyes_supercritical β 1 (lt_of_not_le hb) one_pos)
+
+/-- Fidelity: the manuscript transcription `E[A_t] = R^t A₀` agrees with the recursive registry
+form `A_{t+1} = R A_t` (`RCA.Registry.rcaAmplitude`). -/
+theorem expectedActivation_eq_registry (R A₀ : ℝ) (t : ℕ) :
+    RCA.Registry.rcaAmplitude R A₀ t = ReyesPub.expectedActivation R A₀ t := by
+  induction t with
+  | zero => simp [RCA.Registry.rcaAmplitude, ReyesPub.expectedActivation]
+  | succ t ih =>
+    simp only [RCA.Registry.rcaAmplitude, ReyesPub.expectedActivation] at *
+    rw [ih]
+    ring
+
+/-- [RCA] Theorem 4 load balance `L_{t+1} = L_t + R_prop − R_corr`: one step of the external
+cascade update is one T4 step with `R_prop = (1 − s) f` (new adoption) and `R_corr = δ s`
+(recovery). -/
+theorem cascade_is_T4_step (δ s f : ℝ) :
+    update δ s f = RCA.Registry.rcaLoad s (fun _ => (1 - s) * f) (fun _ => δ * s) 1 := by
+  show _ = s + (1 - s) * f - δ * s
+  unfold update
+  ring
+
+/-- T4 stability transfers: the external state decreases iff `R_prop < R_corr`. -/
+theorem cascade_T4_stability (δ s f : ℝ) : update δ s f < s ↔ (1 - s) * f < δ * s := by
+  unfold update
+  constructor <;> intro h <;> linarith
 
 end Bridges.Correspondence.CriticalityBridge

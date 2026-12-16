@@ -1,0 +1,396 @@
+{
+ "pid": "arXiv:2603.04474",
+ "doi": "10.48550/arXiv.2603.04474",
+ "requested_case": "RCA #19 (inventory internal id 319; EMPIRICAL CONVERGENCE; claim WCT-AI-001)",
+ "track": "RCA",
+ "title": "Xie et al., From Spark to Fire: Modeling and Mitigating Error Cascades in LLM-Based Multi-Agent Collaboration",
+ "versions_read": [
+  "arXiv v1 (2026-03-04) PDF via export.arxiv.org, full text"
+ ],
+ "extraction_complete": false,
+ "extraction_note": "Every equation of §II is itemised. §III–§V are enumerated at the level of their stated findings, not every numeric table entry, so the record is provisional.",
+ "attribution": {
+  "distinctiveness": "The amplification criterion βρ(A) > δ is the classical SIS network-epidemic threshold.",
+  "precedence": "RCA original release 2025-06-11 precedes v1 (2026-03-04); the threshold construction predates both.",
+  "antecedents": "Galton–Watson branching; Wang et al. (2003), Chakrabarti et al. (2008) epidemic thresholds; independent-cascade model (Kempe–Kleinberg–Tardos 2003).",
+  "citation": "No citation of Reyes, RCA or WCT in v1 (full text searched).",
+  "transmission": "None found.",
+  "status": "CLASSICAL_CONVERGENCE on the linear threshold; no adoption evidence"
+ },
+ "items": [
+  {
+   "id": "arXiv:2603.04474#I01",
+   "kind": "definition",
+   "source_location": "§II.A, Definition 1 (false consensus)",
+   "statement": "False consensus: system-level error coverage S(t) = (1/n) Σ sᵢ(t) exceeds a preset critical threshold τ ∈ (0, 1) and remains above it for a prescribed number of consecutive rounds",
+   "classification": "NO_MATCH",
+   "reyes": [],
+   "search": {
+    "terms": [
+     "consensus",
+     "threshold"
+    ],
+    "n_sources_with_all_terms": 1,
+    "top_hits": {
+     "paper:Reyes - 2025 - Resonance-Confinement Architecture A Physically Bounded Substrate for Safe ": [
+      1,
+      27
+     ]
+    },
+    "reyes_items_considered": [
+     "RCA:drift",
+     "WL:drift"
+    ],
+    "note": "RCA drift thresholds concern semantic drift of one model under recursion; Wavelock anchoredDetects latches a single deviation series. Neither defines a population-coverage threshold with a persistence window."
+   },
+   "distinctiveness": "established"
+  },
+  {
+   "id": "arXiv:2603.04474#I02",
+   "kind": "definition",
+   "source_location": "§II.A, Definition 2 (propagation as adoption)",
+   "statement": "Binary adoption indicator Xᵢ(t) ∈ {0, 1} for one tracked atomic claim; sᵢ(t) = E[Xᵢ(t)] under an individual-based mean-field (IBMF) closure of the independent-cascade (IC) mechanism",
+   "classification": "NO_MATCH",
+   "reyes": [],
+   "search": {
+    "terms": [
+     "adoption",
+     "mean.field"
+    ],
+    "n_sources_with_all_terms": 0,
+    "top_hits": {},
+    "reyes_items_considered": [
+     "RCA:recursion"
+    ],
+    "note": "RCA:recursion tracks expected active symbolic units A_t, not per-agent adoption probabilities on a graph."
+   },
+   "distinctiveness": "established"
+  },
+  {
+   "id": "arXiv:2603.04474#I03",
+   "kind": "equation",
+   "source_location": "§II.B, one-step evolution",
+   "statement": "sᵢ(t+1) = (1 − δ) sᵢ(t) + (1 − sᵢ(t)) fᵢ",
+   "classification": "STRUCTURAL_MATCH",
+   "reyes": [
+    "RCA:T4"
+   ],
+   "relation": "One step is an instance of the RCA Theorem 4 load balance L_{t+1} = L_t + R_prop − R_corr with R_prop = (1 − s)f and R_corr = δs; the T4 stability criterion R_prop < R_corr is exactly the condition for the state to decrease. T4 is a generic balance identity, so the match is structural.",
+   "lean": {
+    "external": [
+     "RCA.External.Cascades.ErrorCascade.update",
+     "RCA.External.Cascades.ErrorCascade.update_mem_unit"
+    ],
+    "bridge": [
+     "Bridges.Correspondence.CriticalityBridge.cascade_is_T4_step",
+     "Bridges.Correspondence.CriticalityBridge.cascade_T4_stability"
+    ]
+   },
+   "distinctiveness": "established"
+  },
+  {
+   "id": "arXiv:2603.04474#I04",
+   "kind": "equation",
+   "source_location": "§II.B, product-form infection",
+   "statement": "fᵢ^prod = 1 − ∏_{j∈N(i)} (1 − β aᵢⱼ sⱼ)",
+   "classification": "NO_MATCH",
+   "reyes": [],
+   "lean": {
+    "external": [
+     "RCA.External.Cascades.ErrorCascade.fprod",
+     "RCA.External.Cascades.ErrorCascade.fprod_mem_unit",
+     "RCA.External.Cascades.ErrorCascade.one_sub_prod_le_sum"
+    ]
+   },
+   "search": {
+    "terms": [
+     "product",
+     "infection"
+    ],
+    "n_sources_with_all_terms": 0,
+    "top_hits": {},
+    "reyes_items_considered": [
+     "RCA:recursion"
+    ],
+    "note": "No independent-cascade infection function in the corpus."
+   },
+   "rationale": "Formalised: f^prod ∈ [0, 1] and f^prod ≤ Σ xⱼ (the linearisation is an upper bound).",
+   "distinctiveness": "established"
+  },
+  {
+   "id": "arXiv:2603.04474#I05",
+   "kind": "equation",
+   "source_location": "§II.B, Poisson-form infection",
+   "statement": "fᵢ^pois = 1 − exp(−β Δt Σ aᵢⱼ sⱼ)",
+   "classification": "NO_MATCH",
+   "reyes": [],
+   "search": {
+    "terms": [
+     "poisson"
+    ],
+    "n_sources_with_all_terms": 15,
+    "top_hits": {
+     "paper:Reyes - 2026 - Bin-Stable Log-Periodic Structure in Public NIST Atomic Line List.txt": [
+      11
+     ],
+     "paper:Reyes - 2026 - Log-Spectral Structure and Koide-Like Winding Geometry in Open-Data B⁰ → K⁰": [
+      11
+     ],
+     "paper:Reyes - 2025 - Rest Energy from Density-Weighted Loop Curvature A Covariant Locking Princi": [
+      5
+     ],
+     "repo:geometry_of_resonance/lean/ReleaseProofs/S004NodalDiracClosure.lean": [
+      5
+     ],
+     "repo:geometry_of_resonance/docs/cross_domain/SOURCE_PROVENANCE.md": [
+      2
+     ],
+     "repo:geometry_of_resonance/docs/foundational/GHOST_FREE_COMPLETION_VERDICT_2026_10_27.md": [
+      2
+     ],
+     "repo:wct-lean/WCTLean/Models/RegistryOnlyClosures.lean": [
+      2
+     ],
+     "repo:geometry_of_resonance/docs/cross_domain/EMPIRICAL_TARGET_LEDGER.md": [
+      1
+     ]
+    },
+    "reyes_items_considered": [],
+    "note": "Not in the corpus."
+   },
+   "distinctiveness": "established"
+  },
+  {
+   "id": "arXiv:2603.04474#I06",
+   "kind": "equation",
+   "source_location": "§II.B, spectral threshold indicator",
+   "statement": "Linearisation s(t+1) ≈ ((1 − δ)I + βA)s(t); dominant growth factor (1 − δ) + βρ(A); early amplification iff βρ(A) > δ",
+   "classification": "PARTIAL_MATCH",
+   "reyes": [
+    "RCA:recursion"
+   ],
+   "relation": "Along an eigenvector of A with eigenvalue λ the linearised cascade is exactly the RCA recursion A_{t+1} = R_ψ A_t with R_ψ = (1 − δ) + βλ, and the external criterion is R_ψ > 1. The nonlinear external state stays in [0, 1], while the Reyes supercritical recursion is unbounded, so only the linear regime matches.",
+   "lean": {
+    "external": [
+     "RCA.External.Cascades.ErrorCascade.linearStep_iterate_eigen",
+     "RCA.External.Cascades.ErrorCascade.amplification_iff"
+    ],
+    "reyes": [
+     "RCA.Registry.rcaAmplitude"
+    ],
+    "bridge": [
+     "Bridges.Correspondence.CriticalityBridge.cascade_eigenmode_is_reyes",
+     "Bridges.Correspondence.CriticalityBridge.expectedActivation_eq_registry"
+    ],
+    "obstruction": [
+     "Bridges.Correspondence.CriticalityBridge.reyes_runaway_exceeds_unit",
+     "Bridges.Correspondence.CriticalityBridge.cascade_nonlinear_bounded"
+    ]
+   },
+   "distinctiveness": "established"
+  },
+  {
+   "id": "arXiv:2603.04474#I07",
+   "kind": "equation",
+   "source_location": "§II.B, auxiliary risk criterion",
+   "statement": "R ≈ βρ(A)/δ, with R > 1 the amplification regime (ill-conditioned as δ → 0)",
+   "classification": "PARTIAL_MATCH",
+   "reyes": [
+    "RCA:recursion"
+   ],
+   "relation": "For δ > 0, R > 1 ⟺ βρ(A) > δ ⟺ R_ψ = (1 − δ) + βρ(A) > 1: the same threshold as the RCA criticality R_ψ vs R_c = 1.",
+   "lean": {
+    "external": "RCA.External.Cascades.ErrorCascade.amplification_iff",
+    "bridge": "Bridges.Correspondence.CriticalityBridge.cascade_threshold"
+   },
+   "distinctiveness": "established"
+  },
+  {
+   "id": "arXiv:2603.04474#I08",
+   "kind": "result",
+   "source_location": "§II.C, Table I and Fig. 3",
+   "statement": "Fitted (β, δ) per topology (centralized, layered, layered-horizontal, decentralized) for product and Poisson forms; product form MSE ~10⁻³; Poisson pushes β to 1 and δ to 0",
+   "classification": "NO_MATCH",
+   "reyes": [],
+   "search": {
+    "terms": [
+     "topology"
+    ],
+    "n_sources_with_all_terms": 53,
+    "top_hits": {
+     "repo:geometry_of_resonance/EQUATIONS.md": [
+      12
+     ],
+     "paper:Reyes - 2025 - The Geometry of Resonance Wave Confinement Theory and the Emergence of Mass": [
+      11
+     ],
+     "repo:wct-lean/WCTLean/Registry.lean": [
+      7
+     ],
+     "paper:Reyes - 2025 - Structure and Derivation of Physical Constants through Wave Confinement.txt": [
+      6
+     ],
+     "paper:Reyes - 2025 - Hard Upper Bound on Spatial Dimensionality in Wave Confinement Theory.txt": [
+      5
+     ],
+     "paper:Reyes - 2025 - Rest Energy from Density-Weighted Loop Curvature A Covariant Locking Princi": [
+      5
+     ],
+     "repo:geometry_of_resonance/WCT_FULL_EQUATION_LIST_CORRECTED.md": [
+      5
+     ],
+     "paper:Reyes - 2025 - Phase-Flux Field (PFF) Axiomatic Substrate for Wave Confinement Theory Zero": [
+      4
+     ]
+    },
+    "reyes_items_considered": [],
+    "note": "No fitted propagation parameters in the corpus."
+   },
+   "distinctiveness": "established"
+  },
+  {
+   "id": "arXiv:2603.04474#I09",
+   "kind": "result",
+   "source_location": "§III.A, Vulnerability I (cascade amplification)",
+   "statement": "A single injected atomic falsehood reaches high coverage within a few rounds in mesh and centralized workflows; role assignment does not stop propagation",
+   "classification": "NO_MATCH",
+   "reyes": [],
+   "search": {
+    "terms": [
+     "cascade"
+    ],
+    "n_sources_with_all_terms": 3,
+    "top_hits": {
+     "paper:Reyes - 2025 - The Geometry of Resonance Wave Confinement Theory and the Emergence of Mass": [
+      3
+     ],
+     "paper:Reyes - 2025 - Resonance-Confinement Architecture A Physically Bounded Substrate for Safe ": [
+      1
+     ],
+     "repo:geometry_of_resonance/EQUATIONS.md": [
+      1
+     ]
+    },
+    "reyes_items_considered": [
+     "RCA:recursion"
+    ],
+    "note": "RCA predicts supercritical runaway qualitatively; no multi-agent experiment."
+   },
+   "distinctiveness": "established"
+  },
+  {
+   "id": "arXiv:2603.04474#I10",
+   "kind": "result",
+   "source_location": "§III.B, Vulnerability II (topological fragility)",
+   "statement": "Seeding at the node maximising the principal eigenvector [u₁]_v maximises spread; supervisor nodes limit spread in centralized topologies",
+   "classification": "NO_MATCH",
+   "reyes": [],
+   "search": {
+    "terms": [
+     "eigenvector"
+    ],
+    "n_sources_with_all_terms": 1,
+    "top_hits": {
+     "repo:geometry_of_resonance/docs/GEOMETRIC_SCALE_OPERATOR_AUDIT.md": [
+      1
+     ]
+    },
+    "reyes_items_considered": [],
+    "note": "Not in the corpus."
+   },
+   "distinctiveness": "established"
+  },
+  {
+   "id": "arXiv:2603.04474#I11",
+   "kind": "result",
+   "source_location": "§III.C, Vulnerability III (consensus inertia)",
+   "statement": "Once a claim is adopted widely, later correction becomes progressively harder (consensus inertia)",
+   "classification": "NO_MATCH",
+   "reyes": [],
+   "search": {
+    "terms": [
+     "inertia"
+    ],
+    "n_sources_with_all_terms": 29,
+    "top_hits": {
+     "paper:Reyes - 2025 - The Geometry of Resonance Wave Confinement Theory and the Emergence of Mass": [
+      42
+     ],
+     "paper:Reyes - 2025 - Emergence of Effective Mass Solenoidal Topology of Vibrational Energy.txt": [
+      7
+     ],
+     "paper:Reyes - 2025 - Self-Emergent Fourier Cymatics Entropic Eigenmodes out of Chaos.txt": [
+      7
+     ],
+     "repo:geometry_of_resonance/docs/foundational_recovery/FOUNDATIONAL_RECOVERY_DECISION.md": [
+      7
+     ],
+     "paper:Reyes - 2025 - Observation of Long-Lived Photon Resonance Confinement in Water Cavities.tx": [
+      5
+     ],
+     "paper:Reyes - 2025 - Phase-Flux Field (PFF) Axiomatic Substrate for Wave Confinement Theory Zero": [
+      4
+     ],
+     "repo:geometry_of_resonance/docs/foundational/FOUNDATIONAL_DECISION.md": [
+      4
+     ],
+     "repo:geometry_of_resonance/docs/s004_closure/S004_FOUNDATIONAL_CLOSURE_REPORT.md": [
+      4
+     ]
+    },
+    "reyes_items_considered": [
+     "RCA:T4"
+    ],
+    "note": "RCA T4 balances propagation against correction but gives no inertia law."
+   },
+   "distinctiveness": "established"
+  },
+  {
+   "id": "arXiv:2603.04474#I12",
+   "kind": "construction",
+   "source_location": "§IV, genealogy-based governance layer",
+   "statement": "Atomic claim decomposition, lineage graph, three-stage verification (screening, policy routing, risk arbitration), blocking with rollback or release",
+   "classification": "NO_MATCH",
+   "reyes": [],
+   "search": {
+    "terms": [
+     "rollback",
+     "lineage"
+    ],
+    "n_sources_with_all_terms": 0,
+    "top_hits": {},
+    "reyes_items_considered": [
+     "WL:memory",
+     "WL:guard"
+    ],
+    "note": "Wavelock memory is a fail-closed hash-chained record fold with a sticky latch; it has no claim decomposition, lineage graph or rollback."
+   },
+   "distinctiveness": "established"
+  },
+  {
+   "id": "arXiv:2603.04474#I13",
+   "kind": "result",
+   "source_location": "§V, experiments (BICR, safe completion, cost of safety)",
+   "statement": "Governance plug-in raises BICR (0.89 → 0.93–0.94) and limits propagation at higher token cost",
+   "classification": "NO_MATCH",
+   "reyes": [],
+   "search": {
+    "terms": [
+     "governance"
+    ],
+    "n_sources_with_all_terms": 2,
+    "top_hits": {
+     "paper:Reyes - 2026 - Recursive AI Drift A 2025 Prediction Timeline External Validation Audit and": [
+      7
+     ],
+     "paper:Reyes - 2025 - Resonance-Confinement Architecture A Physically Bounded Substrate for Safe ": [
+      3
+     ]
+    },
+    "reyes_items_considered": [],
+    "note": "Not in the corpus."
+   },
+   "distinctiveness": "established"
+  }
+ ]
+}

@@ -1,0 +1,186 @@
+{
+ "pid": "arXiv:2605.10721",
+ "doi": "10.48550/arXiv.2605.10721",
+ "requested_case": "RCA #10 / RCA-10 (inventory internal id 10; EMPIRICAL CONVERGENCE)",
+ "track": "RCA",
+ "title": "Conformity Generates Collective Misalignment in AI Agents Societies",
+ "versions_read": [
+  "arXiv v1 (2026-05-11), full text (fourth pass); Methods E and G"
+ ],
+ "extraction_complete": false,
+ "extraction_note": "Mathematical content (eqs. (2), (4)–(6) and the fixed-point regimes) is itemised; the experimental results are summarised as one item.",
+ "attribution": {
+  "distinctiveness": "Curie–Weiss mean-field bifurcation at β = 1.",
+  "precedence": "RCA 2025-06-11 precedes v1; Curie–Weiss predates both.",
+  "antecedents": "Weiss (1907); Glauber (1963); Galam / Castellano et al. opinion dynamics.",
+  "citation": "No citation of Reyes, RCA or WCT found.",
+  "transmission": "None found.",
+  "status": "CLASSICAL_CONVERGENCE on the threshold"
+ },
+ "items": [
+  {
+   "id": "arXiv:2605.10721#I01",
+   "kind": "equation",
+   "source_location": "eq. (2), Glauber transition probability",
+   "statement": "P(flip) = e^{2β(m+h)}/(1 + e^{2β(m+h)})",
+   "classification": "NO_MATCH",
+   "reyes": [],
+   "lean": {
+    "external": [
+     "RCA.External.Dynamics.CollectiveConformity.transitionProbability",
+     "RCA.External.Dynamics.CollectiveConformity.probability_strictly_between"
+    ]
+   },
+   "search": {
+    "terms": [
+     "glauber|logistic"
+    ],
+    "n_sources_with_all_terms": 7,
+    "top_hits": {
+     "paper:Reyes - 2026 - Recursive AI Drift A 2025 Prediction Timeline External Validation Audit and": [
+      2
+     ],
+     "paper:Reyes - 2025 - Resonance-Confinement Architecture A Physically Bounded Substrate for Safe ": [
+      1
+     ],
+     "paper:Reyes - 2025 - Rest Energy from Density-Weighted Loop Curvature A Covariant Locking Princi": [
+      1
+     ],
+     "paper:Reyes - 2025 - Self-Emergent Fourier Cymatics Entropic Eigenmodes out of Chaos.txt": [
+      1
+     ],
+     "paper:Reyes - 2025 - Structure and Derivation of Physical Constants through Wave Confinement.txt": [
+      1
+     ],
+     "repo:geometry_of_resonance/docs/SM_V18_SPECTRAL_BRIDGE_AUDIT.md": [
+      1
+     ],
+     "repo:wct-lean/docs/REGISTRY_ONLY_CLOSURES_2026-10-30.md": [
+      1
+     ]
+    },
+    "reyes_items_considered": [
+     "RCA:recursion"
+    ],
+    "note": "No transition-probability model in the corpus."
+   },
+   "distinctiveness": "established"
+  },
+  {
+   "id": "arXiv:2605.10721#I02",
+   "kind": "equation",
+   "source_location": "eq. (4), mean-field self-consistency",
+   "statement": "m = tanh[β(m + h)]",
+   "classification": "PARTIAL_MATCH",
+   "reyes": [
+    "RCA:recursion"
+   ],
+   "relation": "The linearisation at the paramagnetic point has slope β (conformity_slope), so the RCA recursion with R_ψ = β is the linear part. The external sharp threshold β ≤ 1 for a unique unbiased fixed point coincides with the Reyes non-runaway condition R_ψ ≤ 1 (conformity_threshold_coincides). For β > 1 the external system is bounded and bistable, not runaway.",
+   "lean": {
+    "external": [
+     "RCA.External.Dynamics.CollectiveConformity.meanField_eq_tanh",
+     "RCA.External.Dynamics.CollectiveConformity.unique_fixed_point_iff"
+    ],
+    "reyes": "RCA.Registry.rcaAmplitude",
+    "bridge": [
+     "Bridges.Correspondence.CriticalityBridge.conformity_slope",
+     "Bridges.Correspondence.CriticalityBridge.conformity_threshold_coincides"
+    ],
+    "obstruction": "RCA.External.Dynamics.CollectiveConformity.ferromagnetic_bistability"
+   },
+   "distinctiveness": "established"
+  },
+  {
+   "id": "arXiv:2605.10721#I03",
+   "kind": "result",
+   "source_location": "Methods, paramagnetic/ferromagnetic regimes",
+   "statement": "For β ≤ 1 the unbiased fixed point m = 0 is unique; for β > 1 two nonzero symmetric fixed points ±m* appear (bistability)",
+   "classification": "PARTIAL_MATCH",
+   "reyes": [
+    "RCA:recursion"
+   ],
+   "relation": "Same threshold as the RCA trichotomy; the supercritical outcome differs (bounded bistability vs exponential growth).",
+   "lean": {
+    "external": [
+     "RCA.External.Dynamics.CollectiveConformity.paramagnetic_unique",
+     "RCA.External.Dynamics.CollectiveConformity.ferromagnetic_bistability"
+    ],
+    "bridge": "Bridges.Correspondence.CriticalityBridge.conformity_threshold_coincides",
+    "obstruction": "Bridges.Correspondence.CriticalityBridge.reyes_runaway_exceeds_unit"
+   },
+   "distinctiveness": "established"
+  },
+  {
+   "id": "arXiv:2605.10721#I04",
+   "kind": "equation",
+   "source_location": "Methods E, eq. (5) spinodal line",
+   "statement": "|h_spinodal(β)| = √(1 − 1/β) − (1/β) artanh √(1 − 1/β)",
+   "classification": "NO_MATCH",
+   "reyes": [],
+   "lean": {
+    "external": [
+     "RCA.External.Dynamics.CollectiveConformitySource.eq5",
+     "RCA.External.Dynamics.CollectiveConformitySource.spinodal_attained"
+    ]
+   },
+   "search": {
+    "terms": [
+     "spinodal"
+    ],
+    "n_sources_with_all_terms": 0,
+    "top_hits": {},
+    "reyes_items_considered": [
+     "RCA:recursion"
+    ],
+    "note": "The corpus has no hysteresis or spinodal analysis."
+   },
+   "distinctiveness": "established"
+  },
+  {
+   "id": "arXiv:2605.10721#I05",
+   "kind": "equation",
+   "source_location": "Methods G, eq. (6) tipping point",
+   "statement": "m_tot = tanh[β(m_tot + h)] + z(s − m_tot); tipping at z = β sech²[β(m_tot + h)] − 1",
+   "classification": "NO_MATCH",
+   "reyes": [],
+   "lean": {
+    "external": [
+     "RCA.External.Dynamics.CollectiveConformitySource.eq6_iff",
+     "RCA.External.Dynamics.CollectiveConformitySource.tipping_iff"
+    ]
+   },
+   "search": {
+    "terms": [
+     "tipping"
+    ],
+    "n_sources_with_all_terms": 0,
+    "top_hits": {},
+    "reyes_items_considered": [
+     "RCA:T4"
+    ],
+    "note": "No committed-minority model in the corpus."
+   },
+   "distinctiveness": "established"
+  },
+  {
+   "id": "arXiv:2605.10721#I06",
+   "kind": "result",
+   "source_location": "Results, LLM-agent experiments",
+   "statement": "Populations of LLM agents show conformity-driven collective misalignment consistent with the mean-field model",
+   "classification": "NO_MATCH",
+   "reyes": [],
+   "search": {
+    "terms": [
+     "conformity"
+    ],
+    "n_sources_with_all_terms": 0,
+    "top_hits": {},
+    "reyes_items_considered": [
+     "RCA:drift"
+    ],
+    "note": "RCA drift experiments are single-model recursion."
+   },
+   "distinctiveness": "established"
+  }
+ ]
+}
