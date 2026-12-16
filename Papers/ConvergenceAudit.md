@@ -59,10 +59,10 @@ Every external declaration formalised in this repository (External/**, the exter
 
 | Verdict | Pairs | Meaning |
 |---|---:|---|
-| BRIDGED | 3 | new Lean bridge, counted in the cross-repository ledger |
+| BRIDGED | 4 | new Lean bridge, counted in the cross-repository ledger |
 | BRIDGED_SUPPORTING | 3 | Lean bridge between elementary supporting lemmas; not counted as substantive |
-| EXISTING_BRIDGE | 11 | already covered by an earlier bridge (no duplicate written) |
-| GENERIC | 10 | same elementary fact or technique on both sides; not counted |
+| EXISTING_BRIDGE | 12 | already covered by an earlier bridge (no duplicate written) |
+| GENERIC | 15 | same elementary fact or technique on both sides; not counted |
 | LEXICAL | 66 | token overlap only; different facts |
 
 ### Bridged and supporting pairs
@@ -75,6 +75,7 @@ Every external declaration formalised in this repository (External/**, the exter
 | `Bridges.Correspondence.BiharmonicBlowup.xexp_le_defect` | math `ReyesMath.E57Cert.mul_exp_neg_le_one` | GENERALIZATION | `e57_bound_from_xexp` | External x e^{−x} ≤ 1 − e^{−x} (all real x) implies math E57 x e^{−x} ≤ 1 (x ≥ 0). Elementary supporting lemma; not counted. |
 | `Bridges.Correspondence.BiharmonicBlowup.one_add_mul_exp_neg_le` | math `ReyesMath.E57Cert.mul_exp_neg_le_one` | GENERALIZATION | `e57_bound_from_xexp` | (1 + x)e^{−x} ≤ 1 is the lemma behind xexp_le_defect, which implies math E57 mul_exp_neg_le_one. Elementary supporting lemma; not counted. |
 | `External.Photonics.KGapSolitonsSource.averaged_flow_iff` | PVNP `PVNP.SidebandAmplification.unstable_sideband_iff` | EQUIVALENT_MATCH | `sideband_growing_mode_iff` | Found by targeted search after the sideband pair. The real-mode eigenvalue condition μ² = −pq (WCT-10) with p = h, q = h + 2g is the PVNP growth condition r² = −h(h + 2g); combined with unstable_sideband_iff it gives: a growing mode exists iff h + 2g < 0 (for h > 0). Generic planar linear algebra. |
+| `External.Topology.GiantVortices.nearest_integer_iff` | math `ReyesMath.nearest_integers_tie` | EQUIVALENT_MATCH | `nearest_set_iff`, `ground_set_eq_nearest`, `ground_unique_off_half`, `ground_degenerate_at_half`, `reyes_tie_from_external`, `uniform_weight_transform`, `uniform_weight_centre`, `half_integer_witness`, `unique_witness` | Found below the 0.6 threshold by targeted review. The ground windings of the reduced WCT-02 sector energy a w² − b w (a > 0) are exactly the Reyes F07 sector-selection set {n | ∀n', |n − ζ| ≤ |n' − ζ|} with ζ = b/(2a). The Reyes uniform-weight minimum w₀/S(2πn − Sσ₀)² maps onto it under a = 4π²w₀/S, b = 4πw₀σ₀. Reyes nearest_integers_tie is re-derived from the external lemma. The external side is a reduced model, not a source equation, so WCT-02 item percentages are unchanged. Generic: classical integer minimisation of a parabola (persistent-current selection). |
 
 ### Full adjudication list (best candidate per external declaration)
 
@@ -173,6 +174,28 @@ Every external declaration formalised in this repository (External/**, the exter
 | 0.60 | `External.Adoption.SurfaceNematicMass.sphere_average_convention_negative` | wct-lean `WCTLean.helixAspectScaleSq_identity` | LEXICAL | Token overlap only: the two statements assert different facts about different objects. |
 | 0.60 | `External.Adoption.CurveCompositionClosure.lockShift` | wct-lean `WCTLean.top1FiniteSpectralLoop` | EXISTING_BRIDGE | Covered by Bridges/CurveClosureLocking closure_profile_is_wct_locking. |
 | — | `External.Photonics.KGapSolitonsSource.averaged_flow_iff` | PVNP `PVNP.SidebandAmplification.unstable_sideband_iff` | BRIDGED | Found by targeted search after the sideband pair. The real-mode eigenvalue condition μ² = −pq (WCT-10) with p = h, q = h + 2g is the PVNP growth condition r² = −h(h + 2g); combined with unstable_sideband_iff it gives: a growing mode exists iff h + 2g < 0 (for h > 0). Generic planar linear algebra. |
+| 0.52 | `External.Topology.GiantVortices.nearest_integer_iff` | math `ReyesMath.nearest_integers_tie` | BRIDGED | Found below the 0.6 threshold by targeted review. The ground windings of the reduced WCT-02 sector energy a w² − b w (a > 0) are exactly the Reyes F07 sector-selection set {n | ∀n', |n − ζ| ≤ |n' − ζ|} with ζ = b/(2a). The Reyes uniform-weight minimum w₀/S(2πn − Sσ₀)² maps onto it under a = 4π²w₀/S, b = 4πw₀σ₀. Reyes nearest_integers_tie is re-derived from the external lemma. The external side is a reduced model, not a source equation, so WCT-02 item percentages are unchanged. Generic: classical integer minimisation of a parabola (persistent-current selection). |
+| 0.54 | `External.Mass.CompactCycleKoide.fourierV` | math `ReyesMath.E16Core.preferredQ` | GENERIC | Band 0.5–0.6 targeted review: Both are ratios of linear forms; no shared object. |
+| 0.60 | `External.Photonics.KGapSolitonsSource.int_c2` | math `ReyesMath.SpectralPhase.integral_ellipse_mass` | GENERIC | Band 0.5–0.6 targeted review: int_c2 is the a = 0 case of integral_ellipse_mass. This is an elementary calculus identity, used as a supporting lemma, and not counted as a substantive match. |
+| 0.58 | `External.Adoption.ParametricLimitCycle.normSq_rot` | math `ReyesMath.S004.inner_rot` | GENERIC | Band 0.5–0.6 targeted review: Both state that rotations are isometries. Elementary, not counted. |
+| 0.52 | `External.Topology.GiantVorticesSource.positive_root_unique` | wct-lean `WCTLean.D4.dilation_unique_positive` | GENERIC | Band 0.5–0.6 targeted review: Both pick the positive root of a quadratic, but the quadratics are different (Thomas–Fermi radius vs D4 dilation). Generic. |
+| 0.55 | `External.Solitons.GaugeQuasiparticles.bogo_stability_iff` | dimension `ReleaseProofs.R27.positiveModeEnergy_nonnegative` | GENERIC | Band 0.5–0.6 targeted review: Bogoliubov stability (U n ≥ 0) vs nonnegativity of a sum of squares. Different statements. |
+| 0.59 | `External.Adoption.KoideEquipartition.sum_rule_gives_koide` | mass `ReleaseProofs.R14.koide_geometric_invariant` | EXISTING_BRIDGE | Band 0.5–0.6 targeted review: Already covered by Bridges/KoideR14 (equal_norms_iff_r14). |
+
+**Band 0.5–0.6.** All 159 externals with best score in [0.5, 0.6) were listed and read by statement. Six received written verdicts (above); the other 153 are LEXICAL (shared tokens without a shared object) and are not individually recorded.
+
+### Registry fidelity (transcription vs Reyes Lean code)
+
+Bridges written against `WCT.Registry` depend on the transcription being faithful. Every registry object with a Lean counterpart in the Reyes repositories is checked here against a pinned verbatim copy (`WCT/Pinned/WCTLeanCore.lean`, `WCT/Pinned/PhaseLockingNearest.lean`), and the Reyes theorems are transferred back to the bridged external objects.
+
+| Registry object | Reyes Lean object | Relation | Fidelity theorem | Transferred results |
+|---|---|---|---|---|
+| `WCT.Registry.e12Rate` | wct-lean WCTLean.quarticGrowthSymbol (BandPass.lean, file 1294d1f 2026-06-29) | identical over ℝ | `e12Rate_eq` | `sh_selected_shell_from_reyes`, `sh_selectedWavenumberSq` |
+| `WCT.Registry.helixKappa / helixTau` | wct-lean WCTLean.helixCurvature / helixTorsion (FormalUpgrades.lean, file 863d850 2026-09-11) | identical | `helixKappa_eq, helixTau_eq` | `helix_scale_from_reyes` |
+| `WCT.Registry.bandGreen` | wct-lean WCTLean.bandGreenKernel (DerivedAudit.lean, file d4d9e75 2026-06-27) | identical after y = k², k⋆² = ks2 | `bandGreen_eq` | `bandGreen_pos` |
+| `WCT.Registry.d4DilationPoly` | wct-lean WCTLean.D4.dilationEnergy (D4Binding.lean, file b97c54e 2026-10-24) | z = λ², C = k⁴M | `d4DilationPoly_eq` | `d4_lower_from_reyes` |
+| `WCT.Registry.d4Energy` | wct-lean WCTLean.D4.dilation_polynomial | dilation scalings D λ⁴, K λ², Q λ², S λ⁴ | `d4Energy_dilation` | — |
+| `WCT.Registry.covDeriv` | math ReyesMath.covariantGradient (PhaseLockingContinuous.lean, file a82926d 2026-10-26) | specialisation q = A = 0, s = m | `covDeriv_eq` | — |
 
 ## Chronology and adoption ledger (cross-repository bridges)
 
@@ -185,3 +208,4 @@ Convergence, priority and adoption are separate fields. A Reyes repository commi
 | WCT-09 bound A² ≤ (rA₀² + pB₀²)/r for p ≥ 0, r > 0 (`outside_bounded`) | arXiv 2608.13743 v1, 2026-08-13 | PVNP `stable_sideband_bound` (h > 0, h + 2g > 0) | PVNP 453cd3d, 2026-11-24 | same map; regimes disjoint (`bound_regimes_disjoint`) | yes | incomparable (opposite definite-sign regimes) | none |
 | arXiv 2610.24244 I05: 1 − e^{−x} ≤ min(x, 1) (`defect_upper`; supporting lemma) | arXiv 2610.24244 v1, 2026-10-16 | PVNP `one_sub_exp_neg_le_sqrt` | PVNP e069f12, 2026-11-27 | min(x, 1) ≤ √x (`pvnp_sqrt_bound_from_defect`) | yes: elementary exponential inequality | external (strictly sharper, `defect_strictly_sharper`) | none; not counted (supporting lemma) |
 | arXiv 2610.24244 I13: x e^{−x} ≤ 1 − e^{−x} (`xexp_le_defect`; supporting lemma) | arXiv 2610.24244 v1, 2026-10-16 | math `E57Cert.mul_exp_neg_le_one` | math c1d7da8, 2026-10-30 | 1 − e^{−x} ≤ 1 (`e57_bound_from_xexp`) | yes: elementary | external (all real x) | none; not counted (supporting lemma) |
+| WCT-02 reduced winding-sector energy a w² − b w: ground windings are |w − b/(2a)| ≤ 1/2 (`ground_winding_iff`, `nearest_integer_iff`) | arXiv 2607.19840 v1 (source, 2026-07); the reduced model is a wct-adoption construction | math F07 `sector_selection`, `nearest_integers_unique`, `nearest_integers_tie` | math a82926d, 2026-10-26 | ζ = b/(2a); uniform weight: a = 4π²w₀/S, b = 4πw₀σ₀ (`uniform_weight_transform`) | yes: integer minimisers of a parabola (classical persistent-current / Bloch selection) | Reyes (the sector proposition holds for general L∞ weights with an H¹ phase; the external side is the constant-coefficient reduction) | none |

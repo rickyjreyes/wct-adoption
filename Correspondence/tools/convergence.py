@@ -129,6 +129,18 @@ def screen_section():
     for e in adj['entries']:
         sc = '%.2f' % e['score'] if e['score'] is not None else '—'
         out.append('| %s | `%s` | %s `%s` | %s | %s |' % (sc, e['external'], e['reyes']['repo'], e['reyes']['name'], e['verdict'], e['note']))
+    if adj.get('band_review'):
+        out += ['', '**Band 0.5–0.6.** ' + adj['band_review']]
+    if adj.get('registry_fidelity'):
+        out += ['', '### Registry fidelity (transcription vs Reyes Lean code)', '',
+                'Bridges written against `WCT.Registry` depend on the transcription being faithful. Every registry '
+                'object with a Lean counterpart in the Reyes repositories is checked here against a pinned verbatim '
+                'copy (`WCT/Pinned/WCTLeanCore.lean`, `WCT/Pinned/PhaseLockingNearest.lean`), and the Reyes theorems '
+                'are transferred back to the bridged external objects.', '',
+                '| Registry object | Reyes Lean object | Relation | Fidelity theorem | Transferred results |', '|---|---|---|---|---|']
+        for f in adj['registry_fidelity']:
+            out.append('| `%s` | %s | %s | `%s` | %s |' % (f['registry'], f['reyes'], f['relation'], f['lean'].replace('Bridges.Correspondence.RegistryFidelity.', ''),
+                       ', '.join('`%s`' % t.split('.')[-1] for t in f['transfer']) or '—'))
     return out
 
 

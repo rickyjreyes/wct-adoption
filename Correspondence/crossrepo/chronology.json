@@ -48,5 +48,15 @@
   "predates_both": "yes: elementary",
   "stronger": "external (all real x)",
   "adoption": "none; not counted (supporting lemma)"
+ },
+ {
+  "external": "WCT-02 reduced winding-sector energy a w² − b w: ground windings are |w − b/(2a)| ≤ 1/2 (`ground_winding_iff`, `nearest_integer_iff`)",
+  "external_date": "arXiv 2607.19840 v1 (source, 2026-07); the reduced model is a wct-adoption construction",
+  "reyes": "math F07 `sector_selection`, `nearest_integers_unique`, `nearest_integers_tie`",
+  "reyes_date": "math a82926d, 2026-10-26",
+  "transformation": "ζ = b/(2a); uniform weight: a = 4π²w₀/S, b = 4πw₀σ₀ (`uniform_weight_transform`)",
+  "predates_both": "yes: integer minimisers of a parabola (classical persistent-current / Bloch selection)",
+  "stronger": "Reyes (the sector proposition holds for general L∞ weights with an H¹ phase; the external side is the constant-coefficient reduction)",
+  "adoption": "none"
  }
 ]

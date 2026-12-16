@@ -1600,6 +1600,189 @@
     "Bridges.Correspondence.CrossRepoPVNP.sideband_growing_mode_iff"
    ],
    "note": "Found by targeted search after the sideband pair. The real-mode eigenvalue condition μ² = −pq (WCT-10) with p = h, q = h + 2g is the PVNP growth condition r² = −h(h + 2g); combined with unstable_sideband_iff it gives: a growing mode exists iff h + 2g < 0 (for h > 0). Generic planar linear algebra."
+  },
+  {
+   "external": "External.Topology.GiantVortices.nearest_integer_iff",
+   "path": "External/Topology/GiantVortices.lean",
+   "line": 37,
+   "reyes": {
+    "repo": "math",
+    "sha": "b59519cbaa8936bee3f3184973503e2cf151aff9",
+    "path": "lean/MathProofs/PhaseLockingContinuous.lean",
+    "line": 678,
+    "name": "ReyesMath.nearest_integers_tie"
+   },
+   "score": 0.52,
+   "verdict": "BRIDGED",
+   "class": "EQUIVALENT_MATCH",
+   "lean_bridge": [
+    "Bridges.Correspondence.CrossRepoWinding.nearest_set_iff",
+    "Bridges.Correspondence.CrossRepoWinding.ground_set_eq_nearest",
+    "Bridges.Correspondence.CrossRepoWinding.ground_unique_off_half",
+    "Bridges.Correspondence.CrossRepoWinding.ground_degenerate_at_half",
+    "Bridges.Correspondence.CrossRepoWinding.reyes_tie_from_external",
+    "Bridges.Correspondence.CrossRepoWinding.uniform_weight_transform",
+    "Bridges.Correspondence.CrossRepoWinding.uniform_weight_centre",
+    "Bridges.Correspondence.CrossRepoWinding.half_integer_witness",
+    "Bridges.Correspondence.CrossRepoWinding.unique_witness"
+   ],
+   "note": "Found below the 0.6 threshold by targeted review. The ground windings of the reduced WCT-02 sector energy a w² − b w (a > 0) are exactly the Reyes F07 sector-selection set {n | ∀n', |n − ζ| ≤ |n' − ζ|} with ζ = b/(2a). The Reyes uniform-weight minimum w₀/S(2πn − Sσ₀)² maps onto it under a = 4π²w₀/S, b = 4πw₀σ₀. Reyes nearest_integers_tie is re-derived from the external lemma. The external side is a reduced model, not a source equation, so WCT-02 item percentages are unchanged. Generic: classical integer minimisation of a parabola (persistent-current selection)."
+  },
+  {
+   "external": "External.Mass.CompactCycleKoide.fourierV",
+   "path": "External/Mass/CompactCycleKoide.lean",
+   "line": 144,
+   "reyes": {
+    "repo": "math",
+    "sha": "b59519cbaa8936bee3f3184973503e2cf151aff9",
+    "path": "lean/MathProofs/E16SpectralCore.lean",
+    "line": 20,
+    "name": "ReyesMath.E16Core.preferredQ"
+   },
+   "score": 0.538,
+   "verdict": "GENERIC",
+   "class": null,
+   "lean_bridge": [],
+   "note": "Band 0.5–0.6 targeted review: Both are ratios of linear forms; no shared object."
+  },
+  {
+   "external": "External.Photonics.KGapSolitonsSource.int_c2",
+   "path": "External/Photonics/KGapSolitonsSource.lean",
+   "line": 59,
+   "reyes": {
+    "repo": "math",
+    "sha": "b59519cbaa8936bee3f3184973503e2cf151aff9",
+    "path": "lean/MathProofs/SpectralPhaseIdentity.lean",
+    "line": 607,
+    "name": "ReyesMath.SpectralPhase.integral_ellipse_mass"
+   },
+   "score": 0.599,
+   "verdict": "GENERIC",
+   "class": null,
+   "lean_bridge": [],
+   "note": "Band 0.5–0.6 targeted review: int_c2 is the a = 0 case of integral_ellipse_mass. This is an elementary calculus identity, used as a supporting lemma, and not counted as a substantive match."
+  },
+  {
+   "external": "External.Adoption.ParametricLimitCycle.normSq_rot",
+   "path": "External/Adoption/ParametricLimitCycle.lean",
+   "line": 85,
+   "reyes": {
+    "repo": "math",
+    "sha": "b59519cbaa8936bee3f3184973503e2cf151aff9",
+    "path": "lean/MathProofs/S004ConstraintCount.lean",
+    "line": 912,
+    "name": "ReyesMath.S004.inner_rot"
+   },
+   "score": 0.578,
+   "verdict": "GENERIC",
+   "class": null,
+   "lean_bridge": [],
+   "note": "Band 0.5–0.6 targeted review: Both state that rotations are isometries. Elementary, not counted."
+  },
+  {
+   "external": "External.Topology.GiantVorticesSource.positive_root_unique",
+   "path": "External/Topology/GiantVorticesSource.lean",
+   "line": 153,
+   "reyes": {
+    "repo": "wct-lean",
+    "sha": "a1e3ab515589332b5a1fb62a77f0faddef5f4378",
+    "path": "WCTLean/Models/D4Binding.lean",
+    "line": 94,
+    "name": "WCTLean.D4.dilation_unique_positive"
+   },
+   "score": 0.521,
+   "verdict": "GENERIC",
+   "class": null,
+   "lean_bridge": [],
+   "note": "Band 0.5–0.6 targeted review: Both pick the positive root of a quadratic, but the quadratics are different (Thomas–Fermi radius vs D4 dilation). Generic."
+  },
+  {
+   "external": "External.Solitons.GaugeQuasiparticles.bogo_stability_iff",
+   "path": "External/Solitons/GaugeQuasiparticles.lean",
+   "line": 113,
+   "reyes": {
+    "repo": "dimension",
+    "sha": "06104ec432000830b614c553f6ed36c422902797",
+    "path": "lean/ReleaseProofs/R27_Turbulence.lean",
+    "line": 21,
+    "name": "ReleaseProofs.R27.positiveModeEnergy_nonnegative"
+   },
+   "score": 0.553,
+   "verdict": "GENERIC",
+   "class": null,
+   "lean_bridge": [],
+   "note": "Band 0.5–0.6 targeted review: Bogoliubov stability (U n ≥ 0) vs nonnegativity of a sum of squares. Different statements."
+  },
+  {
+   "external": "External.Adoption.KoideEquipartition.sum_rule_gives_koide",
+   "path": "External/Adoption/KoideEquipartition.lean",
+   "line": 65,
+   "reyes": {
+    "repo": "mass",
+    "sha": "d2598396de81bb013fff05dc4fdedb5a725913cb",
+    "path": "lean/ReleaseProofs/R14_Koide.lean",
+    "line": 13,
+    "name": "ReleaseProofs.R14.koide_geometric_invariant"
+   },
+   "score": 0.594,
+   "verdict": "EXISTING_BRIDGE",
+   "class": null,
+   "lean_bridge": [],
+   "note": "Band 0.5–0.6 targeted review: Already covered by Bridges/KoideR14 (equal_norms_iff_r14)."
+  }
+ ],
+ "band_review": "All 159 externals with best score in [0.5, 0.6) were listed and read by statement. Six received written verdicts (above); the other 153 are LEXICAL (shared tokens without a shared object) and are not individually recorded.",
+ "registry_fidelity": [
+  {
+   "registry": "WCT.Registry.e12Rate",
+   "reyes": "wct-lean WCTLean.quarticGrowthSymbol (BandPass.lean, file 1294d1f 2026-06-29)",
+   "relation": "identical over ℝ",
+   "lean": "Bridges.Correspondence.RegistryFidelity.e12Rate_eq",
+   "transfer": [
+    "Bridges.Correspondence.RegistryFidelity.sh_selected_shell_from_reyes",
+    "Bridges.Correspondence.RegistryFidelity.sh_selectedWavenumberSq"
+   ]
+  },
+  {
+   "registry": "WCT.Registry.helixKappa / helixTau",
+   "reyes": "wct-lean WCTLean.helixCurvature / helixTorsion (FormalUpgrades.lean, file 863d850 2026-09-11)",
+   "relation": "identical",
+   "lean": "Bridges.Correspondence.RegistryFidelity.helixKappa_eq, Bridges.Correspondence.RegistryFidelity.helixTau_eq",
+   "transfer": [
+    "Bridges.Correspondence.RegistryFidelity.helix_scale_from_reyes"
+   ]
+  },
+  {
+   "registry": "WCT.Registry.bandGreen",
+   "reyes": "wct-lean WCTLean.bandGreenKernel (DerivedAudit.lean, file d4d9e75 2026-06-27)",
+   "relation": "identical after y = k², k⋆² = ks2",
+   "lean": "Bridges.Correspondence.RegistryFidelity.bandGreen_eq",
+   "transfer": [
+    "Bridges.Correspondence.RegistryFidelity.bandGreen_pos"
+   ]
+  },
+  {
+   "registry": "WCT.Registry.d4DilationPoly",
+   "reyes": "wct-lean WCTLean.D4.dilationEnergy (D4Binding.lean, file b97c54e 2026-10-24)",
+   "relation": "z = λ², C = k⁴M",
+   "lean": "Bridges.Correspondence.RegistryFidelity.d4DilationPoly_eq",
+   "transfer": [
+    "Bridges.Correspondence.RegistryFidelity.d4_lower_from_reyes"
+   ]
+  },
+  {
+   "registry": "WCT.Registry.d4Energy",
+   "reyes": "wct-lean WCTLean.D4.dilation_polynomial",
+   "relation": "dilation scalings D λ⁴, K λ², Q λ², S λ⁴",
+   "lean": "Bridges.Correspondence.RegistryFidelity.d4Energy_dilation",
+   "transfer": []
+  },
+  {
+   "registry": "WCT.Registry.covDeriv",
+   "reyes": "math ReyesMath.covariantGradient (PhaseLockingContinuous.lean, file a82926d 2026-10-26)",
+   "relation": "specialisation q = A = 0, s = m",
+   "lean": "Bridges.Correspondence.RegistryFidelity.covDeriv_eq",
+   "transfer": []
   }
  ]
 }

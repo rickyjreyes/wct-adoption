@@ -3,6 +3,8 @@ import WCT.Pinned.R25ScaleWinding
 import WCT.Pinned.RCAObservation
 import WCT.Pinned.RCAKernel
 import WCT.Pinned.PVNPSideband
+import WCT.Pinned.PhaseLockingNearest
+import WCT.Pinned.WCTLeanCore
 import WCT.Formalized.LoopLocking
 import WCT.Formalized.PhaseFluxField
 import WCT.Registry

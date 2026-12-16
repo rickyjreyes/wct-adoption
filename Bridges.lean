@@ -23,3 +23,5 @@ import Bridges.Correspondence.SpectralLocking
 import Bridges.Correspondence.FragilitySpectrum
 import Bridges.Correspondence.AgentDrift
 import Bridges.Correspondence.CrossRepoPVNP
+import Bridges.Correspondence.CrossRepoWinding
+import Bridges.Correspondence.RegistryFidelity
