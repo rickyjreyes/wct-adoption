@@ -44,6 +44,7 @@ theorem projection_identity (κ τ : ℝ) :
     simp
   · rw [Real.sq_sqrt (by positivity)]
     field_simp
+    ring
 
 theorem planar_exact (κ : ℝ) : smoothProxy κ = -(ReyesPub.kgeom κ 0) ^ 2 / 4 := by
   unfold smoothProxy ReyesPub.kgeom
@@ -72,7 +73,8 @@ theorem helix_proxy (r b : ℝ) :
   rcases eq_or_ne (r ^ 2 + b ^ 2) 0 with h0 | h0
   · rw [h0]; simp
   · field_simp
-    ring
+    ring_nf
+    simp
 
 /-- The external potential is not a function of the Reyes wavenumber: `(1, 0)` and `(0, 1)`
 have the same `k_geom = 1` but potentials `−1/4` and `0`. -/

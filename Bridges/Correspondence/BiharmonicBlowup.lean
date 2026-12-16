@@ -98,9 +98,9 @@ theorem transport_factor (N s : ℝ) :
   ring
 
 /-- I14 (Prop. 5.1), `|a|⁴ ≤ R⁴ω_R` for `a = x h(|x|/R)` (radial form). -/
-theorem multiplier_fourth_power (R r : ℝ) (hR : 0 < R) :
+theorem multiplier_fourth_power (R r : ℝ) (hR : R ≠ 0) :
     (r * h (r / R)) ^ 4 ≤ R ^ 4 * (1 - h (r / R)) := by
-  have hR0 : R ≠ 0 := hR.ne'
+  have hR0 : R ≠ 0 := hR
   set s := r / R with hs
   have hr : r = s * R := by rw [hs]; field_simp
   have h0 := h_pos s
@@ -193,8 +193,13 @@ theorem coercive_virial_assembly (Mp K V E DR Hs Ls Ns ε F1 F2 : ℝ)
 /-! ## External: virial–defect estimate and the Riccati argument (§5–6) -/
 
 /-- I14 (Prop. 5.1), solving the quadratic inequality `X² ≤ aX + c` gives `X ≤ a + √c`. -/
-theorem quadratic_bound (X a c : ℝ) (ha : 0 ≤ a) (hc : 0 ≤ c)
+theorem quadratic_bound (X a c : ℝ) (ha : 0 ≤ a)
     (h : X ^ 2 ≤ a * X + c) : X ≤ a + Real.sqrt c := by
+  rcases lt_or_le c 0 with hc | hc
+  · rw [Real.sqrt_eq_zero'.mpr hc.le, add_zero]
+    by_contra hlt
+    push_neg at hlt
+    nlinarith [mul_pos (sub_pos.2 hlt) (lt_of_le_of_lt ha hlt)]
   by_contra hlt
   push_neg at hlt
   have hs := Real.sq_sqrt hc

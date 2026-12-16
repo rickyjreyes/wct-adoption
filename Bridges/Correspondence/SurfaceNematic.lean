@@ -124,7 +124,7 @@ theorem director_closes_iff_integer_charge (Θ0 Θ1 : ℝ) :
 `m² = 1/R²` (eq. (18)). This is the square of the WCT rate `σ` of its circular cross-section
 (`κ = 1/R`, `τ = 0`). The interaction length `ℓ_m = 1/m = R` equals the CLE9 locking radius
 `R = 1/σ` of that circle. -/
-theorem cylinder_mass_is_directrix_rate (R : ℝ) (hR : 0 < R) :
+theorem cylinder_mass_is_directrix_rate (R : ℝ) (hR : 0 ≤ R) :
     nematicMassSq (1 / R) 0 = sigma (1 / R) 0 ^ 2 ∧ lockRadius (sigma (1 / R) 0) = R := by
   have hs : sigma (1 / R) 0 = 1 / R := by
     unfold sigma

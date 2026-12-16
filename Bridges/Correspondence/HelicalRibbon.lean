@@ -100,12 +100,14 @@ theorem ribbon_curvatures (κ τ ζ E : ℝ) (hE : 0 < E) :
     linear_combination (-2 * κ * Real.sin ζ) * hs
 
 /-- Text after (13): `2M² − K = κ₀² sin²ζ₀/(2E) + τ₀²/E²`. -/
-theorem two_M_sq_sub_K (κ τ ζ E : ℝ) (hE : 0 < E) :
+theorem two_M_sq_sub_K (κ τ ζ E : ℝ) (hE : 0 ≤ E) :
     2 * (-κ * Real.sin ζ / (2 * Real.sqrt E)) ^ 2 - (-τ ^ 2 / E ^ 2) =
       κ ^ 2 * Real.sin ζ ^ 2 / (2 * E) + τ ^ 2 / E ^ 2 := by
-  have hs : Real.sqrt E ^ 2 = E := Real.sq_sqrt hE.le
+  rcases eq_or_lt_of_le hE with h0 | hE'
+  · rw [← h0]; simp
+  have hs : Real.sqrt E ^ 2 = E := Real.sq_sqrt hE
   simp only [div_pow, mul_pow, hs]
-  have hE0 : E ≠ 0 := hE.ne'
+  have hE0 : E ≠ 0 := hE'.ne'
   field_simp
   ring
 

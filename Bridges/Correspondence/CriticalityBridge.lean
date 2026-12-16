@@ -37,7 +37,7 @@ network-epidemic threshold `β/δ > 1/ρ(A)` (Wang et al. 2003).
 namespace Bridges.Correspondence.CriticalityBridge
 
 open RCA.External.Cascades.ErrorCascade
-open Filter Topology
+open Filter Topology Matrix
 
 theorem reyes_subcritical (R A₀ : ℝ) (h0 : 0 ≤ R) (h1 : R < 1) :
     Tendsto (ReyesPub.expectedActivation R A₀) atTop (𝓝 0) := by

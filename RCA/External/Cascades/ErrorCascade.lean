@@ -19,7 +19,7 @@ This module proves what the source states as an approximation:
 
 namespace RCA.External.Cascades.ErrorCascade
 
-open Finset
+open Finset Matrix
 
 /-- Product-form infection on a finite in-neighbourhood, with `xⱼ = β aᵢⱼ sⱼ`. -/
 noncomputable def fprod {ι : Type*} (s : Finset ι) (x : ι → ℝ) : ℝ := 1 - ∏ j ∈ s, (1 - x j)

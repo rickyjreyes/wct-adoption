@@ -71,7 +71,7 @@ theorem thresholdF_endpoints : thresholdF 0 = 1 ∧ thresholdF 1 = 3 := by
 
 /-- I22: `p_α = (√(1 + 8α) − 1)/2` solves `p(p + 1) = 2α`, the exponent of the ground state
 `sech^{p_α}` of `−∂² + α − 1 − αQ_c`. -/
-theorem p_alpha_root (α : ℝ) (hα : 0 ≤ α) :
+theorem p_alpha_root (α : ℝ) (hα : -1 / 8 ≤ α) :
     (Real.sqrt (1 + 8 * α) - 1) / 2 * ((Real.sqrt (1 + 8 * α) - 1) / 2 + 1) = 2 * α := by
   have h := Real.sq_sqrt (show (0 : ℝ) ≤ 1 + 8 * α by linarith)
   linear_combination h / 4
