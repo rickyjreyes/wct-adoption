@@ -28,3 +28,8 @@ import Bridges.Correspondence.RegistryFidelity
 import Bridges.Correspondence.DriftDetection
 import Bridges.Correspondence.AuthenticationBand
 import Bridges.Correspondence.CrossRepoKoide
+import Bridges.Correspondence.CurvatureConfinement
+import Bridges.Correspondence.CounterpropagatingMass
+import Bridges.Correspondence.DensityGaugeLocking
+import Bridges.Correspondence.CriticalityBridge
+import Bridges.Correspondence.AgentGovernance

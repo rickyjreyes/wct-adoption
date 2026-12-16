@@ -14,3 +14,6 @@ import RCA.External.Oversight.SelfCorrectionSource
 import RCA.External.Dynamics.CollectiveConformity
 import RCA.External.Dynamics.CollectiveConformitySource
 import RCA.External.Adoption.ShadowMemoryClip
+import RCA.External.Cascades.ErrorCascade
+import RCA.External.Governance.AuditedGate
+import RCA.External.Governance.ProcedureFSM
