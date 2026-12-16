@@ -12,6 +12,11 @@ a1e3ab515589332b5a1fb62a77f0faddef5f4378:
 * [WCTLean/Models/D4Binding.lean](https://github.com/rickyjreyes/wct-lean/blob/a1e3ab515589332b5a1fb62a77f0faddef5f4378/WCTLean/Models/D4Binding.lean):
   `dilationEnergy`, `dilation_polynomial`, `dilation_gap`, `dilation_lower_bound`,
   `dilation_unique_positive` (namespace `WCTLean.D4`). The file entered in b97c54e (2026-10-24).
+* [WCTLean/Koide.lean](https://github.com/rickyjreyes/wct-lean/blob/a1e3ab515589332b5a1fb62a77f0faddef5f4378/WCTLean/Koide.lean):
+  `koide` (file 6657132, 2026-05-25), and
+  [WCTLean/Models/KoideDerivation.lean](https://github.com/rickyjreyes/wct-lean/blob/a1e3ab515589332b5a1fb62a77f0faddef5f4378/WCTLean/Models/KoideDerivation.lean):
+  `curvatureHarmonicSq`, `spinKoide`, `spinKoide_identity`, `spinKoide_half`, `geometricKoide`,
+  `geometricKoide_of_curvature_harmonic` (file 82b8d90, 2026-06-27).
 * [WCTLean/DerivedAudit.lean](https://github.com/rickyjreyes/wct-lean/blob/a1e3ab515589332b5a1fb62a77f0faddef5f4378/WCTLean/DerivedAudit.lean):
   E58 `bandGreenDenominator`, `bandGreenKernel`, `bandGreenDenominator_pos`. The file entered in
   d4d9e75 (2026-06-27).
@@ -100,6 +105,33 @@ theorem bandGreenDenominator_pos
     0 < bandGreenDenominator r a k kStar := by
   unfold bandGreenDenominator
   exact add_pos_of_pos_of_nonneg hr (mul_nonneg ha (sq_nonneg _))
+
+/-- The Koide expression
+    `K(me, mμ, mτ) = (me + mμ + mτ) / (√me + √mμ + √mτ)²`. -/
+noncomputable def koide (me mmu mtau : ℝ) : ℝ :=
+  (me + mmu + mtau) / (Real.sqrt me + Real.sqrt mmu + Real.sqrt mtau) ^ 2
+
+noncomputable def curvatureHarmonicSq (spin : ℝ) : ℝ := 2 * spin / (2 * spin + 1)
+
+noncomputable def spinKoide (spin : ℝ) : ℝ := (2 * spin + 1) / (6 * spin)
+
+theorem spinKoide_identity (spin : ℝ) (hs : spin ≠ 0) :
+    3 * spinKoide spin - 1 = 1 / (2 * spin) := by
+  unfold spinKoide
+  field_simp [hs]
+  ring
+
+theorem spinKoide_half : spinKoide (1 / 2 : ℝ) = 2 / 3 := by
+  norm_num [spinKoide]
+
+noncomputable def geometricKoide (cosThetaSq : ℝ) : ℝ := 1 / (3 * cosThetaSq)
+
+theorem geometricKoide_of_curvature_harmonic
+    (spin : ℝ) (hs : spin ≠ 0) (hden : 2 * spin + 1 ≠ 0) :
+    geometricKoide (curvatureHarmonicSq spin) = spinKoide spin := by
+  unfold geometricKoide curvatureHarmonicSq spinKoide
+  field_simp [hs, hden]
+  ring
 
 namespace D4
 

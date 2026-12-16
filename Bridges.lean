@@ -26,3 +26,5 @@ import Bridges.Correspondence.CrossRepoPVNP
 import Bridges.Correspondence.CrossRepoWinding
 import Bridges.Correspondence.RegistryFidelity
 import Bridges.Correspondence.DriftDetection
+import Bridges.Correspondence.AuthenticationBand
+import Bridges.Correspondence.CrossRepoKoide

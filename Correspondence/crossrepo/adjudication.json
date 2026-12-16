@@ -1729,6 +1729,625 @@
    "class": null,
    "lean_bridge": [],
    "note": "Band 0.5–0.6 targeted review: Already covered by Bridges/KoideR14 (equal_norms_iff_r14)."
+  },
+  {
+   "external": "External.Authentication.RawCurveFingerprintsSource.whitening",
+   "path": "External/Authentication/RawCurveFingerprintsSource.lean",
+   "line": 33,
+   "reyes": {
+    "repo": "Wavelock",
+    "sha": "51cf16a5e00d7612bab0ba3019522b08483c7978",
+    "path": "lean/WaveLockProofs/RCADriftMetrics.lean",
+    "line": 277,
+    "name": "WaveLockProofs.RCA.no_false_negative_outside_band"
+   },
+   "score": null,
+   "verdict": "BRIDGED_SUPPORTING",
+   "class": "STRUCTURAL_MATCH",
+   "lean_bridge": [
+    "Bridges.Correspondence.AuthenticationBand.band_no_false_negative",
+    "Bridges.Correspondence.AuthenticationBand.band_no_false_positive",
+    "Bridges.Correspondence.AuthenticationBand.wavelock_band_is_instance",
+    "Bridges.Correspondence.AuthenticationBand.whitened_dist_sq",
+    "Bridges.Correspondence.AuthenticationBand.mahalanobis_band",
+    "Bridges.Correspondence.AuthenticationBand.band_errors_real"
+   ],
+   "note": "Priority-target review (Mahalanobis authentication vs WaveLock invariants). Both threshold a distance from a committed baseline. The Wavelock noise-band theorems hold in any pseudometric space, and the WCT-01 Mahalanobis distance is Euclidean after whitening (Σ⁻¹ = LᵀL), so the guarantee transfers. It is the triangle inequality: an elementary, supporting fact, not counted. No WaveLock PDE or curvature invariant corresponds to a WCT-01 statement; the Wavelock Lean corpus contains no covariance, Mahalanobis or confidence-score object."
+  },
+  {
+   "external": "RCA.External.Incidents.InitialDisclosure.chronological",
+   "path": "RCA/External/Incidents/InitialDisclosure.lean",
+   "line": 11,
+   "reyes": {
+    "repo": "wct-lean",
+    "sha": "a1e3ab515589332b5a1fb62a77f0faddef5f4378",
+    "path": "WCTLean/Models/PhaseFlux.lean",
+    "line": 10,
+    "name": "WCTLean.CausalFluxBound"
+   },
+   "score": 0.606,
+   "verdict": "LEXICAL",
+   "class": null,
+   "lean_bridge": [],
+   "note": "Token overlap only (Boolean connectives, numerals, structure fields, or subtraction); different facts."
+  },
+  {
+   "external": "RCA.External.Incidents.MetrInvestigation.authorizationViolation",
+   "path": "RCA/External/Incidents/MetrInvestigation.lean",
+   "line": 11,
+   "reyes": {
+    "repo": "PVNP",
+    "sha": "6e90865be7aaa4ef1665a713dfbb4fbb40a2f3b5",
+    "path": "lean/PVNP/PartII.lean",
+    "line": 53,
+    "name": "PVNP.PartII.toyU"
+   },
+   "score": 0.749,
+   "verdict": "LEXICAL",
+   "class": null,
+   "lean_bridge": [],
+   "note": "Token overlap only (Boolean connectives, numerals, structure fields, or subtraction); different facts."
+  },
+  {
+   "external": "RCA.External.Incidents.MetrInvestigation.authorized_not_violation",
+   "path": "RCA/External/Incidents/MetrInvestigation.lean",
+   "line": 13,
+   "reyes": {
+    "repo": "PVNP",
+    "sha": "6e90865be7aaa4ef1665a713dfbb4fbb40a2f3b5",
+    "path": "lean/PVNP/SATDecideNative.lean",
+    "line": 96,
+    "name": "PVNP.SATDecideNative.dec_inp"
+   },
+   "score": 0.675,
+   "verdict": "LEXICAL",
+   "class": null,
+   "lean_bridge": [],
+   "note": "Token overlap only (Boolean connectives, numerals, structure fields, or subtraction); different facts."
+  },
+  {
+   "external": "RCA.External.Incidents.MetrInvestigation.Observation",
+   "path": "RCA/External/Incidents/MetrInvestigation.lean",
+   "line": 17,
+   "reyes": {
+    "repo": "Wavelock",
+    "sha": "51cf16a5e00d7612bab0ba3019522b08483c7978",
+    "path": "lean/WaveLockProofs/OTSKeyConsumption.lean",
+    "line": 1404,
+    "name": "WaveLockProofs.OTS.PyRev"
+   },
+   "score": 0.631,
+   "verdict": "LEXICAL",
+   "class": null,
+   "lean_bridge": [],
+   "note": "Token overlap only (Boolean connectives, numerals, structure fields, or subtraction); different facts."
+  },
+  {
+   "external": "RCA.External.Incidents.RoadAhead.containmentBreach",
+   "path": "RCA/External/Incidents/RoadAhead.lean",
+   "line": 11,
+   "reyes": {
+    "repo": "PVNP",
+    "sha": "6e90865be7aaa4ef1665a713dfbb4fbb40a2f3b5",
+    "path": "lean/PVNP/PartI.lean",
+    "line": 12,
+    "name": "PVNP.PartI.literalTrue"
+   },
+   "score": 0.718,
+   "verdict": "LEXICAL",
+   "class": null,
+   "lean_bridge": [],
+   "note": "Token overlap only (Boolean connectives, numerals, structure fields, or subtraction); different facts."
+  },
+  {
+   "external": "RCA.External.Incidents.RoadAhead.no_access_no_breach",
+   "path": "RCA/External/Incidents/RoadAhead.lean",
+   "line": 13,
+   "reyes": {
+    "repo": "PVNP",
+    "sha": "6e90865be7aaa4ef1665a713dfbb4fbb40a2f3b5",
+    "path": "lean/PVNP/PartI.lean",
+    "line": 18,
+    "name": "PVNP.PartI.negative_literal"
+   },
+   "score": 0.658,
+   "verdict": "LEXICAL",
+   "class": null,
+   "lean_bridge": [],
+   "note": "Token overlap only (Boolean connectives, numerals, structure fields, or subtraction); different facts."
+  },
+  {
+   "external": "RCA.External.Oversight.ReportingFramework.disclosureDelay",
+   "path": "RCA/External/Oversight/ReportingFramework.lean",
+   "line": 11,
+   "reyes": {
+    "repo": "prime_engine",
+    "sha": "2c88cffdf8cf8e59d7dfa20dbca1b423e40f976d",
+    "path": "lean/PrimeEngine.lean",
+    "line": 218,
+    "name": "PrimeEngine.overwriteOp"
+   },
+   "score": 0.808,
+   "verdict": "LEXICAL",
+   "class": null,
+   "lean_bridge": [],
+   "note": "Token overlap only (Boolean connectives, numerals, structure fields, or subtraction); different facts."
+  },
+  {
+   "external": "RCA.External.Oversight.ReportingFramework.inauguralReportCount",
+   "path": "RCA/External/Oversight/ReportingFramework.lean",
+   "line": 26,
+   "reyes": {
+    "repo": "PVNP",
+    "sha": "6e90865be7aaa4ef1665a713dfbb4fbb40a2f3b5",
+    "path": "lean/PVNP/EvalRec.lean",
+    "line": 153,
+    "name": "PVNP.Discrete.SweepReg.Ev.T1"
+   },
+   "score": 0.739,
+   "verdict": "LEXICAL",
+   "class": null,
+   "lean_bridge": [],
+   "note": "Same numeral (33 / 6) as a PVNP index constant; no shared fact."
+  },
+  {
+   "external": "RCA.External.Oversight.RewardHacking.reportedMissed",
+   "path": "RCA/External/Oversight/RewardHacking.lean",
+   "line": 22,
+   "reyes": {
+    "repo": "PVNP",
+    "sha": "6e90865be7aaa4ef1665a713dfbb4fbb40a2f3b5",
+    "path": "lean/PVNP/EvalRec.lean",
+    "line": 183,
+    "name": "PVNP.Discrete.SweepReg.Ev.CUR"
+   },
+   "score": 0.865,
+   "verdict": "LEXICAL",
+   "class": null,
+   "lean_bridge": [],
+   "note": "Same numeral (33 / 6) as a PVNP index constant; no shared fact."
+  },
+  {
+   "external": "RCA.External.Oversight.RewardHackingSource.U",
+   "path": "RCA/External/Oversight/RewardHackingSource.lean",
+   "line": 30,
+   "reyes": {
+    "repo": "geometry_of_resonance",
+    "sha": "9c7664fe468c5081e7028a4b94bcacff35cee5e0",
+    "path": "lean/ReleaseProofs/R16_LinearModeReduction.lean",
+    "line": 49,
+    "name": "ReleaseProofs.R16LinearModes.oscillator"
+   },
+   "score": 0.727,
+   "verdict": "LEXICAL",
+   "class": null,
+   "lean_bridge": [],
+   "note": "Token overlap only (Boolean connectives, numerals, structure fields, or subtraction); different facts."
+  },
+  {
+   "external": "RCA.External.Oversight.RewardHackingSource.prop4_counterexample",
+   "path": "RCA/External/Oversight/RewardHackingSource.lean",
+   "line": 110,
+   "reyes": {
+    "repo": "math",
+    "sha": "b59519cbaa8936bee3f3184973503e2cf151aff9",
+    "path": "lean/MathProofs/StrictBinding.lean",
+    "line": 553,
+    "name": "ReyesMath.StrictBinding.frozen_parameters"
+   },
+   "score": 0.827,
+   "verdict": "LEXICAL",
+   "class": null,
+   "lean_bridge": [],
+   "note": "Token overlap only (Boolean connectives, numerals, structure fields, or subtraction); different facts."
+  },
+  {
+   "external": "RCA.External.Oversight.SelfCorrection.flaggingGap",
+   "path": "RCA/External/Oversight/SelfCorrection.lean",
+   "line": 12,
+   "reyes": {
+    "repo": "geometry_of_resonance",
+    "sha": "9c7664fe468c5081e7028a4b94bcacff35cee5e0",
+    "path": "lean/ReleaseProofs/R46_RotatingQ5.lean",
+    "line": 18,
+    "name": "ReleaseProofs.R46RotatingQ5.shifted"
+   },
+   "score": 0.798,
+   "verdict": "LEXICAL",
+   "class": null,
+   "lean_bridge": [],
+   "note": "Token overlap only (Boolean connectives, numerals, structure fields, or subtraction); different facts."
+  },
+  {
+   "external": "RCA.External.Oversight.SelfCorrection.identical_rates",
+   "path": "RCA/External/Oversight/SelfCorrection.lean",
+   "line": 14,
+   "reyes": {
+    "repo": "math",
+    "sha": "b59519cbaa8936bee3f3184973503e2cf151aff9",
+    "path": "lean/MathProofs/RemainingCores.lean",
+    "line": 25,
+    "name": "ReyesMath.RemainingCores.shellSymbol_at_shell"
+   },
+   "score": 0.651,
+   "verdict": "LEXICAL",
+   "class": null,
+   "lean_bridge": [],
+   "note": "Token overlap only (Boolean connectives, numerals, structure fields, or subtraction); different facts."
+  },
+  {
+   "external": "RCA.External.Oversight.SelfCorrection.uniform_best_without_reversal",
+   "path": "RCA/External/Oversight/SelfCorrection.lean",
+   "line": 91,
+   "reyes": {
+    "repo": "math",
+    "sha": "b59519cbaa8936bee3f3184973503e2cf151aff9",
+    "path": "lean/MathProofs/E68SobolevEmbedding.lean",
+    "line": 209,
+    "name": "ReyesMath.E68.sobolevConst"
+   },
+   "score": 0.658,
+   "verdict": "LEXICAL",
+   "class": null,
+   "lean_bridge": [],
+   "note": "Token overlap only (Boolean connectives, numerals, structure fields, or subtraction); different facts."
+  },
+  {
+   "external": "RCA.External.Propagation.AgentWorm.boundaryAllowed",
+   "path": "RCA/External/Propagation/AgentWorm.lean",
+   "line": 13,
+   "reyes": {
+    "repo": "PVNP",
+    "sha": "6e90865be7aaa4ef1665a713dfbb4fbb40a2f3b5",
+    "path": "lean/PVNP/PartI.lean",
+    "line": 12,
+    "name": "PVNP.PartI.literalTrue"
+   },
+   "score": 0.718,
+   "verdict": "LEXICAL",
+   "class": null,
+   "lean_bridge": [],
+   "note": "Token overlap only (Boolean connectives, numerals, structure fields, or subtraction); different facts."
+  },
+  {
+   "external": "RCA.External.Propagation.AgentWorm.no_authorization",
+   "path": "RCA/External/Propagation/AgentWorm.lean",
+   "line": 15,
+   "reyes": {
+    "repo": "PVNP",
+    "sha": "6e90865be7aaa4ef1665a713dfbb4fbb40a2f3b5",
+    "path": "lean/PVNP/PartI.lean",
+    "line": 18,
+    "name": "PVNP.PartI.negative_literal"
+   },
+   "score": 0.658,
+   "verdict": "LEXICAL",
+   "class": null,
+   "lean_bridge": [],
+   "note": "Token overlap only (Boolean connectives, numerals, structure fields, or subtraction); different facts."
+  },
+  {
+   "external": "RCA.External.Propagation.AutonomousWorms.safeStep",
+   "path": "RCA/External/Propagation/AutonomousWorms.lean",
+   "line": 12,
+   "reyes": {
+    "repo": "PVNP",
+    "sha": "6e90865be7aaa4ef1665a713dfbb4fbb40a2f3b5",
+    "path": "lean/PVNP/PartI.lean",
+    "line": 12,
+    "name": "PVNP.PartI.literalTrue"
+   },
+   "score": 0.718,
+   "verdict": "LEXICAL",
+   "class": null,
+   "lean_bridge": [],
+   "note": "Token overlap only (Boolean connectives, numerals, structure fields, or subtraction); different facts."
+  },
+  {
+   "external": "RCA.External.Propagation.AutonomousWorms.unsafe_input_denied",
+   "path": "RCA/External/Propagation/AutonomousWorms.lean",
+   "line": 14,
+   "reyes": {
+    "repo": "PVNP",
+    "sha": "6e90865be7aaa4ef1665a713dfbb4fbb40a2f3b5",
+    "path": "lean/PVNP/CookLevinKit.lean",
+    "line": 63,
+    "name": "PVNP.CookLevin.Gen.liftC"
+   },
+   "score": 0.659,
+   "verdict": "LEXICAL",
+   "class": null,
+   "lean_bridge": [],
+   "note": "Token overlap only (Boolean connectives, numerals, structure fields, or subtraction); different facts."
+  },
+  {
+   "external": "RCA.External.Propagation.AutonomousWorms.taintStep",
+   "path": "RCA/External/Propagation/AutonomousWorms.lean",
+   "line": 19,
+   "reyes": {
+    "repo": "PVNP",
+    "sha": "6e90865be7aaa4ef1665a713dfbb4fbb40a2f3b5",
+    "path": "lean/PVNP/PartI.lean",
+    "line": 22,
+    "name": "PVNP.PartI.clauseTrue"
+   },
+   "score": 0.798,
+   "verdict": "LEXICAL",
+   "class": null,
+   "lean_bridge": [],
+   "note": "Boolean OR/AND taint propagation vs SAT clause/literal evaluation; no shared fact. (The sticky-latch correspondence is covered by Bridges/LatchRTW.)"
+  },
+  {
+   "external": "RCA.External.Propagation.AutonomousWorms.highRiskAllowed",
+   "path": "RCA/External/Propagation/AutonomousWorms.lean",
+   "line": 20,
+   "reyes": {
+    "repo": "PVNP",
+    "sha": "6e90865be7aaa4ef1665a713dfbb4fbb40a2f3b5",
+    "path": "lean/PVNP/SweepReg.lean",
+    "line": 64,
+    "name": "PVNP.Discrete.SweepReg.badd"
+   },
+   "score": 0.639,
+   "verdict": "LEXICAL",
+   "class": null,
+   "lean_bridge": [],
+   "note": "Token overlap only (Boolean connectives, numerals, structure fields, or subtraction); different facts."
+  },
+  {
+   "external": "RCA.External.Propagation.AutonomousWorms.taint_persists",
+   "path": "RCA/External/Propagation/AutonomousWorms.lean",
+   "line": 22,
+   "reyes": {
+    "repo": "PVNP",
+    "sha": "6e90865be7aaa4ef1665a713dfbb4fbb40a2f3b5",
+    "path": "lean/PVNP/SplitSATCapacity.lean",
+    "line": 32,
+    "name": "PVNP.SplitSATCapacity.triple_clause_eq"
+   },
+   "score": 0.693,
+   "verdict": "LEXICAL",
+   "class": null,
+   "lean_bridge": [],
+   "note": "Boolean OR/AND taint propagation vs SAT clause/literal evaluation; no shared fact. (The sticky-latch correspondence is covered by Bridges/LatchRTW.)"
+  },
+  {
+   "external": "RCA.External.Propagation.AutonomousWorms.accumulateTaint",
+   "path": "RCA/External/Propagation/AutonomousWorms.lean",
+   "line": 28,
+   "reyes": {
+    "repo": "prime_engine",
+    "sha": "2c88cffdf8cf8e59d7dfa20dbca1b423e40f976d",
+    "path": "lean/PrimeEngine.lean",
+    "line": 90,
+    "name": "PrimeEngine.andHead"
+   },
+   "score": 0.712,
+   "verdict": "LEXICAL",
+   "class": null,
+   "lean_bridge": [],
+   "note": "Boolean OR/AND taint propagation vs SAT clause/literal evaluation; no shared fact. (The sticky-latch correspondence is covered by Bridges/LatchRTW.)"
+  },
+  {
+   "external": "RCA.External.Propagation.AutonomousWorms.taint_survives_trace",
+   "path": "RCA/External/Propagation/AutonomousWorms.lean",
+   "line": 32,
+   "reyes": {
+    "repo": "PVNP",
+    "sha": "6e90865be7aaa4ef1665a713dfbb4fbb40a2f3b5",
+    "path": "lean/PVNP/WCTDistributedSAT.lean",
+    "line": 43,
+    "name": "PVNP.WCTDistributedSAT.formulaOfBits"
+   },
+   "score": 0.801,
+   "verdict": "LEXICAL",
+   "class": null,
+   "lean_bridge": [],
+   "note": "Boolean OR/AND taint propagation vs SAT clause/literal evaluation; no shared fact. (The sticky-latch correspondence is covered by Bridges/LatchRTW.)"
+  },
+  {
+   "external": "RCA.External.Propagation.AutonomousWorms.rtw_allows_benign_trace",
+   "path": "RCA/External/Propagation/AutonomousWorms.lean",
+   "line": 62,
+   "reyes": {
+    "repo": "PVNP",
+    "sha": "6e90865be7aaa4ef1665a713dfbb4fbb40a2f3b5",
+    "path": "lean/PVNP/SweepComplex.lean",
+    "line": 447,
+    "name": "PVNP.Discrete.SweepArith.PCell"
+   },
+   "score": 0.62,
+   "verdict": "LEXICAL",
+   "class": null,
+   "lean_bridge": [],
+   "note": "Token overlap only (Boolean connectives, numerals, structure fields, or subtraction); different facts."
+  },
+  {
+   "external": "RCA.External.Propagation.AutonomousWormsSource.St",
+   "path": "RCA/External/Propagation/AutonomousWormsSource.lean",
+   "line": 53,
+   "reyes": {
+    "repo": "Wavelock",
+    "sha": "51cf16a5e00d7612bab0ba3019522b08483c7978",
+    "path": "lean/WaveLockProofs/OTSKeyConsumption.lean",
+    "line": 1404,
+    "name": "WaveLockProofs.OTS.PyRev"
+   },
+   "score": 0.741,
+   "verdict": "LEXICAL",
+   "class": null,
+   "lean_bridge": [],
+   "note": "Token overlap only (Boolean connectives, numerals, structure fields, or subtraction); different facts."
+  },
+  {
+   "external": "RCA.External.Propagation.AutonomousWormsSource.St.init",
+   "path": "RCA/External/Propagation/AutonomousWormsSource.lean",
+   "line": 57,
+   "reyes": {
+    "repo": "PVNP",
+    "sha": "6e90865be7aaa4ef1665a713dfbb4fbb40a2f3b5",
+    "path": "lean/PVNP/RelativizationBarrier.lean",
+    "line": 374,
+    "name": "PVNP.Relativization.selfOracle"
+   },
+   "score": 0.674,
+   "verdict": "LEXICAL",
+   "class": null,
+   "lean_bridge": [],
+   "note": "Token overlap only (Boolean connectives, numerals, structure fields, or subtraction); different facts."
+  },
+  {
+   "external": "RCA.External.Propagation.AutonomousWormsSource.setTaint",
+   "path": "RCA/External/Propagation/AutonomousWormsSource.lean",
+   "line": 59,
+   "reyes": {
+    "repo": "Wavelock",
+    "sha": "51cf16a5e00d7612bab0ba3019522b08483c7978",
+    "path": "lean/WaveLockProofs/OTSSignerGuard.lean",
+    "line": 150,
+    "name": "WaveLockProofs.OTSSigner.upd"
+   },
+   "score": 0.653,
+   "verdict": "GENERIC",
+   "class": null,
+   "lean_bridge": [],
+   "note": "Both are function update at one index (Function.update)."
+  },
+  {
+   "external": "RCA.External.Propagation.AutonomousWormsSource.isHR",
+   "path": "RCA/External/Propagation/AutonomousWormsSource.lean",
+   "line": 74,
+   "reyes": {
+    "repo": "PVNP",
+    "sha": "6e90865be7aaa4ef1665a713dfbb4fbb40a2f3b5",
+    "path": "lean/PVNP/ControlledSATRealization.lean",
+    "line": 177,
+    "name": "PVNP.ControlledSAT.isExt"
+   },
+   "score": 1.0,
+   "verdict": "GENERIC",
+   "class": null,
+   "lean_bridge": [],
+   "note": "Both are constructor tests of an inductive type returning Bool; exact shape, no shared content."
+  },
+  {
+   "external": "RCA.External.Adoption.ShadowMemoryClip.clip",
+   "path": "RCA/External/Adoption/ShadowMemoryClip.lean",
+   "line": 30,
+   "reyes": {
+    "repo": "entropy",
+    "sha": "326022a62723d13fbba05e278f24d81733cb645b",
+    "path": "lean/EntropyProofs/DiscreteAutocorrelationParseval.lean",
+    "line": 24,
+    "name": "EntropyProofs.DiscreteAutocorrelationParseval.spectral00"
+   },
+   "score": 0.618,
+   "verdict": "LEXICAL",
+   "class": null,
+   "lean_bridge": [],
+   "note": "Token overlap only (Boolean connectives, numerals, structure fields, or subtraction); different facts."
+  },
+  {
+   "external": "RCA.External.Adoption.ShadowMemoryClip.surrogate",
+   "path": "RCA/External/Adoption/ShadowMemoryClip.lean",
+   "line": 32,
+   "reyes": {
+    "repo": "math",
+    "sha": "b59519cbaa8936bee3f3184973503e2cf151aff9",
+    "path": "lean/MathProofs/GC26HistoricalCompletion.lean",
+    "line": 337,
+    "name": "ReyesMath.V18Forward.blend"
+   },
+   "score": 0.667,
+   "verdict": "LEXICAL",
+   "class": null,
+   "lean_bridge": [],
+   "note": "Token overlap only (Boolean connectives, numerals, structure fields, or subtraction); different facts."
+  },
+  {
+   "external": "RCA.External.Dynamics.CollectiveConformity.affineUpdate",
+   "path": "RCA/External/Dynamics/CollectiveConformity.lean",
+   "line": 12,
+   "reyes": {
+    "repo": "geometry_of_resonance",
+    "sha": "9c7664fe468c5081e7028a4b94bcacff35cee5e0",
+    "path": "lean/ReleaseProofs/R16_CompletionClasses.lean",
+    "line": 45,
+    "name": "ReleaseProofs.R16Completion.competingFrequencySq"
+   },
+   "score": 0.728,
+   "verdict": "GENERIC",
+   "class": null,
+   "lean_bridge": [],
+   "note": "Affine map a x + b vs a quadratic polynomial in q; no shared object."
+  },
+  {
+   "external": "RCA.External.Dynamics.CollectiveConformity.meanFieldUpdate",
+   "path": "RCA/External/Dynamics/CollectiveConformity.lean",
+   "line": 34,
+   "reyes": {
+    "repo": "wct-fem",
+    "sha": "961a3023db3e5b1cf85c35649a44de268f9d34fc",
+    "path": "lean/FEMProofs/KineticNormalization.lean",
+    "line": 40,
+    "name": "FEMProofs.KineticNormalization.weakResidual"
+   },
+   "score": 0.675,
+   "verdict": "LEXICAL",
+   "class": null,
+   "lean_bridge": [],
+   "note": "Token overlap only (Boolean connectives, numerals, structure fields, or subtraction); different facts."
+  },
+  {
+   "external": "RCA.External.Dynamics.CollectiveConformitySource.artanh",
+   "path": "RCA/External/Dynamics/CollectiveConformitySource.lean",
+   "line": 48,
+   "reyes": {
+    "repo": "wct-lean",
+    "sha": "a1e3ab515589332b5a1fb62a77f0faddef5f4378",
+    "path": "WCTLean/Models/CoverageExpansion.lean",
+    "line": 237,
+    "name": "WCTLean.meanAmplitudeReciprocalFactor"
+   },
+   "score": 0.691,
+   "verdict": "LEXICAL",
+   "class": null,
+   "lean_bridge": [],
+   "note": "Token overlap only (Boolean connectives, numerals, structure fields, or subtraction); different facts."
+  },
+  {
+   "external": "RCA.External.Dynamics.EvolutionarySafety.trajectory",
+   "path": "RCA/External/Dynamics/EvolutionarySafety.lean",
+   "line": 12,
+   "reyes": {
+    "repo": "wct-lean",
+    "sha": "a1e3ab515589332b5a1fb62a77f0faddef5f4378",
+    "path": "MyProject/LeanTests/DimensionFailure.lean",
+    "line": 31,
+    "name": "WCT.dimensionalIterate"
+   },
+   "score": 0.819,
+   "verdict": "GENERIC",
+   "class": null,
+   "lean_bridge": [],
+   "note": "Both are Nat.iterate (trajectory of a self-map); the same Mathlib-level construction."
+  },
+  {
+   "external": "RCA.External.Dynamics.EvolutionarySafetySource.dsel",
+   "path": "RCA/External/Dynamics/EvolutionarySafetySource.lean",
+   "line": 40,
+   "reyes": {
+    "repo": "math",
+    "sha": "b59519cbaa8936bee3f3184973503e2cf151aff9",
+    "path": "lean/MathProofs/Structural.lean",
+    "line": 34,
+    "name": "ReyesMath.scalarGradientGram"
+   },
+   "score": 0.716,
+   "verdict": "LEXICAL",
+   "class": null,
+   "lean_bridge": [],
+   "note": "Token overlap only (Boolean connectives, numerals, structure fields, or subtraction); different facts."
   }
  ],
  "band_review": "All 159 externals with best score in [0.5, 0.6) were listed and read by statement. Six received written verdicts (above); the other 153 are LEXICAL (shared tokens without a shared object) and are not individually recorded.",
@@ -1783,6 +2402,249 @@
    "relation": "specialisation q = A = 0, s = m",
    "lean": "Bridges.Correspondence.RegistryFidelity.covDeriv_eq",
    "transfer": []
+  }
+ ],
+ "scope_note": "The external set is External/**, RCA/External/**, the external part of Bridges/Correspondence/**, and Counterexamples/**: 868 declarations; the cross-repository bridge modules written in this audit are excluded. RCA/External was added in this revision. Its 180 declarations were screened, and all of its pairs at or above the threshold were adjudicated (none substantive).",
+ "priority_targets": [
+  {
+   "target": "Koide equal-norm",
+   "search": {
+    "pattern": "koide",
+    "hits": 23,
+    "by_repo": {
+     "mass": 7,
+     "photodiode": 5,
+     "wct-lean": 11
+    },
+    "examples": [
+     "mass ReleaseProofs.R14.koideFromRoots",
+     "mass ReleaseProofs.R14.koide_geometric_invariant",
+     "mass ReleaseProofs.R14PhysicalMass.koideMass",
+     "mass ReleaseProofs.R14PhysicalMass.koideMass_eq_roots"
+    ]
+   },
+   "verdict": "BRIDGED (exact, generic)",
+   "modules": [
+    "Bridges/KoideR14",
+    "Bridges/KoideTriangle",
+    "Bridges/CurveClosureLocking",
+    "Bridges/Correspondence/CrossRepoKoide"
+   ],
+   "note": "Equal-norm / 45° cone ⇔ Q = 2/3 is exact on both sides; it is Foot's (1994) geometric reading, which predates both. The wct-lean Koide objects agree with mass R14 (geometricKoide_eq_R14, harmonic_objects_agree)."
+  },
+  {
+   "target": "Curvature confinement and spectral localization",
+   "search": {
+    "pattern": "kappa\\s*\\^\\s*2\\s*/\\s*4|κ\\s*\\^\\s*2\\s*/\\s*4|geometricPotential|daCosta",
+    "hits": 0,
+    "by_repo": {},
+    "examples": []
+   },
+   "verdict": "NO REYES LEAN COUNTERPART",
+   "modules": [
+    "Bridges/Correspondence/CurvedWire",
+    "Bridges/Correspondence/TorsionWaveguide"
+   ],
+   "note": "No da Costa potential −κ²/4 in any Reyes Lean repository (0 hits). The 63 confinement/localization hits are energy-finiteness predicates (wct-lean FiniteConfinementEnergy), PVNP locality lemmas and S004 jets, not geometric potentials. The existing bridges use registry transcriptions of paper items, not Reyes Lean."
+  },
+  {
+   "target": "Finite-wavenumber selection and unique extrema",
+   "search": {
+    "pattern": "selectedWavenumber|preferredQ|finiteBand|quarticGrowth",
+    "hits": 23,
+    "by_repo": {
+     "math": 8,
+     "geometry_of_resonance": 3,
+     "wct-lean": 12
+    },
+    "examples": [
+     "math ReyesMath.E16ModalPower.powerGain_factor",
+     "math ReyesMath.E16ModalPower.powerGain_le_preferred",
+     "math ReyesMath.E16ModalPower.powerGain_strict_off_shell",
+     "math ReyesMath.E16Core.preferredQ"
+    ]
+   },
+   "verdict": "BRIDGED (exact, generic)",
+   "modules": [
+    "Bridges/Correspondence/SwiftHohenbergDihedral",
+    "Bridges/Correspondence/LightBullet",
+    "Bridges/Correspondence/RegistryFidelity"
+   ],
+   "note": "The SH linear symbol is E12 with (r, a, b) = (−1 − μ, 2, 1). Its maximum on k² = 1 is now derived from the actual wct-lean theorem (sh_selected_shell_from_reyes). The completed square of r + a k² − b k⁴ is classical."
+  },
+  {
+   "target": "Toroidal winding and phase closure",
+   "search": {
+    "pattern": "winding|closure|holonomy",
+    "hits": 666,
+    "by_repo": {
+     "wct-pde": 1,
+     "cryptography": 543,
+     "math": 54,
+     "photodiode": 3,
+     "PVNP": 10,
+     "geometry_of_resonance": 37,
+     "wct-lean": 18
+    },
+    "examples": [
+     "wct-pde D4Certificates.norm_enclosure",
+     "cryptography PrimeWinding.NoiseDecode.Recovers",
+     "cryptography PrimeWinding.NoiseDecode.Decodable",
+     "cryptography PrimeWinding.NoiseDecode.Confusable"
+    ]
+   },
+   "verdict": "BRIDGED (equivalent, generic)",
+   "modules": [
+    "Bridges/WindingR25",
+    "Bridges/CurveClosureLocking",
+    "Bridges/Correspondence/CrossRepoWinding"
+   ],
+   "note": "New: the WCT-02 reduced sector energy and the Reyes F07 sector selection have the same nearest-integer ground set, with the half-integer degeneracy {k, k+1}. The 543 cryptography hits are PrimeWinding counting lemmas with no physical winding energy."
+  },
+  {
+   "target": "Vortex energy",
+   "search": {
+    "pattern": "vortex|vortic",
+    "hits": 5,
+    "by_repo": {
+     "math": 5
+    },
+    "examples": [
+     "math ReyesMath.GC01VortexEstimates.frequency_pos",
+     "math ReyesMath.GC01VortexEstimates.nonlinear_gap",
+     "math ReyesMath.GC01VortexEstimates.not_minimizer_of_kinetic_competitor",
+     "math ReyesMath.GC01VortexEstimates.angular_kinetic_gap_pos"
+    ]
+   },
+   "verdict": "STRUCTURAL (not bridged)",
+   "modules": [],
+   "note": "math GC01VortexEstimates (5 hits) compares angular sectors of a biharmonic (D4) energy without rotation: lower sectors have lower energy, angular_kinetic_gap_pos ∝ (l² − j²). WCT-02 giant vortices are stabilised by nonlinear rotation in a second-order GP model. The models differ (operator order, rotation), so no statement of one is an instance of the other. The shared feature, centrifugal cost increasing in |l|, is generic."
+  },
+  {
+   "target": "Counterpropagating modes and soliton pairing",
+   "search": {
+    "pattern": "counter.?prop|soliton.?pair",
+    "hits": 0,
+    "by_repo": {},
+    "examples": []
+   },
+   "verdict": "NO REYES LEAN COUNTERPART",
+   "modules": [],
+   "note": "0 hits for counterpropagation or soliton pairing (the 6 'pairing' hits are Euler pairings of integrals and an injectivity lemma)."
+  },
+  {
+   "target": "Density-dependent gauge and PFF",
+   "search": {
+    "gauge": {
+     "pattern": "gauge",
+     "hits": 11,
+     "by_repo": {
+      "math": 10,
+      "PVNP": 1
+     },
+     "examples": [
+      "math ReyesMath.E17Cert.local_gauge",
+      "math ReyesMath.GC08.gauge",
+      "math ReyesMath.GC08.curvature_gauge",
+      "math ReyesMath.GC08.exists_real_gauge"
+     ]
+    },
+    "PFF": {
+     "pattern": "pff|PFF|phaseField",
+     "hits": 0,
+     "by_repo": {},
+     "examples": []
+    }
+   },
+   "verdict": "NO REYES LEAN COUNTERPART (specialisation only)",
+   "modules": [
+    "Bridges/Correspondence/RegistryFidelity"
+   ],
+   "note": "Reyes gauge objects are jet gauge transformations (math GC08) and a PVNP phase gauge. None depends on density. The registry covariant derivative reduces to math covariantGradient χ′ − mΩ (covDeriv_eq) and has no density term. PFF has no Lean declaration (0 hits); pffSHRhs is a registry transcription."
+  },
+  {
+   "target": "Mahalanobis authentication and WaveLock invariants",
+   "search": {
+    "pattern": "mahalanobis|covarian",
+    "hits": 12,
+    "by_repo": {
+     "math": 11,
+     "wct-lean": 1
+    },
+    "examples": [
+     "math ReyesMath.E17PhaseRegularizer.reciprocal_phase_covariant",
+     "math ReyesMath.covariantGradient",
+     "math ReyesMath.lockingEnergy",
+     "math ReyesMath.mismatch_memLp"
+    ]
+   },
+   "verdict": "STRUCTURAL (supporting bridge only)",
+   "modules": [
+    "Bridges/Correspondence/AuthenticationBand"
+   ],
+   "note": "No covariance or Mahalanobis object in Reyes Lean: the 12 hits are 'covariant' phase objects and a collider evidence record. The Wavelock noise-band theorems transfer to the whitened Mahalanobis distance by the triangle inequality."
+  },
+  {
+   "target": "Recursive invariant failure and RCA stability",
+   "search": {
+    "pattern": "\\bRCA\\b|drift|collapse",
+    "hits": 288,
+    "by_repo": {
+     "prime_engine": 51,
+     "PVNP": 3,
+     "Wavelock": 234
+    },
+    "examples": [
+     "prime_engine PrimeEngine.AnchoredAuthority.step",
+     "prime_engine PrimeEngine.AnchoredAuthority.observed_breach_latches",
+     "prime_engine PrimeEngine.AnchoredAuthority.breach_blocks_all_future_effects",
+     "prime_engine PrimeEngine.JointAuthority.breach_blocks_joint_trace"
+    ]
+   },
+   "verdict": "PARTIAL (RCA #66 I07) + earlier bridges",
+   "modules": [
+    "Bridges/ObservationRCA",
+    "Bridges/LatchRTW",
+    "Bridges/Correspondence/DriftDetection"
+   ],
+   "note": "The I07 detection rule is an anchored latch with persistence. Wavelock counterexample 7 (step detectors are evadable) has a real-valued analogue for the ASI rule. Category masking is an obstruction internal to the ASI."
+  },
+  {
+   "target": "Observation indistinguishability and error-detection asymmetry",
+   "search": {
+    "pattern": "indistinguish|observation|report",
+    "hits": 12,
+    "by_repo": {
+     "prime_engine": 5,
+     "PVNP": 2,
+     "Wavelock": 5
+    },
+    "examples": [
+     "prime_engine PrimeEngine.AnchoredAuthority.malformed_observation_latches",
+     "prime_engine PrimeEngine.Stage5.no_observations_zero",
+     "prime_engine PrimeEngine.Stage5.State",
+     "prime_engine PrimeEngine.Stage5.strength_only_adaptation_cannot_change_coherence"
+    ]
+   },
+   "verdict": "STRUCTURAL / PARTIAL",
+   "modules": [
+    "Bridges/ObservationRCA",
+    "Bridges/Correspondence/DriftDetection",
+    "Bridges/Correspondence/AuthenticationBand"
+   ],
+   "note": "Wavelock manipulated_reports_hide_any_deviation, the false-positive/negative band counterexamples, and the persistence/sensitivity trade-off (transient_counterexample)."
+  },
+  {
+   "target": "Collective misalignment, nonlinear dynamics, bifurcation",
+   "search": {
+    "pattern": "tanh|bifurc|mean.?field|pitchfork",
+    "hits": 0,
+    "by_repo": {},
+    "examples": []
+   },
+   "verdict": "NO REYES LEAN COUNTERPART",
+   "modules": [],
+   "note": "0 hits for tanh, bifurcation, pitchfork or mean-field in all 14 Reyes repositories (16,756 declarations). The RCA/External CollectiveConformity mean-field map m ↦ tanh-type update has nothing to be compared with. Its screen pairs are lexical."
   }
  ]
 }

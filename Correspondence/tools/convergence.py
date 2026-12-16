@@ -129,6 +129,8 @@ def screen_section():
     for e in adj['entries']:
         sc = '%.2f' % e['score'] if e['score'] is not None else '—'
         out.append('| %s | `%s` | %s `%s` | %s | %s |' % (sc, e['external'], e['reyes']['repo'], e['reyes']['name'], e['verdict'], e['note']))
+    if adj.get('scope_note'):
+        out += ['', '**Scope.** ' + adj['scope_note']]
     if adj.get('band_review'):
         out += ['', '**Band 0.5–0.6.** ' + adj['band_review']]
     if adj.get('registry_fidelity'):
@@ -141,6 +143,19 @@ def screen_section():
         for f in adj['registry_fidelity']:
             out.append('| `%s` | %s | %s | `%s` | %s |' % (f['registry'], f['reyes'], f['relation'], f['lean'].replace('Bridges.Correspondence.RegistryFidelity.', ''),
                        ', '.join('`%s`' % t.split('.')[-1] for t in f['transfer']) or '—'))
+    if adj.get('priority_targets'):
+        out += ['', '### Priority targets (§3): search ledger and outcome', '',
+                'Each target was searched over all indexed Reyes declarations, by name and normalised statement, with '
+                'the regular expression shown. A zero-hit search is recorded as an absence in the Reyes Lean corpus, '
+                'not as an absence in the Reyes papers.', '',
+                '| Target | Search (pattern: hits) | Outcome | Lean modules | Note |', '|---|---|---|---|---|']
+        for t in adj['priority_targets']:
+            srch = t['search']
+            if 'pattern' in srch:
+                ss = '`%s`: %d %s' % (srch['pattern'].replace('|', '\\|'), srch['hits'], srch['by_repo'] or '')
+            else:
+                ss = '; '.join('%s `%s`: %d' % (k, v['pattern'].replace('|', '\\|'), v['hits']) for k, v in srch.items())
+            out.append('| %s | %s | %s | %s | %s |' % (t['target'], ss, t['verdict'], ', '.join(t['modules']) or '—', t['note']))
     return out
 
 

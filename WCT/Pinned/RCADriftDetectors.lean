@@ -3,15 +3,46 @@ import WCT.Pinned.RCAObservation
 
 /-! Verbatim excerpt of `lean/WaveLockProofs/RCADriftMetrics.lean` at rickyjreyes/Wavelock
 51cf16a5e00d7612bab0ba3019522b08483c7978 (status in source: PROPOSED_MODEL; file added in
-bc14529, 2026-11-21). Copied: lines 98–120 (`steps`, `path`, `steps_snoc`, `path_snoc`) and
+bc14529, 2026-11-21). Copied: lines 57–85 (`l1` lemmas through `l1_triangle`), lines 98–120 (`steps`, `path`, `steps_snoc`, `path_snoc`) and
 lines 139–207 (`stepDetects`, `anchoredDetects`, the slow ramp, counterexample 7
 `step_detector_evaded`, `kernel_latches_on_anchored`, `anchoredDetects_mono`,
-`path_drift_without_deviation`). `l1` is imported unchanged from `WCT.Pinned.RCAObservation`.
+`path_drift_without_deviation`) and lines 266–298 (`measured_dev_bounds`, the two band
+theorems, counterexamples 11 and 12). `l1` is imported unchanged from `WCT.Pinned.RCAObservation`.
 The `Dim` predicate and the `RCAAgentState`-dependent lemmas are omitted. No definition,
 statement or proof is modified. -/
 
 namespace WaveLockProofs
 namespace RCA
+
+theorem l1_nil_left (v : List ℤ) : l1 [] v = 0 := by cases v <;> rfl
+
+theorem l1_nil_right (u : List ℤ) : l1 u [] = 0 := by cases u <;> rfl
+
+theorem l1_cons (a b : ℤ) (u v : List ℤ) : l1 (a :: u) (b :: v) = (a - b).natAbs + l1 u v := rfl
+
+theorem l1_self : ∀ u : List ℤ, l1 u u = 0
+  | [] => rfl
+  | a :: u => by simp [l1_cons, l1_self u]
+
+theorem l1_comm : ∀ u v : List ℤ, l1 u v = l1 v u
+  | [], v => by rw [l1_nil_left, l1_nil_right]
+  | a :: u, [] => rfl
+  | a :: u, b :: v => by
+    have : (a - b).natAbs = (b - a).natAbs := by rw [← Int.natAbs_neg, neg_sub]
+    rw [l1_cons, l1_cons, l1_comm u v, this]
+
+theorem l1_triangle : ∀ u v w : List ℤ, u.length = v.length → v.length = w.length →
+    l1 u w ≤ l1 u v + l1 v w
+  | [], _, _, _, _ => by simp [l1_nil_left]
+  | _ :: _, [], _, h, _ => by simp at h
+  | _ :: _, _ :: _, [], _, h => by simp at h
+  | a :: u, b :: v, c :: w, h1, h2 => by
+    simp only [List.length_cons, Nat.add_right_cancel_iff] at h1 h2
+    rw [l1_cons, l1_cons, l1_cons]
+    have := l1_triangle u v w h1 h2
+    have hab : (a - c).natAbs ≤ (a - b).natAbs + (b - c).natAbs := by
+      have := Int.natAbs_add_le (a - b) (b - c); simpa using this
+    omega
 
 /-- Step deviations of a trace of observations. -/
 def steps : List (List ℤ) → List ℕ
@@ -103,6 +134,40 @@ theorem path_drift_without_deviation :
     path [[0], [1], [0], [1], [0], [1], [0]] = 6 ∧
       anchoredDetects 2 [0] [[0], [1], [0], [1], [0], [1], [0]] = false := by
   decide
+
+
+/-! ## False positives and false negatives under bounded measurement noise -/
+
+/-- The measured and true deviations differ by at most the measurement error. -/
+theorem measured_dev_bounds {m t b : List ℤ} (hm : m.length = t.length) (ht : t.length = b.length)
+    {ε : ℕ} (hε : l1 m t ≤ ε) : l1 t b ≤ l1 m b + ε ∧ l1 m b ≤ l1 t b + ε := by
+  constructor
+  · have := l1_triangle t m b hm.symm (hm.trans ht)
+    rw [l1_comm t m] at this; omega
+  · have := l1_triangle m t b hm ht; omega
+
+/-- **No false negative outside the band (`CONDITIONAL` on the noise bound).** -/
+theorem no_false_negative_outside_band {m t b : List ℤ} (hm : m.length = t.length)
+    (ht : t.length = b.length) {ε θ : ℕ} (hε : l1 m t ≤ ε) (htrue : θ + ε ≤ l1 t b) :
+    θ ≤ l1 m b := by
+  have := (measured_dev_bounds hm ht hε).1; omega
+
+/-- **No false positive outside the band (`CONDITIONAL` on the noise bound).** -/
+theorem no_false_positive_outside_band {m t b : List ℤ} (hm : m.length = t.length)
+    (ht : t.length = b.length) {ε θ : ℕ} (hε : l1 m t ≤ ε) (htrue : l1 t b + ε < θ) :
+    l1 m b < θ := by
+  have := (measured_dev_bounds hm ht hε).2; omega
+
+/-- **Counterexample 11 (false positive).**  True state `[4]` is safe for threshold 5; a
+measurement error of 1 reports `[5]` and the latch fires. -/
+theorem false_positive_in_band :
+    l1 [4] [0] < 5 ∧ l1 [5] [4] ≤ 1 ∧ 5 ≤ l1 [5] [0] := by decide
+
+/-- **Counterexample 12 (false negative).**  True state `[5]` reaches threshold 5; a measurement
+error of 1 reports `[4]` and the latch does not fire. -/
+theorem false_negative_in_band :
+    5 ≤ l1 [5] [0] ∧ l1 [4] [5] ≤ 1 ∧ l1 [4] [0] < 5 := by decide
+
 
 end RCA
 end WaveLockProofs
