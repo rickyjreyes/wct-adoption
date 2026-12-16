@@ -8,6 +8,21 @@ import Counterexamples
 correspondence record is elaborated here and its axioms are printed; CI rejects any
 axiom outside `propext`, `Classical.choice`, `Quot.sound`. -/
 
+#print axioms Bridges.Correspondence.AgentDrift.asi
+#print axioms Bridges.Correspondence.AgentDrift.asiCat
+#print axioms Bridges.Correspondence.AgentDrift.asi_const
+#print axioms Bridges.Correspondence.AgentDrift.asi_eq_asiCat
+#print axioms Bridges.Correspondence.AgentDrift.asi_mem_unit
+#print axioms Bridges.Correspondence.AgentDrift.csem
+#print axioms Bridges.Correspondence.AgentDrift.csem_antiparallel
+#print axioms Bridges.Correspondence.AgentDrift.csem_eq_ccs
+#print axioms Bridges.Correspondence.AgentDrift.fig2_composite
+#print axioms Bridges.Correspondence.AgentDrift.fig2_declines
+#print axioms Bridges.Correspondence.AgentDrift.fig2_rates
+#print axioms Bridges.Correspondence.AgentDrift.table1_degradation
+#print axioms Bridges.Correspondence.AgentDrift.table2_reduction_control_baseline
+#print axioms Bridges.Correspondence.AgentDrift.table2_reduction_own_baseline
+#print axioms Bridges.Correspondence.AgentDrift.table2_retention
 #print axioms Bridges.Correspondence.BiharmonicBlowup.coercive_virial_assembly
 #print axioms Bridges.Correspondence.BiharmonicBlowup.d4_dilation_homogeneous
 #print axioms Bridges.Correspondence.BiharmonicBlowup.d4_dilation_positive

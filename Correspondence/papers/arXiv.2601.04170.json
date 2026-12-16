@@ -1,0 +1,612 @@
+{
+ "pid": "arXiv:2601.04170",
+ "doi": "10.48550/arXiv.2601.04170",
+ "requested_case": "RCA #66 (inventory RCA rank 66; POST-DATE CONVERGENCE; related claim WCT-AI-001)",
+ "track": "RCA",
+ "title": "Rath, Agent Drift: Quantifying Behavioral Degradation in Multi-Agent LLM Systems Over Extended Interactions",
+ "versions_read": [
+  "arXiv v1 (2026-01-07) TeX source agent_drift_paper.tex (inline bibliography)"
+ ],
+ "extraction_complete": true,
+ "extraction_note": "Complete v1 enumerated at statement level: 17 items. The paper has one displayed equation (ASI, §2.2); all other quantitative content is simulated output in Tables 1–2 and Figures 1–3, which was recomputed from the printed values and plot coordinates.",
+ "attribution": {
+  "distinctiveness": "Overlaps with RCA are a cosine-similarity drift reading (proved equal to the RCA CCS before normalisation) which is generic. Both works also use a weighted composite drift index, but RCA publishes no Collapse Score weights, so that is not counted as a match. The theme (progressive semantic degradation under extended self-conditioned interaction) is shared at the descriptive level only.",
+  "precedence": "RCA original release 2025-06-11 precedes v1 (2026-01-07). Precedence is not evidence of transmission. The later Reyes technical note \"Recursive AI Drift: A 2025 Prediction Timeline\" (2026) cites this paper as Rath [8] in its terminology map, i.e. the citation runs from Reyes to Rath.",
+  "antecedents": "Concept-drift and production-ML monitoring (Lu et al. 2018, PSI), self-consistency and chain-of-thought work, specification gaming (Krakovna et al. 2020), multi-agent frameworks (AutoGen, CAMEL, MetaGPT, LangChain).",
+  "citation": "No citation of Reyes, RCA or WCT (inline bibliography, 12 entries, checked).",
+  "transmission": "None found.",
+  "status": "POST-DATE CONVERGENCE label retained as inventory label; matches are generic; attribution unresolved"
+ },
+ "items": [
+  {
+   "id": "arXiv:2601.04170#I01",
+   "kind": "construction",
+   "source_location": "§2.1 (Theoretical Framework and Simulation Design)",
+   "statement": "Simulated multi-agent workflows in three enterprise domains (412 automation, 289 financial, 146 compliance; 847 total), 5–1,847 interactions (median 127); first 20 interactions form the behavioural baseline; ground truth from simulation parameters",
+   "classification": "NO_MATCH",
+   "reyes": [],
+   "search": {
+    "terms": [
+     "simulat",
+     "multi.agent"
+    ],
+    "n_sources_with_all_terms": 1,
+    "top_hits": {
+     "paper:Reyes - 2025 - Resonance-Confinement Architecture A Physically Bounded Substrate for Safe ": [
+      19,
+      8
+     ]
+    },
+    "reyes_items_considered": [
+     "RCA:drift"
+    ],
+    "note": "RCA §4–5 runs real GPT-4 recursive summarisation and debate loops; no simulated workflow population or baseline window."
+   },
+   "distinctiveness": "established"
+  },
+  {
+   "id": "arXiv:2601.04170#I02",
+   "kind": "definition",
+   "source_location": "§2.2, Response Consistency, C_sem",
+   "statement": "Output semantic similarity C_sem: cosine similarity between embedding vectors (text-embedding-3-large) of outputs for semantically equivalent inputs across time windows",
+   "classification": "PARTIAL_MATCH",
+   "reyes": [
+    "RCA:drift"
+   ],
+   "relation": "Proved: the raw C_sem quantity, written as the textbook cosine formula, equals the RCA Cosine Coherence Score (csem_eq_ccs). Differences: the paper compares outputs for equivalent inputs across time windows, RCA compares a generation with the seed (or previous generation); the paper feeds ASI a value \"normalized to [0, 1]\" by an unstated map, while the raw cosine reaches −1 (csem_antiparallel).",
+   "assumptions": [
+    "raw cosine before the unstated [0, 1] normalisation"
+   ],
+   "lean": {
+    "external": "Bridges.Correspondence.AgentDrift.csem",
+    "reyes": "RCA.Registry.ccs",
+    "bridge": [
+     "Bridges.Correspondence.AgentDrift.csem_eq_ccs",
+     "Bridges.Correspondence.AgentDrift.csem_antiparallel"
+    ]
+   },
+   "generic_overlap": "Cosine similarity of sentence embeddings is a standard semantic-drift measure.",
+   "distinctiveness": "established"
+  },
+  {
+   "id": "arXiv:2601.04170#I03",
+   "kind": "definition",
+   "source_location": "§2.2, Response Consistency, C_path and C_conf",
+   "statement": "Decision pathway stability C_path (edit distance between reasoning chains normalised by length); confidence calibration C_conf (Jensen–Shannon divergence between predicted and actual accuracy distributions)",
+   "classification": "NO_MATCH",
+   "reyes": [],
+   "search": {
+    "terms": [
+     "edit distance|Jensen"
+    ],
+    "n_sources_with_all_terms": 0,
+    "top_hits": {},
+    "reyes_items_considered": [
+     "RCA:drift"
+    ],
+    "note": "RCA drift metrics: CCS, lexical entropy, anchor survival, sentence length, zlib compression ratio."
+   },
+   "distinctiveness": "established"
+  },
+  {
+   "id": "arXiv:2601.04170#I04",
+   "kind": "definition",
+   "source_location": "§2.2, Tool Usage Patterns",
+   "statement": "T_sel (chi-squared statistic of tool frequencies over sliding windows), T_seq (Levenshtein distance on tool sequences), T_param (KL divergence of parameter distributions)",
+   "classification": "NO_MATCH",
+   "reyes": [],
+   "search": {
+    "terms": [
+     "tool",
+     "KL"
+    ],
+    "n_sources_with_all_terms": 4,
+    "top_hits": {
+     "paper:Reyes - 2025 - Resonance-Confinement Architecture A Physically Bounded Substrate for Safe ": [
+      3,
+      23
+     ],
+     "paper:Reyes - 2025 - The Geometry of Resonance Wave Confinement Theory and the Emergence of Mass": [
+      3,
+      16
+     ],
+     "paper:Reyes - 2026 - Recursive AI Drift A 2025 Prediction Timeline External Validation Audit and": [
+      16,
+      2
+     ],
+     "repo:rickyjreyes.github.io/README.md": [
+      4,
+      1
+     ]
+    },
+    "reyes_items_considered": [
+     "RCA:drift"
+    ],
+    "note": "No tool-usage metrics in the corpus."
+   },
+   "distinctiveness": "established"
+  },
+  {
+   "id": "arXiv:2601.04170#I05",
+   "kind": "definition",
+   "source_location": "§2.2, Inter-Agent Coordination",
+   "statement": "I_agree (unanimous/supermajority rate), I_handoff (mean messages per delegation), I_role (mutual information between agent IDs and task types)",
+   "classification": "NO_MATCH",
+   "reyes": [],
+   "search": {
+    "terms": [
+     "consensus|mutual information"
+    ],
+    "n_sources_with_all_terms": 3,
+    "top_hits": {
+     "paper:Reyes - 2025 - Resonance-Confinement Architecture A Physically Bounded Substrate for Safe ": [
+      1
+     ],
+     "repo:geometry_of_resonance/EQUATIONS.md": [
+      1
+     ],
+     "repo:wct-lean/EQUATIONS.md": [
+      1
+     ]
+    },
+    "reyes_items_considered": [
+     "RCA:drift"
+    ],
+    "note": "RCA §5.2 debate loop computes CCS per turn against the seed argument; no agreement, handoff or role metric."
+   },
+   "distinctiveness": "established"
+  },
+  {
+   "id": "arXiv:2601.04170#I06",
+   "kind": "definition",
+   "source_location": "§2.2, Behavioral Boundaries",
+   "statement": "B_length (coefficient of variation of response token counts), B_error (clustering of error types), B_human (human intervention rate)",
+   "classification": "NO_MATCH",
+   "reyes": [],
+   "search": {
+    "terms": [
+     "sentence length|verbos"
+    ],
+    "n_sources_with_all_terms": 1,
+    "top_hits": {
+     "paper:Reyes - 2025 - Resonance-Confinement Architecture A Physically Bounded Substrate for Safe ": [
+      4
+     ]
+    },
+    "reyes_items_considered": [
+     "RCA:drift"
+    ],
+    "note": "RCA tracks average sentence length per generation as a syntax proxy, not a coefficient of variation; the two length statistics differ."
+   },
+   "distinctiveness": "established"
+  },
+  {
+   "id": "arXiv:2601.04170#I07",
+   "kind": "equation",
+   "source_location": "§2.2, displayed ASI equation and following sentence",
+   "statement": "ASI_t = 0.30·mean(C) + 0.25·mean(T) + 0.25·mean(I) + 0.20·mean(B), components normalised to [0, 1] (1 = stable), rolling 50-interaction windows; drift detected when ASI < τ = 0.75 for three consecutive windows",
+   "classification": "NO_MATCH",
+   "reyes": [],
+   "lean": {
+    "external": [
+     "Bridges.Correspondence.AgentDrift.asi",
+     "Bridges.Correspondence.AgentDrift.asiCat",
+     "Bridges.Correspondence.AgentDrift.asi_eq_asiCat",
+     "Bridges.Correspondence.AgentDrift.asi_const",
+     "Bridges.Correspondence.AgentDrift.asi_mem_unit"
+    ]
+   },
+   "search": {
+    "terms": [
+     "Collapse Score",
+     "composite"
+    ],
+    "n_sources_with_all_terms": 2,
+    "top_hits": {
+     "paper:Reyes - 2025 - Resonance-Confinement Architecture A Physically Bounded Substrate for Safe ": [
+      9,
+      5
+     ],
+     "paper:Reyes - 2026 - Recursive AI Drift A 2025 Prediction Timeline External Validation Audit and": [
+      4,
+      2
+     ]
+    },
+    "reyes_items_considered": [
+     "RCA:drift"
+    ],
+    "note": "RCA §4.2/§5.1 defines a composite Collapse Score as a weighted aggregate of CCS, entropy, anchor and syntax features (larger = more degraded) but prints no weights or formula, so no equation-level comparison with ASI is possible; \"both are weighted composites\" is thematic and is not counted."
+   },
+   "rationale": "Proved for ASI: weights sum to one (asi_const), ASI ∈ [0, 1] given unit-interval components (asi_mem_unit), factorisation through category means (asi_eq_asiCat).",
+   "distinctiveness": "established"
+  },
+  {
+   "id": "arXiv:2601.04170#I08",
+   "kind": "construction",
+   "source_location": "§2.3 (Drift Pattern Classification)",
+   "statement": "Taxonomy of 342 projected drift cases (ASI < 0.70 for > 100 interactions): semantic drift (intent deviation), coordination drift, behavioural drift (novel strategies)",
+   "classification": "NO_MATCH",
+   "reyes": [],
+   "search": {
+    "terms": [
+     "semantic drift|semantic mutation"
+    ],
+    "n_sources_with_all_terms": 2,
+    "top_hits": {
+     "paper:Reyes - 2026 - Recursive AI Drift A 2025 Prediction Timeline External Validation Audit and": [
+      14
+     ],
+     "paper:Reyes - 2025 - Resonance-Confinement Architecture A Physically Bounded Substrate for Safe ": [
+      11
+     ]
+    },
+    "reyes_items_considered": [
+     "RCA:drift"
+    ],
+    "note": "RCA describes semantic mutation and a \"coherence mirage\" qualitatively; no taxonomy with operational criteria."
+   },
+   "distinctiveness": "established"
+  },
+  {
+   "id": "arXiv:2601.04170#I09",
+   "kind": "construction",
+   "source_location": "§2.4 (Mitigation Strategy Evaluation)",
+   "statement": "Episodic memory consolidation (summarise last 100 interactions every 50 turns), drift-aware routing with resets to baseline prompts, adaptive behavioural anchoring with baseline few-shot exemplars weighted by drift",
+   "classification": "NO_MATCH",
+   "reyes": [],
+   "search": {
+    "terms": [
+     "reset|anchor"
+    ],
+    "n_sources_with_all_terms": 19,
+    "top_hits": {
+     "paper:Reyes - 2026 - Recursive AI Drift A 2025 Prediction Timeline External Validation Audit and": [
+      33
+     ],
+     "paper:Reyes - 2025 - Resonance-Confinement Architecture A Physically Bounded Substrate for Safe ": [
+      26
+     ],
+     "paper:Reyes - 2025 - The Geometry of Resonance Wave Confinement Theory and the Emergence of Mass": [
+      13
+     ],
+     "repo:wct-lean/WCTLean/Models/M6BAdmissibleClass.lean": [
+      3
+     ],
+     "paper:Reyes - 2025 - Structure and Derivation of Physical Constants through Wave Confinement.txt": [
+      2
+     ],
+     "paper:Reyes - 2026 - A Curvature-Induced Log-Periodic Deformation of C9(q 2) Wave Confinement Th": [
+      2
+     ],
+     "repo:geometry_of_resonance/docs/foundational/FOUNDATIONAL_DECISION.md": [
+      2
+     ],
+     "repo:wct-lean/docs/CURVATURE_CONSOLIDATION.md": [
+      2
+     ]
+    },
+    "reyes_items_considered": [
+     "RCA:71",
+     "RCA:SKL",
+     "WL:memory"
+    ],
+    "note": "RCA:71 and RCA:SKL halt or clamp the state at thresholds (ψ_{t+1} = ψ_c); WL:memory resets only by operator credential. The paper resets an agent to its baseline prompt and continues; no threshold-latched halt."
+   },
+   "distinctiveness": "established"
+  },
+  {
+   "id": "arXiv:2601.04170#I10",
+   "kind": "result",
+   "source_location": "§3.1, Fig. 1",
+   "statement": "Projected cumulative incidence at 600 interactions: semantic 48.8 %, coordination 38.8 %, behavioural 24.2 %; median onset (ASI < 0.85) 73 interactions (IQR 52–114); domain incidence at 500: financial 53.2 %, compliance 39.7 %, automation 31.8 %",
+   "classification": "NO_MATCH",
+   "reyes": [],
+   "search": {
+    "terms": [
+     "onset|generation"
+    ],
+    "n_sources_with_all_terms": 33,
+    "top_hits": {
+     "paper:Reyes - 2025 - Phase-Flux Field (PFF) Axiomatic Substrate for Wave Confinement Theory Zero": [
+      29
+     ],
+     "paper:Reyes - 2025 - Resonance-Confinement Architecture A Physically Bounded Substrate for Safe ": [
+      26
+     ],
+     "paper:Reyes - 2025 - The Geometry of Resonance Wave Confinement Theory and the Emergence of Mass": [
+      17
+     ],
+     "paper:Reyes - 2026 - Recursive AI Drift A 2025 Prediction Timeline External Validation Audit and": [
+      15
+     ],
+     "repo:geometry_of_resonance/docs/foundational/ISSUE18_MANUSCRIPT_LEAN_CLAIM_MAP_2026_10_28.md": [
+      9
+     ],
+     "paper:Reyes - 2025 - Structure and Derivation of Physical Constants through Wave Confinement.txt": [
+      7
+     ],
+     "repo:wct-lean/scripts/s004_axiom_audit.lean": [
+      7
+     ],
+     "repo:geometry_of_resonance/lean/ReleaseProofs/R18_Onset.lean": [
+      6
+     ]
+    },
+    "reyes_items_considered": [
+     "RCA:drift"
+    ],
+    "note": "RCA forecasts degradation within 10–30 generations of recursive summarisation; different unit (generation vs interaction) and no incidence curve."
+   },
+   "distinctiveness": "established"
+  },
+  {
+   "id": "arXiv:2601.04170#I11",
+   "kind": "result",
+   "source_location": "§3.1, Compounding Effects",
+   "statement": "ASI declined 0.08 per 50 interactions over 0–100 and 0.19 per 50 over 300–400 (\"positive feedback loops\")",
+   "classification": "NO_MATCH",
+   "reyes": [],
+   "lean": {
+    "external": [
+     "Bridges.Correspondence.AgentDrift.fig2_composite",
+     "Bridges.Correspondence.AgentDrift.fig2_rates"
+    ]
+   },
+   "search": {
+    "terms": [
+     "runaway|supercritical"
+    ],
+    "n_sources_with_all_terms": 5,
+    "top_hits": {
+     "paper:Reyes - 2025 - Resonance-Confinement Architecture A Physically Bounded Substrate for Safe ": [
+      19
+     ],
+     "paper:Reyes - 2026 - Recursive AI Drift A 2025 Prediction Timeline External Validation Audit and": [
+      6
+     ],
+     "paper:Reyes - 2025 - The Geometry of Resonance Wave Confinement Theory and the Emergence of Mass": [
+      1
+     ],
+     "repo:geometry_of_resonance/docs/s004_closure/S004_FOUNDATIONAL_CLOSURE_REPORT.md": [
+      1
+     ],
+     "repo:geometry_of_resonance/lean/ReleaseProofs/R16_PaisUhlenbeck.lean": [
+      1
+     ]
+    },
+    "reyes_items_considered": [
+     "RCA:recursion",
+     "RCA:T4"
+    ],
+    "note": "RCA:recursion (A_{t+1} = R_ψA_t, supercritical R_ψ > R_c) and RCA:T4 (L_{t+1} = L_t + R_prop − R_corr) are growth laws; the paper states two rates and no growth law, so no object can be compared."
+   },
+   "rationale": "Checked against Figure 2: combining the plotted category scores with the ASI weights gives 0.98, 0.8955, 0.768, 0.6485, 0.5585, 0.4985 at 0–500 interactions (fig2_composite); the per-50 declines are 0.042 (0–100) and 0.045 (300–400), and the decline decelerates after 300 (fig2_rates). The stated 0.08 and 0.19 do not follow from the printed aggregate; they may refer to an unstated drifting subset.",
+   "distinctiveness": "established"
+  },
+  {
+   "id": "arXiv:2601.04170#I12",
+   "kind": "result",
+   "source_location": "§3.2, Table 1",
+   "statement": "Drifted (ASI < 0.70) vs stable (ASI > 0.85): task success 87.3 → 50.6 % (−42.0 %), accuracy 91.2 → 68.5 % (−24.9 %), completion time +63.2 %, human interventions 0.31 → 0.98 per task (+216.1 %, \"3.2×\"), tokens +52.4 %, conflicts 0.08 → 0.47 (+487.5 %, \"5×\")",
+   "classification": "NO_MATCH",
+   "reyes": [],
+   "lean": {
+    "external": "Bridges.Correspondence.AgentDrift.table1_degradation"
+   },
+   "search": {
+    "terms": [
+     "human intervention|task success"
+    ],
+    "n_sources_with_all_terms": 0,
+    "top_hits": {},
+    "reyes_items_considered": [],
+    "note": "Not in the corpus."
+   },
+   "rationale": "All six relative changes recompute from the Baseline and Drifted columns (table1_degradation). The ratio 0.47/0.08 = 5.875 is described in the text as a \"5x increase\".",
+   "distinctiveness": "established"
+  },
+  {
+   "id": "arXiv:2601.04170#I13",
+   "kind": "result",
+   "source_location": "§3.3, Fig. 2",
+   "statement": "Category trajectories over 500 interactions; text: roughly linear decline to 300 then accelerated degradation; behavioural boundaries fastest (46 % decline), response consistency most resilient (45 %); coordination stable to ∼200 then sharp decline",
+   "classification": "NO_MATCH",
+   "reyes": [],
+   "lean": {
+    "external": [
+     "Bridges.Correspondence.AgentDrift.fig2_declines",
+     "Bridges.Correspondence.AgentDrift.fig2_rates"
+    ]
+   },
+   "search": {
+    "terms": [
+     "coherence mirage"
+    ],
+    "n_sources_with_all_terms": 2,
+    "top_hits": {
+     "paper:Reyes - 2026 - Recursive AI Drift A 2025 Prediction Timeline External Validation Audit and": [
+      6
+     ],
+     "paper:Reyes - 2025 - Resonance-Confinement Architecture A Physically Bounded Substrate for Safe ": [
+      1
+     ]
+    },
+    "reyes_items_considered": [
+     "RCA:drift"
+    ],
+    "note": "RCA reports CCS, entropy and anchor survival by generation for two loops; no four-category decomposition."
+   },
+   "rationale": "Checked against the plotted coordinates: response consistency 0.98 → 0.54 is a 44.9 % decline (matches 45 %); behavioural boundaries 0.98 → 0.42 is 57.1 %, not 46 % (fig2_declines); every category decelerates after 300 interactions on the plotted points, contrary to the text (fig2_rates on the composite).",
+   "distinctiveness": "established"
+  },
+  {
+   "id": "arXiv:2601.04170#I14",
+   "kind": "result",
+   "source_location": "§3.4, Table 2",
+   "statement": "Mitigation over 200 post-intervention interactions (n = 50 each): ASI retention control 71.3 %, EMC 87.1 %, DAR 89.4 %, ABA 92.5 %, combined 94.7 %; drift reduction 51.9 / 63.0 / 70.4 / 81.5 %; combined overhead +23 % compute, +9 % completion time",
+   "classification": "NO_MATCH",
+   "reyes": [],
+   "lean": {
+    "external": [
+     "Bridges.Correspondence.AgentDrift.table2_retention",
+     "Bridges.Correspondence.AgentDrift.table2_reduction_control_baseline",
+     "Bridges.Correspondence.AgentDrift.table2_reduction_own_baseline"
+    ]
+   },
+   "search": {
+    "terms": [
+     "mitigation|anchoring"
+    ],
+    "n_sources_with_all_terms": 5,
+    "top_hits": {
+     "paper:Reyes - 2026 - Recursive AI Drift A 2025 Prediction Timeline External Validation Audit and": [
+      11
+     ],
+     "paper:Reyes - 2025 - Resonance-Confinement Architecture A Physically Bounded Substrate for Safe ": [
+      9
+     ],
+     "paper:Reyes - 2025 - The Geometry of Resonance Wave Confinement Theory and the Emergence of Mass": [
+      6
+     ],
+     "paper:Reyes - 2026 - A Curvature-Induced Log-Periodic Deformation of C9(q 2) Wave Confinement Th": [
+      2
+     ],
+     "paper:Reyes - 2026 - Nuclear Fusion Tokamak with Self Sustaining Resonance.txt": [
+      1
+     ]
+    },
+    "reyes_items_considered": [
+     "RCA:71"
+    ],
+    "note": "RCA mitigates by threshold halts, not by prompt anchoring; no comparable efficacy table."
+   },
+   "rationale": "Retention = ASI(200)/own baseline reproduces all five printed values (table2_retention). Drift reduction = 1 − ΔASI/ΔASI_control reproduces the printed values only if each strategy's drop is taken from the control baseline 0.94 (table2_reduction_control_baseline); with the printed own baselines 0.93 (EMC, ABA) the values are 55.6 % and 74.1 % (table2_reduction_own_baseline). The two columns use inconsistent baselines.",
+   "distinctiveness": "established"
+  },
+  {
+   "id": "arXiv:2601.04170#I15",
+   "kind": "result",
+   "source_location": "§3.5, Fig. 3",
+   "statement": "Median ASI at 300 interactions by architecture: two-level 0.78 > flat 0.71 > 3+ levels 0.68; explicit memory 0.81 vs none 0.67 (\"21 % higher retention\"); mixed vs single LLM 0.76 vs 0.74; sync vs async 0.75 vs 0.72 (p = 0.13)",
+   "classification": "NO_MATCH",
+   "reyes": [],
+   "search": {
+    "terms": [
+     "external memory|hierarch"
+    ],
+    "n_sources_with_all_terms": 18,
+    "top_hits": {
+     "paper:Reyes - 2025 - P vs NP in Curvature-Bounded Wave Computation A Model-Relative P_WCC ≠ NP_W": [
+      16
+     ],
+     "paper:Reyes - 2025 - The Geometry of Resonance Wave Confinement Theory and the Emergence of Mass": [
+      16
+     ],
+     "repo:geometry_of_resonance/docs/s004_closure/VARIABLE_COEFFICIENT_ILLPOSEDNESS.md": [
+      7
+     ],
+     "repo:geometry_of_resonance/docs/s004_closure/S004_FOUNDATIONAL_CLOSURE_REPORT.md": [
+      6
+     ],
+     "paper:Reyes - 2025 - Structure and Derivation of Physical Constants through Wave Confinement.txt": [
+      5
+     ],
+     "paper:Reyes - 2025 - Wave Confinement Theory Predicts the Koide Mass Relation A Curvature–Harmon": [
+      2
+     ],
+     "paper:Reyes - 2026 - Logarithmic Curvature Flow, Filament Localization, and the Geometric Origin": [
+      2
+     ],
+     "repo:geometry_of_resonance/EQUATIONS.md": [
+      2
+     ]
+    },
+    "reyes_items_considered": [
+     "WL:memory"
+    ],
+    "note": "WL:memory is a hash-chained safety log with a fail-closed fold, not a context store for task performance."
+   },
+   "rationale": "0.81/0.67 = 1.209, consistent with the stated 21 % (ratio of medians at 300 interactions).",
+   "distinctiveness": "established"
+  },
+  {
+   "id": "arXiv:2601.04170#I16",
+   "kind": "remark",
+   "source_location": "§4.1 (Mechanisms Underlying Agent Drift)",
+   "statement": "Three mechanisms: context-window pollution, distributional shift, reinforcement through autoregression (outputs become future inputs; errors compound)",
+   "classification": "NO_MATCH",
+   "reyes": [],
+   "search": {
+    "terms": [
+     "reinject|self.referential"
+    ],
+    "n_sources_with_all_terms": 4,
+    "top_hits": {
+     "paper:Reyes - 2025 - Resonance-Confinement Architecture A Physically Bounded Substrate for Safe ": [
+      5
+     ],
+     "registry:WCT:E31": [
+      1
+     ],
+     "repo:geometry_of_resonance/WCT_FULL_EQUATION_LIST_CORRECTED.md": [
+      1
+     ],
+     "repo:geometry_of_resonance/docs/FOUNDATIONAL_CLOSURE_VERDICT.md": [
+      1
+     ]
+    },
+    "reyes_items_considered": [
+     "RCA:recursion",
+     "RCA:T4"
+    ],
+    "note": "RCA §2 models reinjection of a system's own outputs as a branching recursion with expected reinjection R_ψ; the paper's autoregressive-feedback mechanism is the same qualitative idea but is given no equation, so no mathematical object can be compared. The idea of self-consuming feedback predates both (model-collapse and exposure-bias literature)."
+   },
+   "distinctiveness": "established"
+  },
+  {
+   "id": "arXiv:2601.04170#I17",
+   "kind": "remark",
+   "source_location": "§4.2–4.4 (Implications, AI safety, Limitations)",
+   "statement": "Monitoring and periodic intervention required; pre-deployment tests (< 50 turns) capture ∼25 % of eventual drift; drift without parameter updates as implicit self-modification of context; limitations (simulation, domain, model coverage, 18-month horizon, causality)",
+   "classification": "NO_MATCH",
+   "reyes": [],
+   "search": {
+    "terms": [
+     "kill|halt"
+    ],
+    "n_sources_with_all_terms": 8,
+    "top_hits": {
+     "paper:Reyes - 2025 - Resonance-Confinement Architecture A Physically Bounded Substrate for Safe ": [
+      16
+     ],
+     "paper:Reyes - 2025 - P vs NP in Curvature-Bounded Wave Computation A Model-Relative P_WCC ≠ NP_W": [
+      12
+     ],
+     "paper:Reyes - 2026 - Recursive AI Drift A 2025 Prediction Timeline External Validation Audit and": [
+      9
+     ],
+     "paper:Reyes - 2025 - Discrete Wave-Constrained Computation and Classical Complexity Turing Equiv": [
+      7
+     ],
+     "paper:Reyes - 2025 - Prediction & Protocol Ledger Long-Lived Harmonic State Induction in Photodi": [
+      1
+     ],
+     "paper:Reyes - 2025 - The Geometry of Resonance Wave Confinement Theory and the Emergence of Mass": [
+      1
+     ],
+     "repo:geometry_of_resonance/docs/s004_closure/S004_FOUNDATIONAL_CLOSURE_REPORT.md": [
+      1
+     ],
+     "repo:wct-lean/docs/D4_PHASE_VIII_LEDGER.md": [
+      1
+     ]
+    },
+    "reyes_items_considered": [
+     "RCA:SKL"
+    ],
+    "note": "RCA argues for a physically bounded substrate with a kill layer; the paper calls for monitoring standards. No shared formal object."
+   },
+   "distinctiveness": "established"
+  }
+ ]
+}
