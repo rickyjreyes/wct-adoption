@@ -165,7 +165,96 @@ not evidence against correspondence.
 | Indefinite regime | `Counterexamples.CrossRepoPremises.indefinite_regime_lhs_nonpos` | PVNP bound uninformative |
 | Defect sharper | `CrossRepoPVNP.defect_strictly_sharper` | external bound strictly sharper |
 | Premise necessity (13) | `Counterexamples/CrossRepoPremises.lean` | each listed premise is needed |
+| Torsion blindness | `CurvatureConfinement.not_function_of_kgeom`, `kgeom_not_function_of_proxy` | da Costa term and Reyes mass not functions of each other |
+| Rest-energy sign | `CounterpropagatingMass.rest_energy_needs_sign` | `Mc² = E₁+E₂` needs nonnegative energies |
+| Boundedness gap | `CriticalityBridge.reyes_runaway_exceeds_unit`, `ErrorCascade.update_mem_unit` | cascade bounded, Reyes runaway unbounded |
+| Bistability vs runaway | `CollectiveConformity.ferromagnetic_bistability` | supercritical outcomes differ |
+| Rejection semantics | `AgentGovernance.kernel_rejection_absorbing` | fail-closed vs reject-and-continue |
+| Hash collision | `AuditedGate.collision_breaks_evidence` | tamper-evidence needs collision-freeness |
+| Bridge premise necessity (≈45) | `Counterexamples/BridgePremises.lean` | formerly argued E10 premises are needed |
+| E10 second pass (9 + 1 corrected) | `Counterexamples/E10Witnesses.lean` | prop22 hN/hP, qc hγ, masses hs/hr, common_extremum hτ, total_potential hL/hd/hD; hm, hα removed |
 | Premise-free variants | `dilation_unique_positive_any_P`, `stable_sideband_bound_unconditional`, `mul_exp_neg_le_one_all` | pinned Reyes premises unnecessary |
 
 The E10 adjudication of every flagged premise is in `SemanticAudit/E10Adjudication.md`, and CI
 checks that it is up to date.
+
+## 9. Publication bridges PB-07 to PB-12 (manuscript equations, not only Lean registries)
+
+These bridges compare external equations with equations transcribed from the dated Reyes
+manuscripts (`WCT/Publications/ReyesManuscripts.lean`: [SOL] Solenoidal, 2025-10-27; [REW] Rest
+Energy, 2025-11-11; [RCA], 2025-06-11). The machine-checked ledger is
+`Correspondence/crossrepo/publication_ledger.json` (rendered in `Papers/PublicationCorrespondence.md`).
+
+### PB-07 Curvature-induced confinement (`CurvatureConfinement`) — PARTIAL
+- Reyes [SOL]: `m = (ħ/c)·k_geom` with `k_geom = √(κ² + τ²)`.
+- External (da Costa thin-wire reduction): `V = −ħ²κ²/(8m)`, i.e. `V ∝ −κ²/4`.
+- Derivation: `κ² = (κ²/(κ²+τ²))·k_geom²`, so `V = −(κ²/(κ²+τ²))·k_geom²/4` (`projection_identity`).
+  For a planar curve (τ = 0) this is exactly `−k_geom²/4` (`planar_exact`), and the planar Reyes mass
+  satisfies `(c·m/ħ)² = κ²` (`planar_mass_form`). So both depend on curvature through `κ²` alone.
+- Obstruction: with torsion neither is a function of the other. (κ, τ) = (1, 0) and (0, 1) have the
+  same `k_geom = 1` but different da Costa terms (`not_function_of_kgeom`). (0, 0) and (0, 1) have the
+  same da Costa term (0) but different `k_geom` (`kgeom_not_function_of_proxy`). The da Costa term
+  ignores torsion; the Reyes mass does not.
+
+### PB-08 Counter-propagating populations and rest mass (`CounterpropagatingMass`) — UNRESOLVED
+- Reyes [SOL]: two massless populations with opposite momenta carry an invariant mass.
+- Verified: `M²c⁴ = (E₁+E₂)² − (E₁ − E₂)² = 4E₁E₂` (`pair_mass_sq`). The rest frame is the
+  balanced case `E₁ = E₂` (`balanced_iff`, `rest_energy_balanced`), and a single population is
+  massless (`single_population_massless`).
+- Necessity: the rest-energy reading `Mc² = E₁ + E₂` needs nonnegative energies. At
+  `E₁ = E₂ = −1`, `√(M²c⁴) = 2 ≠ −2` (`rest_energy_needs_sign`).
+- No external paper in the inventory states this construction, so there is nothing to compare it
+  with. The Reyes claim is verified; the correspondence is unresolved.
+
+### PB-09 Density-dependent gauge and density-weighted locking (`DensityGaugeLocking`) — PARTIAL
+- Reyes [REW]: `k_eff = ⟨k + g A⟩_w`, a weighted average of the covariant gradient.
+- External: density-dependent vector potentials, `A = A₀ + a₁ ρ`.
+- Derivation: `k_eff = ⟨k⟩_w + g⟨A⟩_w` (`keff_split`). With uniform A the coupling is a constant
+  gauge shift (`uniform_is_gaugeShift`). With `A = ρ` and weights `w = ρ` (the density-linear gauge, up to a
+  constant shift and scale) the shift is `g⟨ρ⟩_ρ = gΣρ²/Σρ` (`density_gauge_shift`), and `⟨ρ⟩_ρ ≥ ⟨ρ⟩` (`self_weighted_ge_mean`), with
+  strict inequality for non-uniform density (`nonuniform_strict`).
+- Gap: the external field enters the Hamiltonian dynamically (chiral solitons); the Reyes average is
+  a static locking rule. Only the averaging algebra matches.
+
+### PB-10 Error cascades vs RCA criticality (`CriticalityBridge`, arXiv:2603.04474) — PARTIAL
+- External: `sᵢ(t+1) = (1−δ)sᵢ + (1−sᵢ)fᵢ`, linearised to `s(t+1) = ((1−δ)I + βA)s(t)`, with
+  amplification iff `(1−δ) + βρ(A) > 1`.
+- Reyes [RCA]: `E[A_t] = R_ψ^t A₀` with subcritical/critical/supercritical regimes for `R_ψ` below,
+  at or above 1. This agrees with the registry recursion (`expectedActivation_eq_registry`).
+- Forward: on an eigenvector of A with eigenvalue λ the linear cascade is the RCA recursion with
+  `R_ψ = (1−δ) + βλ` (`cascade_eigenmode_is_reyes`), and the thresholds coincide (`cascade_threshold`).
+- T4: one nonlinear step is one load-balance step `L + R_prop − R_corr` with `R_prop = (1−s)f` and
+  `R_corr = δs` (`cascade_is_T4_step`). The state falls iff `R_prop < R_corr` (`cascade_T4_stability`).
+- Reverse fails: the nonlinear external state stays in [0, 1] (`cascade_nonlinear_bounded`,
+  `update_mem_unit`), while the supercritical Reyes amplitude leaves every bound
+  (`reyes_runaway_exceeds_unit`). The linearisation is an upper bound (`one_sub_prod_le_sum`).
+
+### PB-11 Mean-field conformity vs RCA criticality (`CriticalityBridge`, arXiv:2605.10721) — PARTIAL
+- External: `m = tanh(β(m + h))`. At h = 0, `m = 0` is the unique fixed point iff β ≤ 1
+  (`unique_fixed_point_iff`).
+- Derivation: the slope of `tanh(βm)` at 0 is β (`conformity_slope`), so the linear part is the RCA
+  recursion with `R_ψ = β`, and the threshold β = 1 is `R_ψ = 1` (`conformity_threshold_coincides`).
+- Obstruction: above threshold the external system becomes bistable (`ferromagnetic_bistability`)
+  and stays bounded, while the Reyes recursion runs away. Spinodal (eq. 5) and tipping (eq. 6)
+  analysis have no Reyes counterpart.
+
+### PB-12 Gated agent control (`AgentGovernance`, arXiv:2605.10481, 2611.10884) — STRUCTURAL
+- Wavelock: `fold` applies a record only when `admissible` holds and otherwise fails closed;
+  `View.authorizes` = not locked ∧ not prohibited.
+- External: Algorithm 1 realises an action iff every check passes; the procedure FSM moves
+  `s → s′` iff the guard holds and otherwise stays at `s`.
+- All three are instances of `gatedStep adm step` (`kernel_fold_cons`, `fsm_is_gated_with_stay`). With
+  one check the gate realises `execute k` exactly when the Wavelock guard passes
+  (`gate_matches_execute_guard`).
+- Obstruction: on rejection Wavelock is absorbing (`kernel_rejection_absorbing`) and a locked view
+  blocks every execute (`kernel_locked_blocks_execute`), whereas the external systems continue. The
+  audit-chain tamper-evidence holds only if the hash is collision-free (`root_injective`); one
+  collision breaks it (`collision_breaks_evidence`).
+
+### Adoption dimension for PB-07 to PB-12
+Every Reyes date precedes every external v1 date. However, each shared object has a complete
+classical antecedent: da Costa (1981); the invariant mass of a photon pair; density-dependent gauge
+potentials (Edmonds et al. 2013); SIS thresholds (Wang et al. 2003); Curie–Weiss; reference
+monitors and hash chains. None of the external texts cites Reyes, RCA or WCT. The history class is
+therefore CLASSICAL_CONVERGENCE throughout. That is a statement about provenance only; the
+mathematical classes above are unaffected.

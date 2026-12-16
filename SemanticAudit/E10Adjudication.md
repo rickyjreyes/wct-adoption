@@ -1,16 +1,16 @@
 # E10 unmentioned-premise adjudication (trojan-horse)
 
-Scope: 98 E10 candidates new since adjudicated receipt 6bbd1b0 (lint at ffcd4f7).
+Scope: 98 E10 candidates new since adjudicated receipt 6bbd1b0 (lint at ffcd4f7), plus 7 candidates from modules added in the publication-bridge pass (lint at b8ee01e).
 
 Only `REMOVED`, `REMOVED_IN_CORRECTED_MODULE` (pinned statement kept, premise-free statement compiled in a separate module), `WEAKENED`, `NECESSARY_MECHANISED` and `UNNECESSARY_IN_PINNED_SOURCE` are backed by compiled Lean. `NECESSARY_ARGUED`, `STRONGER_THAN_NEEDED` and `ARGUED_UNNECESSARY_UNMECHANISED` are reasoned verdicts that have not been compiler-checked; they are not counted as verified.
 
 | verdict | count |
 |---|---|
 | NECESSARY_ARGUED | 6 |
-| NECESSARY_MECHANISED | 61 |
+| NECESSARY_MECHANISED | 66 |
 | REMOVED | 15 |
 | REMOVED_IN_CORRECTED_MODULE | 2 |
-| SCANNER_FALSE_POSITIVE | 4 |
+| SCANNER_FALSE_POSITIVE | 6 |
 | STRONGER_THAN_NEEDED | 1 |
 | UNNECESSARY_IN_PINNED_SOURCE | 4 |
 | WEAKENED | 5 |
@@ -115,3 +115,10 @@ Only `REMOVED`, `REMOVED_IN_CORRECTED_MODULE` (pinned statement kept, premise-fr
 | 95 | Registry.lean | `e49_mass_gap` | `hc : c ≠ 0` | NECESSARY_MECHANISED | Counterexamples/BridgePremises.lean: e49_needs_c |
 | 96 | Registry.lean | `twistAngle_hasDerivAt` | `hτ : Continuous τ` | NECESSARY_ARGUED | substantive input of the claim (derivative, identity or sign hypothesis the conclusion depends on); counterexample by deleting it is immediate but not mechanised |
 | 97 | Registry.lean | `d4_potential_square` | `hγ : γ ≠ 0` | NECESSARY_MECHANISED | Counterexamples/BridgePremises.lean: d4_square_needs_gamma |
+| 98 | AgentGovernance.lean | `kernel_locked_blocks_execute` | `v : View` | SCANNER_FALSE_POSITIVE | `v` is a data binder used in the hypothesis `h : v.locked = true` and in the conclusion, not a premise |
+| 99 | AgentGovernance.lean | `gate_matches_execute_guard` | `v : View` | SCANNER_FALSE_POSITIVE | `v` is a data binder occurring in the conclusion (`v.authorizes k`), not a premise |
+| 100 | CounterpropagatingMass.lean | `rest_energy_balanced` | `hE : 0 ≤ E` | NECESSARY_MECHANISED | Bridges/Correspondence/CounterpropagatingMass.lean: rest_energy_needs_sign (E = −1) |
+| 101 | CurvatureConfinement.lean | `planar_mass_form` | `hh : hbar ≠ 0` | NECESSARY_MECHANISED | Counterexamples/E10Witnesses.lean: planar_mass_needs_hbar |
+| 102 | CurvatureConfinement.lean | `planar_mass_form` | `hc : c ≠ 0` | NECESSARY_MECHANISED | Counterexamples/E10Witnesses.lean: planar_mass_needs_c |
+| 103 | ErrorCascade.lean | `update_mem_unit` | `hδ1 : δ ≤ 1` | NECESSARY_MECHANISED | Counterexamples/E10Witnesses.lean: update_mem_unit_needs_delta_le_one |
+| 104 | ErrorCascade.lean | `update_le_linear` | `hlin : f ≤ lin` | NECESSARY_MECHANISED | Counterexamples/E10Witnesses.lean: update_le_linear_needs_lin |

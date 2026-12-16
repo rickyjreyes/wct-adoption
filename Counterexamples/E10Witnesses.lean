@@ -4,6 +4,8 @@ import Bridges.Correspondence.CubicQuinticNLS
 import Bridges.Correspondence.GPBranch
 import Bridges.Correspondence.GreenDressedKoide
 import Bridges.Correspondence.HelicalRibbon
+import Bridges.Correspondence.CurvatureConfinement
+import RCA.External.Cascades.ErrorCascade
 
 /-! # E10 second pass: mechanised verdicts for premises previously argued only
 
@@ -149,5 +151,30 @@ theorem total_potential_needs_d : ¬ tpEq 1 1 1 0 1 1 0 0 1 1 := by
 /-- `hD : D₁ ≠ 0` is needed. -/
 theorem total_potential_needs_D : ¬ tpEq 1 1 1 1 0 1 0 0 1 1 := by
   unfold tpEq elasticU; norm_num
+
+/-! ## Premises flagged in modules added in this pass -/
+
+/-- `CurvatureConfinement.planar_mass_form` needs `ħ ≠ 0` (`ħ = 0, c = κ = 1`: the right side
+collapses to `0` while the proxy is `−1/4`). -/
+theorem planar_mass_needs_hbar :
+    ¬ (External.Curvature.QuantumWires.smoothProxy 1 =
+        -(1 * ReyesPub.curvatureMass 0 1 1 0 / 0) ^ 2 / 4) := by
+  unfold External.Curvature.QuantumWires.smoothProxy; norm_num
+
+/-- `CurvatureConfinement.planar_mass_form` needs `c ≠ 0` (`c = 0, ħ = κ = 1`). -/
+theorem planar_mass_needs_c :
+    ¬ (External.Curvature.QuantumWires.smoothProxy 1 =
+        -(0 * ReyesPub.curvatureMass 1 0 1 0 / 1) ^ 2 / 4) := by
+  unfold External.Curvature.QuantumWires.smoothProxy; norm_num
+
+/-- `ErrorCascade.update_mem_unit` needs `δ ≤ 1` (`δ = 2, s = 1, f = 0` gives `−1`). -/
+theorem update_mem_unit_needs_delta_le_one :
+    ¬ (0 ≤ RCA.External.Cascades.ErrorCascade.update 2 1 0) := by
+  unfold RCA.External.Cascades.ErrorCascade.update; norm_num
+
+/-- `ErrorCascade.update_le_linear` needs `f ≤ lin` (`s = 0, f = 1, lin = 0`). -/
+theorem update_le_linear_needs_lin (δ : ℝ) :
+    ¬ (RCA.External.Cascades.ErrorCascade.update δ 0 1 ≤ (1 - δ) * 0 + 0) := by
+  unfold RCA.External.Cascades.ErrorCascade.update; norm_num
 
 end Counterexamples.E10Witnesses

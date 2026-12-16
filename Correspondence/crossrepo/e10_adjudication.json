@@ -1,11 +1,11 @@
 {
- "scope": "98 E10 candidates new since adjudicated receipt 6bbd1b0 (lint at ffcd4f7)",
+ "scope": "98 E10 candidates new since adjudicated receipt 6bbd1b0 (lint at ffcd4f7), plus 7 candidates from modules added in the publication-bridge pass (lint at b8ee01e)",
  "counts": {
   "NECESSARY_ARGUED": 6,
-  "NECESSARY_MECHANISED": 61,
+  "NECESSARY_MECHANISED": 66,
   "REMOVED": 15,
   "REMOVED_IN_CORRECTED_MODULE": 2,
-  "SCANNER_FALSE_POSITIVE": 4,
+  "SCANNER_FALSE_POSITIVE": 6,
   "STRONGER_THAN_NEEDED": 1,
   "UNNECESSARY_IN_PINNED_SOURCE": 4,
   "WEAKENED": 5
@@ -794,6 +794,62 @@
    "type": "γ ≠ 0",
    "verdict": "NECESSARY_MECHANISED",
    "evidence": "Counterexamples/BridgePremises.lean: d4_square_needs_gamma"
+  },
+  {
+   "path": "Bridges/Correspondence/AgentGovernance.lean",
+   "declaration": "kernel_locked_blocks_execute",
+   "premise": "v",
+   "type": "View",
+   "verdict": "SCANNER_FALSE_POSITIVE",
+   "evidence": "`v` is a data binder used in the hypothesis `h : v.locked = true` and in the conclusion, not a premise"
+  },
+  {
+   "path": "Bridges/Correspondence/AgentGovernance.lean",
+   "declaration": "gate_matches_execute_guard",
+   "premise": "v",
+   "type": "View",
+   "verdict": "SCANNER_FALSE_POSITIVE",
+   "evidence": "`v` is a data binder occurring in the conclusion (`v.authorizes k`), not a premise"
+  },
+  {
+   "path": "Bridges/Correspondence/CounterpropagatingMass.lean",
+   "declaration": "rest_energy_balanced",
+   "premise": "hE",
+   "type": "0 ≤ E",
+   "verdict": "NECESSARY_MECHANISED",
+   "evidence": "Bridges/Correspondence/CounterpropagatingMass.lean: rest_energy_needs_sign (E = −1)"
+  },
+  {
+   "path": "Bridges/Correspondence/CurvatureConfinement.lean",
+   "declaration": "planar_mass_form",
+   "premise": "hh",
+   "type": "hbar ≠ 0",
+   "verdict": "NECESSARY_MECHANISED",
+   "evidence": "Counterexamples/E10Witnesses.lean: planar_mass_needs_hbar"
+  },
+  {
+   "path": "Bridges/Correspondence/CurvatureConfinement.lean",
+   "declaration": "planar_mass_form",
+   "premise": "hc",
+   "type": "c ≠ 0",
+   "verdict": "NECESSARY_MECHANISED",
+   "evidence": "Counterexamples/E10Witnesses.lean: planar_mass_needs_c"
+  },
+  {
+   "path": "RCA/External/Cascades/ErrorCascade.lean",
+   "declaration": "update_mem_unit",
+   "premise": "hδ1",
+   "type": "δ ≤ 1",
+   "verdict": "NECESSARY_MECHANISED",
+   "evidence": "Counterexamples/E10Witnesses.lean: update_mem_unit_needs_delta_le_one"
+  },
+  {
+   "path": "RCA/External/Cascades/ErrorCascade.lean",
+   "declaration": "update_le_linear",
+   "premise": "hlin",
+   "type": "f ≤ lin",
+   "verdict": "NECESSARY_MECHANISED",
+   "evidence": "Counterexamples/E10Witnesses.lean: update_le_linear_needs_lin"
   }
  ]
 }
