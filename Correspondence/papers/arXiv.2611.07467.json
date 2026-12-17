@@ -1,0 +1,352 @@
+{
+ "pid": "arXiv:2611.07467",
+ "doi": "10.48550/arXiv.2611.07467",
+ "requested_case": "Priority investigation 1 (fourth-order dispersion; pure-quartic solitons)",
+ "track": "WCT",
+ "title": "Sun, Wang, Mihalache, Laroze, Malomed, Li, Stable dissipative topological solitons in media with even-order dispersion",
+ "versions_read": [
+  "arXiv v1 (2026-11-05) PDF via export.arxiv.org, full text"
+ ],
+ "extraction_complete": true,
+ "extraction_note": "Every numbered equation and every stated result in §§2–4 is itemised; the numerical claims are UNRESOLVED (not formalisable).",
+ "attribution": {
+  "distinctiveness": "Parametric NLS, pure-high-order dispersion solitons and Derrick scaling are all classical.",
+  "precedence": "PFF and Hard Upper Bound (2025) precede v1 (2026-11-05); Swift–Hohenberg (1977) and pure-quartic solitons (Blanco-Redondo et al. 2016) precede both.",
+  "antecedents": "Barashenkov et al. (1991); Blanco-Redondo et al. (2016); Derrick (1964).",
+  "citation": "No citation of Reyes, WCT or PFF in v1 (full text searched).",
+  "transmission": "None found.",
+  "status": "STRUCTURAL (shared power counting); historical CLASSICAL_ANTECEDENT"
+ },
+ "items": [
+  {
+   "id": "arXiv:2611.07467#I01",
+   "kind": "equation",
+   "source_location": "§2, eqs. (1) and (4)",
+   "statement": "Parametrically driven damped NLS with pure even-order dispersion: iψ_t − iVψ_τ − (−1)^{m/2}∂_τ^m ψ − |ψ|²ψ + ψ = hψ* − iγψ, m = 2, 4, 6, 8, 10",
+   "classification": "STRUCTURAL_MATCH",
+   "reyes": [
+    "PFF:14",
+    "HUB:B"
+   ],
+   "relation": "Both sides use a dispersion symbol of even order with a quartic term. PFF eq. (14) is a real dissipative Swift–Hohenberg reduction with symbol μ − (k² − k⋆²)², which needs a k² term (a > 0) to select a finite wavenumber. The external model is a complex, parametrically driven, conservative-plus-loss NLS with a pure k^m term and no finite-k selection (pure_quartic_no_finite_k, finite_k_needs_a). Their shared content is the dilation power count d − m (quartic_scaling_bridge).",
+   "lean": {
+    "external": "External.Solitons.EvenOrderDispersion.cw_modulus",
+    "bridge": [
+     "Bridges.Correspondence.QuarticScaling.quartic_scaling_bridge",
+     "Bridges.Correspondence.QuarticScaling.exponent_coincidence"
+    ],
+    "obstruction": [
+     "Bridges.Correspondence.QuarticScaling.pure_quartic_no_finite_k",
+     "Bridges.Correspondence.QuarticScaling.finite_k_needs_a"
+    ]
+   },
+   "distinctiveness": "established"
+  },
+  {
+   "id": "arXiv:2611.07467#I02",
+   "kind": "result",
+   "source_location": "§3.1, eq. (15)",
+   "statement": "Uniform (CW) states exist iff h² ≥ γ²; A±² = 1 ∓ √(h² − γ²)",
+   "classification": "NO_MATCH",
+   "reyes": [],
+   "lean": {
+    "external": [
+     "External.Solitons.EvenOrderDispersion.cw_modulus",
+     "External.Solitons.EvenOrderDispersion.cw_amplitudes_iff"
+    ]
+   },
+   "search": {
+    "terms": [
+     "parametric",
+     "drive"
+    ],
+    "n_sources_with_all_terms": 1,
+    "top_hits": {
+     "paper:Reyes - 2026 - Log-Spectral Structure and Koide-Like Winding Geometry in Open-Data B⁰ → K⁰": [
+      3,
+      1
+     ]
+    },
+    "reyes_items_considered": [
+     "PFF:14"
+    ],
+    "note": "The corpus has no parametrically driven (ψ*) term."
+   },
+   "distinctiveness": "established"
+  },
+  {
+   "id": "arXiv:2611.07467#I03",
+   "kind": "result",
+   "source_location": "§3.1, eqs. (17)–(18)",
+   "statement": "CW perturbation growth δ = −γ + iVk ± i√Z with Z(k); ψ+ (A²<1) always unstable, ψ− (A²>1) stable, for every even m",
+   "classification": "NO_MATCH",
+   "reyes": [],
+   "lean": {
+    "external": [
+     "External.Solitons.EvenOrderDispersion.growth_pos_iff",
+     "External.Solitons.EvenOrderDispersion.cw_unstable_iff",
+     "External.Solitons.EvenOrderDispersion.cw_unstable_iff_even",
+     "External.Solitons.EvenOrderDispersion.plus_unstable_minus_stable"
+    ]
+   },
+   "search": {
+    "terms": [
+     "modulational"
+    ],
+    "n_sources_with_all_terms": 1,
+    "top_hits": {
+     "paper:Reyes - 2025 - Phase-Flux Field (PFF) Axiomatic Substrate for Wave Confinement Theory Zero": [
+      1
+     ]
+    },
+    "reyes_items_considered": [
+     "PFF:14"
+    ],
+    "note": "No CW modulational analysis of a parametric NLS in the corpus. Lean shows the verdict does not depend on m."
+   },
+   "distinctiveness": "established"
+  },
+  {
+   "id": "arXiv:2611.07467#I04",
+   "kind": "equation",
+   "source_location": "§3.1, eqs. (19) and (23)",
+   "statement": "Tail characteristic polynomial; at V = 0 it factorises as [λ^m − 2(−1)^{m/2+1}(1+√(h²−γ²))][λ^m − 2(−1)^{m/2+1}√(h²−γ²)] = 0",
+   "classification": "NO_MATCH",
+   "reyes": [],
+   "lean": {
+    "external": [
+     "External.Solitons.EvenOrderDispersion.cos_two_theta_minus",
+     "External.Solitons.EvenOrderDispersion.eq19_constant_on_minus",
+     "External.Solitons.EvenOrderDispersion.eq23_factorisation"
+    ]
+   },
+   "search": {
+    "terms": [
+     "characteristic",
+     "tail"
+    ],
+    "n_sources_with_all_terms": 8,
+    "top_hits": {
+     "paper:Reyes - 2025 - Structure and Derivation of Physical Constants through Wave Confinement.txt": [
+      6,
+      6
+     ],
+     "paper:Reyes - 2026 - Log-Spectral Structure and Koide-Like Winding Geometry in Open-Data B⁰ → K⁰": [
+      1,
+      5
+     ],
+     "paper:Reyes - 2025 - The Geometry of Resonance Wave Confinement Theory and the Emergence of Mass": [
+      1,
+      4
+     ],
+     "paper:Reyes - 2025 - Discrete Wave-Constrained Computation and Classical Complexity Turing Equiv": [
+      3,
+      1
+     ],
+     "paper:Reyes - 2025 - Resonance-Confinement Architecture A Physically Bounded Substrate for Safe ": [
+      1,
+      3
+     ],
+     "paper:Reyes - 2025 - Wave Confinement Theory Predicts the Koide Mass Relation A Curvature–Harmon": [
+      1,
+      2
+     ],
+     "paper:Reyes - 2025 - WaveLock A Curvature-Locked One-Way Function Based on Nonlinear PDE Evoluti": [
+      1,
+      1
+     ],
+     "repo:geometry_of_resonance/docs/PHYSICAL_ACTIVE_DOMAIN_DERIVATION.md": [
+      1,
+      1
+     ]
+    },
+    "reyes_items_considered": [
+     "PFF:26"
+    ],
+    "note": "Eq. (23) is derived in Lean from eq. (19); the corpus has no tail-eigenvalue analysis."
+   },
+   "distinctiveness": "established"
+  },
+  {
+   "id": "arXiv:2611.07467#I05",
+   "kind": "result",
+   "source_location": "§3.1, eq. (24) and Fig. 1",
+   "statement": "For m = 4 the tails are oscillatory (complex λ); for m = 2 they are monotone",
+   "classification": "NO_MATCH",
+   "reyes": [],
+   "lean": {
+    "external": [
+     "External.Solitons.EvenOrderDispersion.m4_no_real_tail",
+     "External.Solitons.EvenOrderDispersion.m2_real_tail"
+    ]
+   },
+   "search": {
+    "terms": [
+     "oscillatory",
+     "tail"
+    ],
+    "n_sources_with_all_terms": 9,
+    "top_hits": {
+     "paper:Reyes - 2025 - The Geometry of Resonance Wave Confinement Theory and the Emergence of Mass": [
+      79,
+      4
+     ],
+     "paper:Reyes - 2025 - Structure and Derivation of Physical Constants through Wave Confinement.txt": [
+      20,
+      6
+     ],
+     "paper:Reyes - 2026 - Nuclear Fusion Tokamak with Self Sustaining Resonance.txt": [
+      1,
+      22
+     ],
+     "paper:Reyes - 2026 - A Curvature-Induced Log-Periodic Deformation of C9(q 2) Wave Confinement Th": [
+      5,
+      4
+     ],
+     "paper:Reyes - 2025 - Resonance-Confinement Architecture A Physically Bounded Substrate for Safe ": [
+      3,
+      3
+     ],
+     "paper:Reyes - 2025 - P vs NP in Curvature-Bounded Wave Computation A Model-Relative P_WCC ≠ NP_W": [
+      2,
+      3
+     ],
+     "paper:Reyes - 2026 - Bin-Stable Log-Periodic Structure in Public NIST Atomic Line List.txt": [
+      2,
+      3
+     ],
+     "repo:geometry_of_resonance/docs/FOUNDATIONAL_STAGE2_2026-10-14.md": [
+      1,
+      1
+     ]
+    },
+    "reyes_items_considered": [
+     "PFF:26"
+    ],
+    "note": "Not in the corpus."
+   },
+   "distinctiveness": "established"
+  },
+  {
+   "id": "arXiv:2611.07467#I06",
+   "kind": "result",
+   "source_location": "§3.1, eqs. (20)–(21)",
+   "statement": "Exact m = 2 dissipative dark soliton ψ = A₋ tanh(√… τ) e^{iΘ₋}",
+   "classification": "NO_MATCH",
+   "reyes": [],
+   "lean": {
+    "external": [
+     "External.Solitons.EvenOrderDispersion.eq20_residual_zero",
+     "External.Solitons.EvenOrderDispersion.eq21_phase",
+     "External.Solitons.EvenOrderDispersion.eq21_amplitude"
+    ]
+   },
+   "search": {
+    "terms": [
+     "dark soliton"
+    ],
+    "n_sources_with_all_terms": 0,
+    "top_hits": {},
+    "reyes_items_considered": [],
+    "note": "Not in the corpus."
+   },
+   "distinctiveness": "established"
+  },
+  {
+   "id": "arXiv:2611.07467#I07",
+   "kind": "definition",
+   "source_location": "§3.1, eq. (22)",
+   "statement": "Complementary power N = ∫(|ψ_CW|² − |ψ|²)dτ",
+   "classification": "NO_MATCH",
+   "reyes": [],
+   "search": {
+    "terms": [
+     "complementary power"
+    ],
+    "n_sources_with_all_terms": 0,
+    "top_hits": {},
+    "reyes_items_considered": [],
+    "note": "Not in the corpus."
+   },
+   "distinctiveness": "established"
+  },
+  {
+   "id": "arXiv:2611.07467#I08",
+   "kind": "result",
+   "source_location": "§3.1, normalisation T₀ = [|β_m|/(m!|Δ|)]^{1/m}",
+   "statement": "Dimensional scale of an order-m dispersion; under dilation, order-m energy scales as τ^{1−m}",
+   "classification": "STRUCTURAL_MATCH",
+   "reyes": [
+    "HUB:B"
+   ],
+   "relation": "The Hard Upper Bound §4 dilation count λ^{4−n} at n = 1 and the external order-4 scaling τ^{1−4} are the same exponent (exponent_coincidence). Both are Derrick-type power counting, which is classical.",
+   "lean": {
+    "external": [
+     "External.Solitons.EvenOrderDispersion.scaled_profile",
+     "External.Solitons.EvenOrderDispersion.power_scaling"
+    ],
+    "reyes": "Bridges.Correspondence.QuarticScaling.reyes_dilation_quartic_1d",
+    "bridge": "Bridges.Correspondence.QuarticScaling.quartic_scaling_bridge"
+   },
+   "distinctiveness": "established"
+  },
+  {
+   "id": "arXiv:2611.07467#I09",
+   "kind": "result",
+   "source_location": "§3.1, Figs. 1–3",
+   "statement": "All DTS solutions are linearly stable for m = 2,…,10 (Fourier-collocation spectra, propagation tests)",
+   "classification": "UNRESOLVED",
+   "reyes": [],
+   "rationale": "A numerical stability claim. No analytic statement to formalise.",
+   "distinctiveness": "established"
+  },
+  {
+   "id": "arXiv:2611.07467#I10",
+   "kind": "result",
+   "source_location": "§3.2, eq. (25)",
+   "statement": "Conservative m = 2 moving dark soliton, existing for 0 < h < 1/3",
+   "classification": "NO_MATCH",
+   "reyes": [],
+   "search": {
+    "terms": [
+     "moving",
+     "soliton"
+    ],
+    "n_sources_with_all_terms": 2,
+    "top_hits": {
+     "paper:Reyes - 2025 - The Classical P vs NP Problem is Mathematically and Physically Ill-Posed.tx": [
+      1,
+      2
+     ],
+     "paper:Reyes - 2026 - Nuclear Fusion Tokamak with Self Sustaining Resonance.txt": [
+      2,
+      1
+     ]
+    },
+    "reyes_items_considered": [],
+    "note": "Classical (Barashenkov et al.); not in the corpus."
+   },
+   "distinctiveness": "established"
+  },
+  {
+   "id": "arXiv:2611.07467#I11",
+   "kind": "result",
+   "source_location": "§3.2, eq. (26), Fig. 4, Table 1",
+   "statement": "MTS families P(V) with critical velocities V_cr1, V_cr2 for m = 4,…,10",
+   "classification": "UNRESOLVED",
+   "reyes": [],
+   "rationale": "Numerical families. No analytic statement.",
+   "distinctiveness": "established"
+  },
+  {
+   "id": "arXiv:2611.07467#I12",
+   "kind": "result",
+   "source_location": "§3.2, Figs. 6–7",
+   "statement": "MTSs are stable; collisions are inelastic (rebound or fusion, with radiation)",
+   "classification": "UNRESOLVED",
+   "reyes": [],
+   "rationale": "Numerical simulation results.",
+   "distinctiveness": "established"
+  }
+ ]
+}

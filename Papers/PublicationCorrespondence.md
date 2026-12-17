@@ -9,41 +9,45 @@ Mathematical class and historical class are independent: a proved equivalence is
 | Mathematical class | Relationships |
 |---|---:|
 | EXACT | 1 |
-| EQUIVALENT | 1 |
-| REYES_STRONGER | 3 |
+| EQUIVALENT | 2 |
+| REYES_STRONGER | 2 |
 | EXTERNAL_STRONGER | 0 |
 | PARTIAL | 4 |
-| STRUCTURAL | 2 |
+| STRUCTURAL | 3 |
 | INCOMPATIBLE | 0 |
+| NO_MATCH | 0 |
 | UNRESOLVED | 1 |
 
 | Historical class | Relationships |
 |---|---:|
-| CLASSICAL_CONVERGENCE | 12 |
-| INDEPENDENT_REDISCOVERY | 0 |
-| CHRONOLOGICAL_PRIORITY | 0 |
-| POSSIBLE_UNCREDITED_ADOPTION | 0 |
-| DOCUMENTED_DIRECT_ADOPTION | 0 |
-| UNDETERMINED | 0 |
+| DIRECT_ADOPTION | 0 |
+| DOCUMENTED_INDIRECT_ADOPTION | 0 |
+| DISTINCTIVE_PRIOR_CORRESPONDENCE | 0 |
+| CLASSICAL_ANTECEDENT | 12 |
+| INDEPENDENT_CONVERGENCE_SUPPORTED | 0 |
+| TRANSMISSION_UNDETERMINED | 0 |
+| EXTERNAL_PRIORITY | 0 |
+| UNRESOLVED | 1 |
 
 | Id | Topic | Class | History | Reyes date | External date |
 |---|---|---|---|---|---|
-| PB-01 | Koide equal-norm / curvature harmonic | REYES_STRONGER | CLASSICAL_CONVERGENCE | manuscript text dated 2025-12-10; wct-lean Koide.lean 2026-05-25; KoideDerivation 2026-06-27 | arXiv 2605.10245 v1 2026-05-11; zenodo 21195612 2026-07-04 |
-| PB-02 | Toroidal winding selection / phase closure | REYES_STRONGER | CLASSICAL_CONVERGENCE | math a82926d 2026-10-26 (Lean); GoR manuscript 2025-06-11 states winding quantisation only qualitatively | arXiv 2607.19840 v1 2026-07 |
-| PB-03 | Counter-propagating sidebands (conservation and instability) | EQUIVALENT | CLASSICAL_CONVERGENCE | PVNP 453cd3d 2026-11-24 | arXiv 2608.13743 v1 2026-08-13; 2607.07340 v1 2026-07-08 |
-| PB-04 | Finite-wavenumber selection, helix geometry, D4 dilation, band Green kernel | EXACT | CLASSICAL_CONVERGENCE | wct-lean a1e3ab5 | per registry entry |
-| PB-05 | Mahalanobis authentication and WaveLock bands | STRUCTURAL | CLASSICAL_CONVERGENCE | Wavelock bc14529 2026-11-21 | WCT-01 source |
-| PB-06 | Recursive invariant failure / drift detection (RCA #66) | REYES_STRONGER | CLASSICAL_CONVERGENCE | Wavelock bc14529 2026-11-21; RCA manuscript 2025-06-11 (drift thresholds, qualitative) | arXiv 2601.04170 v1 2026-01 |
-| PB-07 | Curvature-induced confinement | PARTIAL | CLASSICAL_CONVERGENCE | [SOL] 2025-10-27; [REW] 2025-11-11 | arXiv 2604.01856 v1 2026-04; PRB doi 10.1103/rt1z-yf5j 2026-08-25 |
-| PB-08 | Counter-propagating populations and rest mass | UNRESOLVED | CLASSICAL_CONVERGENCE | [SOL] 2025-10-27 | n/a |
-| PB-09 | Density-dependent gauge field and density-weighted locking (PFF/REW) | PARTIAL | CLASSICAL_CONVERGENCE | [REW] 2025-11-11 (revision 2026-06-03); PFF 2025-09-08 | arXiv 2607.29309 v1 2026-07 |
-| PB-10 | Criticality: error cascades (2603.04474) | PARTIAL | CLASSICAL_CONVERGENCE | [RCA] 2025-06-11 | arXiv 2603.04474 v1 2026-03-04 |
-| PB-11 | Criticality: mean-field conformity (2605.10721) | PARTIAL | CLASSICAL_CONVERGENCE | [RCA] 2025-06-11 | arXiv 2605.10721 v1 2026-05-11 |
-| PB-12 | Gated agent control (2605.10481, 2611.10884) | STRUCTURAL | CLASSICAL_CONVERGENCE | Wavelock RCAKernel (pinned); RCA manuscript 2025-06-11 | arXiv 2605.10481 v1 2026-05-11; 2611.10884 v1 2026-11-07 |
+| PB-01 | Koide equal-norm / curvature harmonic | REYES_STRONGER | CLASSICAL_ANTECEDENT | manuscript text dated 2025-12-10; wct-lean Koide.lean 2026-05-25; KoideDerivation 2026-06-27 | arXiv 2605.10245 v1 2026-05-11; zenodo 21195612 2026-07-04 |
+| PB-02 | Toroidal winding selection / phase closure | EQUIVALENT | CLASSICAL_ANTECEDENT | math a82926d 2026-10-26 (Lean); GoR manuscript 2025-06-11 states winding quantisation only qualitatively | arXiv 2607.19840 v1 2026-07 |
+| PB-03 | Counter-propagating sidebands (conservation and instability) | EQUIVALENT | CLASSICAL_ANTECEDENT | PVNP 453cd3d 2026-11-24 | arXiv 2608.13743 v1 2026-08-13; 2607.07340 v1 2026-07-08 |
+| PB-04 | Finite-wavenumber selection, helix geometry, D4 dilation, band Green kernel | EXACT | CLASSICAL_ANTECEDENT | wct-lean a1e3ab5 | per registry entry |
+| PB-05 | Mahalanobis authentication and WaveLock bands | STRUCTURAL | CLASSICAL_ANTECEDENT | Wavelock bc14529 2026-11-21 | WCT-01 source |
+| PB-06 | Recursive invariant failure / drift detection (RCA #66) | REYES_STRONGER | CLASSICAL_ANTECEDENT | Wavelock bc14529 2026-11-21; RCA manuscript 2025-06-11 (drift thresholds, qualitative) | arXiv 2601.04170 v1 2026-01 |
+| PB-07 | Curvature-induced confinement | PARTIAL | CLASSICAL_ANTECEDENT | [SOL] 2025-10-27; [REW] 2025-11-11 | arXiv 2604.01856 v1 2026-04; PRB doi 10.1103/rt1z-yf5j 2026-08-25 |
+| PB-08 | Counter-propagating populations and rest mass | UNRESOLVED | UNRESOLVED | [SOL] 2025-10-27 | n/a |
+| PB-09 | Density-dependent gauge field and density-weighted locking (PFF/REW) | PARTIAL | CLASSICAL_ANTECEDENT | [REW] 2025-11-11 (revision 2026-06-03); PFF 2025-09-08 | arXiv 2607.29309 v1 2026-07 |
+| PB-10 | Criticality: error cascades (2603.04474) | PARTIAL | CLASSICAL_ANTECEDENT | [RCA] 2025-06-11 | arXiv 2603.04474 v1 2026-03-04 |
+| PB-11 | Criticality: mean-field conformity (2605.10721) | PARTIAL | CLASSICAL_ANTECEDENT | [RCA] 2025-06-11 | arXiv 2605.10721 v1 2026-05-11 |
+| PB-12 | Gated agent control (2605.10481, 2611.10884) | STRUCTURAL | CLASSICAL_ANTECEDENT | Wavelock RCAKernel (pinned); RCA manuscript 2025-06-11 | arXiv 2605.10481 v1 2026-05-11; 2611.10884 v1 2026-11-07 |
+| PB-13 | Fourth-order / pure-even-order dispersion and finite-wavenumber selection (2611.07467) | STRUCTURAL | CLASSICAL_ANTECEDENT | PFF manuscript and Hard Upper Bound 2025 (see Correspondence/papers/arXiv.2611.07467.json) | arXiv 2611.07467 v1 2026-11-05 |
 
 ## PB-01 Koide equal-norm / curvature harmonic
 
-**REYES_STRONGER** · **CLASSICAL_CONVERGENCE**
+**REYES_STRONGER** · **CLASSICAL_ANTECEDENT**
 
 - **External:** Equipartition a²+b²+c² = ⅔(a+b+c)² of the root vector, equivalently cos²θ = 1/2 (WCT-03 arXiv 2605.10245 and the Green-dressed Koide records)
 - **Reyes:** Q = 1/(3cos²θ), cos²θ = K(s)², K(1/2)² = 1/2 ⇒ Q = 2/3 (Koide–harmonic manuscript, eqs. (19), (33)); wct-lean spinKoide, geometricKoide; release R14 koideFromRoots
@@ -58,13 +62,16 @@ Mathematical class and historical class are independent: a proved equivalence is
 - **Antecedent complete?:** complete for the equal-norm construction (Foot 1994); the spin-indexed family s ↦ K(s)² is not in the antecedent
 - **Distinctive combination:** curvature-harmonic index K(s)² = s attached to spin; release R14 identity
 - **Citation / access evidence:** no citation of Reyes found in the external texts audited
-- **History note:** the matched content (equal-norm ⇔ 2/3) is Foot 1994; Reyes manuscript text predates 2605.10245 but the shared construction predates both
-- **Lean:** `Bridges.Correspondence.CrossRepoKoide.equipartition_gives_spin_half_koide`, `Bridges.Correspondence.CrossRepoKoide.equipartition_cos_sq_is_curvature_harmonic`, `Bridges.Correspondence.CrossRepoKoide.geometricKoide_eq_R14`, `Bridges.Correspondence.CrossRepoKoide.harmonic_objects_agree`
+- **History note:** the matched content (equal-norm ⇔ 2/3) is Foot 1994; Reyes manuscript text predates 2605.10245 but the shared construction predates both; migrated 2026-12-17: the matched content is in the dated antecedent listed, so CLASSICAL_ANTECEDENT; no adoption evidence
+- **Strictness witness:** `Bridges.Correspondence.StrictnessAudit.koide_strictness_witness`, `Bridges.Correspondence.StrictnessAudit.reyes_identity_everywhere`
+- **Strictness note:** Root vector (1,0,0): equipartition (external hypothesis) fails; the Reyes identity Q = 1/(3cos²θ) still gives Q = 1. Re-examined 2026-12-17: REYES_STRONGER kept.
+- **Legacy historical class:** CLASSICAL_CONVERGENCE
+- **Lean:** `Bridges.Correspondence.CrossRepoKoide.equipartition_gives_spin_half_koide`, `Bridges.Correspondence.CrossRepoKoide.equipartition_cos_sq_is_curvature_harmonic`, `Bridges.Correspondence.CrossRepoKoide.geometricKoide_eq_R14`, `Bridges.Correspondence.CrossRepoKoide.harmonic_objects_agree`, `Bridges.Correspondence.StrictnessAudit.koide_strictness_witness`, `Bridges.Correspondence.StrictnessAudit.reyes_identity_everywhere`
 - **Counterexamples / obstructions:** `CrossRepoKoide.sign_obstruction_transfers (negative root breaks Q = 2/3)`
 
 ## PB-02 Toroidal winding selection / phase closure
 
-**REYES_STRONGER** · **CLASSICAL_CONVERGENCE**
+**EQUIVALENT** · **CLASSICAL_ANTECEDENT**
 
 - **External:** WCT-02 reduced sector energy a w² − b w; ground windings |w − b/(2a)| ≤ 1/2
 - **Reyes:** math F07 sector_selection, nearest_integers_unique/tie (general L∞ weight)
@@ -72,20 +79,22 @@ Mathematical class and historical class are independent: a proved equivalence is
 - **Assumption correspondence:** external a > 0 ↔ Reyes w₀ > 0, S > 0 (S = 0 degenerate case proved)
 - **Forward implication:** ground_set_eq_nearest, ground_unique_off_half, ground_degenerate_at_half (via Reyes theorems)
 - **Reverse implication:** reyes_tie_from_external
-- **Class note:** EQUIVALENT on the uniform-weight sector
+- **Class note:** Reclassified from REYES_STRONGER (2026-12-17): the general-weight Reyes statement reduces to the external two-parameter family, so the Reyes generality adds no decided instance outside the external scope
 - **Earliest Reyes date:** math a82926d 2026-10-26 (Lean); GoR manuscript 2025-06-11 states winding quantisation only qualitatively
 - **Earliest external date:** arXiv 2607.19840 v1 2026-07
 - **Classical antecedent:** integer minimisers of a parabola; persistent-current / Bloch winding selection (Byers–Yang 1961; Leggett)
 - **Antecedent complete?:** complete for the uniform case
 - **Distinctive combination:** general-weight H¹ sector statement
 - **Citation / access evidence:** none
-- **History note:** the external source predates the Reyes Lean statement
-- **Lean:** `Bridges.Correspondence.CrossRepoWinding.ground_set_eq_nearest`, `Bridges.Correspondence.CrossRepoWinding.uniform_weight_transform`, `Bridges.Correspondence.CrossRepoWinding.reyes_tie_from_external`
+- **History note:** the external source predates the Reyes Lean statement; migrated 2026-12-17: the matched content is in the dated antecedent listed, so CLASSICAL_ANTECEDENT; no adoption evidence
+- **Revisions:** 2026-12-17: REYES_STRONGER → EQUIVALENT. No strictness witness exists. The discrete general-weight Reyes sector minimum is (2πn − Σσ)²/H, H = Σ1/wᵢ (weighted_sector_lower_bound, weighted_sector_attained), i.e. the external parabola with a = 4π²/H, b = 4πΣσ/H plus a constant (weighted_min_is_external_parabola); conversely every external (a > 0, b) arises from a uniform weight (external_parabola_is_weighted, uniform_weight_transform). Ground-winding sets therefore coincide on the whole comparison domain. The extra Reyes generality is in the weight profile, which never changes the selected winding beyond (a, b).
+- **Legacy historical class:** CLASSICAL_CONVERGENCE
+- **Lean:** `Bridges.Correspondence.CrossRepoWinding.ground_set_eq_nearest`, `Bridges.Correspondence.CrossRepoWinding.uniform_weight_transform`, `Bridges.Correspondence.CrossRepoWinding.reyes_tie_from_external`, `Bridges.Correspondence.StrictnessAudit.weighted_sector_lower_bound`, `Bridges.Correspondence.StrictnessAudit.weighted_sector_attained`, `Bridges.Correspondence.StrictnessAudit.weighted_min_is_external_parabola`, `Bridges.Correspondence.StrictnessAudit.external_parabola_is_weighted`
 - **Counterexamples / obstructions:** `Counterexamples.CrossRepoPremises.centre_needs_weight`
 
 ## PB-03 Counter-propagating sidebands (conservation and instability)
 
-**EQUIVALENT** · **CLASSICAL_CONVERGENCE**
+**EQUIVALENT** · **CLASSICAL_ANTECEDENT**
 
 - **External:** WCT-09 A′ = −pB, B′ = rA conserves rA² + pB²; WCT-10 μ² = −pq
 - **Reyes:** PVNP sideband_energy_conserved, unstable_sideband_iff, growing_rate
@@ -100,13 +109,14 @@ Mathematical class and historical class are independent: a proved equivalence is
 - **Antecedent complete?:** complete
 - **Distinctive combination:** none beyond the classical system
 - **Citation / access evidence:** none
-- **History note:** external precedes the Reyes Lean commit
+- **History note:** external precedes the Reyes Lean commit; migrated 2026-12-17: the matched content is in the dated antecedent listed, so CLASSICAL_ANTECEDENT; no adoption evidence
+- **Legacy historical class:** CLASSICAL_CONVERGENCE
 - **Lean:** `Bridges.Correspondence.CrossRepoPVNP.timeCrystal_conservation_from_sideband`, `Bridges.Correspondence.CrossRepoPVNP.sideband_conservation_from_timeCrystal`, `Bridges.Correspondence.CrossRepoPVNP.sideband_growing_mode_iff`
 - **Counterexamples / obstructions:** `CrossRepoPVNP.bound_regimes_disjoint`; `Counterexamples.CrossRepoPremises.indefinite_regime_lhs_nonpos`
 
 ## PB-04 Finite-wavenumber selection, helix geometry, D4 dilation, band Green kernel
 
-**EXACT** · **CLASSICAL_CONVERGENCE**
+**EXACT** · **CLASSICAL_ANTECEDENT**
 
 - **External:** registry formulas for SH growth, helix κ, τ, D4 energy, band kernel
 - **Reyes:** wct-lean quarticGrowthSymbol, helixCurvature/Torsion, D4.dilationEnergy, bandGreenKernel
@@ -121,12 +131,14 @@ Mathematical class and historical class are independent: a proved equivalence is
 - **Antecedent complete?:** complete
 - **Distinctive combination:** none
 - **Citation / access evidence:** n/a (internal fidelity)
+- **History note:** ; migrated 2026-12-17: the matched content is in the dated antecedent listed, so CLASSICAL_ANTECEDENT; no adoption evidence
+- **Legacy historical class:** CLASSICAL_CONVERGENCE
 - **Lean:** `Bridges.Correspondence.RegistryFidelity.e12Rate_eq`, `Bridges.Correspondence.RegistryFidelity.sh_selected_shell_from_reyes`, `Bridges.Correspondence.RegistryFidelity.d4_lower_from_reyes`
 - **Counterexamples / obstructions:** `Counterexamples.CrossRepoPremises.lower_bound_needs_P`
 
 ## PB-05 Mahalanobis authentication and WaveLock bands
 
-**STRUCTURAL** · **CLASSICAL_CONVERGENCE**
+**STRUCTURAL** · **CLASSICAL_ANTECEDENT**
 
 - **External:** WCT-01 Mahalanobis threshold decision
 - **Reyes:** Wavelock RCADriftMetrics no_false_negative/positive_outside_band (l1)
@@ -141,12 +153,14 @@ Mathematical class and historical class are independent: a proved equivalence is
 - **Antecedent complete?:** complete
 - **Distinctive combination:** none
 - **Citation / access evidence:** none
+- **History note:** ; migrated 2026-12-17: the matched content is in the dated antecedent listed, so CLASSICAL_ANTECEDENT; no adoption evidence
+- **Legacy historical class:** CLASSICAL_CONVERGENCE
 - **Lean:** `Bridges.Correspondence.AuthenticationBand.band_no_false_negative`, `Bridges.Correspondence.AuthenticationBand.whitened_dist_sq`, `Bridges.Correspondence.AuthenticationBand.mahalanobis_band`
 - **Counterexamples / obstructions:** `AuthenticationBand.band_errors_real`; `Counterexamples.CrossRepoPremises.band_fn_needs_margin`
 
 ## PB-06 Recursive invariant failure / drift detection (RCA #66)
 
-**REYES_STRONGER** · **CLASSICAL_CONVERGENCE**
+**REYES_STRONGER** · **CLASSICAL_ANTECEDENT**
 
 - **External:** arXiv 2601.04170 I07: Rath rule, ASI < τ for three consecutive windows
 - **Reyes:** Wavelock anchoredDetects latch; step detector evasion (counterexample 7)
@@ -161,13 +175,16 @@ Mathematical class and historical class are independent: a proved equivalence is
 - **Antecedent complete?:** complete for run-length alarms
 - **Distinctive combination:** latching anchored detector against a fixed baseline
 - **Citation / access evidence:** none found
-- **History note:** the Reyes Lean latch is later than the external paper
-- **Lean:** `Bridges.Correspondence.DriftDetection.rath_imp_anchored`, `Bridges.Correspondence.DriftDetection.anchored_two_windows_earlier`
+- **History note:** the Reyes Lean latch is later than the external paper; migrated 2026-12-17: the matched content is in the dated antecedent listed, so CLASSICAL_ANTECEDENT; no adoption evidence
+- **Strictness witness:** `Bridges.Correspondence.StrictnessAudit.drift_strictness_witness`
+- **Strictness note:** One-window collapse: the anchored latch fires at window 0; Rath’s three-window rule never fires. Re-examined 2026-12-17: REYES_STRONGER kept.
+- **Legacy historical class:** CLASSICAL_CONVERGENCE
+- **Lean:** `Bridges.Correspondence.DriftDetection.rath_imp_anchored`, `Bridges.Correspondence.DriftDetection.anchored_two_windows_earlier`, `Bridges.Correspondence.StrictnessAudit.drift_strictness_witness`
 - **Counterexamples / obstructions:** `DriftDetection.transient_counterexample`; `DriftDetection.category_masking_never_fires`
 
 ## PB-07 Curvature-induced confinement
 
-**PARTIAL** · **CLASSICAL_CONVERGENCE**
+**PARTIAL** · **CLASSICAL_ANTECEDENT**
 
 - **External:** WCT-08 eq. (15): V = −κ²/4 (ħ²/2m = 1)
 - **Reyes:** [SOL] eq. (37) / [REW] Def. 1.2: k_geom = √(κ² + τ²), m = (ħ/c)⟨k_geom⟩
@@ -182,13 +199,14 @@ Mathematical class and historical class are independent: a proved equivalence is
 - **Antecedent complete?:** complete for the external side; k_geom = √(κ²+τ²) as a mass scale is not in the antecedent
 - **Distinctive combination:** Reyes uses κ and τ together as a wavenumber; the external uses κ² alone as an attractive potential
 - **Citation / access evidence:** none
-- **History note:** external result is the classical da Costa potential; no shared distinctive element
+- **History note:** external result is the classical da Costa potential; no shared distinctive element; migrated 2026-12-17: the matched content is in the dated antecedent listed, so CLASSICAL_ANTECEDENT; no adoption evidence
+- **Legacy historical class:** CLASSICAL_CONVERGENCE
 - **Lean:** `Bridges.Correspondence.CurvatureConfinement.projection_identity`, `Bridges.Correspondence.CurvatureConfinement.planar_exact`, `Bridges.Correspondence.CurvatureConfinement.helix_proxy`
 - **Counterexamples / obstructions:** `CurvatureConfinement.not_function_of_kgeom`; `CurvatureConfinement.kgeom_not_function_of_proxy`
 
 ## PB-08 Counter-propagating populations and rest mass
 
-**UNRESOLVED** · **CLASSICAL_CONVERGENCE**
+**UNRESOLVED** · **UNRESOLVED**
 
 - **External:** no external counterpart in the inventory for the invariant-mass reading; the WCT-09/10 ±k sideband pair is PB-03
 - **Reyes:** [SOL] proof of Theorem D.2: equal counter-propagating populations ⇒ E/c² acts as rest mass
@@ -203,13 +221,14 @@ Mathematical class and historical class are independent: a proved equivalence is
 - **Antecedent complete?:** complete
 - **Distinctive combination:** none
 - **Citation / access evidence:** n/a
-- **History note:** Reyes claim is a correct instance of special relativity
+- **History note:** Reyes claim is a correct instance of special relativity; mathematical comparison unresolved, so the historical class is unresolved (2026-12-17 migration)
+- **Legacy historical class:** CLASSICAL_CONVERGENCE
 - **Lean:** `Bridges.Correspondence.CounterpropagatingMass.pair_mass_sq`, `Bridges.Correspondence.CounterpropagatingMass.balanced_iff`, `Bridges.Correspondence.CounterpropagatingMass.unbalanced_deficit`
 - **Counterexamples / obstructions:** `CounterpropagatingMass.rest_energy_needs_sign`; `CounterpropagatingMass.single_population_massless`
 
 ## PB-09 Density-dependent gauge field and density-weighted locking (PFF/REW)
 
-**PARTIAL** · **CLASSICAL_CONVERGENCE**
+**PARTIAL** · **CLASSICAL_ANTECEDENT**
 
 - **External:** WCT-05 uniform sector: plane-wave momentum p ↦ p − g n (reduced model)
 - **Reyes:** [REW] Prop. 4 / locking: k_eff = ⟨∂_sφ + (q/ħ)A_s⟩_w
@@ -224,13 +243,14 @@ Mathematical class and historical class are independent: a proved equivalence is
 - **Antecedent complete?:** complete for the uniform shift
 - **Distinctive combination:** density weighting of the covariant gradient
 - **Citation / access evidence:** none
-- **History note:** the uniform shift is minimal coupling with A ∝ n
+- **History note:** the uniform shift is minimal coupling with A ∝ n; migrated 2026-12-17: the matched content is in the dated antecedent listed, so CLASSICAL_ANTECEDENT; no adoption evidence
+- **Legacy historical class:** CLASSICAL_CONVERGENCE
 - **Lean:** `Bridges.Correspondence.DensityGaugeLocking.keff_split`, `Bridges.Correspondence.DensityGaugeLocking.uniform_is_gaugeShift`, `Bridges.Correspondence.DensityGaugeLocking.self_weighted_ge_mean`
 - **Counterexamples / obstructions:** `DensityGaugeLocking.nonuniform_strict`
 
 ## PB-10 Criticality: error cascades (2603.04474)
 
-**PARTIAL** · **CLASSICAL_CONVERGENCE**
+**PARTIAL** · **CLASSICAL_ANTECEDENT**
 
 - **External:** s(t+1) ≈ ((1−δ)I + βA)s(t); growth factor (1−δ) + βρ(A); amplification ⇔ βρ(A) > δ
 - **Reyes:** [RCA] Theorem 1: E[A_t] = R_ψ^t A₀; sub/critical/supercritical at R_ψ = 1
@@ -245,13 +265,14 @@ Mathematical class and historical class are independent: a proved equivalence is
 - **Antecedent complete?:** complete (the external criterion is the SIS epidemic threshold)
 - **Distinctive combination:** Reyes: confinement framing of the supercritical branch; external: product-form IC infection
 - **Citation / access evidence:** no Reyes citation in v1 (checked)
-- **History note:** Reyes predates the external paper, but the shared threshold construction is classical
+- **History note:** Reyes predates the external paper, but the shared threshold construction is classical; migrated 2026-12-17: the matched content is in the dated antecedent listed, so CLASSICAL_ANTECEDENT; no adoption evidence
+- **Legacy historical class:** CLASSICAL_CONVERGENCE
 - **Lean:** `Bridges.Correspondence.CriticalityBridge.cascade_eigenmode_is_reyes`, `Bridges.Correspondence.CriticalityBridge.cascade_threshold`, `RCA.External.Cascades.ErrorCascade.one_sub_prod_le_sum`
 - **Counterexamples / obstructions:** `CriticalityBridge.reyes_runaway_exceeds_unit vs ErrorCascade.update_mem_unit`
 
 ## PB-11 Criticality: mean-field conformity (2605.10721)
 
-**PARTIAL** · **CLASSICAL_CONVERGENCE**
+**PARTIAL** · **CLASSICAL_ANTECEDENT**
 
 - **External:** m ↦ tanh(β(m + h)); unique fixed point ⇔ β ≤ 1; bistability for β > 1
 - **Reyes:** [RCA] Theorem 1 trichotomy
@@ -266,12 +287,14 @@ Mathematical class and historical class are independent: a proved equivalence is
 - **Antecedent complete?:** complete
 - **Distinctive combination:** none shared beyond the classical threshold
 - **Citation / access evidence:** none found in v1
+- **History note:** ; migrated 2026-12-17: the matched content is in the dated antecedent listed, so CLASSICAL_ANTECEDENT; no adoption evidence
+- **Legacy historical class:** CLASSICAL_CONVERGENCE
 - **Lean:** `Bridges.Correspondence.CriticalityBridge.conformity_slope`, `Bridges.Correspondence.CriticalityBridge.conformity_threshold_coincides`
 - **Counterexamples / obstructions:** `CollectiveConformity.ferromagnetic_bistability (bounded supercritical state)`
 
 ## PB-12 Gated agent control (2605.10481, 2611.10884)
 
-**STRUCTURAL** · **CLASSICAL_CONVERGENCE**
+**STRUCTURAL** · **CLASSICAL_ANTECEDENT**
 
 - **External:** Algorithm 1 gate ā = a iff all checks; hash audit chain; FSM guarded transitions (eq. (2))
 - **Reyes:** Wavelock RCAKernel admissible/next/fold; execute guard View.authorizes
@@ -286,8 +309,31 @@ Mathematical class and historical class are independent: a proved equivalence is
 - **Antecedent complete?:** complete
 - **Distinctive combination:** none shared
 - **Citation / access evidence:** no Reyes citation in either v1 (checked)
+- **History note:** ; migrated 2026-12-17: the matched content is in the dated antecedent listed, so CLASSICAL_ANTECEDENT; no adoption evidence
+- **Legacy historical class:** CLASSICAL_CONVERGENCE
 - **Lean:** `Bridges.Correspondence.AgentGovernance.kernel_fold_cons`, `Bridges.Correspondence.AgentGovernance.kernel_rejection_absorbing`, `Bridges.Correspondence.AgentGovernance.gate_matches_execute_guard`, `RCA.External.Governance.AuditedGate.root_injective`
 - **Counterexamples / obstructions:** `AuditedGate.collision_breaks_evidence`
+
+## PB-13 Fourth-order / pure-even-order dispersion and finite-wavenumber selection (2611.07467)
+
+**STRUCTURAL** · **CLASSICAL_ANTECEDENT**
+
+- **External:** Parametrically driven damped NLS with pure k^m dispersion (m = 2,…,10): CW states, CW stability, tail polynomial (19)/(23), exact m = 2 dark soliton, order-m energy scaling τ^{1−m}
+- **Reyes:** PFF eq. (14) Swift–Hohenberg reduction μ − (k²−k⋆²)²; PFF §13 virial (d−4) term; Hard Upper Bound §4 dilation λ^{4−n}
+- **Variable and parameter map:** shared dilation exponent d − m (n = 1, m = 4: τ^{−3} both sides)
+- **Assumption correspondence:** none beyond the scaling identity; the models differ (real dissipative GL vs complex parametric NLS)
+- **Forward implication:** quartic_scaling_bridge (both laws side by side); exponent_coincidence
+- **Reverse implication:** none: the pure-quartic symbol has no finite-k selection (pure_quartic_no_finite_k), PFF selection needs a > 0 (finite_k_needs_a)
+- **Class note:** Shared power counting only; finite-wavenumber selection (the distinctive PFF mechanism) is absent from the external model
+- **Earliest Reyes date:** PFF manuscript and Hard Upper Bound 2025 (see Correspondence/papers/arXiv.2611.07467.json)
+- **Earliest external date:** arXiv 2611.07467 v1 2026-11-05
+- **Classical antecedent:** Derrick (1964) scaling; Swift–Hohenberg (1977); pure-quartic solitons (Blanco-Redondo et al. 2016); parametric NLS (Barashenkov et al. 1991)
+- **Antecedent complete?:** complete
+- **Distinctive combination:** none in the matched content
+- **Citation / access evidence:** no Reyes citation in v1 (full text searched)
+- **History note:** the matched exponent count is Derrick power counting
+- **Lean:** `Bridges.Correspondence.QuarticScaling.quartic_scaling_bridge`, `Bridges.Correspondence.QuarticScaling.exponent_coincidence`, `Bridges.Correspondence.QuarticScaling.reyes_dilation_quartic_1d`, `Bridges.Correspondence.QuarticScaling.pure_quartic_no_finite_k`, `Bridges.Correspondence.QuarticScaling.finite_k_needs_a`, `External.Solitons.EvenOrderDispersion.power_scaling`, `External.Solitons.EvenOrderDispersion.cw_unstable_iff_even`, `External.Solitons.EvenOrderDispersion.eq23_factorisation`
+- **Counterexamples / obstructions:** `Bridges.Correspondence.QuarticScaling.pure_quartic_no_finite_k`; `External.Solitons.EvenOrderDispersion.m4_no_real_tail`
 
 ## Priority targets without a counterpart
 

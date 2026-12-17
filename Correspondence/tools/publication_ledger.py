@@ -23,7 +23,12 @@ for e in d['entries']:
         errors.append(f"{e['id']}: unknown class {e['class']}")
     if e['history'] not in d['history_classes']:
         errors.append(f"{e['id']}: unknown history class {e['history']}")
-    for q in e['lean']:
+    if e['class'] == 'REYES_STRONGER' and not e.get('strictness_witness'):
+        errors.append(f"{e['id']}: REYES_STRONGER without a strictness witness")
+    for r in e.get('revisions', []):
+        if r.get('to') != e['class'] and r is e['revisions'][-1]:
+            errors.append(f"{e['id']}: last revision does not match current class")
+    for q in e['lean'] + e.get('strictness_witness', []):
         if not declared(q):
             errors.append(f"{e['id']}: Lean declaration not found: {q}")
 mc = collections.Counter(e['class'] for e in d['entries'])
@@ -46,12 +51,19 @@ fields = [('External', 'external'), ('Reyes', 'reyes'), ('Variable and parameter
           ('Earliest Reyes date', 'reyes_date'), ('Earliest external date', 'external_date'),
           ('Classical antecedent', 'antecedent'), ('Antecedent complete?', 'antecedent_complete'),
           ('Distinctive combination', 'distinctive'), ('Citation / access evidence', 'citation_evidence'),
-          ('History note', 'history_note')]
+          ('History note', 'history_note'), ('Strictness witness', 'strictness_witness'),
+          ('Strictness note', 'strictness_note'), ('Revisions', 'revisions'), ('Legacy historical class', 'history_legacy')]
 for e in d['entries']:
     md += ['', f"## {e['id']} {e['topic']}", '', f"**{e['class']}** · **{e['history']}**", '']
     for label, k in fields:
-        if e.get(k):
-            md.append(f'- **{label}:** {e[k]}')
+        v = e.get(k)
+        if not v:
+            continue
+        if k == 'revisions':
+            v = '; '.join(f"{r['date']}: {r['from']} → {r['to']}. {r['reason']}" for r in v)
+        elif isinstance(v, list):
+            v = ', '.join(f'`{q}`' for q in v)
+        md.append(f'- **{label}:** {v}')
     md.append('- **Lean:** ' + ', '.join(f'`{q}`' for q in e['lean']))
     md.append('- **Counterexamples / obstructions:** ' + '; '.join(f'`{c}`' for c in e['counterexamples']))
 md += ['', '## Priority targets without a counterpart', '', '| Topic | Status | Note |', '|---|---|---|']
