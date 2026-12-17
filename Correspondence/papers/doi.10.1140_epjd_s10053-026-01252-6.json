@@ -52,6 +52,38 @@
     "external": "External.Adoption.RingSuperfluidKinetic.ring_winding_quantized",
     "reyes": "WCT.Registry.e11_winding_integer",
     "bridge": "Bridges.Correspondence.RingSuperfluid.ring_state_single_valued_iff"
+   },
+   "correspondence": {
+    "reyes_equation": "WCT:E11 (WCT_FULL_EQUATION_LIST_CORRECTED.md WCT_FULL_EQUATION_LIST_CORRECTED.md:296): Phase winding",
+    "reyes_doi": "no DOI (rickyjreyes/geometry_of_resonance WCT_FULL_EQUATION_LIST_CORRECTED.md @ dced5cf017564c116942fc42c6b000494af328bb)",
+    "reyes_date": "2026-10-15",
+    "external_equation": "eq. (2), §II; periodic BC ψ(θ+2π) = ψ(θ): Stationary states ψ = √n₀ e^{i(ℓθ − μt/ħ)}; periodicity forces ℓ ∈ ℤ",
+    "external_doi": "10.1140/epjd/s10053-026-01252-6",
+    "external_date": "undetermined",
+    "lead_time_days": null,
+    "transformation": "E11 with the phase ℓθ around the ring: the state is single-valued iff the winding ℓ is an integer.",
+    "assumptions": "none beyond those stated in the transformation",
+    "lean_theorem": [
+     "Bridges.Correspondence.RingSuperfluid.ring_state_single_valued_iff"
+    ],
+    "verification": "compiled in CI (axiom audit: standard axioms only) once listed in a passing receipt",
+    "attribution": "not checked",
+    "transmission_evidence": "none found",
+    "autofilled": [
+     "assumptions",
+     "attribution",
+     "external_date",
+     "external_doi",
+     "external_equation",
+     "lead_time_days",
+     "lean_theorem",
+     "reyes_date",
+     "reyes_doi",
+     "reyes_equation",
+     "transformation",
+     "transmission_evidence",
+     "verification"
+    ]
    }
   },
   {
@@ -98,6 +130,38 @@
      "WCT.Registry.holonomyIndex"
     ],
     "bridge": "Bridges.Correspondence.RingSuperfluid.flow_momentum_is_re_momentum"
+   },
+   "correspondence": {
+    "reyes_equation": "RE:I.1 (RE App. H (variables), App. I eqs. (I.1)–(I.3)): ring of radius R, L_s = 2πR, holonomy index θ = ℓ + Φ/Φ0 + sΓ_s; k_eff = θ/R = ⟨σ⟩_w, P = ħk_eff, m = ħk_eff/c, E_rest = ħcθ/R; ΔE = ħc/R, L_z = ℓħ",
+    "reyes_doi": "10.5281/zenodo.17371795",
+    "reyes_date": "2025-11-11",
+    "external_equation": "eq. (4); eq. (29): Quantised flow velocity v_ℓ = ħℓ/(mR); spacing Δv = ħ/(mR)",
+    "external_doi": "10.1140/epjd/s10053-026-01252-6",
+    "external_date": "undetermined",
+    "lead_time_days": null,
+    "transformation": "The momentum m v_ℓ = ħℓ/R is the RE locked momentum P = ħ k_eff = ħθ/R at holonomy index θ = ℓ (Φ = Γ_s = 0). The winding spacing ħ/R is the momentum quantum behind the RE spacing ΔE = ħc/R (eq. (I.3)). The velocity conversion v = P/m uses the external particle mass, which RE does not use.",
+    "assumptions": "m ≠ 0, R ≠ 0; zero flux and spin holonomy",
+    "lean_theorem": [
+     "Bridges.Correspondence.RingSuperfluid.flow_momentum_is_re_momentum"
+    ],
+    "verification": "compiled in CI (axiom audit: standard axioms only) once listed in a passing receipt",
+    "attribution": "not checked",
+    "transmission_evidence": "none found",
+    "autofilled": [
+     "assumptions",
+     "attribution",
+     "external_date",
+     "external_doi",
+     "external_equation",
+     "lead_time_days",
+     "lean_theorem",
+     "reyes_date",
+     "reyes_doi",
+     "reyes_equation",
+     "transformation",
+     "transmission_evidence",
+     "verification"
+    ]
    }
   },
   {

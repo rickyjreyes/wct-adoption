@@ -40,7 +40,39 @@
     "reyes": "WCT.Registry.frenetSerret",
     "bridge": "Bridges.Correspondence.TorsionWaveguide.frenet_matrix_iff"
    },
-   "distinctiveness": "established"
+   "distinctiveness": "established",
+   "correspondence": {
+    "reyes_equation": "SOL:FS (SOL App. B, eqs. (4)–(7)): T = ∂_s r/|∂_s r|, T' = κN, N' = −κT + τB, B' = −τN",
+    "reyes_doi": "no DOI (Papers/Reyes - 2025 - Emergence of Effective Mass Solenoidal Topology of Vibrational Energy.pdf)",
+    "reyes_date": "2025-10-27",
+    "external_equation": "eq. (1), §II; repeated as eq. (45), §V.B: Frenet–Serret equations d/ds(T,N,B) = [[0,κ,0],[−κ,0,τ],[0,−τ,0]](T,N,B)",
+    "external_doi": "10.1103/sr2d-dlh6 (journal); 10.48550/arXiv.2606.03725",
+    "external_date": "2026-06-02",
+    "lead_time_days": 218,
+    "transformation": "SOL App. B eqs. (5)–(7) state the same three equations in component form. Proved: the matrix form is equivalent to the component form for any frame of vector functions.",
+    "assumptions": "none beyond those stated in the transformation",
+    "lean_theorem": [
+     "Bridges.Correspondence.TorsionWaveguide.frenet_matrix_iff"
+    ],
+    "verification": "compiled in CI (axiom audit: standard axioms only) once listed in a passing receipt",
+    "attribution": "No citation of Reyes or WCT in v1 or v2 (full-text search).",
+    "transmission_evidence": "None found.",
+    "autofilled": [
+     "assumptions",
+     "attribution",
+     "external_date",
+     "external_doi",
+     "external_equation",
+     "lead_time_days",
+     "lean_theorem",
+     "reyes_date",
+     "reyes_doi",
+     "reyes_equation",
+     "transformation",
+     "transmission_evidence",
+     "verification"
+    ]
+   }
   },
   {
    "id": "arXiv:2606.03725#I02",
@@ -137,7 +169,39 @@
     ],
     "bridge": "Bridges.Correspondence.TorsionWaveguide.parallel_transport_rotates_by_reyes_twist"
    },
-   "distinctiveness": "established"
+   "distinctiveness": "established",
+   "correspondence": {
+    "reyes_equation": "SOL:12 (SOL App. B.2, eqs. (12)–(13)): Frenet frame twist angle Θ(s) = ∫₀ˢ τ(σ)dσ; half-twist closure ∫₀ᴸ τ ds = π (mod 2π) (frame returns after 4π)",
+    "reyes_doi": "no DOI (Papers/Reyes - 2025 - Emergence of Effective Mass Solenoidal Topology of Vibrational Energy.pdf)",
+    "reyes_date": "2025-10-27",
+    "external_equation": "eq. (9); eqs. (51)–(52), §V.C: Holonomy U⊥ = exp(−iσ_y∮τ ds); polarization rotation Δθ = ∮τ ds",
+    "external_doi": "10.1103/sr2d-dlh6 (journal); 10.48550/arXiv.2606.03725",
+    "external_date": "2026-06-02",
+    "lead_time_days": 218,
+    "transformation": "Proved: solutions of ∇⊥ξ = 0 are ξ(s) = R(−Θ(s))ξ(0) with Θ′ = τ, and for continuous τ, Θ is SOL's twist angle Θ(s) = ∫₀ˢ τ (SOL eq. (12)). The rotation angle of parallel transport relative to the Frenet frame equals SOL's Frenet twist angle. Orientation: the components rotate by −Θ; the paper's eqs. (9) and (40) use opposite sign conventions.",
+    "assumptions": "τ continuous (for Θ = ∫τ)",
+    "lean_theorem": [
+     "Bridges.Correspondence.TorsionWaveguide.parallel_transport_rotates_by_reyes_twist"
+    ],
+    "verification": "compiled in CI (axiom audit: standard axioms only) once listed in a passing receipt",
+    "attribution": "No citation of Reyes or WCT in v1 or v2 (full-text search).",
+    "transmission_evidence": "None found.",
+    "autofilled": [
+     "assumptions",
+     "attribution",
+     "external_date",
+     "external_doi",
+     "external_equation",
+     "lead_time_days",
+     "lean_theorem",
+     "reyes_date",
+     "reyes_doi",
+     "reyes_equation",
+     "transformation",
+     "transmission_evidence",
+     "verification"
+    ]
+   }
   },
   {
    "id": "arXiv:2606.03725#I06",
@@ -297,7 +361,39 @@
     "reyes": "WCT.Registry.wzConnection",
     "bridge": "Bridges.Correspondence.TorsionWaveguide.wz_external_eq_hbar_pff"
    },
-   "distinctiveness": "established"
+   "distinctiveness": "established",
+   "correspondence": {
+    "reyes_equation": "PFF:WZ (PFF App. N; also §14 (line 744)): ψ = Σ_a a_a(X) u_a(x) over N near-degenerate confined modes; Wilczek–Zee connection A_ab(X) = i∫ ū_a ∂_X u_b dx, F = dA + A∧A",
+    "reyes_doi": "10.5281/zenodo.17578766",
+    "reyes_date": "2025-09-08",
+    "external_equation": "eq. (25); eq. (B5): Wilczek–Zee connection (A_s)_ab = iħ⟨χ_a|∂_sχ_b⟩_⊥",
+    "external_doi": "10.1103/sr2d-dlh6 (journal); 10.48550/arXiv.2606.03725",
+    "external_date": "2026-06-02",
+    "lead_time_days": 267,
+    "transformation": "PFF App. N defines A_ab(X) = i∫ū_a∂_X u_b dx. The external connection is ħ times PFF's with X = s and the transverse inner product. Proved for any inner product and mode family.",
+    "assumptions": "none beyond those stated in the transformation",
+    "lean_theorem": [
+     "Bridges.Correspondence.TorsionWaveguide.wz_external_eq_hbar_pff"
+    ],
+    "verification": "compiled in CI (axiom audit: standard axioms only) once listed in a passing receipt",
+    "attribution": "No citation of Reyes or WCT in v1 or v2 (full-text search).",
+    "transmission_evidence": "None found.",
+    "autofilled": [
+     "assumptions",
+     "attribution",
+     "external_date",
+     "external_doi",
+     "external_equation",
+     "lead_time_days",
+     "lean_theorem",
+     "reyes_date",
+     "reyes_doi",
+     "reyes_equation",
+     "transformation",
+     "transmission_evidence",
+     "verification"
+    ]
+   }
   },
   {
    "id": "arXiv:2606.03725#I12",
@@ -374,7 +470,40 @@
      "Bridges.Correspondence.TorsionWaveguide.torsion_formula_on_helix"
     ]
    },
-   "distinctiveness": "established"
+   "distinctiveness": "established",
+   "correspondence": {
+    "reyes_equation": "SOL:helix (SOL §2 worked examples; App. A.1 Step 2): helix γ(φ) = (r cos φ, r sin φ, bφ), b = p/2π: κ = r/(r²+b²), τ = b/(r²+b²), L_turn = 2π√(r²+b²), √(κ²+τ²) = 2π/L_turn",
+    "reyes_doi": "no DOI (Papers/Reyes - 2025 - Emergence of Effective Mass Solenoidal Topology of Vibrational Energy.pdf)",
+    "reyes_date": "2025-10-27",
+    "external_equation": "eqs. (33)–(34); §V.D: Helix r(s) = (R cos(s/ρ), R sin(s/ρ), Ps/(2πρ)), ρ = √(R²+(P/2π)²), κ = R/ρ², τ = (P/2π)/ρ²",
+    "external_doi": "10.1103/sr2d-dlh6 (journal); 10.48550/arXiv.2606.03725",
+    "external_date": "2026-06-02",
+    "lead_time_days": 218,
+    "transformation": "SOL App. A.1: κ = r/(r²+b²), τ = b/(r²+b²) with b = p/2π. Identical under R = r, P/2π = b. Proved, using ρ² = R²+(P/2π)². SOL also derives √(κ²+τ²) = 1/ρ (External External.Adoption.TorsionGaugeWaveguide.helix_sigma).",
+    "assumptions": "none beyond those stated in the transformation",
+    "lean_theorem": [
+     "Bridges.Correspondence.TorsionWaveguide.helix_curvature_torsion_match",
+     "Bridges.Correspondence.TorsionWaveguide.torsion_formula_on_helix"
+    ],
+    "verification": "compiled in CI (axiom audit: standard axioms only) once listed in a passing receipt",
+    "attribution": "No citation of Reyes or WCT in v1 or v2 (full-text search).",
+    "transmission_evidence": "None found.",
+    "autofilled": [
+     "assumptions",
+     "attribution",
+     "external_date",
+     "external_doi",
+     "external_equation",
+     "lead_time_days",
+     "lean_theorem",
+     "reyes_date",
+     "reyes_doi",
+     "reyes_equation",
+     "transformation",
+     "transmission_evidence",
+     "verification"
+    ]
+   }
   },
   {
    "id": "arXiv:2606.03725#I15",
@@ -476,7 +605,40 @@
    },
    "distinctiveness": "reyes_combination",
    "antecedent": "Torsion-induced geometric phase of a transverse doublet in a twisted or helical waveguide: polarisation rotation by ∫τ ds (Rytov 1938; Vladimirskii 1941; Ross 1984; Tomita–Chiao 1986; Takagi–Tanzawa 1992; Clark–Bracken 1996). The 2×2 rotation is generated by σ_y, so the Wilczek–Zee connection on a Frenet-rotating doublet (I12) and its holonomy exp(iτLσ_y) (I18) are in the antecedent.",
-   "antecedent_complete": true
+   "antecedent_complete": true,
+   "correspondence": {
+    "reyes_equation": "RE:3.9 (RE eq. (3.9) = eq. (3.16)): ∮ D_s φ ds = 2πn ⇔ ∮ ∂_s φ ds = 2πn + (q/ħ)Φ + 2πs Γ_s, with Γ_s := (1/2π)∮ Ω_μ t^μ ds | SOL:12 (SOL App. B.2, eqs. (12)–(13)): Frenet frame twist angle Θ(s) = ∫₀ˢ τ(σ)dσ; half-twist closure ∫₀ᴸ τ ds = π (mod 2π) (frame returns after 4π)",
+    "reyes_doi": "10.5281/zenodo.17371795; no DOI (Papers/Reyes - 2025 - Emergence of Effective Mass Solenoidal Topology of Vibrational Energy.pdf)",
+    "reyes_date": "2025-10-27",
+    "external_equation": "eqs. (40)–(41): Closed-curve holonomy U(L) = P exp((i/ħ)∮A_s) = exp(iτLσ_y) = cos(τL)I + i sin(τL)σ_y; |+⟩_y acquires e^{iτL}",
+    "external_doi": "10.1103/sr2d-dlh6 (journal); 10.48550/arXiv.2606.03725",
+    "external_date": "2026-06-02",
+    "lead_time_days": 218,
+    "transformation": "Proved: U multiplies |±⟩_y by e^{±iτL}. The channel phase sτL equals RE's holonomy shift 2π·sΓ_s (eq. (3.9)) with Γ_s = SOL's twist number τL/2π, i.e. the holonomy index with ℓ = 0 and Φ = 0. RE leaves the spin connection unspecified; here it is the Frenet twist.",
+    "assumptions": "constant τ; q = 0; spin labels s = ±1",
+    "lean_theorem": [
+     "Bridges.Correspondence.TorsionWaveguide.channel_phase_is_re_holonomy",
+     "Bridges.Correspondence.TorsionWaveguide.twistNumber_const"
+    ],
+    "verification": "compiled in CI (axiom audit: standard axioms only) once listed in a passing receipt",
+    "attribution": "No citation of Reyes or WCT in v1 or v2 (full-text search).",
+    "transmission_evidence": "None found.",
+    "autofilled": [
+     "assumptions",
+     "attribution",
+     "external_date",
+     "external_doi",
+     "external_equation",
+     "lead_time_days",
+     "lean_theorem",
+     "reyes_date",
+     "reyes_doi",
+     "reyes_equation",
+     "transformation",
+     "transmission_evidence",
+     "verification"
+    ]
+   }
   },
   {
    "id": "arXiv:2606.03725#I19",
@@ -497,7 +659,41 @@
      "Bridges.Correspondence.TorsionWaveguide.half_twist_holonomy"
     ]
    },
-   "distinctiveness": "established"
+   "distinctiveness": "established",
+   "correspondence": {
+    "reyes_equation": "SOL:E.Tw (SOL App. E): Sl(R) = Tw(R) + Wr(Γ) ∈ ℤ, Tw = (1/2π)∫ τ_f ds (Călugăreanu–White–Fuller)",
+    "reyes_doi": "no DOI (Papers/Reyes - 2025 - Emergence of Effective Mass Solenoidal Topology of Vibrational Energy.pdf)",
+    "reyes_date": "2025-10-27",
+    "external_equation": "eq. (42) and Fig. 3 discussion: Geometric winding number ν = τL/2π; U = I for integer ν; constructive interference at integer ν, destructive at half-integer ν",
+    "external_doi": "10.1103/sr2d-dlh6 (journal); 10.48550/arXiv.2606.03725",
+    "external_date": "2026-06-02",
+    "lead_time_days": 218,
+    "transformation": "For constant τ, SOL's ribbon twist Tw = (1/2π)∫τ ds equals τL/2π = ν (proved). Also proved: U = I ⇔ ν ∈ ℤ. Under SOL's half-twist closure (eq. (13)), ν ∈ ℤ + 1/2 and U = −I, which is the external destructive-interference point.",
+    "assumptions": "none beyond those stated in the transformation",
+    "lean_theorem": [
+     "Bridges.Correspondence.TorsionWaveguide.twistNumber_const",
+     "Bridges.Correspondence.TorsionWaveguide.holonomy_trivial_iff",
+     "Bridges.Correspondence.TorsionWaveguide.half_twist_holonomy"
+    ],
+    "verification": "compiled in CI (axiom audit: standard axioms only) once listed in a passing receipt",
+    "attribution": "No citation of Reyes or WCT in v1 or v2 (full-text search).",
+    "transmission_evidence": "None found.",
+    "autofilled": [
+     "assumptions",
+     "attribution",
+     "external_date",
+     "external_doi",
+     "external_equation",
+     "lead_time_days",
+     "lean_theorem",
+     "reyes_date",
+     "reyes_doi",
+     "reyes_equation",
+     "transformation",
+     "transmission_evidence",
+     "verification"
+    ]
+   }
   },
   {
    "id": "arXiv:2606.03725#I20",
@@ -607,7 +803,39 @@
     ],
     "bridge": "Bridges.Correspondence.TorsionWaveguide.helix_turn_twist"
    },
-   "distinctiveness": "established"
+   "distinctiveness": "established",
+   "correspondence": {
+    "reyes_equation": "SOL:12 (SOL App. B.2, eqs. (12)–(13)): Frenet frame twist angle Θ(s) = ∫₀ˢ τ(σ)dσ; half-twist closure ∫₀ᴸ τ ds = π (mod 2π) (frame returns after 4π) | SOL:helix (SOL §2 worked examples; App. A.1 Step 2): helix γ(φ) = (r cos φ, r sin φ, bφ), b = p/2π: κ = r/(r²+b²), τ = b/(r²+b²), L_turn = 2π√(r²+b²), √(κ²+τ²) = 2π/L_turn",
+    "reyes_doi": "no DOI (Papers/Reyes - 2025 - Emergence of Effective Mass Solenoidal Topology of Vibrational Energy.pdf)",
+    "reyes_date": "2025-10-27",
+    "external_equation": "eqs. (53)–(54), §V.D: Helix rotation per turn Δθ_turn = τs_turn = 2πp/√(R²+p²) = 2π cos α; N turns: 2πN cos α",
+    "external_doi": "10.1103/sr2d-dlh6 (journal); 10.48550/arXiv.2606.03725",
+    "external_date": "2026-06-02",
+    "lead_time_days": 218,
+    "transformation": "SOL eq. (12), Θ = ∫τ, evaluated over one turn of SOL's helix (τ = b/(r²+b²), L_turn = 2π√(r²+b²)) gives 2πb/√(r²+b²) (proved).",
+    "assumptions": "none beyond those stated in the transformation",
+    "lean_theorem": [
+     "Bridges.Correspondence.TorsionWaveguide.helix_turn_twist"
+    ],
+    "verification": "compiled in CI (axiom audit: standard axioms only) once listed in a passing receipt",
+    "attribution": "No citation of Reyes or WCT in v1 or v2 (full-text search).",
+    "transmission_evidence": "None found.",
+    "autofilled": [
+     "assumptions",
+     "attribution",
+     "external_date",
+     "external_doi",
+     "external_equation",
+     "lead_time_days",
+     "lean_theorem",
+     "reyes_date",
+     "reyes_doi",
+     "reyes_equation",
+     "transformation",
+     "transmission_evidence",
+     "verification"
+    ]
+   }
   },
   {
    "id": "arXiv:2606.03725#I25",

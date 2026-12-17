@@ -78,7 +78,39 @@
     "bridge": "Bridges.Correspondence.CurvedWire.plane_frenet_is_sol"
    },
    "generic_overlap": "Textbook differential geometry (Frenet 1847, Serret 1851).",
-   "distinctiveness": "established"
+   "distinctiveness": "established",
+   "correspondence": {
+    "reyes_equation": "SOL:FS (SOL App. B, eqs. (4)–(7)): T = ∂_s r/|∂_s r|, T' = κN, N' = −κT + τB, B' = −τN",
+    "reyes_doi": "no DOI (Papers/Reyes - 2025 - Emergence of Effective Mass Solenoidal Topology of Vibrational Energy.pdf)",
+    "reyes_date": "2025-10-27",
+    "external_equation": "§III.A, arc length s(q) = s₀ + ∫‖t‖ and eq. (Frenet-Serret): Plane Frenet–Serret system d/ds(t, n) = [[0, κ], [−κ, 0]](t, n) in arc-length parametrisation; fundamental theorem: κ ∈ C⁰ determines the curve up to rigid motion",
+    "external_doi": "10.1103/rt1z-yf5j",
+    "external_date": "undetermined",
+    "lead_time_days": null,
+    "transformation": "Proved: the plane system is exactly the SOL Frenet–Serret system with τ ≡ 0 and a constant binormal (plane_frenet_is_sol, an iff).",
+    "assumptions": "none beyond those stated in the transformation",
+    "lean_theorem": [
+     "Bridges.Correspondence.CurvedWire.plane_frenet_is_sol"
+    ],
+    "verification": "compiled in CI (axiom audit: standard axioms only) once listed in a passing receipt",
+    "attribution": "No citation of Reyes, WCT or SOL (TeX source and bibliography, 10 entries, checked).",
+    "transmission_evidence": "None found.",
+    "autofilled": [
+     "assumptions",
+     "attribution",
+     "external_date",
+     "external_doi",
+     "external_equation",
+     "lead_time_days",
+     "lean_theorem",
+     "reyes_date",
+     "reyes_doi",
+     "reyes_equation",
+     "transformation",
+     "transmission_evidence",
+     "verification"
+    ]
+   }
   },
   {
    "id": "arXiv:2604.01856#I04",

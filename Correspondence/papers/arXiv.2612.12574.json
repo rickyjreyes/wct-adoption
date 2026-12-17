@@ -246,7 +246,39 @@
     "bridge": "Bridges.Correspondence.QuarticLLE.momentum_is_rca_current"
    },
    "generic_overlap": "Textbook Schrödinger current / NLS momentum density (Madelung 1927; any quantum mechanics text). Not distinctive.",
-   "distinctiveness": "established"
+   "distinctiveness": "established",
+   "correspondence": {
+    "reyes_equation": "RCA:J (RCA §9.1 (State, Normalization, and Assumptions), continuity law eq. (1) and the sentence after it): ∂_tρ + ∇·J = 0 with current J induced by the field dynamics; for Schrödinger-type flows J = Im(ψ*∇ψ) (textbook probability current)",
+    "reyes_doi": "10.5281/zenodo.17732661",
+    "reyes_date": "2025-06-11",
+    "external_equation": "eqs. (11)–(12), §II B 1: Momentum density p(x,t) = Im(u* uₓ) and momentum P_[x₁,x₂](t) = ∫ Im(u* uₓ) dx",
+    "external_doi": "10.48550/arXiv.2612.12574",
+    "external_date": "2026-12-08",
+    "lead_time_days": 545,
+    "transformation": "Same expression: the one-dimensional RCA current J = Im(ψ*∇ψ) (RCA §9.1) and the momentum density (11) coincide as functions of (u, uₓ) (momentum_is_rca_current, both defined independently). Roles differ: the RCA uses it as the probability current of a Schrödinger-type continuity law ∂ₜρ + ∇·J = 0; in (1) it is the field momentum of a damped, driven equation and is not conserved.",
+    "assumptions": "none beyond those stated in the transformation",
+    "lean_theorem": [
+     "Bridges.Correspondence.QuarticLLE.momentum_is_rca_current"
+    ],
+    "verification": "compiled in CI (axiom audit: standard axioms only) once listed in a passing receipt",
+    "attribution": "No citation of Reyes, WCT or RCA (full text and references checked).",
+    "transmission_evidence": "None found.",
+    "autofilled": [
+     "assumptions",
+     "attribution",
+     "external_date",
+     "external_doi",
+     "external_equation",
+     "lead_time_days",
+     "lean_theorem",
+     "reyes_date",
+     "reyes_doi",
+     "reyes_equation",
+     "transformation",
+     "transmission_evidence",
+     "verification"
+    ]
+   }
   },
   {
    "id": "arXiv:2612.12574#I09",

@@ -113,7 +113,42 @@
     ]
    },
    "generic_overlap": "Swift–Hohenberg linear growth rate (textbook).",
-   "distinctiveness": "established"
+   "distinctiveness": "established",
+   "correspondence": {
+    "reyes_equation": "WCT:E12 (WCT_FULL_EQUATION_LIST_CORRECTED.md WCT_FULL_EQUATION_LIST_CORRECTED.md:304): Finite-band dispersion rail",
+    "reyes_doi": "no DOI (rickyjreyes/geometry_of_resonance WCT_FULL_EQUATION_LIST_CORRECTED.md @ dced5cf017564c116942fc42c6b000494af328bb)",
+    "reyes_date": "2026-10-15",
+    "external_equation": "§1.1, Assumption 1 for eq. (27); §4, L = (Id + Δ)² + μ: Fourier symbol l(ξ) polynomial with |l(ξ)| > 0 for all ξ; for SH, l = (1 − |2πξ|²)² + μ > 0 iff μ > 0 (\"the sign of μ is essential\")",
+    "external_doi": "10.48550/arXiv.2509.10375",
+    "external_date": "2025-09-12",
+    "lead_time_days": -398,
+    "transformation": "Proved: −l(k) is the E12 growth rate with r = −1 − μ, a = 2, b = 1 (sh_linear_is_e12), with E12 band centre k⋆ = √(a/2b) = 1 and E64 wavelength λ⋆ = 2π (sh_selected_wavenumber), and E12 peak value r + a²/4b = −μ (sh_e12_square). Assumption 1 (l > 0 for μ > 0, sh_symbol_pos) is therefore equivalent to E12 having no growing mode (sh_no_growing_band): the paper works in the damped regime, the opposite of the E12 band-selection regime μ_E12 > 0.",
+    "assumptions": "angular wavenumber k = 2π|ξ|",
+    "lean_theorem": [
+     "Bridges.Correspondence.SwiftHohenbergDihedral.sh_linear_is_e12",
+     "Bridges.Correspondence.SwiftHohenbergDihedral.sh_e12_square",
+     "Bridges.Correspondence.SwiftHohenbergDihedral.sh_no_growing_band",
+     "Bridges.Correspondence.SwiftHohenbergDihedral.sh_selected_wavenumber"
+    ],
+    "verification": "compiled in CI (axiom audit: standard axioms only) once listed in a passing receipt",
+    "attribution": "No citation of Reyes, WCT or PFF (31 references checked).",
+    "transmission_evidence": "None found.",
+    "autofilled": [
+     "assumptions",
+     "attribution",
+     "external_date",
+     "external_doi",
+     "external_equation",
+     "lead_time_days",
+     "lean_theorem",
+     "reyes_date",
+     "reyes_doi",
+     "reyes_equation",
+     "transformation",
+     "transmission_evidence",
+     "verification"
+    ]
+   }
   },
   {
    "id": "arXiv:2509.10375#I04",

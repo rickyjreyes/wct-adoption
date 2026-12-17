@@ -140,7 +140,39 @@
     "bridge": "Bridges.Correspondence.SpectralLocking.rank_one_coherence_is_ccs_sq"
    },
    "generic_overlap": "Rayleigh quotient (textbook); cosine similarity (standard).",
-   "distinctiveness": "established"
+   "distinctiveness": "established",
+   "correspondence": {
+    "reyes_equation": "RCA:drift (RCA §4–5, drift metrics): Cosine Coherence Score, lexical entropy, anchor survival rate, sentence length, compression ratio; composite Collapse Score (weighted aggregate)",
+    "reyes_doi": "10.5281/zenodo.17732661",
+    "reyes_date": "2025-06-11",
+    "external_equation": "§3.4, eqs. (5)–(7): Coherence C(h) = hᵀKh/‖h‖² = Σ λ_j p_j(h), p_j = (v_jᵀh)²/‖h‖²; spectral variance V(h) = hᵀK²h/‖h‖² − C(h)²",
+    "external_doi": "10.48550/arXiv.2611.04315",
+    "external_date": "2026-11-03",
+    "lead_time_days": 510,
+    "transformation": "Proved: with K = uuᵀ, ‖u‖ = 1, C(h) = CCS(u, h)² (rank_one_coherence_is_ccs_sq). Eq. (5) therefore generalises the squared RCA cosine score from one anchor vector to a weighted PSD kernel.",
+    "assumptions": "squared CCS; unit anchor",
+    "lean_theorem": [
+     "Bridges.Correspondence.SpectralLocking.rank_one_coherence_is_ccs_sq"
+    ],
+    "verification": "compiled in CI (axiom audit: standard axioms only) once listed in a passing receipt",
+    "attribution": "No citation of Reyes, RCA or WCT (TeX sources and custom.bib, 29 entries, checked).",
+    "transmission_evidence": "None found.",
+    "autofilled": [
+     "assumptions",
+     "attribution",
+     "external_date",
+     "external_doi",
+     "external_equation",
+     "lead_time_days",
+     "lean_theorem",
+     "reyes_date",
+     "reyes_doi",
+     "reyes_equation",
+     "transformation",
+     "transmission_evidence",
+     "verification"
+    ]
+   }
   },
   {
    "id": "arXiv:2611.04315#I05",

@@ -31,6 +31,38 @@
    "lean": {
     "reyes": "ReleaseProofs.R14.koideFromRoots",
     "bridge": "Bridges.Correspondence.KoideFlavon.koideQ_eq_r14"
+   },
+   "correspondence": {
+    "reyes_equation": "KO:1 (KO eq. (1) = (50)): Q := (m1+m2+m3)/(√m1+√m2+√m3)²",
+    "reyes_doi": "10.5281/zenodo.17887562",
+    "reyes_date": "2025-12-10",
+    "external_equation": "eq. (1), p.1: Koide ratio Q = (m_e+m_μ+m_τ)/(√m_e+√m_μ+√m_τ)², with Q ≈ 2/3 empirically",
+    "external_doi": "10.48550/arXiv.2608.19277",
+    "external_date": "undetermined",
+    "lead_time_days": null,
+    "transformation": "Identical definition. KO eq. (1) defines the same ratio for a mass triplet; R14 formalises it on square roots. For nonnegative masses koideQ(m) = koideFromRoots(√m).",
+    "assumptions": "m_k ≥ 0",
+    "lean_theorem": [
+     "Bridges.Correspondence.KoideFlavon.koideQ_eq_r14"
+    ],
+    "verification": "compiled in CI (axiom audit: standard axioms only) once listed in a passing receipt",
+    "attribution": "not checked",
+    "transmission_evidence": "none found",
+    "autofilled": [
+     "assumptions",
+     "attribution",
+     "external_date",
+     "external_doi",
+     "external_equation",
+     "lead_time_days",
+     "lean_theorem",
+     "reyes_date",
+     "reyes_doi",
+     "reyes_equation",
+     "transformation",
+     "transmission_evidence",
+     "verification"
+    ]
    }
   },
   {
@@ -361,6 +393,39 @@
      "Bridges.Correspondence.KoideFlavon.strict_a8_fails_degenerate",
      "Bridges.Correspondence.KoideFlavon.positive_a0_fails_negative_sum"
     ]
+   },
+   "correspondence": {
+    "reyes_equation": "LCF:57 (LCF §8.5 eqs. (55)–(60)): sample σ_j = (a + b cos ϕ_j)², ϕ_j = δ + 2πj/3; m_j ∝ σ_j ⇒ √m_j = √μ (a + b cos ϕ_j) | LCF:70 (LCF eqs. (70)–(77)): y = a e0 + b u, u ⟂ e0, |u| = 1, cos θ = a/√(a²+b²); θ = π/4 ⇔ a = b; u = cos δ e1 + sin δ e2 (completeness of the circle parametrisation)",
+    "reyes_doi": "no DOI (Papers/Reyes - 2026 - Logarithmic Curvature Flow, Filament Localization, and the Geometric Origin of the Lepton Mass Spect.pdf)",
+    "reyes_date": "2026-03-10",
+    "external_equation": "eq. (12), p.3: λ_k = a₀ + 2a₈ cos(θ_F + 2kπ/3), claimed to parametrise any real triple with a₀ > 0, a₈ > 0",
+    "external_doi": "10.48550/arXiv.2608.19277",
+    "external_date": "undetermined",
+    "lead_time_days": null,
+    "transformation": "Same formula as the LCF sampled profile a + b cos(δ + 2πj/3) (eq. (60)) under a = a₀, b = 2a₈, δ = θ_F, k ≡ j (mod 3). Both papers assert completeness: LCF via the democratic-axis decomposition and polar angle (eqs. (70)–(77)). The completeness is proved here with a₀ ∈ ℝ and a₈ ≥ 0. External defect: completeness with strict positivity is false, refuted by (1,1,1) for a₈ > 0 and (−1,−1,−1) for a₀ > 0.",
+    "assumptions": "index k = 3 identified with j = 0",
+    "lean_theorem": [
+     "Bridges.Correspondence.KoideFlavon.flavonEigen_is_sampled_profile",
+     "Bridges.Correspondence.KoideFlavon.flavon_parametrization_complete"
+    ],
+    "verification": "compiled in CI (axiom audit: standard axioms only) once listed in a passing receipt",
+    "attribution": "not checked",
+    "transmission_evidence": "none found",
+    "autofilled": [
+     "assumptions",
+     "attribution",
+     "external_date",
+     "external_doi",
+     "external_equation",
+     "lead_time_days",
+     "lean_theorem",
+     "reyes_date",
+     "reyes_doi",
+     "reyes_equation",
+     "transformation",
+     "transmission_evidence",
+     "verification"
+    ]
    }
   },
   {
@@ -375,6 +440,38 @@
    "relation": "Σλ_k² = 3a₀² + 6a₈² = (√3 a₀)² + (√6 a₈)². This is the LCF norm split |y|² = a² + b² with a = √3 a₀, b = √6 a₈.",
    "lean": {
     "bridge": "Bridges.Correspondence.KoideFlavon.flavonEigen_norm"
+   },
+   "correspondence": {
+    "reyes_equation": "LCF:70 (LCF eqs. (70)–(77)): y = a e0 + b u, u ⟂ e0, |u| = 1, cos θ = a/√(a²+b²); θ = π/4 ⇔ a = b; u = cos δ e1 + sin δ e2 (completeness of the circle parametrisation)",
+    "reyes_doi": "no DOI (Papers/Reyes - 2026 - Logarithmic Curvature Flow, Filament Localization, and the Geometric Origin of the Lepton Mass Spect.pdf)",
+    "reyes_date": "2026-03-10",
+    "external_equation": "p.3–4, after eq. (12): Normalisation Σλ_k² = 1 ⇔ 3a₀² + 6a₈² = 1",
+    "external_doi": "10.48550/arXiv.2608.19277",
+    "external_date": "undetermined",
+    "lead_time_days": null,
+    "transformation": "Σλ_k² = 3a₀² + 6a₈² = (√3 a₀)² + (√6 a₈)². This is the LCF norm split |y|² = a² + b² with a = √3 a₀, b = √6 a₈.",
+    "assumptions": "none beyond those stated in the transformation",
+    "lean_theorem": [
+     "Bridges.Correspondence.KoideFlavon.flavonEigen_norm"
+    ],
+    "verification": "compiled in CI (axiom audit: standard axioms only) once listed in a passing receipt",
+    "attribution": "not checked",
+    "transmission_evidence": "none found",
+    "autofilled": [
+     "assumptions",
+     "attribution",
+     "external_date",
+     "external_doi",
+     "external_equation",
+     "lead_time_days",
+     "lean_theorem",
+     "reyes_date",
+     "reyes_doi",
+     "reyes_equation",
+     "transformation",
+     "transmission_evidence",
+     "verification"
+    ]
    }
   },
   {
@@ -404,6 +501,39 @@
     "bridge": [
      "Bridges.Correspondence.KoideFlavon.sum_rule_iff_lcf_a_eq_b",
      "Bridges.Correspondence.KoideFlavon.lcf_a_eq_b_iff_a0_eq"
+    ]
+   },
+   "correspondence": {
+    "reyes_equation": "LCF:70 (LCF eqs. (70)–(77)): y = a e0 + b u, u ⟂ e0, |u| = 1, cos θ = a/√(a²+b²); θ = π/4 ⇔ a = b; u = cos δ e1 + sin δ e2 (completeness of the circle parametrisation) | KO:29 (KO eqs. (29),(40); (35)): Q(s) = (2s+1)/(6s); s = 1/2 gives Q = 2/3, θ = 45° | KO:2 (KO eq. (2) = (15),(28),(30),(38)): Q = 1/(3cos²θ), θ the angle between (√m_k) and (1,1,1)",
+    "reyes_doi": "no DOI (Papers/Reyes - 2026 - Logarithmic Curvature Flow, Filament Localization, and the Geometric Origin of the Lepton Mass Spect.pdf); 10.5281/zenodo.17887562",
+    "reyes_date": "2025-12-10",
+    "external_equation": "eq. (13), p.4: Equipartition ⇔ Tr⟨Φ⟩² = (2/3)(Tr⟨Φ⟩)² ⇔ Σλ² = (2/3)(Σλ)² ⇔ a₀ = √2 a₈",
+    "external_doi": "10.48550/arXiv.2608.19277",
+    "external_date": "undetermined",
+    "lead_time_days": null,
+    "transformation": "In LCF coordinates (a = √3a₀, b = √6a₈) the sum rule is a² = b², i.e. the LCF condition θ = π/4 ⇔ a = b (eqs. (72)–(73)). KO reaches this condition at s = 1/2 (θ = 45°, K² = 1/2). On nonnegative amplitudes a = b ⇔ a₀ = √2 a₈. Proved in both directions.",
+    "assumptions": "a₀, a₈ ≥ 0 for the last equivalence",
+    "lean_theorem": [
+     "Bridges.Correspondence.KoideFlavon.sum_rule_iff_lcf_a_eq_b",
+     "Bridges.Correspondence.KoideFlavon.lcf_a_eq_b_iff_a0_eq"
+    ],
+    "verification": "compiled in CI (axiom audit: standard axioms only) once listed in a passing receipt",
+    "attribution": "not checked",
+    "transmission_evidence": "none found",
+    "autofilled": [
+     "assumptions",
+     "attribution",
+     "external_date",
+     "external_doi",
+     "external_equation",
+     "lead_time_days",
+     "lean_theorem",
+     "reyes_date",
+     "reyes_doi",
+     "reyes_equation",
+     "transformation",
+     "transmission_evidence",
+     "verification"
     ]
    }
   },
@@ -437,6 +567,38 @@
    "lean": {
     "reyes": "WCT.Registry.sampledProfile",
     "bridge": "Bridges.Correspondence.KoideFlavon.flavon_masses_are_lcf_masses"
+   },
+   "correspondence": {
+    "reyes_equation": "LCF:57 (LCF §8.5 eqs. (55)–(60)): sample σ_j = (a + b cos ϕ_j)², ϕ_j = δ + 2πj/3; m_j ∝ σ_j ⇒ √m_j = √μ (a + b cos ϕ_j)",
+    "reyes_doi": "no DOI (Papers/Reyes - 2026 - Logarithmic Curvature Flow, Filament Localization, and the Geometric Origin of the Lepton Mass Spect.pdf)",
+    "reyes_date": "2026-03-10",
+    "external_equation": "eqs. (15)–(16), p.4: Tree-level masses m_k = (v/√2)(c_F v_F²/(2Λ_F²)) λ_k², i.e. m_k ∝ λ_k²",
+    "external_doi": "10.48550/arXiv.2608.19277",
+    "external_date": "undetermined",
+    "lead_time_days": null,
+    "transformation": "LCF eqs. (57)–(59): m_j = μ σ_j with σ_j = (a + b cos ϕ_j)². Together with eq. (12), the external masses C λ_k² are the LCF masses under μ = C, a = a₀, b = 2a₈, δ = θ_F.",
+    "assumptions": "none beyond those stated in the transformation",
+    "lean_theorem": [
+     "Bridges.Correspondence.KoideFlavon.flavon_masses_are_lcf_masses"
+    ],
+    "verification": "compiled in CI (axiom audit: standard axioms only) once listed in a passing receipt",
+    "attribution": "not checked",
+    "transmission_evidence": "none found",
+    "autofilled": [
+     "assumptions",
+     "attribution",
+     "external_date",
+     "external_doi",
+     "external_equation",
+     "lead_time_days",
+     "lean_theorem",
+     "reyes_date",
+     "reyes_doi",
+     "reyes_equation",
+     "transformation",
+     "transmission_evidence",
+     "verification"
+    ]
    }
   },
   {
@@ -482,6 +644,39 @@
      "Bridges.Correspondence.KoideFlavon.flavon_koide_is_r14",
      "Bridges.KoideTriangle.cone_iff_r14_ratio"
     ]
+   },
+   "correspondence": {
+    "reyes_equation": "KO:29 (KO eqs. (29),(40); (35)): Q(s) = (2s+1)/(6s); s = 1/2 gives Q = 2/3, θ = 45° | LCF:62 (LCF eqs. (61)–(62), (82), Theorem 9.4): the Koide-circle parametrisation gives Q = 2/3; cos θ_ℓ = K(1/2) = 1/√2 ⇒ Q_ℓ = 2/3",
+    "reyes_doi": "10.5281/zenodo.17887562; no DOI (Papers/Reyes - 2026 - Logarithmic Curvature Flow, Filament Localization, and the Geometric Origin of the Lepton Mass Spect.pdf)",
+    "reyes_date": "2025-12-10",
+    "external_equation": "eq. (18), p.4: m_k ∝ λ_k² and Σλ² = (2/3)(Σλ)² ⇒ Q = 2/3 (tree level)",
+    "external_doi": "10.48550/arXiv.2608.19277",
+    "external_date": "undetermined",
+    "lead_time_days": null,
+    "transformation": "For C > 0 and λ_k ≥ 0, Q(Cλ²) = koideFromRoots(λ) (R14), so Q = 2/3 ⇔ the R14 condition ⇔ the sum rule. This is the KO/LCF statement that θ = π/4 gives Q = 2/3 (KO eq. (29) at s = 1/2, LCF Theorem 9.4). The sign condition λ_k ≥ 0 is necessary (external counterexample).",
+    "assumptions": "C > 0; λ_k ≥ 0; Σλ ≠ 0",
+    "lean_theorem": [
+     "Bridges.Correspondence.KoideFlavon.flavon_koide_is_r14",
+     "Bridges.KoideTriangle.cone_iff_r14_ratio"
+    ],
+    "verification": "compiled in CI (axiom audit: standard axioms only) once listed in a passing receipt",
+    "attribution": "not checked",
+    "transmission_evidence": "none found",
+    "autofilled": [
+     "assumptions",
+     "attribution",
+     "external_date",
+     "external_doi",
+     "external_equation",
+     "lead_time_days",
+     "lean_theorem",
+     "reyes_date",
+     "reyes_doi",
+     "reyes_equation",
+     "transformation",
+     "transmission_evidence",
+     "verification"
+    ]
    }
   },
   {
@@ -524,6 +719,38 @@
    "lean": {
     "reyes": "WCT.Registry.koideCircleMass",
     "bridge": "Bridges.Correspondence.KoideFlavon.flavon_spectrum_is_koide_circle"
+   },
+   "correspondence": {
+    "reyes_equation": "LCF:78 (LCF eqs. (77)–(79), (83), (87)–(88)): m_j = μ(1 + √2 cos(δ + 2πj/3))², j = 0,1,2: the complete two-parameter (μ, δ) family of Koide-saturated triplets",
+    "reyes_doi": "no DOI (Papers/Reyes - 2026 - Logarithmic Curvature Flow, Filament Localization, and the Geometric Origin of the Lepton Mass Spect.pdf)",
+    "reyes_date": "2026-03-10",
+    "external_equation": "eq. (19), p.5: a₀ = 1/√6, a₈ = 1/√12; m_k = (v/√2) ε_F² (1 + √2 cos(θ_F + 2kπ/3))², ε_F = √(c_F) v_F/(√12 Λ_F); spectrum fixed by two parameters (ε_F, θ_F)",
+    "external_doi": "10.48550/arXiv.2608.19277",
+    "external_date": "undetermined",
+    "lead_time_days": null,
+    "transformation": "Identical to the LCF two-parameter Koide-saturated family m_j = μ(1 + √2 cos(δ + 2πj/3))² (eqs. (78)/(83)) under μ = (v/√2)ε_F² (= C/6) and δ = θ_F. Both papers state that the family has exactly two free parameters (scale and phase). Derived in Lean from a₀ = √2a₈ and 3a₀² + 6a₈² = 1.",
+    "assumptions": "a₀ = √2 a₈; 3a₀² + 6a₈² = 1",
+    "lean_theorem": [
+     "Bridges.Correspondence.KoideFlavon.flavon_spectrum_is_koide_circle"
+    ],
+    "verification": "compiled in CI (axiom audit: standard axioms only) once listed in a passing receipt",
+    "attribution": "not checked",
+    "transmission_evidence": "none found",
+    "autofilled": [
+     "assumptions",
+     "attribution",
+     "external_date",
+     "external_doi",
+     "external_equation",
+     "lead_time_days",
+     "lean_theorem",
+     "reyes_date",
+     "reyes_doi",
+     "reyes_equation",
+     "transformation",
+     "transmission_evidence",
+     "verification"
+    ]
    }
   },
   {

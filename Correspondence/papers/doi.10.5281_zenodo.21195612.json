@@ -45,7 +45,40 @@
     ]
    },
    "generic_overlap": "Foot (1994) gave the 45° reading of the Koide relation; it is standard.",
-   "distinctiveness": "established"
+   "distinctiveness": "established",
+   "correspondence": {
+    "reyes_equation": "KO:2 (KO eq. (2) = (15),(28),(30),(38)): Q = 1/(3cos²θ), θ the angle between (√m_k) and (1,1,1) | KO:1 (KO eq. (1) = (50)): Q := (m1+m2+m3)/(√m1+√m2+√m3)²",
+    "reyes_doi": "10.5281/zenodo.17887562",
+    "reyes_date": "2025-12-10",
+    "external_equation": "Title (the only accessible text): The lepton mass ratio (Koide relation) as an exact 45° topological inclination",
+    "external_doi": "10.5281/zenodo.21195612",
+    "external_date": "undetermined",
+    "lead_time_days": null,
+    "transformation": "Proved (existing bridge): Q = 2/3 iff the vector (√m_e, √m_μ, √m_τ) makes cos²θ = 1/2, i.e. θ = 45°, with (1, 1, 1) (koide_iff_foot, through R14 Q·cos²θ = 1/3). The match holds only if the title's \"inclination\" is this angle; the paper's own definition (in the \"DSM-861 vorton manifold\") could not be read.",
+    "assumptions": "\"45° inclination\" read as Foot's angle between (√m_i) and (1, 1, 1); the source text was not accessible; positive masses",
+    "lean_theorem": [
+     "Bridges.Correspondence.GreenDressedKoide.koide_iff_foot",
+     "Bridges.Correspondence.GreenDressedKoide.footCosSq_eq_r14"
+    ],
+    "verification": "compiled in CI (axiom audit: standard axioms only) once listed in a passing receipt",
+    "attribution": "Unknown (text inaccessible).",
+    "transmission_evidence": "Unknown.",
+    "autofilled": [
+     "assumptions",
+     "attribution",
+     "external_date",
+     "external_doi",
+     "external_equation",
+     "lead_time_days",
+     "lean_theorem",
+     "reyes_date",
+     "reyes_doi",
+     "reyes_equation",
+     "transformation",
+     "transmission_evidence",
+     "verification"
+    ]
+   }
   },
   {
    "id": "doi:10.5281/zenodo.21195612#I02",

@@ -66,7 +66,39 @@
     "bridge": "Bridges.Correspondence.GreenDressedKoide.koideQ_eq_r14"
    },
    "generic_overlap": "Koide (1981, 1983); textbook definition.",
-   "distinctiveness": "established"
+   "distinctiveness": "established",
+   "correspondence": {
+    "reyes_equation": "KO:1 (KO eq. (1) = (50)): Q := (m1+m2+m3)/(√m1+√m2+√m3)²",
+    "reyes_doi": "10.5281/zenodo.17887562",
+    "reyes_date": "2025-12-10",
+    "external_equation": "§I, eq:Koide: Koide ratio Q_ℓ = (m_e + m_μ + m_τ)/(√m_e + √m_μ + √m_τ)² ≃ 2/3 (pole masses)",
+    "external_doi": "10.48550/arXiv.2605.10245",
+    "external_date": "2026-10-05",
+    "lead_time_days": 299,
+    "transformation": "Proved: for nonnegative masses Q_ℓ = koideFromRoots(√m) (koideQ_eq_r14), the R14 transcription of KO eq. (1).",
+    "assumptions": "none beyond those stated in the transformation",
+    "lean_theorem": [
+     "Bridges.Correspondence.GreenDressedKoide.koideQ_eq_r14"
+    ],
+    "verification": "compiled in CI (axiom audit: standard axioms only) once listed in a passing receipt",
+    "attribution": "No citation of Reyes, WCT, KO or LCF (full text and bibliography checked).",
+    "transmission_evidence": "None found.",
+    "autofilled": [
+     "assumptions",
+     "attribution",
+     "external_date",
+     "external_doi",
+     "external_equation",
+     "lead_time_days",
+     "lean_theorem",
+     "reyes_date",
+     "reyes_doi",
+     "reyes_equation",
+     "transformation",
+     "transmission_evidence",
+     "verification"
+    ]
+   }
   },
   {
    "id": "arXiv:2605.10245#I03",
@@ -87,7 +119,40 @@
     ]
    },
    "generic_overlap": "Foot (1994), cited by the paper.",
-   "distinctiveness": "established"
+   "distinctiveness": "established",
+   "correspondence": {
+    "reyes_equation": "KO:2 (KO eq. (2) = (15),(28),(30),(38)): Q = 1/(3cos²θ), θ the angle between (√m_k) and (1,1,1)",
+    "reyes_doi": "10.5281/zenodo.17887562",
+    "reyes_date": "2025-12-10",
+    "external_equation": "§I, Foot interpretation: z = (√m_e, √m_μ, √m_τ), d̂ = (1,1,1)/√3; Q = 2/3 ⇔ the angle between z and d̂ is π/4",
+    "external_doi": "10.48550/arXiv.2605.10245",
+    "external_date": "2026-10-05",
+    "lead_time_days": 299,
+    "transformation": "KO eq. (2): Q = 1/(3cos²θ) with θ the angle to (1,1,1) (R14 koide_geometric_invariant: Q·cos²θ = 1/3); Q = 2/3 ⇔ cos²θ = 1/2 ⇔ θ = π/4.",
+    "assumptions": "none beyond those stated in the transformation",
+    "lean_theorem": [
+     "Bridges.Correspondence.GreenDressedKoide.footCosSq_eq_r14",
+     "Bridges.Correspondence.GreenDressedKoide.koide_iff_foot"
+    ],
+    "verification": "compiled in CI (axiom audit: standard axioms only) once listed in a passing receipt",
+    "attribution": "No citation of Reyes, WCT, KO or LCF (full text and bibliography checked).",
+    "transmission_evidence": "None found.",
+    "autofilled": [
+     "assumptions",
+     "attribution",
+     "external_date",
+     "external_doi",
+     "external_equation",
+     "lead_time_days",
+     "lean_theorem",
+     "reyes_date",
+     "reyes_doi",
+     "reyes_equation",
+     "transformation",
+     "transmission_evidence",
+     "verification"
+    ]
+   }
   },
   {
    "id": "arXiv:2605.10245#I04",
@@ -162,7 +227,39 @@
     "bridge": "Bridges.Correspondence.GreenDressedKoide.formFactor_sample_is_lcf"
    },
    "generic_overlap": "Brannen-type parametrization √m_j = a + b cos(δ + 2πj/3) (Brannen 2006; Koide; Żenczykowski).",
-   "distinctiveness": "established"
+   "distinctiveness": "established",
+   "correspondence": {
+    "reyes_equation": "LCF:57 (LCF §8.5 eqs. (55)–(60)): sample σ_j = (a + b cos ϕ_j)², ϕ_j = δ + 2πj/3; m_j ∝ σ_j ⇒ √m_j = √μ (a + b cos ϕ_j)",
+    "reyes_doi": "no DOI (Papers/Reyes - 2026 - Logarithmic Curvature Flow, Filament Localization, and the Geometric Origin of the Lepton Mass Spect.pdf)",
+    "reyes_date": "2026-03-10",
+    "external_equation": "§III, eq:Qdef, eq:Qmatrix, eq:Zphi: Neutral symmetric order parameter Q_AB; branch-real form Q = [[d, s/√2],[s/√2, d*]], s ∈ ℝ, d = |d|e^{iθ}; form factor Z(φ) = Q₊₊e^{iφ} + √2Q₊₋ + Q₋₋e^{−iφ} = s + 2|d|cos(φ+θ); masses ∝ |Z(φ_a)|²",
+    "external_doi": "10.48550/arXiv.2605.10245",
+    "external_date": "2026-10-05",
+    "lead_time_days": 209,
+    "transformation": "Proved: Z(2πa/3) is the LCF sampled profile a + b cos(δ + 2πj/3) with a = s, b = 2|d|, δ = θ (formFactor_sample_is_lcf). LCF also sets m_j ∝ (sample)².",
+    "assumptions": "none beyond those stated in the transformation",
+    "lean_theorem": [
+     "Bridges.Correspondence.GreenDressedKoide.formFactor_sample_is_lcf"
+    ],
+    "verification": "compiled in CI (axiom audit: standard axioms only) once listed in a passing receipt",
+    "attribution": "No citation of Reyes, WCT, KO or LCF (full text and bibliography checked).",
+    "transmission_evidence": "None found.",
+    "autofilled": [
+     "assumptions",
+     "attribution",
+     "external_date",
+     "external_doi",
+     "external_equation",
+     "lead_time_days",
+     "lean_theorem",
+     "reyes_date",
+     "reyes_doi",
+     "reyes_equation",
+     "transformation",
+     "transmission_evidence",
+     "verification"
+    ]
+   }
   },
   {
    "id": "arXiv:2605.10245#I07",
@@ -211,7 +308,39 @@
     "bridge": "Bridges.Correspondence.GreenDressedKoide.selfdual_iff_koide"
    },
    "generic_overlap": "Equal singlet/doublet norm form of Koide (Foot 1994; Brannen 2006).",
-   "distinctiveness": "established"
+   "distinctiveness": "established",
+   "correspondence": {
+    "reyes_equation": "LCF:70 (LCF eqs. (70)–(77)): y = a e0 + b u, u ⟂ e0, |u| = 1, cos θ = a/√(a²+b²); θ = π/4 ⇔ a = b; u = cos δ e1 + sin δ e2 (completeness of the circle parametrisation) | LCF:62 (LCF eqs. (61)–(62), (82), Theorem 9.4): the Koide-circle parametrisation gives Q = 2/3; cos θ_ℓ = K(1/2) = 1/√2 ⇒ Q_ℓ = 2/3",
+    "reyes_doi": "no DOI (Papers/Reyes - 2026 - Logarithmic Curvature Flow, Filament Localization, and the Geometric Origin of the Lepton Mass Spect.pdf)",
+    "reyes_date": "2026-03-10",
+    "external_equation": "§IV, eqs. Z-kappa-form, kappa-sqrt-two, circle-inner-product and the equal-norm sentence: Z = s[1 + κcos(φ+θ)], κ = 2|d|/s; self-dual ⇔ κ = √2 ⇔ singlet norm s² equals doublet norm 2|d|² in ⟨f,g⟩ = ∫f*g dφ/2π",
+    "external_doi": "10.48550/arXiv.2605.10245",
+    "external_date": "2026-10-05",
+    "lead_time_days": 209,
+    "transformation": "Proved: for s ≠ 0 the three samples satisfy Q = 2/3 iff s² = 2r² (selfdual_iff_koide); LCF:70 states the same equal-norm condition as θ = π/4 ⇔ a = b in an orthonormal decomposition.",
+    "assumptions": "none beyond those stated in the transformation",
+    "lean_theorem": [
+     "Bridges.Correspondence.GreenDressedKoide.selfdual_iff_koide"
+    ],
+    "verification": "compiled in CI (axiom audit: standard axioms only) once listed in a passing receipt",
+    "attribution": "No citation of Reyes, WCT, KO or LCF (full text and bibliography checked).",
+    "transmission_evidence": "None found.",
+    "autofilled": [
+     "assumptions",
+     "attribution",
+     "external_date",
+     "external_doi",
+     "external_equation",
+     "lead_time_days",
+     "lean_theorem",
+     "reyes_date",
+     "reyes_doi",
+     "reyes_equation",
+     "transformation",
+     "transmission_evidence",
+     "verification"
+    ]
+   }
   },
   {
    "id": "arXiv:2605.10245#I09",
@@ -232,7 +361,39 @@
     "bridge": "Bridges.Correspondence.GreenDressedKoide.selfdual_Q"
    },
    "generic_overlap": "Standard Z₃ trigonometric sums.",
-   "distinctiveness": "established"
+   "distinctiveness": "established",
+   "correspondence": {
+    "reyes_equation": "LCF:62 (LCF eqs. (61)–(62), (82), Theorem 9.4): the Koide-circle parametrisation gives Q = 2/3; cos θ_ℓ = K(1/2) = 1/√2 ⇒ Q_ℓ = 2/3",
+    "reyes_doi": "no DOI (Papers/Reyes - 2026 - Logarithmic Curvature Flow, Filament Localization, and the Geometric Origin of the Lepton Mass Spect.pdf)",
+    "reyes_date": "2026-03-10",
+    "external_equation": "§IV, eqs. three-sampling-points, sampled-root-vector, C3-trig-identities, sampled-vector-sums, Koide-from-selfdual-samples: z_a = 1 + √2cos(θ + 2πa/3); Σcos = 0, Σcos² = 3/2; Σz_a = 3, Σz_a² = 6; on the positive branch Q = 6/9 = 2/3; signed square-root vector in general",
+    "external_doi": "10.48550/arXiv.2605.10245",
+    "external_date": "2026-10-05",
+    "lead_time_days": 209,
+    "transformation": "LCF eqs. (61)–(62): the Koide-circle parametrization gives Q = 2/3. Proved: c3_sum, c3_sumsq (Σx_a² = 3 + 3β²/2), selfdual_Q.",
+    "assumptions": "none beyond those stated in the transformation",
+    "lean_theorem": [
+     "Bridges.Correspondence.GreenDressedKoide.selfdual_Q"
+    ],
+    "verification": "compiled in CI (axiom audit: standard axioms only) once listed in a passing receipt",
+    "attribution": "No citation of Reyes, WCT, KO or LCF (full text and bibliography checked).",
+    "transmission_evidence": "None found.",
+    "autofilled": [
+     "assumptions",
+     "attribution",
+     "external_date",
+     "external_doi",
+     "external_equation",
+     "lead_time_days",
+     "lean_theorem",
+     "reyes_date",
+     "reyes_doi",
+     "reyes_equation",
+     "transformation",
+     "transmission_evidence",
+     "verification"
+    ]
+   }
   },
   {
    "id": "arXiv:2605.10245#I10",
@@ -365,7 +526,40 @@
     ]
    },
    "generic_overlap": "Brannen (2006) mass formula m_n = μ(1 + √2cos(δ + 2πn/3))²; Koide; Żenczykowski (2012).",
-   "distinctiveness": "established"
+   "distinctiveness": "established",
+   "correspondence": {
+    "reyes_equation": "LCF:78 (LCF eqs. (77)–(79), (83), (87)–(88)): m_j = μ(1 + √2 cos(δ + 2πj/3))², j = 0,1,2: the complete two-parameter (μ, δ) family of Koide-saturated triplets",
+    "reyes_doi": "no DOI (Papers/Reyes - 2026 - Logarithmic Curvature Flow, Filament Localization, and the Geometric Origin of the Lepton Mass Spect.pdf)",
+    "reyes_date": "2026-03-10",
+    "external_equation": "§VII, eqs. masses-from-Z-samples, general-selfdual-spectrum, mass-scale-M: m_a = (v/√2)y*|Z(φ_a)|²; on the cone m_a = M[1 + √2cos(2πa/3 + θ)]², M = (v/√2)y*s²; θ not fixed by the cone",
+    "external_doi": "10.48550/arXiv.2605.10245",
+    "external_date": "2026-10-05",
+    "lead_time_days": 209,
+    "transformation": "Proved: the one-scale spectrum is the LCF two-parameter Koide family μ(1 + √2cos(δ + 2πj/3))² with μ = M, δ = θ (selfdual_spectrum_is_koide_circle), and c·Z(φ_a)² = koideCircleMass(c s², θ, a) on the self-dual cone (masses_from_samples).",
+    "assumptions": "none beyond those stated in the transformation",
+    "lean_theorem": [
+     "Bridges.Correspondence.GreenDressedKoide.selfdual_spectrum_is_koide_circle",
+     "Bridges.Correspondence.GreenDressedKoide.masses_from_samples"
+    ],
+    "verification": "compiled in CI (axiom audit: standard axioms only) once listed in a passing receipt",
+    "attribution": "No citation of Reyes, WCT, KO or LCF (full text and bibliography checked).",
+    "transmission_evidence": "None found.",
+    "autofilled": [
+     "assumptions",
+     "attribution",
+     "external_date",
+     "external_doi",
+     "external_equation",
+     "lead_time_days",
+     "lean_theorem",
+     "reyes_date",
+     "reyes_doi",
+     "reyes_equation",
+     "transformation",
+     "transmission_evidence",
+     "verification"
+    ]
+   }
   },
   {
    "id": "arXiv:2605.10245#I16",
@@ -512,7 +706,41 @@
    },
    "rationale": "The four response coefficients were reproduced numerically (mpmath: 23.0597, 56.1439, 1.30324, −4.91709).",
    "generic_overlap": "Q = (1 + β²/2)/3 for the parametrization 1 + β cos(·) is a standard consequence of the Z₃ sums (Koide; Brannen).",
-   "distinctiveness": "established"
+   "distinctiveness": "established",
+   "correspondence": {
+    "reyes_equation": "KO:42 (KO eqs. (42)–(45)): 3Q(s) − 1 = 1/(2s), Q(s) = 1/3 + 1/(6s) | KO:29 (KO eqs. (29),(40); (35)): Q(s) = (2s+1)/(6s); s = 1/2 gives Q = 2/3, θ = 45° | KO:14 (KO eqs. (13)–(14)): curvature harmonic K(s)² = η²m² = 2s/(2s+1)",
+    "reyes_doi": "10.5281/zenodo.17887562",
+    "reyes_date": "2025-12-10",
+    "external_equation": "Appendix A (app:perturb): s² = 2|d|²(1+η), θ = θ⁽⁰⁾ + Δθ; β = 2|d|/s = √(2/(1+η)); x_a = 1 + βcos(2πa/3 + θ); Q_ℓ = 1/3 + β²/6 = 2/3 − η/3 + O(η²); δln(m_e/m_μ) ≃ 23.06η + 56.14Δθ, δln(m_μ/m_τ) ≃ 1.303η − 4.917Δθ",
+    "external_doi": "10.48550/arXiv.2605.10245",
+    "external_date": "2026-10-05",
+    "lead_time_days": 299,
+    "transformation": "Proved: Q_ℓ = 1/3 + β²/6 (appendixA_Q) equals the KO spin-harmonic ratio Q(s) = (2s+1)/(6s) = 1/3 + 1/(6s) under the bijection s = 1/β² (appendixA_is_harmonicQ), and Foot's cos²θ = 2/(2+β²) equals K(s)² (foot_cos_sq_is_harmonicK2). In the paper's variables s = (1+η)/2 (appendixA_eta_spin); the exact remainder of the η expansion is η²/(3(1+η)) (appendixA_eta). The KO reading (s a spin label, cosθ = K(s)) and the external reading (η a deformation of the rank-one cone) assign different meanings to the same one-parameter family.",
+    "assumptions": "positive square-root branch; β ≠ 0",
+    "lean_theorem": [
+     "Bridges.Correspondence.GreenDressedKoide.appendixA_is_harmonicQ",
+     "Bridges.Correspondence.GreenDressedKoide.foot_cos_sq_is_harmonicK2",
+     "Bridges.Correspondence.GreenDressedKoide.appendixA_eta_spin"
+    ],
+    "verification": "compiled in CI (axiom audit: standard axioms only) once listed in a passing receipt",
+    "attribution": "No citation of Reyes, WCT, KO or LCF (full text and bibliography checked).",
+    "transmission_evidence": "None found.",
+    "autofilled": [
+     "assumptions",
+     "attribution",
+     "external_date",
+     "external_doi",
+     "external_equation",
+     "lead_time_days",
+     "lean_theorem",
+     "reyes_date",
+     "reyes_doi",
+     "reyes_equation",
+     "transformation",
+     "transmission_evidence",
+     "verification"
+    ]
+   }
   },
   {
    "id": "arXiv:2605.10245#I21",

@@ -155,7 +155,40 @@
     ]
    },
    "generic_overlap": "Stateful execution monitors (Schneider 2000 security automata); reference monitor (Anderson 1972); shadow stack (cited).",
-   "distinctiveness": "established"
+   "distinctiveness": "established",
+   "correspondence": {
+    "reyes_equation": "WL:memory (WL-RCA RCAAgentState.lean `next`, `fold`, `load` (pinned WCT/Pinned/RCAKernel.lean)): safety memory: hash-chained records (genesis, observe, policy, execute, reset); view after a record `next`; fail-closed fold over admissible records; sticky latch released only by an operator credential | WL:guard (WL-RCA RCAAgentState.lean `View.authorizes`, `admissible (.execute k)`): pre-action guard: an execute record is admissible iff the view is not locked and the action kind is not prohibited",
+    "reyes_doi": "no DOI (rickyjreyes/wavelock lean/WaveLockProofs/RCAAgentState.lean, wavelock/rca_reference/*.py, docs/RCA_FORMALIZATION.md)",
+    "reyes_date": "2026-12-10",
+    "external_equation": "§4.2.1, eqs. (2)–(3): Shadow memory recurrence m_t = M(m_{t−1}, s_{t−1}) and memory-conditioned judge d_t, e_t = J(a_t | m_t)",
+    "external_doi": "10.48550/arXiv.2605.03228",
+    "external_date": "2026-09-24",
+    "lead_time_days": -77,
+    "transformation": "The pinned Wavelock RCA kernel is a deterministic instance: when its fail-closed fold succeeds it returns the external memory chain with M = next (wavelock_fold_is_memChain), and an execute record is admitted exactly when J(a | m) := m.authorizes a approves (wavelock_execute_gate). The external M and J are arbitrary learned maps; the kernel adds hash chaining, fail-closed loading and a credential-reset latch absent here. Chronology: the Wavelock kernel was first committed 2026-12-10, after v1 (2026-05-04) and v2 (2026-09); its report states no agent safety memory existed in the repository before.",
+    "assumptions": "M = next on records; J(a | m) = m.authorizes a; every record admissible (fold succeeds)",
+    "lean_theorem": [
+     "Bridges.Correspondence.ShadowMemory.wavelock_fold_is_memChain",
+     "Bridges.Correspondence.ShadowMemory.wavelock_execute_gate"
+    ],
+    "verification": "compiled in CI (axiom audit: standard axioms only) once listed in a passing receipt",
+    "attribution": "No citation of Reyes, WCT or RCA (v2 bibliography and full text checked).",
+    "transmission_evidence": "None found.",
+    "autofilled": [
+     "assumptions",
+     "attribution",
+     "external_date",
+     "external_doi",
+     "external_equation",
+     "lead_time_days",
+     "lean_theorem",
+     "reyes_date",
+     "reyes_doi",
+     "reyes_equation",
+     "transformation",
+     "transmission_evidence",
+     "verification"
+    ]
+   }
   },
   {
    "id": "arXiv:2605.03228#I06",

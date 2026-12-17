@@ -54,7 +54,39 @@
     ],
     "bridge": "Bridges.Correspondence.SwiftHohenbergFamilyBridge.turing_is_pff_e12"
    },
-   "distinctiveness": "established"
+   "distinctiveness": "established",
+   "correspondence": {
+    "reyes_equation": "PFF:14 (PFF §7 (Zero–Wave Transform T0 and Thermodynamic Reductions), eq. (14)): real stationary-limit Swift–Hohenberg reduction ∂_T w = μw − (∇²_X + k⋆²)²w − γ₃w³ (cites Swift–Hohenberg 1977) | WCT:E12 (WCT_FULL_EQUATION_LIST_CORRECTED.md WCT_FULL_EQUATION_LIST_CORRECTED.md:304): Finite-band dispersion rail",
+    "reyes_doi": "10.5281/zenodo.17578766; no DOI (rickyjreyes/geometry_of_resonance WCT_FULL_EQUATION_LIST_CORRECTED.md @ dced5cf017564c116942fc42c6b000494af328bb)",
+    "reyes_date": "2025-09-08",
+    "external_equation": "§1, introduction: At u = 0 a mode grows at rate r − (1−|ξ|²)²; all modes decay for r < 0, |ξ| = 1 neutral at r = 0",
+    "external_doi": "10.48550/arXiv.2612.04282",
+    "external_date": "2026-12-02",
+    "lead_time_days": 450,
+    "transformation": "Same rate as PFF (14) / E12 (turing_is_pff_e12).",
+    "assumptions": "none beyond those stated in the transformation",
+    "lean_theorem": [
+     "Bridges.Correspondence.SwiftHohenbergFamilyBridge.turing_is_pff_e12"
+    ],
+    "verification": "compiled in CI (axiom audit: standard axioms only) once listed in a passing receipt",
+    "attribution": "No citation of Reyes, WCT or PFF (full text searched).",
+    "transmission_evidence": "None found.",
+    "autofilled": [
+     "assumptions",
+     "attribution",
+     "external_date",
+     "external_doi",
+     "external_equation",
+     "lead_time_days",
+     "lean_theorem",
+     "reyes_date",
+     "reyes_doi",
+     "reyes_equation",
+     "transformation",
+     "transmission_evidence",
+     "verification"
+    ]
+   }
   },
   {
    "id": "arXiv:2612.04282#I03",

@@ -684,6 +684,39 @@
      "Bridges.Correspondence.SurfaceNematic.sphere_denominator_is_gap_law",
      "Bridges.Correspondence.SurfaceNematic.sphere_e49_mass_is_external_mass"
     ]
+   },
+   "correspondence": {
+    "reyes_equation": "WCT:E49 (WCT_FULL_EQUATION_LIST_CORRECTED.md WCT_FULL_EQUATION_LIST_CORRECTED.md:712): Corrected effective-mass gap law",
+    "reyes_doi": "no DOI (rickyjreyes/geometry_of_resonance WCT_FULL_EQUATION_LIST_CORRECTED.md @ dced5cf017564c116942fc42c6b000494af328bb)",
+    "reyes_date": "2026-10-15",
+    "external_equation": "p.4, after eq. (25); Conclusion: Spectral gap: the mass removes the Laplacian zero mode and gaps the kernel, lowest denominator m²_sph = 2/R²",
+    "external_doi": "10.48550/arXiv.2605.19183",
+    "external_date": "undetermined",
+    "lead_time_days": null,
+    "transformation": "The external kernel denominators ℓ(ℓ+1)/R² + m² are exactly the E49 hypothesis ω_j² = c²λ_j + Δ⋆_ω, with c = 1, λ_ℓ the Laplacian eigenvalues and Δ⋆_ω = m². E49 applied with ħ = c = 1 to the gap 2/R² returns the external sphere mass m² = k₁² + k₂² = 2/R². The external gap statement is therefore an instance of E49.",
+    "assumptions": "ħ = c = 1",
+    "lean_theorem": [
+     "Bridges.Correspondence.SurfaceNematic.sphere_denominator_is_gap_law",
+     "Bridges.Correspondence.SurfaceNematic.sphere_e49_mass_is_external_mass"
+    ],
+    "verification": "compiled in CI (axiom audit: standard axioms only) once listed in a passing receipt",
+    "attribution": "not checked",
+    "transmission_evidence": "none found",
+    "autofilled": [
+     "assumptions",
+     "attribution",
+     "external_date",
+     "external_doi",
+     "external_equation",
+     "lead_time_days",
+     "lean_theorem",
+     "reyes_date",
+     "reyes_doi",
+     "reyes_equation",
+     "transformation",
+     "transmission_evidence",
+     "verification"
+    ]
    }
   }
  ]

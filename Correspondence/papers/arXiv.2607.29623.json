@@ -33,7 +33,39 @@
     "bridge": "Bridges.Correspondence.TorsionWaveguide.frenet_matrix_iff"
    },
    "generic_overlap": "Textbook differential geometry (Frenet 1847, Serret 1851).",
-   "distinctiveness": "established"
+   "distinctiveness": "established",
+   "correspondence": {
+    "reyes_equation": "SOL:FS (SOL App. B, eqs. (4)–(7)): T = ∂_s r/|∂_s r|, T' = κN, N' = −κT + τB, B' = −τN",
+    "reyes_doi": "no DOI (Papers/Reyes - 2025 - Emergence of Effective Mass Solenoidal Topology of Vibrational Energy.pdf)",
+    "reyes_date": "2025-10-27",
+    "external_equation": "§3, eq. (1): Frenet–Serret equations t_s = κn, n_s = −κt + τb, b_s = −τn; κ = |t_s|, τ = t·(t_s × t_ss)/κ²",
+    "external_doi": "10.48550/arXiv.2607.29623",
+    "external_date": "2026-07-31",
+    "lead_time_days": 277,
+    "transformation": "Same system as SOL App. B eqs. (4)–(7). The matrix form is proved equivalent to WCT.Registry.frenetSerret in the TorsionWaveguide bridge (frenet_matrix_iff); the system is identical here.",
+    "assumptions": "none beyond those stated in the transformation",
+    "lean_theorem": [
+     "Bridges.Correspondence.TorsionWaveguide.frenet_matrix_iff"
+    ],
+    "verification": "compiled in CI (axiom audit: standard axioms only) once listed in a passing receipt",
+    "attribution": "No citation of Reyes, WCT or SOL (full text and references checked).",
+    "transmission_evidence": "None found.",
+    "autofilled": [
+     "assumptions",
+     "attribution",
+     "external_date",
+     "external_doi",
+     "external_equation",
+     "lead_time_days",
+     "lean_theorem",
+     "reyes_date",
+     "reyes_doi",
+     "reyes_equation",
+     "transformation",
+     "transmission_evidence",
+     "verification"
+    ]
+   }
   },
   {
    "id": "arXiv:2607.29623#I02",
@@ -60,7 +92,40 @@
     ]
    },
    "generic_overlap": "Textbook helix curvature and torsion.",
-   "distinctiveness": "established"
+   "distinctiveness": "established",
+   "correspondence": {
+    "reyes_equation": "SOL:helix (SOL §2 worked examples; App. A.1 Step 2): helix γ(φ) = (r cos φ, r sin φ, bφ), b = p/2π: κ = r/(r²+b²), τ = b/(r²+b²), L_turn = 2π√(r²+b²), √(κ²+τ²) = 2π/L_turn",
+    "reyes_doi": "no DOI (Papers/Reyes - 2025 - Emergence of Effective Mass Solenoidal Topology of Vibrational Energy.pdf)",
+    "reyes_date": "2025-10-27",
+    "external_equation": "§3, text before and after eq. (2): Circular helix of radius R₀ and pitch P₀: κ₀ = 4π²R₀/(4π²R₀² + P₀²), τ₀ = 2πP₀/(4π²R₀² + P₀²); R(s) = (1/α²)[κ₀cos αs, κ₀sin αs, τ₀αs], α² = κ₀² + τ₀²",
+    "external_doi": "10.48550/arXiv.2607.29623",
+    "external_date": "2026-07-31",
+    "lead_time_days": 277,
+    "transformation": "Proved: with b = P₀/2π, κ₀ and τ₀ are the SOL helix values r/(r²+b²), b/(r²+b²) (base_helix_is_sol), and α² = κ₀² + τ₀² = 1/(r² + b²) (sol_alpha_sq).",
+    "assumptions": "none beyond those stated in the transformation",
+    "lean_theorem": [
+     "Bridges.Correspondence.HelicalRibbon.base_helix_is_sol",
+     "Bridges.Correspondence.HelicalRibbon.sol_alpha_sq"
+    ],
+    "verification": "compiled in CI (axiom audit: standard axioms only) once listed in a passing receipt",
+    "attribution": "No citation of Reyes, WCT or SOL (full text and references checked).",
+    "transmission_evidence": "None found.",
+    "autofilled": [
+     "assumptions",
+     "attribution",
+     "external_date",
+     "external_doi",
+     "external_equation",
+     "lead_time_days",
+     "lean_theorem",
+     "reyes_date",
+     "reyes_doi",
+     "reyes_equation",
+     "transformation",
+     "transmission_evidence",
+     "verification"
+    ]
+   }
   },
   {
    "id": "arXiv:2607.29623#I03",
@@ -250,7 +315,39 @@
     "bridge": "Bridges.Correspondence.HelicalRibbon.ribbon_length_is_sol_turns"
    },
    "generic_overlap": "Arc length of one helix turn (textbook).",
-   "distinctiveness": "established"
+   "distinctiveness": "established",
+   "correspondence": {
+    "reyes_equation": "SOL:helix (SOL §2 worked examples; App. A.1 Step 2): helix γ(φ) = (r cos φ, r sin φ, bφ), b = p/2π: κ = r/(r²+b²), τ = b/(r²+b²), L_turn = 2π√(r²+b²), √(κ²+τ²) = 2π/L_turn",
+    "reyes_doi": "no DOI (Papers/Reyes - 2025 - Emergence of Effective Mass Solenoidal Topology of Vibrational Energy.pdf)",
+    "reyes_date": "2025-10-27",
+    "external_equation": "§6, eq. (19): u(0) = u(L) = 0 with L(q) = 2πq/√(κ₀² + τ₀²) (q full turns) gives k_{n,q} = nπ/L(q) = (n/2q)√(κ₀² + τ₀²), E₀ = ħ²k²/2m",
+    "external_doi": "10.48550/arXiv.2607.29623",
+    "external_date": "2026-07-31",
+    "lead_time_days": 277,
+    "transformation": "Proved: L(q) is q times the SOL turn length 2π√(r² + b²) (ribbon_length_is_sol_turns, using SOL √(κ²+τ²) = 2π/L_turn).",
+    "assumptions": "none beyond those stated in the transformation",
+    "lean_theorem": [
+     "Bridges.Correspondence.HelicalRibbon.ribbon_length_is_sol_turns"
+    ],
+    "verification": "compiled in CI (axiom audit: standard axioms only) once listed in a passing receipt",
+    "attribution": "No citation of Reyes, WCT or SOL (full text and references checked).",
+    "transmission_evidence": "None found.",
+    "autofilled": [
+     "assumptions",
+     "attribution",
+     "external_date",
+     "external_doi",
+     "external_equation",
+     "lead_time_days",
+     "lean_theorem",
+     "reyes_date",
+     "reyes_doi",
+     "reyes_equation",
+     "transformation",
+     "transmission_evidence",
+     "verification"
+    ]
+   }
   },
   {
    "id": "arXiv:2607.29623#I11",

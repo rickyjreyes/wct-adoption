@@ -33,7 +33,39 @@
     "reyes": "WCT.Registry.pffSHRhs",
     "bridge": "Bridges.Correspondence.SwiftHohenbergFamilyBridge.pff_is_admissible_cubic"
    },
-   "distinctiveness": "established"
+   "distinctiveness": "established",
+   "correspondence": {
+    "reyes_equation": "PFF:14 (PFF §7 (Zero–Wave Transform T0 and Thermodynamic Reductions), eq. (14)): real stationary-limit Swift–Hohenberg reduction ∂_T w = μw − (∇²_X + k⋆²)²w − γ₃w³ (cites Swift–Hohenberg 1977)",
+    "reyes_doi": "10.5281/zenodo.17578766",
+    "reyes_date": "2025-09-08",
+    "external_equation": "§1, eq. (1.1): ∂ₜu = −(1+Δ)²u + μu + N(u, Du, D²u, D³u; ϑ) on ℝ², Assumptions A (O(2) invariance) and B (quadratic resonance of order ε)",
+    "external_doi": "10.48550/arXiv.2604.09530",
+    "external_date": "2026-04-10",
+    "lead_time_days": 214,
+    "transformation": "PFF (14) at k⋆ = 1 is eq. (1.1) with N = −γ₃u³ (pff_is_admissible_cubic), which satisfies A and B with β₂ = 0. The external class is strictly larger (quadratic and gradient nonlinearities).",
+    "assumptions": "none beyond those stated in the transformation",
+    "lean_theorem": [
+     "Bridges.Correspondence.SwiftHohenbergFamilyBridge.pff_is_admissible_cubic"
+    ],
+    "verification": "compiled in CI (axiom audit: standard axioms only) once listed in a passing receipt",
+    "attribution": "No citation of Reyes, WCT or PFF (full text searched).",
+    "transmission_evidence": "None found.",
+    "autofilled": [
+     "assumptions",
+     "attribution",
+     "external_date",
+     "external_doi",
+     "external_equation",
+     "lead_time_days",
+     "lean_theorem",
+     "reyes_date",
+     "reyes_doi",
+     "reyes_equation",
+     "transformation",
+     "transmission_evidence",
+     "verification"
+    ]
+   }
   },
   {
    "id": "arXiv:2604.09530#I02",
@@ -53,7 +85,39 @@
     ],
     "bridge": "Bridges.Correspondence.SwiftHohenbergFamilyBridge.turing_is_pff_e12"
    },
-   "distinctiveness": "established"
+   "distinctiveness": "established",
+   "correspondence": {
+    "reyes_equation": "PFF:14 (PFF §7 (Zero–Wave Transform T0 and Thermodynamic Reductions), eq. (14)): real stationary-limit Swift–Hohenberg reduction ∂_T w = μw − (∇²_X + k⋆²)²w − γ₃w³ (cites Swift–Hohenberg 1977) | WCT:E12 (WCT_FULL_EQUATION_LIST_CORRECTED.md WCT_FULL_EQUATION_LIST_CORRECTED.md:304): Finite-band dispersion rail",
+    "reyes_doi": "10.5281/zenodo.17578766; no DOI (rickyjreyes/geometry_of_resonance WCT_FULL_EQUATION_LIST_CORRECTED.md @ dced5cf017564c116942fc42c6b000494af328bb)",
+    "reyes_date": "2025-09-08",
+    "external_equation": "§1, after eq. (1.1); App. A: Turing instability at μ = 0 with critical wavenumber k_c = 1; modes grow for μ > 0 near |k| = 1",
+    "external_doi": "10.48550/arXiv.2604.09530",
+    "external_date": "2026-04-10",
+    "lead_time_days": 214,
+    "transformation": "Same growth rate μ − (1−k²)² = E12 rate with r = μ − 1, a = 2, b = 1 = PFF (14) linear rate at k⋆ = 1 (turing_is_pff_e12).",
+    "assumptions": "none beyond those stated in the transformation",
+    "lean_theorem": [
+     "Bridges.Correspondence.SwiftHohenbergFamilyBridge.turing_is_pff_e12"
+    ],
+    "verification": "compiled in CI (axiom audit: standard axioms only) once listed in a passing receipt",
+    "attribution": "No citation of Reyes, WCT or PFF (full text searched).",
+    "transmission_evidence": "None found.",
+    "autofilled": [
+     "assumptions",
+     "attribution",
+     "external_date",
+     "external_doi",
+     "external_equation",
+     "lead_time_days",
+     "lean_theorem",
+     "reyes_date",
+     "reyes_doi",
+     "reyes_equation",
+     "transformation",
+     "transmission_evidence",
+     "verification"
+    ]
+   }
   },
   {
    "id": "arXiv:2604.09530#I03",
