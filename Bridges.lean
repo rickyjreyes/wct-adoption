@@ -33,3 +33,4 @@ import Bridges.Correspondence.CounterpropagatingMass
 import Bridges.Correspondence.DensityGaugeLocking
 import Bridges.Correspondence.CriticalityBridge
 import Bridges.Correspondence.AgentGovernance
+import Bridges.Correspondence.QuarticScaling

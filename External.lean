@@ -36,3 +36,4 @@ import External.Adoption.StripeSolitonBending
 import External.Adoption.RingSuperfluidKinetic
 import External.Adoption.KoideEquipartition
 import External.Adoption.CurveCompositionClosure
+import External.Solitons.EvenOrderDispersion
