@@ -15,8 +15,9 @@ src = '\n'.join(p.read_text() for p in R.rglob('*.lean') if '.lake' not in p.par
 def declared(q):
     parts = q.split('.')
     n = parts[-1]
-    if re.search(r'(theorem|lemma|def|abbrev|structure|inductive|class)\s+' + re.escape(n) + r"(?![\w'])", src):
-        return True
+    for tail in (n, '.'.join(parts[-2:])):
+        if re.search(r'(theorem|lemma|def|abbrev|structure|inductive|class)\s+' + re.escape(tail) + r"(?![\w'])", src):
+            return True
     # structure field: the parent structure is declared and the field appears in it
     return len(parts) > 1 and re.search(r'(structure|class)\s+' + re.escape(parts[-2]) + r"(?![\w'])", src) is not None \
         and re.search(r'^\s+' + re.escape(n) + r'\s*:', src, re.M) is not None
