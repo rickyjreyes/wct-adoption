@@ -1,0 +1,355 @@
+{
+ "note": "Distinctive Reyes constructions, written as combinations of components. A single component (for example a Swift–Hohenberg symbol or the Koide ratio) is usually classical; the fingerprint is the complete combination. 'earliest_disclosure' is the earliest dated Reyes document carrying every component (in-text date of the version read; first commit in brackets). A 'complete' external hit needs every component in one text; a regex hit is only a screening flag and every complete hit is read by hand before it counts (see screen.json 'adjudication').",
+ "fingerprints": [
+  {
+   "id": "FP-01",
+   "track": "WCT",
+   "name": "Spin-indexed curvature-harmonic Koide family",
+   "components": [
+    {
+     "c": "Koide ratio Q = Σm/(Σ√m)²",
+     "re": "koide"
+    },
+    {
+     "c": "spin-indexed harmonic weight K² = 2s/(2s+1) or Q(s) = (2s+1)/(6s)",
+     "re": "2s\\s*/\\s*\\(2s\\s*\\+\\s*1\\)|\\(2s\\s*\\+\\s*1\\)\\s*/\\s*\\(?6s|curvature[- ]harmonic"
+    },
+    {
+     "c": "geometric angle form Q = 1/(3cos²θ) with θ the angle to (1,1,1)",
+     "re": "cos\\s*\\^?2\\s*θ|cos2\\s*θ|angle .{0,40}\\(1,\\s*1,\\s*1\\)|45°"
+    }
+   ],
+   "reyes": "KO §§2–4",
+   "earliest_disclosure": "2025-12-10 (KO in-text; first commit 2026-06-03)",
+   "lean": [
+    "WCTLean.spinKoide",
+    "WCTLean.curvatureHarmonicSq",
+    "ReleaseProofs.R14.koide_geometric_invariant"
+   ],
+   "classical_components": [
+    "Koide ratio (Koide 1982)",
+    "angle form (Foot 1994)"
+   ],
+   "distinctive_part": "spin index s ↦ K(s)² with Q(1/2) = 2/3"
+  },
+  {
+   "id": "FP-02",
+   "track": "WCT",
+   "name": "Density-weighted loop-curvature rest energy with covariant spin-connection locking",
+   "components": [
+    {
+     "c": "rest energy from a closed loop / filament",
+     "re": "rest (energy|mass)"
+    },
+    {
+     "c": "density-weighted curvature integral ∮ρκ ds",
+     "re": "density[- ]weighted|∮\\s*ρ|ρ\\s*κ"
+    },
+    {
+     "c": "covariant phase locking with spin connection D_sφ = ∂_sφ − qA·t − sΩ·t",
+     "re": "spin connection"
+    },
+    {
+     "c": "loop phase closure / quantisation",
+     "re": "phase closure|∮.{0,20}= *2π *n|2πn"
+    }
+   ],
+   "reyes": "RE Prop. 4, eqs. (3.8)–(3.10)",
+   "earliest_disclosure": "2025-11-11 (RE in-text; first commit 2025-11-14)",
+   "lean": [
+    "WCT.Registry.covDeriv"
+   ],
+   "classical_components": [
+    "Frenet–Serret curvature",
+    "Berry/spin connection",
+    "Bohr–Sommerfeld closure"
+   ],
+   "distinctive_part": "rest energy as density-weighted loop curvature under covariant locking"
+  },
+  {
+   "id": "FP-03",
+   "track": "WCT",
+   "name": "Counter-propagating confined pair as invariant rest energy",
+   "components": [
+    {
+     "c": "counter-propagating populations / modes",
+     "re": "counter-?propagating"
+    },
+    {
+     "c": "invariant mass from the pair M²c⁴ = 4E₁E₂ or E² − p²c²",
+     "re": "4\\s*E_?1\\s*E_?2|invariant mass|E\\^?2\\s*−\\s*\\(?p\\s*c|E2 − p2"
+    },
+    {
+     "c": "confinement in a closed or bounded geometry",
+     "re": "confine"
+    },
+    {
+     "c": "rest energy / emergent mass interpretation",
+     "re": "rest (energy|mass)|emergent mass|effective mass"
+    }
+   ],
+   "reyes": "SOL §3; RE §2",
+   "earliest_disclosure": "2025-10-27 (SOL in-text; geometry_of_resonance 2aef070 2025-05-05)",
+   "lean": [
+    "WCT.Publications.ReyesManuscripts"
+   ],
+   "classical_components": [
+    "photon-box mass (Einstein 1906)",
+    "standing-wave invariant mass"
+   ],
+   "distinctive_part": "rest energy assigned to confined counter-propagating vibrational energy in solenoidal topology"
+  },
+  {
+   "id": "FP-04",
+   "track": "WCT",
+   "name": "Solenoidal confinement: curvature–torsion wavenumber with helical phase closure",
+   "components": [
+    {
+     "c": "helix / solenoid / toroidal geometry",
+     "re": "helix|helical|solenoid|toroid"
+    },
+    {
+     "c": "combined curvature–torsion scale √(κ²+τ²)",
+     "re": "√\\s*\\(?\\s*κ\\s*\\^?2\\s*\\+\\s*τ|sqrt\\(kappa\\^2 ?\\+ ?tau|κ2 ?\\+ ?τ2"
+    },
+    {
+     "c": "phase closure k_n = 2πn/L",
+     "re": "2πn\\s*/|2π\\s*n\\s*/\\s*L|phase closure"
+    },
+    {
+     "c": "mass / energy assignment",
+     "re": "mass|rest energy"
+    }
+   ],
+   "reyes": "SOL §§2–4",
+   "earliest_disclosure": "2025-10-27 (SOL in-text)",
+   "lean": [
+    "Bridges.Correspondence.CurvatureConfinement"
+   ],
+   "classical_components": [
+    "Frenet–Serret helix",
+    "da Costa curvature potential",
+    "loop quantisation"
+   ],
+   "distinctive_part": "k_geom = √(κ²+τ²) as a mass scale under phase closure"
+  },
+  {
+   "id": "FP-05",
+   "track": "WCT",
+   "name": "PFF: finite-wavenumber Swift–Hohenberg selection plus Wilczek–Zee U(N) envelope plus (d−4) virial",
+   "components": [
+    {
+     "c": "finite-wavenumber selection by a quartic symbol (Swift–Hohenberg type)",
+     "re": "swift[- ]hohenberg|\\(k\\s*\\^?2\\s*−\\s*k\\S*\\s*\\^?2\\)\\s*\\^?2|\\(∇\\s*\\^?2\\s*\\+\\s*k"
+    },
+    {
+     "c": "non-Abelian Wilczek–Zee connection on near-degenerate modes",
+     "re": "wilczek|non-?abelian (gauge|berry|connection)"
+    },
+    {
+     "c": "virial / Derrick identity with a (d−4) biharmonic term",
+     "re": "\\(d\\s*−\\s*4\\)|d − 4|derrick|pohozaev"
+    },
+    {
+     "c": "phase-flux / zero-wave invariance",
+     "re": "phase[- ]flux|zero[- ]wave"
+    }
+   ],
+   "reyes": "PFF eqs. (8), (14), (25)–(26), §13",
+   "earliest_disclosure": "2025-09-08 (PFF in-text; first commit 2025-11-14)",
+   "lean": [
+    "WCT.Registry"
+   ],
+   "classical_components": [
+    "Swift–Hohenberg (1977)",
+    "Wilczek–Zee (1984)",
+    "Derrick (1964)"
+   ],
+   "distinctive_part": "the three in one substrate"
+  },
+  {
+   "id": "FP-06",
+   "track": "WCT",
+   "name": "Dimensional upper bound d ≤ 3 from a gradient-plus-biharmonic Derrick count",
+   "components": [
+    {
+     "c": "energy with |∇A|² and |ΔA|² terms",
+     "re": "\\|ΔA\\||\\|∆A\\||biharmonic|fourth[- ]order (dispersion|derivative)|Δ\\s*\\^?2"
+    },
+    {
+     "c": "scaling / Derrick argument",
+     "re": "derrick|scaling argument|dilation|pohozaev"
+    },
+    {
+     "c": "dimension bound d ≤ 3 / no localised states for d > 3",
+     "re": "d\\s*≤\\s*3|d ≤ 3|d\\s*<\\s*4|three spatial dimensions|dimensionality"
+    }
+   ],
+   "reyes": "HUB §4",
+   "earliest_disclosure": "2025-08-13 (HUB in-text)",
+   "lean": [
+    "Bridges.Correspondence.QuarticScaling.reyes_dilation_quartic_1d"
+   ],
+   "classical_components": [
+    "Derrick (1964)",
+    "biharmonic NLS (Karpman; Fibich–Ilan–Papanicolaou)"
+   ],
+   "distinctive_part": "use of the count as a physical bound on spatial dimension"
+  },
+  {
+   "id": "FP-07",
+   "track": "RCA",
+   "name": "WaveLock: curvature-locked one-way function from nonlinear PDE evolution with spectral fingerprint and drift band",
+   "components": [
+    {
+     "c": "one-way / hash / authentication from evolution",
+     "re": "one-way|hash|authenticat"
+    },
+    {
+     "c": "nonlinear PDE evolution as the primitive",
+     "re": "nonlinear (pde|partial differential|wave|schr)"
+    },
+    {
+     "c": "curvature locking / spectral fingerprint",
+     "re": "curvature[- ]lock|spectral fingerprint|fingerprint"
+    },
+    {
+     "c": "drift band / anchored deviation threshold",
+     "re": "drift"
+    }
+   ],
+   "reyes": "WaveLock §§2–5",
+   "earliest_disclosure": "2025 (WaveLock in-text; Wavelock repository bc14529 2026-11-21 for the Lean)",
+   "lean": [
+    "WaveLockProofs.RCA.kernel_latches_on_anchored"
+   ],
+   "classical_components": [
+    "physical unclonable functions",
+    "Mahalanobis bands"
+   ],
+   "distinctive_part": "PDE-evolution one-way map plus curvature lock plus drift band"
+  },
+  {
+   "id": "FP-08",
+   "track": "RCA",
+   "name": "RCA recursive-drift system: recurrence + observation + memory + reward + stability threshold",
+   "components": [
+    {
+     "c": "recursive self-update on own outputs",
+     "re": "recursive (self-)?(training|improvement|update|loop|feedback)|self-consuming|model collapse|trained on (its|their) own (outputs|generat)"
+    },
+    {
+     "c": "observation / feedback channel",
+     "re": "feedback loop|observ(ation|ed) (channel|signal)"
+    },
+    {
+     "c": "memory / context accumulation",
+     "re": "\\bmemory\\b"
+    },
+    {
+     "c": "reward / optimisation pressure",
+     "re": "\\breward"
+    },
+    {
+     "c": "stability threshold / drift-onset criterion",
+     "re": "(critical|collapse|drift|stability) threshold|threshold (for|of) (drift|collapse|instability)|bifurcation|phase transition"
+    },
+    {
+     "c": "drift / misalignment of meaning",
+     "re": "(semantic|value|alignment|goal|recursive|model) drift|misalign"
+    }
+   ],
+   "reyes": "RCA §§2–6",
+   "earliest_disclosure": "2025-06-11 (RCA in-text; first commit 2026-06-03)",
+   "lean": [
+    "RCA"
+   ],
+   "classical_components": [
+    "model collapse (Shumailov et al. 2024)",
+    "reward hacking",
+    "SIS thresholds"
+   ],
+   "distinctive_part": "the six-way combination with a stated drift-onset threshold"
+  },
+  {
+   "id": "FP-09",
+   "track": "RCA",
+   "name": "Anchored absorbing latch versus run-length alarm",
+   "components": [
+    {
+     "c": "deviation measured from a fixed anchor",
+     "re": "anchor(ed)? (deviation|baseline|reference|state|point)|fixed (anchor|reference)"
+    },
+    {
+     "c": "absorbing (latched) failure state",
+     "re": "absorbing (state|failure|barrier)|\\blatch(ed|es|ing)?\\b"
+    },
+    {
+     "c": "drift / invariant failure detection",
+     "re": "drift detect|detect(s|ing|ion of)? drift|invariant (failure|violation)"
+    }
+   ],
+   "reyes": "Wavelock RCA kernel",
+   "earliest_disclosure": "2026-11-21 (Wavelock bc14529); RCA 2025-06-11 qualitative",
+   "lean": [
+    "Bridges.Correspondence.DriftDetection.transient_counterexample"
+   ],
+   "classical_components": [
+    "CUSUM / run-length alarms (Page 1954)"
+   ],
+   "distinctive_part": "single-window absorbing latch on anchored deviation"
+  },
+  {
+   "id": "FP-10",
+   "track": "WCT",
+   "name": "Logarithmic curvature flow with filament localisation giving the lepton spectrum",
+   "components": [
+    {
+     "c": "logarithmic curvature flow",
+     "re": "logarithmic curvature|log(arithmic)?[- ]curvature flow"
+    },
+    {
+     "c": "filament localisation",
+     "re": "filament"
+    },
+    {
+     "c": "lepton mass spectrum",
+     "re": "lepton mass|electron.{0,20}muon.{0,20}tau"
+    }
+   ],
+   "reyes": "LCF",
+   "earliest_disclosure": "2026-03-10 (LCF in-text)",
+   "lean": [],
+   "classical_components": [
+    "curve-shortening flow"
+   ],
+   "distinctive_part": "the combination"
+  },
+  {
+   "id": "FP-11",
+   "track": "WCT",
+   "name": "Curvature-induced log-periodic deformation of C9(q²)",
+   "components": [
+    {
+     "c": "log-periodic modulation",
+     "re": "log-?periodic"
+    },
+    {
+     "c": "C9 Wilson coefficient / B → K* μμ",
+     "re": "C_?9|wilson coefficient|K\\*?\\s*0?\\s*μ"
+    },
+    {
+     "c": "curvature / confinement origin",
+     "re": "curvature|confinement"
+    }
+   ],
+   "reyes": "C9 note (2026)",
+   "earliest_disclosure": "2026 (in-text)",
+   "lean": [],
+   "classical_components": [
+    "discrete scale invariance"
+   ],
+   "distinctive_part": "the combination"
+  }
+ ]
+}

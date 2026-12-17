@@ -41,6 +41,7 @@ theorem reyes_identity_everywhere (x y z : ℝ) (hs : x + y + z ≠ 0)
     koideFromRoots x y z = WCTLean.geometricKoide (angleCosSquared x y z) := by
   unfold WCTLean.geometricKoide koideFromRoots angleCosSquared
   field_simp
+  ring
 
 /-! ## PB-02 -/
 

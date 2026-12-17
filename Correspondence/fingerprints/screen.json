@@ -1,0 +1,760 @@
+{
+ "note": "Regex screen of external full texts; see fingerprint_screen.py. complete = every component regex matched; adjudication = hand reading of each complete candidate.",
+ "texts_screened": [
+  "2412.07101",
+  "2502.02649",
+  "2502.19559",
+  "2504.19947",
+  "2506.01472",
+  "2506.18592",
+  "2507.02223",
+  "2507.02778",
+  "2507.06473",
+  "2507.08778",
+  "2507.15644",
+  "2507.19916",
+  "2508.10274",
+  "2508.13393",
+  "2508.17511",
+  "2508.20787",
+  "2509.00795",
+  "2509.10375",
+  "2510.02373",
+  "2510.02867",
+  "2510.19464",
+  "2510.22422",
+  "2511.00471",
+  "2511.03208",
+  "2511.16444",
+  "2511.18397",
+  "2512.00403",
+  "2512.00735",
+  "2512.03603",
+  "2512.14283",
+  "2512.17337",
+  "2512.21690",
+  "2512.21940",
+  "2601.00547",
+  "2601.04170",
+  "2601.19196",
+  "2601.21144",
+  "2602.04325",
+  "2602.07762",
+  "2602.14549",
+  "2602.22303",
+  "2602.22977",
+  "2603.01608",
+  "2603.03824",
+  "2603.04474",
+  "2603.05948",
+  "2603.11768",
+  "2603.15255",
+  "2603.15727",
+  "2603.16095",
+  "2603.19935",
+  "2603.20357",
+  "2603.27148",
+  "2604.00446",
+  "2604.01856",
+  "2604.02630",
+  "2604.03474",
+  "2604.07775",
+  "2604.09530",
+  "2604.12030",
+  "2604.14131",
+  "2604.15024",
+  "2604.15034",
+  "2604.15149",
+  "2604.16548",
+  "2604.17408",
+  "2604.22620",
+  "2604.25864",
+  "2604.26403",
+  "2605.02812",
+  "2605.02964",
+  "2605.03228",
+  "2605.05649",
+  "2605.09651",
+  "2605.10245",
+  "2605.10481",
+  "2605.10694",
+  "2605.10721",
+  "2605.11026",
+  "2605.14250",
+  "2605.14268",
+  "2605.14959",
+  "2605.15338",
+  "2605.17830",
+  "2605.17940",
+  "2605.19183",
+  "2605.19240",
+  "2605.20042",
+  "2605.20833",
+  "2605.21014",
+  "2605.22577",
+  "2605.23881",
+  "2605.24866",
+  "2605.27226",
+  "2605.27681",
+  "2605.30322",
+  "2606.03725",
+  "2606.05976",
+  "2606.10405",
+  "2606.10749",
+  "2606.11644",
+  "2606.13938",
+  "2606.15385",
+  "2606.15567",
+  "2606.15855",
+  "2606.15965",
+  "2606.22503",
+  "2606.22523",
+  "2606.23075",
+  "2606.23505",
+  "2606.24322",
+  "2606.24580",
+  "2606.24923",
+  "2606.25064",
+  "2606.25687",
+  "2606.26606",
+  "2606.26860",
+  "2606.27768",
+  "2606.28178",
+  "2606.28250",
+  "2606.28263",
+  "2606.31972",
+  "2607.00618",
+  "2607.04214",
+  "2607.05244",
+  "2607.06077",
+  "2607.06406",
+  "2607.07340",
+  "2607.07663",
+  "2607.08345",
+  "2607.10577",
+  "2607.11278",
+  "2607.11789",
+  "2607.14912",
+  "2607.17706",
+  "2607.18858",
+  "2607.18966",
+  "2607.19840",
+  "2607.24758",
+  "2607.27734",
+  "2607.29174",
+  "2607.29309",
+  "2607.29608",
+  "2607.29623",
+  "2608.00618",
+  "2608.02659",
+  "2608.10510",
+  "2608.11885",
+  "2608.13743",
+  "2608.14077",
+  "2608.14174",
+  "2608.14611",
+  "2608.14918",
+  "2608.16138",
+  "2608.19277",
+  "2608.19694",
+  "2608.20867",
+  "2608.24036",
+  "2608.24290",
+  "2608.26195",
+  "2608.27650",
+  "2609.00595",
+  "2609.00979",
+  "2609.01363",
+  "2609.02374",
+  "2609.02488",
+  "2609.02842",
+  "2609.03040",
+  "2609.03259",
+  "2609.03491",
+  "2609.11149",
+  "2609.11577",
+  "2609.11668",
+  "2609.12080",
+  "2609.12269",
+  "2609.13951",
+  "2609.17092",
+  "2609.18883",
+  "2609.19348",
+  "2609.21033",
+  "2609.21314",
+  "2609.24063",
+  "2609.24327",
+  "2609.28614",
+  "2609.31186",
+  "2609.31267",
+  "2609.33495",
+  "2609.34926",
+  "2609.35940",
+  "2610.10696",
+  "2610.11600",
+  "2610.24244",
+  "2610.24261",
+  "2610.24565",
+  "2610.25222",
+  "2610.26281",
+  "2610.26289",
+  "2610.26449",
+  "2610.26499",
+  "2610.27406",
+  "2610.27500",
+  "2610.27589",
+  "2610.27771",
+  "2610.27878",
+  "2610.28130",
+  "2610.28308",
+  "2610.28466",
+  "2610.28494",
+  "2610.28621",
+  "2610.29218",
+  "2610.29251",
+  "2610.29301",
+  "2610.29307",
+  "2610.29353",
+  "2610.29562",
+  "2610.29709",
+  "2610.29921",
+  "2610.30079",
+  "2610.30266",
+  "2610.30381",
+  "2610.30550",
+  "2610.30638",
+  "2610.30833",
+  "2610.31021",
+  "2610.31185",
+  "2610.31581",
+  "2610.31634",
+  "2610.31782",
+  "2610.32032",
+  "2610.32060",
+  "2610.32100",
+  "2610.32173",
+  "2610.32249",
+  "2610.32264",
+  "2610.32274",
+  "2610.32600",
+  "2610.33282",
+  "2610.35671",
+  "2610.41315",
+  "2611.00743",
+  "2611.01488",
+  "2611.03459",
+  "2611.04315",
+  "2611.04752",
+  "2611.05305",
+  "2611.06456",
+  "2611.07467",
+  "2611.10884",
+  "2611.10964",
+  "2611.11861",
+  "2611.12826",
+  "2611.12835",
+  "2611.13254",
+  "2611.17964",
+  "2611.21351",
+  "2611.30313",
+  "2611.31024",
+  "2611.31063",
+  "2611.33208",
+  "2611.33385",
+  "2611.40557",
+  "2612.01973",
+  "2612.02700",
+  "2612.03044",
+  "2612.03355",
+  "2612.04113",
+  "2612.04282",
+  "2612.05411",
+  "2612.07639",
+  "2612.08515",
+  "2612.08620",
+  "2612.10794",
+  "2612.11685",
+  "2612.11821",
+  "2612.12454",
+  "2612.12574"
+ ],
+ "results": {
+  "FP-01": {
+   "n_texts": 276,
+   "near_or_complete": [
+    {
+     "text": "2605.09651",
+     "components_hit": 2,
+     "of": 3,
+     "hits": [
+      true,
+      false,
+      true
+     ]
+    },
+    {
+     "text": "2610.10696",
+     "components_hit": 2,
+     "of": 3,
+     "hits": [
+      true,
+      false,
+      true
+     ]
+    }
+   ],
+   "complete": []
+  },
+  "FP-02": {
+   "n_texts": 276,
+   "near_or_complete": [],
+   "complete": []
+  },
+  "FP-03": {
+   "n_texts": 276,
+   "near_or_complete": [
+    {
+     "text": "2609.00979",
+     "components_hit": 3,
+     "of": 4,
+     "hits": [
+      true,
+      false,
+      true,
+      true
+     ]
+    }
+   ],
+   "complete": []
+  },
+  "FP-04": {
+   "n_texts": 276,
+   "near_or_complete": [],
+   "complete": []
+  },
+  "FP-05": {
+   "n_texts": 276,
+   "near_or_complete": [],
+   "complete": []
+  },
+  "FP-06": {
+   "n_texts": 276,
+   "near_or_complete": [
+    {
+     "text": "2610.26449",
+     "components_hit": 3,
+     "of": 3,
+     "hits": [
+      true,
+      true,
+      true
+     ]
+    },
+    {
+     "text": "2507.06473",
+     "components_hit": 2,
+     "of": 3,
+     "hits": [
+      false,
+      true,
+      true
+     ]
+    },
+    {
+     "text": "2604.09530",
+     "components_hit": 2,
+     "of": 3,
+     "hits": [
+      true,
+      false,
+      true
+     ]
+    },
+    {
+     "text": "2608.14174",
+     "components_hit": 2,
+     "of": 3,
+     "hits": [
+      true,
+      true,
+      false
+     ]
+    },
+    {
+     "text": "2610.24244",
+     "components_hit": 2,
+     "of": 3,
+     "hits": [
+      true,
+      true,
+      false
+     ]
+    },
+    {
+     "text": "2610.27500",
+     "components_hit": 2,
+     "of": 3,
+     "hits": [
+      true,
+      false,
+      true
+     ]
+    },
+    {
+     "text": "2610.29218",
+     "components_hit": 2,
+     "of": 3,
+     "hits": [
+      true,
+      true,
+      false
+     ]
+    },
+    {
+     "text": "2610.32173",
+     "components_hit": 2,
+     "of": 3,
+     "hits": [
+      true,
+      true,
+      false
+     ]
+    },
+    {
+     "text": "2610.32249",
+     "components_hit": 2,
+     "of": 3,
+     "hits": [
+      false,
+      true,
+      true
+     ]
+    },
+    {
+     "text": "2611.31024",
+     "components_hit": 2,
+     "of": 3,
+     "hits": [
+      true,
+      true,
+      false
+     ]
+    },
+    {
+     "text": "2612.11685",
+     "components_hit": 2,
+     "of": 3,
+     "hits": [
+      true,
+      true,
+      false
+     ]
+    }
+   ],
+   "complete": [
+    "2610.26449"
+   ]
+  },
+  "FP-07": {
+   "n_texts": 276,
+   "near_or_complete": [
+    {
+     "text": "2412.07101",
+     "components_hit": 3,
+     "of": 4,
+     "hits": [
+      true,
+      true,
+      false,
+      true
+     ]
+    },
+    {
+     "text": "2605.14959",
+     "components_hit": 3,
+     "of": 4,
+     "hits": [
+      true,
+      false,
+      true,
+      true
+     ]
+    },
+    {
+     "text": "2606.11644",
+     "components_hit": 3,
+     "of": 4,
+     "hits": [
+      true,
+      false,
+      true,
+      true
+     ]
+    },
+    {
+     "text": "2606.23075",
+     "components_hit": 3,
+     "of": 4,
+     "hits": [
+      true,
+      false,
+      true,
+      true
+     ]
+    },
+    {
+     "text": "2608.14611",
+     "components_hit": 3,
+     "of": 4,
+     "hits": [
+      true,
+      false,
+      true,
+      true
+     ]
+    },
+    {
+     "text": "2610.41315",
+     "components_hit": 3,
+     "of": 4,
+     "hits": [
+      true,
+      true,
+      false,
+      true
+     ]
+    }
+   ],
+   "complete": []
+  },
+  "FP-08": {
+   "n_texts": 276,
+   "near_or_complete": [
+    {
+     "text": "2606.23075",
+     "components_hit": 6,
+     "of": 6,
+     "hits": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+     ]
+    },
+    {
+     "text": "2601.04170",
+     "components_hit": 5,
+     "of": 6,
+     "hits": [
+      false,
+      true,
+      true,
+      true,
+      true,
+      true
+     ]
+    },
+    {
+     "text": "2604.22620",
+     "components_hit": 5,
+     "of": 6,
+     "hits": [
+      false,
+      true,
+      true,
+      true,
+      true,
+      true
+     ]
+    },
+    {
+     "text": "2607.07663",
+     "components_hit": 5,
+     "of": 6,
+     "hits": [
+      true,
+      true,
+      true,
+      true,
+      false,
+      true
+     ]
+    }
+   ],
+   "complete": [
+    "2606.23075"
+   ]
+  },
+  "FP-09": {
+   "n_texts": 276,
+   "near_or_complete": [],
+   "complete": []
+  },
+  "FP-10": {
+   "n_texts": 276,
+   "near_or_complete": [],
+   "complete": []
+  },
+  "FP-11": {
+   "n_texts": 276,
+   "near_or_complete": [
+    {
+     "text": "2609.35940",
+     "components_hit": 3,
+     "of": 3,
+     "hits": [
+      true,
+      true,
+      true
+     ]
+    },
+    {
+     "text": "2603.16095",
+     "components_hit": 2,
+     "of": 3,
+     "hits": [
+      true,
+      false,
+      true
+     ]
+    },
+    {
+     "text": "2604.02630",
+     "components_hit": 2,
+     "of": 3,
+     "hits": [
+      true,
+      false,
+      true
+     ]
+    },
+    {
+     "text": "2606.03725",
+     "components_hit": 2,
+     "of": 3,
+     "hits": [
+      false,
+      true,
+      true
+     ]
+    },
+    {
+     "text": "2606.15965",
+     "components_hit": 2,
+     "of": 3,
+     "hits": [
+      false,
+      true,
+      true
+     ]
+    },
+    {
+     "text": "2606.23075",
+     "components_hit": 2,
+     "of": 3,
+     "hits": [
+      false,
+      true,
+      true
+     ]
+    },
+    {
+     "text": "2608.19277",
+     "components_hit": 2,
+     "of": 3,
+     "hits": [
+      false,
+      true,
+      true
+     ]
+    },
+    {
+     "text": "2609.11668",
+     "components_hit": 2,
+     "of": 3,
+     "hits": [
+      false,
+      true,
+      true
+     ]
+    },
+    {
+     "text": "2610.27500",
+     "components_hit": 2,
+     "of": 3,
+     "hits": [
+      false,
+      true,
+      true
+     ]
+    },
+    {
+     "text": "2610.31782",
+     "components_hit": 2,
+     "of": 3,
+     "hits": [
+      false,
+      true,
+      true
+     ]
+    },
+    {
+     "text": "2611.17964",
+     "components_hit": 2,
+     "of": 3,
+     "hits": [
+      false,
+      true,
+      true
+     ]
+    },
+    {
+     "text": "2611.31024",
+     "components_hit": 2,
+     "of": 3,
+     "hits": [
+      false,
+      true,
+      true
+     ]
+    },
+    {
+     "text": "2611.40557",
+     "components_hit": 2,
+     "of": 3,
+     "hits": [
+      false,
+      true,
+      true
+     ]
+    }
+   ],
+   "complete": [
+    "2609.35940"
+   ]
+  }
+ },
+ "adjudication": {
+  "FP-06:2610.26449": {
+   "verdict": "FALSE_POSITIVE",
+   "date": "2026-12-17",
+   "text": "2D quantum droplets (Zhang et al.)",
+   "reading": "Supplement §S: a scale-invariance argument for the 2D cubic NLS (ρ=λρ̃, E[ϕ̃]=λ²E[ϕ]), with no |ΔA|² (biharmonic) term and no bound on spatial dimension. The biharmonic and dimension regexes matched unrelated phrases (\"dimensionality\" of the LHY term). Only the classical Derrick component is present."
+  },
+  "FP-11:2609.35940": {
+   "verdict": "FALSE_POSITIVE",
+   "date": "2026-12-17",
+   "text": "Discrete scale invariance of Ising mesons (Vasilyev, Saberi)",
+   "reading": "\"(C9)\" is an appendix equation label, not the Wilson coefficient C9; \"curvature\" is the dispersion curvature D_K. Log-periodic threshold scattering is discrete scale invariance in an Ising chain, with no B → K*μμ content."
+  },
+  "FP-08:2606.23075": {
+   "verdict": "COMPONENTS_ONLY",
+   "date": "2026-12-17",
+   "text": "Lin et al., Safety in Self-Evolving LLM Agent Systems (survey, v1 2026-06)",
+   "reading": "A qualitative survey. All six RCA components co-occur conceptually: recursive self-modification (§3), memory, reward-signal manipulation causing drift (p.16), feedback loops, and a critical threshold beyond which small alignment degradations become alignment collapse (p.16, p.37). There is no recurrence equation, no threshold formula and no stability criterion, and the threshold is attributed to Han et al. [18] (Alignment Tipping Process) and the drift to Shao et al. [64]. No Reyes, RCA or WCT citation (full text searched). The RCA manuscript (2025-06-11) predates v1, but the co-occurrence is conceptual, not a mathematical construction, so the item is not counted as a complete fingerprint match.",
+   "historical": "TRANSMISSION_UNDETERMINED (conceptual co-occurrence after the Reyes date; cited intermediate sources; no citation of Reyes)"
+  }
+ }
+}
