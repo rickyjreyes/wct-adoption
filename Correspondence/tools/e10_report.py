@@ -7,7 +7,7 @@ d = json.load(open(R / 'Correspondence/crossrepo/e10_adjudication.json'))
 c = collections.Counter(o['verdict'] for o in d['entries'])
 d['counts'] = dict(sorted(c.items()))
 md = ['# E10 unmentioned-premise adjudication (trojan-horse)', '', 'Scope: ' + d['scope'] + '.', '',
-      'Only `REMOVED`, `REMOVED_IN_CORRECTED_MODULE` (pinned statement kept, premise-free statement compiled '
+      'Only `REMOVED`, `REMOVED_IN_CORRECTED_MODULE` and `WEAKENED_IN_CORRECTED_MODULE` (pinned statement kept, corrected statement compiled '
       'in a separate module), `WEAKENED`, `NECESSARY_MECHANISED` and `UNNECESSARY_IN_PINNED_SOURCE` are backed by '
       'compiled Lean. `NECESSARY_ARGUED`, `STRONGER_THAN_NEEDED` and `ARGUED_UNNECESSARY_UNMECHANISED` are '
       'reasoned verdicts that have not been compiler-checked; they are not counted as verified.', '',

@@ -2,18 +2,17 @@
 
 Scope: 98 E10 candidates new since adjudicated receipt 6bbd1b0 (lint at ffcd4f7), plus 7 candidates from modules added in the publication-bridge pass (lint at b8ee01e).
 
-Only `REMOVED`, `REMOVED_IN_CORRECTED_MODULE` (pinned statement kept, premise-free statement compiled in a separate module), `WEAKENED`, `NECESSARY_MECHANISED` and `UNNECESSARY_IN_PINNED_SOURCE` are backed by compiled Lean. `NECESSARY_ARGUED`, `STRONGER_THAN_NEEDED` and `ARGUED_UNNECESSARY_UNMECHANISED` are reasoned verdicts that have not been compiler-checked; they are not counted as verified.
+Only `REMOVED`, `REMOVED_IN_CORRECTED_MODULE` and `WEAKENED_IN_CORRECTED_MODULE` (pinned statement kept, corrected statement compiled in a separate module), `WEAKENED`, `NECESSARY_MECHANISED` and `UNNECESSARY_IN_PINNED_SOURCE` are backed by compiled Lean. `NECESSARY_ARGUED`, `STRONGER_THAN_NEEDED` and `ARGUED_UNNECESSARY_UNMECHANISED` are reasoned verdicts that have not been compiler-checked; they are not counted as verified.
 
 | verdict | count |
 |---|---|
-| NECESSARY_ARGUED | 5 |
-| NECESSARY_MECHANISED | 67 |
+| NECESSARY_MECHANISED | 72 |
 | REMOVED | 15 |
 | REMOVED_IN_CORRECTED_MODULE | 2 |
 | SCANNER_FALSE_POSITIVE | 6 |
-| STRONGER_THAN_NEEDED | 1 |
 | UNNECESSARY_IN_PINNED_SOURCE | 4 |
 | WEAKENED | 5 |
+| WEAKENED_IN_CORRECTED_MODULE | 1 |
 
 | # | module | declaration | premise | verdict | evidence |
 |---|---|---|---|---|---|
@@ -51,9 +50,9 @@ Only `REMOVED`, `REMOVED_IN_CORRECTED_MODULE` (pinned statement kept, premise-fr
 | 31 | CubicQuinticNLS.lean | `prop22_from_identities` | `hK : K ≠ 0` | NECESSARY_MECHANISED | Counterexamples/BridgePremises.lean: prop22_needs_K |
 | 32 | CubicQuinticNLS.lean | `prop22_from_identities` | `hN : K + ω * M + S - Q = 0` | NECESSARY_MECHANISED | Counterexamples/E10Witnesses.lean: prop22_needs_N |
 | 33 | CubicQuinticNLS.lean | `prop22_from_identities` | `hP : K / 3 + S / 3 - Q / 4 = 0` | NECESSARY_MECHANISED | Counterexamples/E10Witnesses.lean: prop22_needs_P |
-| 34 | CubicQuinticNLS.lean | `rescaled_constraints` | `hβ : 0 < β` | STRONGER_THAN_NEEDED | β ∉ {0, −1} suffices; β ≠ 0 alone fails at β = −1: Counterexamples/BridgePremises.lean: rescaled_needs_beta_ne_neg_one |
-| 35 | CurvedWire.lean | `quasi_derivative_form` | `h2 : HasDerivAt dχ d2χ s` | NECESSARY_ARGUED | substantive input of the claim (derivative, identity or sign hypothesis the conclusion depends on); counterexample by deleting it is immediate but not mechanised |
-| 36 | CurvedWire.lean | `quasi_derivative_form` | `hu : HasDerivAt u v s` | NECESSARY_ARGUED | substantive input of the claim (derivative, identity or sign hypothesis the conclusion depends on); counterexample by deleting it is immediate but not mechanised |
+| 34 | CubicQuinticNLS.lean | `rescaled_constraints` | `hβ : 0 < β` | WEAKENED_IN_CORRECTED_MODULE | Counterexamples/E10WitnessesB.lean: rescaled_constraints_general (0 < β weakened to β ≠ 0 ∧ 1 + β ≠ 0; both necessary: rescaled_needs_beta_ne_zero, BridgePremises.rescaled_needs_beta_ne_neg_one) |
+| 35 | CurvedWire.lean | `quasi_derivative_form` | `h2 : HasDerivAt dχ d2χ s` | NECESSARY_MECHANISED | Counterexamples/E10WitnessesB.lean: quasi_needs_h2 |
+| 36 | CurvedWire.lean | `quasi_derivative_form` | `hu : HasDerivAt u v s` | NECESSARY_MECHANISED | Counterexamples/E10WitnessesB.lean: quasi_needs_hu |
 | 37 | CurvedWire.lean | `quasi_potential_units` | `hh : hbar ≠ 0` | NECESSARY_MECHANISED | Counterexamples/BridgePremises.lean: quasi_units_needs_hbar |
 | 38 | CurvedWire.lean | `quasi_potential_units` | `hm : m ≠ 0` | NECESSARY_MECHANISED | Counterexamples/BridgePremises.lean: quasi_units_needs_m |
 | 39 | DriftDetection.lean | `ramp_step_evaded_rath_fires` | `hθ : ε < θ` | NECESSARY_MECHANISED | Counterexamples/CrossRepoPremises.lean: ramp_needs_strict |
@@ -99,8 +98,8 @@ Only `REMOVED`, `REMOVED_IN_CORRECTED_MODULE` (pinned statement kept, premise-fr
 | 79 | SwiftHohenbergDihedral.lean | `no_d4_instance` | `u : ℂ` | SCANNER_FALSE_POSITIVE | bound variable of a structure or complex type, not a hypothesis |
 | 80 | SwiftHohenbergDihedral.lean | `radii_forces_Z1` | `hY : 0 ≤ Y0` | NECESSARY_MECHANISED | Counterexamples/BridgePremises.lean: radii_needs_Y |
 | 81 | SwiftHohenbergDihedral.lean | `radii_forces_Z1` | `hr : 0 < r` | NECESSARY_MECHANISED | Counterexamples/BridgePremises.lean: radii_needs_r |
-| 82 | TorsionWaveguide.lean | `projection_gives_covariant_derivative` | `hψ1 : HasDerivAt ψ1 dψ1 s` | NECESSARY_ARGUED | substantive input of the claim (derivative, identity or sign hypothesis the conclusion depends on); counterexample by deleting it is immediate but not mechanised |
-| 83 | TorsionWaveguide.lean | `projection_gives_covariant_derivative` | `hψ2 : HasDerivAt ψ2 dψ2 s` | NECESSARY_ARGUED | substantive input of the claim (derivative, identity or sign hypothesis the conclusion depends on); counterexample by deleting it is immediate but not mechanised |
+| 82 | TorsionWaveguide.lean | `projection_gives_covariant_derivative` | `hψ1 : HasDerivAt ψ1 dψ1 s` | NECESSARY_MECHANISED | Counterexamples/E10WitnessesB.lean: projection_needs_psi1 |
+| 83 | TorsionWaveguide.lean | `projection_gives_covariant_derivative` | `hψ2 : HasDerivAt ψ2 dψ2 s` | NECESSARY_MECHANISED | Counterexamples/E10WitnessesB.lean: projection_needs_psi2 |
 | 84 | PVNPSideband.lean | `stable_sideband_bound` | `hh : 0 < h` | UNNECESSARY_IN_PINNED_SOURCE | pinned Reyes code kept verbatim; premise-free version stable_sideband_bound_unconditional proved, plus indefinite_regime_lhs_nonpos |
 | 85 | PVNPSideband.lean | `stable_sideband_bound` | `hg : 0 < h+2*g` | UNNECESSARY_IN_PINNED_SOURCE | pinned Reyes code kept verbatim; premise-free version stable_sideband_bound_unconditional proved, plus indefinite_regime_lhs_nonpos |
 | 86 | PVNPSideband.lean | `mul_exp_neg_le_one` | `hx : 0 ≤ x` | UNNECESSARY_IN_PINNED_SOURCE | pinned verbatim; mul_exp_neg_le_one_all proves it for every real x |
@@ -113,7 +112,7 @@ Only `REMOVED`, `REMOVED_IN_CORRECTED_MODULE` (pinned statement kept, premise-fr
 | 93 | WCTLeanCore.lean | `dilation_unique_positive` | `hlam : 0 < lam` | NECESSARY_MECHANISED | Counterexamples/CrossRepoPremises.lean: unique_needs_positive_lam |
 | 94 | Registry.lean | `e49_mass_gap` | `hh : hbar ≠ 0` | NECESSARY_MECHANISED | Counterexamples/BridgePremises.lean: e49_needs_hbar |
 | 95 | Registry.lean | `e49_mass_gap` | `hc : c ≠ 0` | NECESSARY_MECHANISED | Counterexamples/BridgePremises.lean: e49_needs_c |
-| 96 | Registry.lean | `twistAngle_hasDerivAt` | `hτ : Continuous τ` | NECESSARY_ARGUED | substantive input of the claim (derivative, identity or sign hypothesis the conclusion depends on); counterexample by deleting it is immediate but not mechanised |
+| 96 | Registry.lean | `twistAngle_hasDerivAt` | `hτ : Continuous τ` | NECESSARY_MECHANISED | Counterexamples/E10WitnessesB.lean: twistAngle_needs_continuity |
 | 97 | Registry.lean | `d4_potential_square` | `hγ : γ ≠ 0` | NECESSARY_MECHANISED | Counterexamples/BridgePremises.lean: d4_square_needs_gamma |
 | 98 | AgentGovernance.lean | `kernel_locked_blocks_execute` | `v : View` | SCANNER_FALSE_POSITIVE | `v` is a data binder used in the hypothesis `h : v.locked = true` and in the conclusion, not a premise |
 | 99 | AgentGovernance.lean | `gate_matches_execute_guard` | `v : View` | SCANNER_FALSE_POSITIVE | `v` is a data binder occurring in the conclusion (`v.authorizes k`), not a premise |

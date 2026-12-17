@@ -1,14 +1,13 @@
 {
  "scope": "98 E10 candidates new since adjudicated receipt 6bbd1b0 (lint at ffcd4f7), plus 7 candidates from modules added in the publication-bridge pass (lint at b8ee01e)",
  "counts": {
-  "NECESSARY_ARGUED": 5,
-  "NECESSARY_MECHANISED": 67,
+  "NECESSARY_MECHANISED": 72,
   "REMOVED": 15,
   "REMOVED_IN_CORRECTED_MODULE": 2,
   "SCANNER_FALSE_POSITIVE": 6,
-  "STRONGER_THAN_NEEDED": 1,
   "UNNECESSARY_IN_PINNED_SOURCE": 4,
-  "WEAKENED": 5
+  "WEAKENED": 5,
+  "WEAKENED_IN_CORRECTED_MODULE": 1
  },
  "entries": [
   {
@@ -288,24 +287,24 @@
    "declaration": "rescaled_constraints",
    "premise": "hβ",
    "type": "0 < β",
-   "verdict": "STRONGER_THAN_NEEDED",
-   "evidence": "β ∉ {0, −1} suffices; β ≠ 0 alone fails at β = −1: Counterexamples/BridgePremises.lean: rescaled_needs_beta_ne_neg_one"
+   "verdict": "WEAKENED_IN_CORRECTED_MODULE",
+   "evidence": "Counterexamples/E10WitnessesB.lean: rescaled_constraints_general (0 < β weakened to β ≠ 0 ∧ 1 + β ≠ 0; both necessary: rescaled_needs_beta_ne_zero, BridgePremises.rescaled_needs_beta_ne_neg_one)"
   },
   {
    "path": "Bridges/Correspondence/CurvedWire.lean",
    "declaration": "quasi_derivative_form",
    "premise": "h2",
    "type": "HasDerivAt dχ d2χ s",
-   "verdict": "NECESSARY_ARGUED",
-   "evidence": "substantive input of the claim (derivative, identity or sign hypothesis the conclusion depends on); counterexample by deleting it is immediate but not mechanised"
+   "verdict": "NECESSARY_MECHANISED",
+   "evidence": "Counterexamples/E10WitnessesB.lean: quasi_needs_h2"
   },
   {
    "path": "Bridges/Correspondence/CurvedWire.lean",
    "declaration": "quasi_derivative_form",
    "premise": "hu",
    "type": "HasDerivAt u v s",
-   "verdict": "NECESSARY_ARGUED",
-   "evidence": "substantive input of the claim (derivative, identity or sign hypothesis the conclusion depends on); counterexample by deleting it is immediate but not mechanised"
+   "verdict": "NECESSARY_MECHANISED",
+   "evidence": "Counterexamples/E10WitnessesB.lean: quasi_needs_hu"
   },
   {
    "path": "Bridges/Correspondence/CurvedWire.lean",
@@ -672,16 +671,16 @@
    "declaration": "projection_gives_covariant_derivative",
    "premise": "hψ1",
    "type": "HasDerivAt ψ1 dψ1 s",
-   "verdict": "NECESSARY_ARGUED",
-   "evidence": "substantive input of the claim (derivative, identity or sign hypothesis the conclusion depends on); counterexample by deleting it is immediate but not mechanised"
+   "verdict": "NECESSARY_MECHANISED",
+   "evidence": "Counterexamples/E10WitnessesB.lean: projection_needs_psi1"
   },
   {
    "path": "Bridges/Correspondence/TorsionWaveguide.lean",
    "declaration": "projection_gives_covariant_derivative",
    "premise": "hψ2",
    "type": "HasDerivAt ψ2 dψ2 s",
-   "verdict": "NECESSARY_ARGUED",
-   "evidence": "substantive input of the claim (derivative, identity or sign hypothesis the conclusion depends on); counterexample by deleting it is immediate but not mechanised"
+   "verdict": "NECESSARY_MECHANISED",
+   "evidence": "Counterexamples/E10WitnessesB.lean: projection_needs_psi2"
   },
   {
    "path": "WCT/Pinned/PVNPSideband.lean",
@@ -784,8 +783,8 @@
    "declaration": "twistAngle_hasDerivAt",
    "premise": "hτ",
    "type": "Continuous τ",
-   "verdict": "NECESSARY_ARGUED",
-   "evidence": "substantive input of the claim (derivative, identity or sign hypothesis the conclusion depends on); counterexample by deleting it is immediate but not mechanised"
+   "verdict": "NECESSARY_MECHANISED",
+   "evidence": "Counterexamples/E10WitnessesB.lean: twistAngle_needs_continuity"
   },
   {
    "path": "WCT/Registry.lean",

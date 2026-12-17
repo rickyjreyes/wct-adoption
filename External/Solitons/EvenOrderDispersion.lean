@@ -180,7 +180,7 @@ theorem m4_no_real_tail (h γ : ℝ) (hhγ : γ ^ 2 < h ^ 2) (l : ℝ) :
   constructor <;> intro H <;> linarith
 
 /-- `m = 2` (`ε = (−1)^2 = 1`): the first factor has a real root, the monotone `tanh` tail. -/
-theorem m2_real_tail (h γ : ℝ) (hγ : γ ^ 2 ≤ h ^ 2) :
+theorem m2_real_tail (h γ : ℝ) :
     Real.sqrt (2 * (1 + Real.sqrt (h ^ 2 - γ ^ 2))) ^ 2 -
       2 * 1 * (1 + Real.sqrt (h ^ 2 - γ ^ 2)) = 0 := by
   have h0 : 0 ≤ Real.sqrt (h ^ 2 - γ ^ 2) := Real.sqrt_nonneg _
@@ -260,6 +260,8 @@ theorem eq21_amplitude (h γ : ℝ) (hh : 0 < h) (hγ : γ ^ 2 ≤ h ^ 2) :
   obtain ⟨hc, hs⟩ := eq21_phase h γ hh hγ
   rw [phase_conj_sq]
   generalize 2 * (1 / 2 * Real.arcsin (γ / h)) = θ at hc hs ⊢
+  generalize Real.cos θ = cθ at hc ⊢
+  generalize Real.sin θ = sθ at hs ⊢
   apply Complex.ext <;> simp <;> linarith
 
 /-! ## Energy scaling `E ∝ τ₀^{−(m−1)}` -/
