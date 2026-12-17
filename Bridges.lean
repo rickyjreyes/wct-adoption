@@ -36,3 +36,4 @@ import Bridges.Correspondence.AgentGovernance
 import Bridges.Correspondence.QuarticScaling
 import Bridges.Correspondence.StrictnessAudit
 import Bridges.Correspondence.ConservativeSHD4
+import Bridges.Correspondence.SwiftHohenbergFamilyBridge

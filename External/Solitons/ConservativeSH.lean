@@ -22,7 +22,7 @@ noncomputable def cshRhs (b3 : ℝ) (ψ lap bilap : ℂ) : ℂ :=
   -(ψ + 2 * lap + bilap) + b3 * (Complex.normSq ψ : ℂ) * ψ - (Complex.normSq ψ : ℂ) ^ 2 * ψ
 
 /-- Eq. (5), pointwise left-hand side for real `u`. -/
-def stationary (ω b3 u lap bilap : ℝ) : ℝ :=
+noncomputable def stationary (ω b3 u lap bilap : ℝ) : ℝ :=
   -ω * u - (u + 2 * lap + bilap) + b3 * u ^ 3 - u ^ 5
 
 /-- Uniform states of eq. (5): for `u ≠ 0`, `u` is a uniform solution iff `y = u²` solves
@@ -51,8 +51,8 @@ theorem uniform_roots (ω b3 y : ℝ) (hD : 0 ≤ b3 ^ 2 - 4 * (ω + 1)) :
   rw [e, mul_eq_zero, sub_eq_zero, sub_eq_zero]
 
 /-- Eq. (10). -/
-def L1 (ω b3 u2 k : ℝ) : ℝ := -ω - (1 - k ^ 2) ^ 2 + b3 * u2 - u2 ^ 2
-def L2 (ω b3 u2 k : ℝ) : ℝ := -ω - (1 - k ^ 2) ^ 2 + 3 * b3 * u2 - 5 * u2 ^ 2
+noncomputable def L1 (ω b3 u2 k : ℝ) : ℝ := -ω - (1 - k ^ 2) ^ 2 + b3 * u2 - u2 ^ 2
+noncomputable def L2 (ω b3 u2 k : ℝ) : ℝ := -ω - (1 - k ^ 2) ^ 2 + 3 * b3 * u2 - 5 * u2 ^ 2
 
 /-- §3: the trivial state is spectrally stable, `−L₁L₂ ≤ 0` for every `k` (so `λ` is purely
 imaginary). -/
