@@ -85,7 +85,7 @@ theorem orbit_tangent_in_kernel {E F : Type*} [NormedAddCommGroup E] [NormedSpac
   exact h1.unique h2
 
 /-- 2611.12826 §2.1: along the gradient flow `u' = −∇E`, the energy decreases at rate `‖∇E‖²`. -/
-theorem gradient_flow_dissipation {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H]
+theorem gradient_flow_dissipation {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H] [CompleteSpace H]
     (E : H → ℝ) (g : H) (u : ℝ → H) (t : ℝ) (hE : HasGradientAt E g (u t))
     (hu : HasDerivAt u (-g) t) : HasDerivAt (fun s => E (u s)) (-‖g‖ ^ 2) t := by
   have h := hE.hasFDerivAt.comp_hasDerivAt t hu

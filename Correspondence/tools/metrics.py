@@ -85,7 +85,9 @@ def permanent_id(d):
     return pid
 def main(check):
     reyes = load_reyes_ids()
-    xw = [r for r in json.load(open(os.path.join(ROOT, 'References', 'identity_crosswalk.json'))) if not r['hidden_from_ledger']]
+    xall = json.load(open(os.path.join(ROOT, 'References', 'identity_crosswalk.json')))
+    xw = [r for r in xall if not r['hidden_from_ledger']]
+    hidden = {r['permanent_id'] for r in xall if r['hidden_from_ledger']}
     errs, papers, decls = [], [], []
     for f in sorted(glob.glob(os.path.join(C, 'papers', '*.json'))):
         d = json.load(open(f))
@@ -124,8 +126,8 @@ def main(check):
         EQ = cnt['E'] + cnt['Q']
         B = sum(cnt[k] for k in MATCH)
         pmid = permanent_id(d)
-        track = d.get('track') or next((('WCT' if r['track'] == 'physics' else 'RCA') for r in xw if r['permanent_id'] == pmid), '')
-        papers.append({'pid': pid, 'permanent_id': pmid, 'track': track, 'doi': d.get('doi', ''),
+        track = d.get('track') or next((('WCT' if r['track'] == 'physics' else 'RCA') for r in xall if r['permanent_id'] == pmid), '')
+        papers.append({'pid': pid, 'permanent_id': pmid, 'track': track, 'visible': pmid not in hidden, 'doi': d.get('doi', ''),
                        'case': d.get('requested_case', ''), 'title': d.get('title', ''), 'N': N,
                        'complete': complete, 'C': Cc, 'L': nl, **cnt,
                        'X': cnt['E'], 'Gs': cnt['S'] + cnt['G'], 'Ss': cnt['P'] + cnt['T'], 'U': cnt['NO'] + cnt['INC'],
@@ -134,14 +136,14 @@ def main(check):
                        'eq_overlap': pct(EQ, N, not complete), 'broad_rate': pct(B, Cc),
                        'broad_overlap': pct(B, N, not complete), 'attribution': d.get('attribution', {}),
                        'EQ': EQ, 'B': B, 'file': os.path.relpath(f, ROOT)})
-        if pmid not in {r['permanent_id'] for r in xw}:
-            errs.append(f'{pid}: permanent id {pmid} not in the visible inventory')
+        if pmid not in {r['permanent_id'] for r in xall}:
+            errs.append(f'{pid}: permanent id {pmid} not in the inventory crosswalk')
     if errs:
         print('\n'.join(errs)); sys.exit(1)
     agg = {}
     for tr, tot_n in (('WCT', sum(1 for r in xw if r['track'] == 'physics')), ('RCA', sum(1 for r in xw if r['track'] == 'ai'))):
-        ps = [p for p in papers if p['track'] == tr]
-        a = {'inventory': tot_n, 'records': len(ps), 'completed': sum(p['done'] for p in ps),
+        ps = [p for p in papers if p['track'] == tr and p['visible']]
+        a = {'inventory': tot_n, 'records': len(ps), 'hidden_records': sum(1 for p in papers if p['track'] == tr and not p['visible']), 'completed': sum(p['done'] for p in ps),
              'partial': sum(not p['done'] for p in ps), 'not_started': tot_n - len(ps)}
         for k in ('N', 'C', 'L', 'X', 'Q', 'K', 'Gs', 'Ss', 'U', 'INC', 'R', 'NC'):
             a[k] = sum(p[k] for p in ps)
@@ -157,6 +159,8 @@ def main(check):
     for tr, a in agg.items():
         L.append(f"| {tr} | {a['inventory']} | {a['records']} | {a['completed']} | {a['partial']} | {a['not_started']} | {a['N']} | {a['C']} | {a['L']} | "
                  f"{a['X']} | {a['Q']} | {a['K']} | {a['Gs']} | {a['Ss']} | {a['U']} | {a['INC']} | {a['R']} |")
+    L += ['', 'Inventory progress counts visible inventory records only. Records of hidden inventory entries (prior-art and control works): '
+          + ', '.join(f"`{p['pid']}`" for p in papers if not p['visible']) + '.']
     L += ['', '## Per-paper metrics (second protocol)', '',
           'X exact, Q equivalent, K conditional, G specialization+generalization, S partial+structural, U unmatched (NO+INC), R unresolved. '
           'E_x = extracted = N. Figures over N are provisional when the extraction is incomplete (N printed "n+").', '',

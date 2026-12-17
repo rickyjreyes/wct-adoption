@@ -446,6 +446,75 @@
    "history_legacy": null,
    "history_note": "the matched exponent count is Derrick power counting",
    "revisions": []
+  },
+  {
+   "id": "PB-14",
+   "topic": "Conservative cubic–quintic complex Swift–Hohenberg = Reyes D4 model (2504.19947)",
+   "external": "iψ_t = −(1+∂ₓₓ)²ψ + b₃|ψ|²ψ − |ψ|⁴ψ on ℝ; standing waves (5); uniform states (8); MI of u± and stability of u₀; VK criterion (Theorem 1, numerical hypothesis)",
+   "reyes": "D4:eq i u_t = (Δ+k²)²u − β|u|²u + γ|u|⁴u on ℝ²; D4:EL; D4 strict binding, compactness, orbital stability",
+   "mapping": "k = 1, β = b₃, γ = 1, ω_D4 = −ω; ψ ↦ ψ̄ (time reversal); Δ = ∂ₓₓ on y-independent fields",
+   "assumptions": "none for the pointwise identities; dimension differs (ℝ vs ℝ²), so function spaces differ",
+   "forward": "csh_rhs_eq_neg_d4, csh_conj_solves_d4: every external solution gives a pointwise D4 solution (y-independent, not in H²(ℝ²))",
+   "reverse": "stationary_eq_d4_EL: the stationary equations coincide pointwise with ω_D4 = −ω",
+   "lean": [
+    "Bridges.Correspondence.ConservativeSHD4.csh_rhs_eq_neg_d4",
+    "Bridges.Correspondence.ConservativeSHD4.csh_conj_solves_d4",
+    "Bridges.Correspondence.ConservativeSHD4.d4_conj",
+    "Bridges.Correspondence.ConservativeSHD4.stationary_eq_d4_EL",
+    "External.Solitons.ConservativeSH.uniform_modulational_instability",
+    "External.Solitons.ConservativeSH.trivial_stable",
+    "External.Solitons.ConservativeSH.uniform_roots"
+   ],
+   "counterexamples": [
+    "External.Solitons.ConservativeSH.degenerate_shift_zero"
+   ],
+   "class": "PARTIAL",
+   "class_note": "The equations are the same (stationary: EQUIVALENT with ω ↦ −ω; evolution: equal up to conjugation; external = 1D reduction). The principal results are not comparable: 1D modulational instability and a VK criterion on a numerical hypothesis, against 2D variational existence and orbital stability.",
+   "reyes_date": "D4 docs/d4_binding 2026-10-23 (31f322c); frozen review 2026-10-29",
+   "external_date": "arXiv 2504.19947 v1 2025-04 (v2 2025-07-18)",
+   "antecedent": "conservative CSHE studied earlier (the paper cites its ref. [28]); fourth-order NLS (Karpman 1996; Fibich–Ilan–Papanicolaou 2002)",
+   "antecedent_complete": "complete for the equation",
+   "distinctive": "D4 parameters and the 2D strict-binding proof (not in the external work)",
+   "citation_evidence": "external predates Reyes; no D4 citation of the external work found in the D4 documents indexed here",
+   "history": "EXTERNAL_PRIORITY",
+   "history_legacy": null,
+   "history_note": "The external work predates the Reyes D4 model on the shared equation, consistent with the site label PRIOR ART / CONTROL. This records priority, not adoption in either direction.",
+   "revisions": []
+  },
+  {
+   "id": "PB-15",
+   "topic": "Swift–Hohenberg onset and nonlinear classes (2604.09530, 2612.04282, 2611.12826)",
+   "external": "Linear growth μ − (1−k²)² with Turing onset at μ = 0, k_c = 1; nonlinearities: general O(2)-invariant N (2604.09530), quadratic–cubic with b = 8/5 (2612.04282), μu − γu² + u³ gradient flow (2611.12826)",
+   "reyes": "PFF eq. (14) ∂_T w = μw − (∇²+k⋆²)²w − γ₃w³; E12 rate r + ak² − bk⁴",
+   "mapping": "k⋆ = 1; E12 r = μ − 1, a = 2, b = 1",
+   "assumptions": "none for the linear part",
+   "forward": "turing_is_pff_e12 (linear part identical); pff_is_admissible_cubic (PFF (14) is one admissible nonlinearity of 2604.09530)",
+   "reverse": "none for the nonlinear part: quadratic_obstruction (no PFF instance when the quadratic coefficient is nonzero)",
+   "lean": [
+    "Bridges.Correspondence.SwiftHohenbergFamilyBridge.turing_is_pff_e12",
+    "Bridges.Correspondence.SwiftHohenbergFamilyBridge.pff_is_admissible_cubic",
+    "Bridges.Correspondence.SwiftHohenbergFamilyBridge.quadratic_obstruction",
+    "Bridges.Correspondence.SwiftHohenbergFamilyBridge.hex_patch_form",
+    "Bridges.Correspondence.SwiftHohenbergFamilyBridge.vdbb_form",
+    "External.Patterns.SwiftHohenbergFamily.turing_onset",
+    "External.Patterns.SwiftHohenbergFamily.critical_wavenumber",
+    "External.Patterns.SwiftHohenbergFamily.hex_resonance"
+   ],
+   "counterexamples": [
+    "Bridges.Correspondence.SwiftHohenbergFamilyBridge.quadratic_obstruction"
+   ],
+   "class": "PARTIAL",
+   "class_note": "Linear onset EXACT; the external nonlinear classes contain PFF (14) (2604.09530) or exclude it (b, γ ≠ 0); the external principal theorems (interfaces, CAP folds, CAP stability) have no Reyes counterpart",
+   "reyes_date": "PFF 2025-09-08 (in-text; first commit 2025-11-14)",
+   "external_date": "2604.09530 v1 2026-04-10; 2611.12826 v1 2026-11-09; 2612.04282 v1 2026-12-02",
+   "antecedent": "Swift–Hohenberg (1977); Turing (1952); Lloyd et al. (2008)",
+   "antecedent_complete": "complete",
+   "distinctive": "none in the matched content",
+   "citation_evidence": "no Reyes citation in any of the three v1 texts (searched)",
+   "history": "CLASSICAL_ANTECEDENT",
+   "history_legacy": null,
+   "history_note": "the matched linear operator is the 1977 Swift–Hohenberg operator",
+   "revisions": []
   }
  ],
  "no_counterpart": [

@@ -1,0 +1,125 @@
+{
+ "pid": "arXiv:2612.04282",
+ "doi": "10.48550/arXiv.2612.04282",
+ "requested_case": "Inventory internal id 127 (POST-DATE CONVERGENCE; claim WCT-PFF-001)",
+ "track": "WCT",
+ "title": "Xie, Wu, Xie, Growth and coexistence of localized hexagonal patches in the planar Swift–Hohenberg equation",
+ "versions_read": [
+  "arXiv v1 (2026-12-02) PDF via export.arxiv.org; §§1–2 and theorem statements read"
+ ],
+ "extraction_complete": false,
+ "extraction_note": "Principal theorem, corollary and equations itemised; computer-assisted lemmas of §§3–6 are not.",
+ "attribution": {
+  "distinctiveness": "Quadratic–cubic SH and localised hexagons are classical (Lloyd, Sandstede, Avitabile, Champneys 2008).",
+  "precedence": "PFF precedes v1; classical sources precede both.",
+  "antecedents": "Lloyd et al. (2008).",
+  "citation": "No citation of Reyes, WCT or PFF (full text searched).",
+  "transmission": "None found.",
+  "status": "Linear part EXACT, equation PARTIAL; historical CLASSICAL_ANTECEDENT"
+ },
+ "items": [
+  {
+   "id": "arXiv:2612.04282#I01",
+   "kind": "equation",
+   "source_location": "§1, eqs. (1.1)–(1.2)",
+   "statement": "Quadratic–cubic SH u_t = ru − (1+Δ)²u + bu² − u³ on ℝ², stationary form with b = 8/5, μ = −r",
+   "classification": "PARTIAL_MATCH",
+   "reyes": [
+    "PFF:14"
+   ],
+   "relation": "Without the quadratic term this is PFF (14) at k⋆ = 1. With b = 8/5 ≠ 0 it is not a PFF instance (quadratic_obstruction).",
+   "lean": {
+    "bridge": [
+     "Bridges.Correspondence.SwiftHohenbergFamilyBridge.hex_patch_form",
+     "Bridges.Correspondence.SwiftHohenbergFamilyBridge.quadratic_obstruction"
+    ]
+   },
+   "distinctiveness": "established"
+  },
+  {
+   "id": "arXiv:2612.04282#I02",
+   "kind": "result",
+   "source_location": "§1, introduction",
+   "statement": "At u = 0 a mode grows at rate r − (1−|ξ|²)²; all modes decay for r < 0, |ξ| = 1 neutral at r = 0",
+   "classification": "EXACT_MATCH",
+   "reyes": [
+    "PFF:14",
+    "WCT:E12"
+   ],
+   "relation": "Same rate as PFF (14) / E12 (turing_is_pff_e12).",
+   "lean": {
+    "external": [
+     "External.Patterns.SwiftHohenbergFamily.turing_onset",
+     "External.Patterns.SwiftHohenbergFamily.critical_wavenumber"
+    ],
+    "bridge": "Bridges.Correspondence.SwiftHohenbergFamilyBridge.turing_is_pff_e12"
+   },
+   "distinctiveness": "established"
+  },
+  {
+   "id": "arXiv:2612.04282#I03",
+   "kind": "result",
+   "source_location": "Theorem 1.2 (1)–(4)",
+   "statement": "Under the arithmetic model, a compact connected D₆-invariant branch of localised hexagonal patches with two nondegenerate folds and coexistence of two patches for r ∈ [−0.24686, −0.24684]",
+   "classification": "UNRESOLVED",
+   "reyes": [],
+   "rationale": "Computer-assisted proof (interval arithmetic); not reproducible in Lean in scope. No Reyes counterpart.",
+   "distinctiveness": "established"
+  },
+  {
+   "id": "arXiv:2612.04282#I04",
+   "kind": "result",
+   "source_location": "Corollary 5.1",
+   "statement": "Folds and coexistence persist for b in a neighbourhood of 8/5",
+   "classification": "UNRESOLVED",
+   "reyes": [],
+   "rationale": "Computer-assisted.",
+   "distinctiveness": "established"
+  },
+  {
+   "id": "arXiv:2612.04282#I05",
+   "kind": "construction",
+   "source_location": "§2, eqs. (2.1)–(2.5), Theorem 2.5",
+   "statement": "Weighted-integral coordinate ℓ(u) through folds; whole-plane chart by contraction (radii polynomial)",
+   "classification": "NO_MATCH",
+   "reyes": [],
+   "search": {
+    "terms": [
+     "fold"
+    ],
+    "n_sources_with_all_terms": 124,
+    "top_hits": {
+     "repo:geometry_of_resonance/lean/ReleaseProofs/S004ResonanceCertificate.lean": [
+      25
+     ],
+     "repo:geometry_of_resonance/lean/ReleaseProofs/S004CharacteristicCone.lean": [
+      21
+     ],
+     "repo:wct-lean/WCTLean/Models/CoverageExpansion.lean": [
+      16
+     ],
+     "paper:Reyes - 2025 - The Geometry of Resonance Wave Confinement Theory and the Emergence of Mass": [
+      11
+     ],
+     "paper:Reyes - 2026 - Log-Spectral Structure and Koide-Like Winding Geometry in Open-Data B⁰ → K⁰": [
+      10
+     ],
+     "repo:geometry_of_resonance/lean/ReleaseProofs/R18_FiniteScale.lean": [
+      9
+     ],
+     "paper:Reyes - 2025 - Resonance-Confinement Architecture A Physically Bounded Substrate for Safe ": [
+      8
+     ],
+     "repo:geometry_of_resonance/lean/ReleaseProofs/S004LocalizedHadamard.lean": [
+      8
+     ]
+    },
+    "reyes_items_considered": [
+     "PFF:14"
+    ],
+    "note": "No continuation framework in the corpus."
+   },
+   "distinctiveness": "established"
+  }
+ ]
+}

@@ -12,7 +12,7 @@ Mathematical class and historical class are independent: a proved equivalence is
 | EQUIVALENT | 2 |
 | REYES_STRONGER | 2 |
 | EXTERNAL_STRONGER | 0 |
-| PARTIAL | 4 |
+| PARTIAL | 6 |
 | STRUCTURAL | 3 |
 | INCOMPATIBLE | 0 |
 | NO_MATCH | 0 |
@@ -23,10 +23,10 @@ Mathematical class and historical class are independent: a proved equivalence is
 | DIRECT_ADOPTION | 0 |
 | DOCUMENTED_INDIRECT_ADOPTION | 0 |
 | DISTINCTIVE_PRIOR_CORRESPONDENCE | 0 |
-| CLASSICAL_ANTECEDENT | 12 |
+| CLASSICAL_ANTECEDENT | 13 |
 | INDEPENDENT_CONVERGENCE_SUPPORTED | 0 |
 | TRANSMISSION_UNDETERMINED | 0 |
-| EXTERNAL_PRIORITY | 0 |
+| EXTERNAL_PRIORITY | 1 |
 | UNRESOLVED | 1 |
 
 | Id | Topic | Class | History | Reyes date | External date |
@@ -44,6 +44,8 @@ Mathematical class and historical class are independent: a proved equivalence is
 | PB-11 | Criticality: mean-field conformity (2605.10721) | PARTIAL | CLASSICAL_ANTECEDENT | [RCA] 2025-06-11 | arXiv 2605.10721 v1 2026-05-11 |
 | PB-12 | Gated agent control (2605.10481, 2611.10884) | STRUCTURAL | CLASSICAL_ANTECEDENT | Wavelock RCAKernel (pinned); RCA manuscript 2025-06-11 | arXiv 2605.10481 v1 2026-05-11; 2611.10884 v1 2026-11-07 |
 | PB-13 | Fourth-order / pure-even-order dispersion and finite-wavenumber selection (2611.07467) | STRUCTURAL | CLASSICAL_ANTECEDENT | PFF manuscript and Hard Upper Bound 2025 (see Correspondence/papers/arXiv.2611.07467.json) | arXiv 2611.07467 v1 2026-11-05 |
+| PB-14 | Conservative cubic–quintic complex Swift–Hohenberg = Reyes D4 model (2504.19947) | PARTIAL | EXTERNAL_PRIORITY | D4 docs/d4_binding 2026-10-23 (31f322c); frozen review 2026-10-29 | arXiv 2504.19947 v1 2025-04 (v2 2025-07-18) |
+| PB-15 | Swift–Hohenberg onset and nonlinear classes (2604.09530, 2612.04282, 2611.12826) | PARTIAL | CLASSICAL_ANTECEDENT | PFF 2025-09-08 (in-text; first commit 2025-11-14) | 2604.09530 v1 2026-04-10; 2611.12826 v1 2026-11-09; 2612.04282 v1 2026-12-02 |
 
 ## PB-01 Koide equal-norm / curvature harmonic
 
@@ -334,6 +336,48 @@ Mathematical class and historical class are independent: a proved equivalence is
 - **History note:** the matched exponent count is Derrick power counting
 - **Lean:** `Bridges.Correspondence.QuarticScaling.quartic_scaling_bridge`, `Bridges.Correspondence.QuarticScaling.exponent_coincidence`, `Bridges.Correspondence.QuarticScaling.reyes_dilation_quartic_1d`, `Bridges.Correspondence.QuarticScaling.pure_quartic_no_finite_k`, `Bridges.Correspondence.QuarticScaling.finite_k_needs_a`, `External.Solitons.EvenOrderDispersion.power_scaling`, `External.Solitons.EvenOrderDispersion.cw_unstable_iff_even`, `External.Solitons.EvenOrderDispersion.eq23_factorisation`
 - **Counterexamples / obstructions:** `Bridges.Correspondence.QuarticScaling.pure_quartic_no_finite_k`; `External.Solitons.EvenOrderDispersion.m4_no_real_tail`
+
+## PB-14 Conservative cubic–quintic complex Swift–Hohenberg = Reyes D4 model (2504.19947)
+
+**PARTIAL** · **EXTERNAL_PRIORITY**
+
+- **External:** iψ_t = −(1+∂ₓₓ)²ψ + b₃|ψ|²ψ − |ψ|⁴ψ on ℝ; standing waves (5); uniform states (8); MI of u± and stability of u₀; VK criterion (Theorem 1, numerical hypothesis)
+- **Reyes:** D4:eq i u_t = (Δ+k²)²u − β|u|²u + γ|u|⁴u on ℝ²; D4:EL; D4 strict binding, compactness, orbital stability
+- **Variable and parameter map:** k = 1, β = b₃, γ = 1, ω_D4 = −ω; ψ ↦ ψ̄ (time reversal); Δ = ∂ₓₓ on y-independent fields
+- **Assumption correspondence:** none for the pointwise identities; dimension differs (ℝ vs ℝ²), so function spaces differ
+- **Forward implication:** csh_rhs_eq_neg_d4, csh_conj_solves_d4: every external solution gives a pointwise D4 solution (y-independent, not in H²(ℝ²))
+- **Reverse implication:** stationary_eq_d4_EL: the stationary equations coincide pointwise with ω_D4 = −ω
+- **Class note:** The equations are the same (stationary: EQUIVALENT with ω ↦ −ω; evolution: equal up to conjugation; external = 1D reduction). The principal results are not comparable: 1D modulational instability and a VK criterion on a numerical hypothesis, against 2D variational existence and orbital stability.
+- **Earliest Reyes date:** D4 docs/d4_binding 2026-10-23 (31f322c); frozen review 2026-10-29
+- **Earliest external date:** arXiv 2504.19947 v1 2025-04 (v2 2025-07-18)
+- **Classical antecedent:** conservative CSHE studied earlier (the paper cites its ref. [28]); fourth-order NLS (Karpman 1996; Fibich–Ilan–Papanicolaou 2002)
+- **Antecedent complete?:** complete for the equation
+- **Distinctive combination:** D4 parameters and the 2D strict-binding proof (not in the external work)
+- **Citation / access evidence:** external predates Reyes; no D4 citation of the external work found in the D4 documents indexed here
+- **History note:** The external work predates the Reyes D4 model on the shared equation, consistent with the site label PRIOR ART / CONTROL. This records priority, not adoption in either direction.
+- **Lean:** `Bridges.Correspondence.ConservativeSHD4.csh_rhs_eq_neg_d4`, `Bridges.Correspondence.ConservativeSHD4.csh_conj_solves_d4`, `Bridges.Correspondence.ConservativeSHD4.d4_conj`, `Bridges.Correspondence.ConservativeSHD4.stationary_eq_d4_EL`, `External.Solitons.ConservativeSH.uniform_modulational_instability`, `External.Solitons.ConservativeSH.trivial_stable`, `External.Solitons.ConservativeSH.uniform_roots`
+- **Counterexamples / obstructions:** `External.Solitons.ConservativeSH.degenerate_shift_zero`
+
+## PB-15 Swift–Hohenberg onset and nonlinear classes (2604.09530, 2612.04282, 2611.12826)
+
+**PARTIAL** · **CLASSICAL_ANTECEDENT**
+
+- **External:** Linear growth μ − (1−k²)² with Turing onset at μ = 0, k_c = 1; nonlinearities: general O(2)-invariant N (2604.09530), quadratic–cubic with b = 8/5 (2612.04282), μu − γu² + u³ gradient flow (2611.12826)
+- **Reyes:** PFF eq. (14) ∂_T w = μw − (∇²+k⋆²)²w − γ₃w³; E12 rate r + ak² − bk⁴
+- **Variable and parameter map:** k⋆ = 1; E12 r = μ − 1, a = 2, b = 1
+- **Assumption correspondence:** none for the linear part
+- **Forward implication:** turing_is_pff_e12 (linear part identical); pff_is_admissible_cubic (PFF (14) is one admissible nonlinearity of 2604.09530)
+- **Reverse implication:** none for the nonlinear part: quadratic_obstruction (no PFF instance when the quadratic coefficient is nonzero)
+- **Class note:** Linear onset EXACT; the external nonlinear classes contain PFF (14) (2604.09530) or exclude it (b, γ ≠ 0); the external principal theorems (interfaces, CAP folds, CAP stability) have no Reyes counterpart
+- **Earliest Reyes date:** PFF 2025-09-08 (in-text; first commit 2025-11-14)
+- **Earliest external date:** 2604.09530 v1 2026-04-10; 2611.12826 v1 2026-11-09; 2612.04282 v1 2026-12-02
+- **Classical antecedent:** Swift–Hohenberg (1977); Turing (1952); Lloyd et al. (2008)
+- **Antecedent complete?:** complete
+- **Distinctive combination:** none in the matched content
+- **Citation / access evidence:** no Reyes citation in any of the three v1 texts (searched)
+- **History note:** the matched linear operator is the 1977 Swift–Hohenberg operator
+- **Lean:** `Bridges.Correspondence.SwiftHohenbergFamilyBridge.turing_is_pff_e12`, `Bridges.Correspondence.SwiftHohenbergFamilyBridge.pff_is_admissible_cubic`, `Bridges.Correspondence.SwiftHohenbergFamilyBridge.quadratic_obstruction`, `Bridges.Correspondence.SwiftHohenbergFamilyBridge.hex_patch_form`, `Bridges.Correspondence.SwiftHohenbergFamilyBridge.vdbb_form`, `External.Patterns.SwiftHohenbergFamily.turing_onset`, `External.Patterns.SwiftHohenbergFamily.critical_wavenumber`, `External.Patterns.SwiftHohenbergFamily.hex_resonance`
+- **Counterexamples / obstructions:** `Bridges.Correspondence.SwiftHohenbergFamilyBridge.quadratic_obstruction`
 
 ## Priority targets without a counterpart
 

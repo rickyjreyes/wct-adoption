@@ -1,0 +1,187 @@
+{
+ "pid": "arXiv:2611.05305",
+ "doi": "10.48550/arXiv.2611.05305",
+ "requested_case": "Inventory internal id 172 (POST-DATE CONVERGENCE; claim WCT-PFF-001)",
+ "track": "WCT",
+ "title": "Vladimirov, Effect of high order dispersion on soliton interaction in coupled Kerr cavities",
+ "versions_read": [
+  "arXiv v1 (2026-11-03) PDF via export.arxiv.org, full text"
+ ],
+ "extraction_complete": true,
+ "extraction_note": "All numbered equations and stated results itemised.",
+ "attribution": {
+  "distinctiveness": "Classical driven Kerr cavity physics.",
+  "precedence": "PFF precedes v1.",
+  "antecedents": "Lugiato–Lefever (1987); TOD Cherenkov radiation (Akhmediev–Karlsson 1995).",
+  "citation": "No citation of Reyes, WCT or PFF (full text searched).",
+  "transmission": "None found.",
+  "status": "NO_MATCH except a model-class disjointness (odd- vs even-order dispersion); historical CLASSICAL_ANTECEDENT"
+ },
+ "items": [
+  {
+   "id": "arXiv:2611.05305#I01",
+   "kind": "equation",
+   "source_location": "§II, eqs. (1)–(2)",
+   "statement": "Coupled Lugiato–Lefever equations with second- and third-order dispersion, detuning, loss, linear coupling κ and phase-locked pumps",
+   "classification": "NO_MATCH",
+   "reyes": [],
+   "lean": {
+    "external": "External.Patterns.SwiftHohenbergFamily.linTOD"
+   },
+   "search": {
+    "terms": [
+     "Lugiato"
+    ],
+    "n_sources_with_all_terms": 0,
+    "top_hits": {},
+    "reyes_items_considered": [
+     "PFF:14"
+    ],
+    "note": "The corpus has no driven Kerr cavity model and only even-order dispersion."
+   },
+   "distinctiveness": "established"
+  },
+  {
+   "id": "arXiv:2611.05305#I02",
+   "kind": "result",
+   "source_location": "§I/§II",
+   "statement": "TOD breaks the parity symmetry of the soliton profile",
+   "classification": "INCOMPATIBLE",
+   "reyes": [
+    "PFF:14"
+   ],
+   "relation": "A real statement: the dispersion part is reflection-invariant iff d = 0 (parity_iff_no_tod), so TOD is outside every even-order Reyes symbol (PFF eq. (8), (14)). This is a disjointness of model classes, not a contradiction.",
+   "lean": {
+    "external": "External.Patterns.SwiftHohenbergFamily.reflection_flips_tod",
+    "obstruction": "External.Patterns.SwiftHohenbergFamily.parity_iff_no_tod"
+   },
+   "distinctiveness": "established"
+  },
+  {
+   "id": "arXiv:2611.05305#I03",
+   "kind": "equation",
+   "source_location": "§III, eqs. (3)–(5)",
+   "statement": "Asymptotic reduction for weak coupling: solvability conditions give ∂τξ₁,₂ from projections on adjoint modes ψ₁,₂",
+   "classification": "NO_MATCH",
+   "reyes": [],
+   "search": {
+    "terms": [
+     "adjoint",
+     "solvability"
+    ],
+    "n_sources_with_all_terms": 1,
+    "top_hits": {
+     "paper:Reyes - 2025 - Phase-Flux Field (PFF) Axiomatic Substrate for Wave Confinement Theory Zero": [
+      1,
+      2
+     ]
+    },
+    "reyes_items_considered": [],
+    "note": "Not in the corpus."
+   },
+   "distinctiveness": "established"
+  },
+  {
+   "id": "arXiv:2611.05305#I04",
+   "kind": "equation",
+   "source_location": "§III, eqs. (8)–(9)",
+   "statement": "Effective interaction equations for ξ₊ (collective drift) and ξ₋ (separation) with TOD-dependent S±, C±",
+   "classification": "NO_MATCH",
+   "reyes": [],
+   "search": {
+    "terms": [
+     "interaction",
+     "soliton"
+    ],
+    "n_sources_with_all_terms": 5,
+    "top_hits": {
+     "paper:Reyes - 2025 - The Geometry of Resonance Wave Confinement Theory and the Emergence of Mass": [
+      91,
+      5
+     ],
+     "paper:Reyes - 2025 - Emergence of Effective Mass Solenoidal Topology of Vibrational Energy.txt": [
+      3,
+      2
+     ],
+     "repo:geometry_of_resonance/MASTER_EQUATIONS.md": [
+      1,
+      3
+     ],
+     "repo:wct-lean/MASTER_EQUATIONS.md": [
+      1,
+      3
+     ],
+     "repo:geometry_of_resonance/docs/cross_paper/LOCALIZATION_AND_DOMAIN_SELECTION.md": [
+      1,
+      1
+     ]
+    },
+    "reyes_items_considered": [],
+    "note": "Not in the corpus."
+   },
+   "distinctiveness": "established"
+  },
+  {
+   "id": "arXiv:2611.05305#I05",
+   "kind": "result",
+   "source_location": "§IV, Figs. 3–7",
+   "statement": "Multiple stable and unstable soliton clusters; stability controlled by the pump phase δ and the group-velocity mismatch; TOD induces collective drift",
+   "classification": "UNRESOLVED",
+   "reyes": [],
+   "rationale": "Numerical results.",
+   "distinctiveness": "established"
+  },
+  {
+   "id": "arXiv:2611.05305#I06",
+   "kind": "result",
+   "source_location": "§IV, symmetry remark",
+   "statement": "Symmetry (V, δ, A₁, A₂) → (−V, −δ, A₂, A₁) of the coupled LLEs",
+   "classification": "NO_MATCH",
+   "reyes": [],
+   "search": {
+    "terms": [
+     "symmetry",
+     "coupled"
+    ],
+    "n_sources_with_all_terms": 9,
+    "top_hits": {
+     "paper:Reyes - 2025 - The Geometry of Resonance Wave Confinement Theory and the Emergence of Mass": [
+      139,
+      14
+     ],
+     "paper:Reyes - 2025 - Observation of Long-Lived Photon Resonance Confinement in Water Cavities.tx": [
+      9,
+      3
+     ],
+     "paper:Reyes - 2025 - Emergence of Effective Mass Solenoidal Topology of Vibrational Energy.txt": [
+      5,
+      1
+     ],
+     "repo:geometry_of_resonance/EQUATIONS.md": [
+      5,
+      1
+     ],
+     "paper:Reyes - 2025 - Resonance-Confinement Architecture A Physically Bounded Substrate for Safe ": [
+      2,
+      2
+     ],
+     "repo:wct-lean/docs/REGISTRY_ONLY_CLOSURES_2026-10-30.md": [
+      2,
+      1
+     ],
+     "paper:Reyes - 2025 - P vs NP in Curvature-Bounded Wave Computation A Model-Relative P_WCC ≠ NP_W": [
+      1,
+      1
+     ],
+     "paper:Reyes - 2025 - Rest Energy from Density-Weighted Loop Curvature A Covariant Locking Princi": [
+      1,
+      1
+     ]
+    },
+    "reyes_items_considered": [],
+    "note": "Not in the corpus."
+   },
+   "distinctiveness": "established"
+  }
+ ]
+}

@@ -1,0 +1,144 @@
+{
+ "pid": "arXiv:2611.12826",
+ "doi": "10.48550/arXiv.2611.12826",
+ "requested_case": "Inventory internal id 75 (POST-DATE CONVERGENCE; claim WCT-PFF-001)",
+ "track": "WCT",
+ "title": "van den Berg, Blanco, Stability of patterns in variational systems with continuous symmetries: a computer-assisted approach",
+ "versions_read": [
+  "arXiv v1 (2026-11-09) PDF via export.arxiv.org; §§1–2 and theorem statements read"
+ ],
+ "extraction_complete": false,
+ "extraction_note": "Principal theorem and the stated structural facts itemised; technical lemmas not.",
+ "attribution": {
+  "distinctiveness": "Classical model and gradient structure.",
+  "precedence": "PFF precedes v1.",
+  "antecedents": "Swift–Hohenberg (1977); radii polynomials (van den Berg, Lessard).",
+  "citation": "No citation of Reyes, WCT or PFF (full text searched).",
+  "transmission": "None found.",
+  "status": "Equation PARTIAL; historical CLASSICAL_ANTECEDENT"
+ },
+ "items": [
+  {
+   "id": "arXiv:2611.12826#I01",
+   "kind": "equation",
+   "source_location": "§1, eq. (1.1)",
+   "statement": "∂ₜu = −(I+Δ)²u − μu + γu² − u³ on a periodic domain in ℝ²",
+   "classification": "PARTIAL_MATCH",
+   "reyes": [
+    "PFF:14"
+   ],
+   "relation": "F(u) is the SH residual with ν₁ = −γ (vdbb_form). For γ ≠ 0 not a PFF (14) instance (quadratic_obstruction); at γ = 0 it is PFF (14) with μ_PFF = −μ, k⋆ = 1.",
+   "lean": {
+    "bridge": [
+     "Bridges.Correspondence.SwiftHohenbergFamilyBridge.vdbb_form",
+     "Bridges.Correspondence.SwiftHohenbergFamilyBridge.quadratic_obstruction"
+    ]
+   },
+   "distinctiveness": "established"
+  },
+  {
+   "id": "arXiv:2611.12826#I02",
+   "kind": "equation",
+   "source_location": "§1, eq. (1.2); §2.1",
+   "statement": "SH is the L² gradient flow of E(u) = ∫ ½((I+Δ)u)² + (μ/2)u² − (γ/3)u³ + (1/4)u⁴",
+   "classification": "NO_MATCH",
+   "reyes": [],
+   "lean": {
+    "external": [
+     "External.Patterns.SwiftHohenbergFamily.local_gradient",
+     "External.Patterns.SwiftHohenbergFamily.gradient_flow_dissipation"
+    ]
+   },
+   "search": {
+    "terms": [
+     "Lyapunov"
+    ],
+    "n_sources_with_all_terms": 42,
+    "top_hits": {
+     "paper:Reyes - 2025 - Phase-Flux Field (PFF) Axiomatic Substrate for Wave Confinement Theory Zero": [
+      23
+     ],
+     "paper:Reyes - 2025 - Resonance-Confinement Architecture A Physically Bounded Substrate for Safe ": [
+      16
+     ],
+     "paper:Reyes - 2025 - Self-Emergent Fourier Cymatics Entropic Eigenmodes out of Chaos.txt": [
+      15
+     ],
+     "paper:Reyes - 2026 - Nuclear Fusion Tokamak with Self Sustaining Resonance.txt": [
+      10
+     ],
+     "paper:Reyes - 2025 - Emergence of Effective Mass Solenoidal Topology of Vibrational Energy.txt": [
+      9
+     ],
+     "repo:geometry_of_resonance/READING_ORDER.md": [
+      9
+     ],
+     "repo:geometry_of_resonance/WCT_FULL_EQUATION_LIST_CORRECTED.md": [
+      9
+     ],
+     "repo:geometry_of_resonance/EQUATIONS.md": [
+      8
+     ]
+    },
+    "reyes_items_considered": [
+     "PFF:14",
+     "PFF:35"
+    ],
+    "note": "PFF states an effective energy for the gauge envelope (35), but no Lyapunov functional for (14)."
+   },
+   "distinctiveness": "established"
+  },
+  {
+   "id": "arXiv:2611.12826#I03",
+   "kind": "result",
+   "source_location": "§1, translation invariance",
+   "statement": "Every translate of a stationary pattern is a stationary pattern; DF(ũ)∂ᵢũ = 0",
+   "classification": "NO_MATCH",
+   "reyes": [],
+   "lean": {
+    "external": "External.Patterns.SwiftHohenbergFamily.orbit_tangent_in_kernel"
+   },
+   "search": {
+    "terms": [
+     "translation",
+     "zero mode"
+    ],
+    "n_sources_with_all_terms": 0,
+    "top_hits": {},
+    "reyes_items_considered": [
+     "D4:compact"
+    ],
+    "note": "D4 quotients by translations in compactness, but has no zero-mode statement for periodic patterns."
+   },
+   "distinctiveness": "established"
+  },
+  {
+   "id": "arXiv:2611.12826#I04",
+   "kind": "result",
+   "source_location": "Theorem 1.1 and §5",
+   "statement": "μ = 0.25, γ = 1.6, d₁ = d₂ = 15: stationary ũ within 4×10⁻⁹ of u₀, locally unique up to translation; 0 has multiplicity two; one negative eigenvalue (unstable); three further solutions",
+   "classification": "UNRESOLVED",
+   "reyes": [],
+   "rationale": "Computer-assisted proofs; not reproducible in Lean in scope.",
+   "distinctiveness": "established"
+  },
+  {
+   "id": "arXiv:2611.12826#I05",
+   "kind": "construction",
+   "source_location": "§§2–4, Theorems 2.2, 3.2, 3.8",
+   "statement": "Radii-polynomial contraction with a translation-fixing border; eigenvalue enclosure and spectral gap",
+   "classification": "NO_MATCH",
+   "reyes": [],
+   "search": {
+    "terms": [
+     "radii polynomial"
+    ],
+    "n_sources_with_all_terms": 0,
+    "top_hits": {},
+    "reyes_items_considered": [],
+    "note": "Not in the corpus."
+   },
+   "distinctiveness": "established"
+  }
+ ]
+}
